@@ -383,7 +383,7 @@ This repository covers the retail ROM only. The goal is a complete (100%) disass
 
 Running the ROM in an emulator (PyBoy and mGBA, used only locally and never in the build) has become part of the method. It identifies what each part of the ROM is and shows which code and data the game really touches at run time, which catches what static tracing misses and settles whether content is truly unused.
 
-Later, and kept apart from the disassembly, a `wiki/` folder may hold AI-written articles about the game's subjects, drawing on this research and on public sources, written in the style of Super Mario Wiki articles. Information may come from wikis such as that one, but no text is copied: their content is CC BY-SA 4.0, which cannot be released as CC0, so the articles are written from scratch and can be CC0 like the rest of the project. Nothing in it feeds back into the sources or documentation of the disassembly.
+Later, and kept apart from the disassembly, a `wiki/` folder may hold AI-written articles about the game's subjects, drawing on this research and on public sources, written in the style of video game wikis about Mario, Donkey Kong, Nintendo and the like. Information may come from such wikis, but no text is copied: their content is usually under licenses such as CC BY-SA, which cannot be released as CC0, so the articles are written from scratch and can be CC0 like the rest of the project. Nothing in it feeds back into the sources or documentation of the disassembly.
 
 ## License
 

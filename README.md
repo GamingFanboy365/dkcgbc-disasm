@@ -1,6 +1,6 @@
 # Donkey Kong Country (Game Boy Color) disassembly
 
-This is a work-in-progress disassembly of **Donkey Kong Country** for the Game Boy Color (USA/Europe, En/Fr/De/Es/It). The goal is source that RGBDS can assemble back into a byte-for-byte copy of the original ROM:
+This is a disassembly of **Donkey Kong Country** for the Game Boy Color (USA/Europe, En/Fr/De/Es/It): source that RGBDS assembles back into a byte-for-byte copy of the original ROM, with every routine, variable and table named (see Status). The project's own work is in the public domain under CC0; the game itself is not (see License):
 
 | Field | Value |
 |---|---|
@@ -383,4 +383,10 @@ This repository covers the retail ROM only. The goal is a complete (100%) disass
 
 Running the ROM in an emulator (PyBoy and mGBA, used only locally and never in the build) has become part of the method. It identifies what each part of the ROM is and shows which code and data the game really touches at run time, which catches what static tracing misses and settles whether content is truly unused.
 
-Later, and kept apart from the disassembly, a `wiki/` folder may hold AI-written articles about the game's subjects, drawing on this research and on public sources, written in the style of Super Mario Wiki articles. Information may come from wikis such as that one, but no text is copied (their content is CC BY-SA 4.0). Nothing in it feeds back into the sources or documentation of the disassembly.
+Later, and kept apart from the disassembly, a `wiki/` folder may hold AI-written articles about the game's subjects, drawing on this research and on public sources, written in the style of Super Mario Wiki articles. Information may come from wikis such as that one, but no text is copied: their content is CC BY-SA 4.0, which cannot be released as CC0, so the articles are written from scratch and can be CC0 like the rest of the project. Nothing in it feeds back into the sources or documentation of the disassembly.
+
+## License
+
+The project's own work is dedicated to the public domain under [CC0 1.0 Universal](LICENSE): the tools in `tools/`, the documentation, the names, comments and notes, and the way the sources are organised. Use it for anything, with or without credit; no permission is needed.
+
+That waiver covers only what this project made. Donkey Kong Country itself, including the code, text, music, maps and graphics that the sources reproduce from the ROM, belongs to Nintendo and Rare and is not licensed here. That is also why the repository holds no ROM and no graphics extracted from it: you supply your own `baserom.gbc`, and the build extracts what it needs.

@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Compose the game's sprites into finished pictures and animations.
 
-    python3 tools/compose.py [baserom.gbc] [outdir]      (default gfx/composed)
+    python3 tools/compose.py [--scale N] [baserom.gbc] [outdir]   (default gfx/composed)
+
+Pictures are at the game's own size (one pixel per game pixel) unless
+--scale N asks for bigger ones; tools/upscale.py makes 2x copies of
+everything.
 
 Writes, from your own ROM (nothing here is committed):
 
@@ -96,6 +100,9 @@ class Picture:
         return (min(xs), min(ys), max(xs) + 1, max(ys) + 1)
 
 
+SCALE = 1   # pixels per game pixel; --scale N for bigger copies
+
+
 def strip(pics, scale=1, pad=4):
     """One image with the pictures side by side on a common box."""
     from PIL import Image
@@ -112,7 +119,8 @@ def strip(pics, scale=1, pad=4):
     return img.resize((img.width * scale, img.height * scale), Image.NEAREST) if scale > 1 else img
 
 
-def gif(pics, durations, path, scale=2):
+def gif(pics, durations, path, scale=None):
+    scale = scale or SCALE
     from PIL import Image
     boxes = [p.bbox() for p in pics]
     x0 = min(b[0] for b in boxes)
@@ -124,7 +132,7 @@ def gif(pics, durations, path, scale=2):
         img = Image.new("RGB", (w, h), BACK)
         for (x, y), c in p.px.items():
             img.putpixel((4 + x - x0, 4 + y - y0), c)
-        frames.append(img.resize((w * scale, h * scale), Image.NEAREST))
+        frames.append(img.resize((w * scale, h * scale), Image.NEAREST) if scale > 1 else img)
     frames[0].save(path, save_all=True, append_images=frames[1:], duration=durations, loop=0, disposal=2)
 
 
@@ -205,7 +213,7 @@ def main_animations(rom, outdir):
         pics = [mf.picture(f, x) for f, s, x in steps]
         if not any(p.px for p in pics):
             continue
-        strip(pics, scale=2).save(os.path.join(outdir, name + ".png"))
+        strip(pics, scale=SCALE).save(os.path.join(outdir, name + ".png"))
         durs = [max(20, round(1000 * (s or 8) / FPS)) for f, s, x in steps]
         gif(pics, durs, os.path.join(outdir, name + ".gif"))
         count += 1
@@ -246,7 +254,7 @@ def frontend(rom, outdir):
                                bool(at & 0x20), bool(at & 0x40))
                 pics.append(pic)
             name = feanim.NAMES.get(k, "SpriteAnim%02d" % k)
-            strip(pics, scale=2).save(os.path.join(folder, name + ".png"))
+            strip(pics, scale=SCALE).save(os.path.join(folder, name + ".png"))
         count += 1
     return count
 
@@ -273,7 +281,7 @@ def fishing(rom, outdir):
                     y += dy - 256 if dy >= 128 else dy
                     pic.sprite(rom, bank, tp + 32 * i, x, y, pals[0] if coloured else GRAY)
                 pics.append(pic)
-            strip(pics, scale=2).save(os.path.join(folder, "FishingAnim%02d.png" % k))
+            strip(pics, scale=SCALE).save(os.path.join(folder, "FishingAnim%02d.png" % k))
         count += 1
     return count
 
@@ -284,54 +292,69 @@ WORLDMAP_TILES_64 = (0x41, 0x5220, 28)   # tiles $40-$5b (InitWorldMapGraphics)
 WORLDMAP_GALLEON_SOURCES = 0x4298           # bank $05: tile sources of the growing galleon (WorldMap_LoadGalleonTiles)
 
 
-def worldmap(rom, outdir):
-    slots = [rom[WORLDMAP_TILE_SLOTS + 2 * k] | rom[WORLDMAP_TILE_SLOTS + 2 * k + 1] << 8 for k in range(8)]
+def worldmap_tile_addr(rom, n, k):
+    """(bank, address) of world-map sprite tile n while metasprite k is
+    shown, or None."""
+    if n < 32:
+        slot = WORLDMAP_TILE_SLOTS + 2 * (n // 4)
+        return 0x41, (rom[slot] | rom[slot + 1] << 8) + 16 * (n % 4)
+    b, a, cnt = WORLDMAP_TILES_64
+    if 64 <= n < 64 + cnt:
+        return b, a + 16 * (n - 64)
+    if 32 <= n < 53 and 14 <= k <= 19:
+        # King K. Rool's galleon, drawn bigger as levels are cleared:
+        # WorldMap_DrawGalleon shows metasprite $0d + n for
+        # n levels cleared, and WorldMap_LoadGalleonTiles loads tiles 32-52
+        # from bank $1B, entry n of the table at $05:4298
+        e = off(5, WORLDMAP_GALLEON_SOURCES + 2 * (k - 13))
+        return 0x1B, (rom[e] | rom[e + 1] << 8) + 16 * (n - 32)
+    return None
 
-    def tile_addr(n, k):
-        """(bank, address) of sprite tile n while metasprite k is shown"""
-        if n < 32:
-            return 0x41, slots[n // 4] + 16 * (n % 4)
-        b, a, cnt = WORLDMAP_TILES_64
-        if 64 <= n < 64 + cnt:
-            return b, a + 16 * (n - 64)
-        if 32 <= n < 53 and 14 <= k <= 19:
-            # King K. Rool's galleon, drawn bigger as levels are cleared:
-            # WorldMap_DrawGalleon shows metasprite $0d + n for
-            # n levels cleared, and WorldMap_LoadGalleonTiles loads tiles 32-52
-            # from bank $1B, entry n of the table at $05:4298
-            src = rom[off(5, WORLDMAP_GALLEON_SOURCES + 2 * (k - 13))] | rom[off(5, WORLDMAP_GALLEON_SOURCES + 2 * (k - 13) + 1)] << 8
-            return 0x1B, src + 16 * (n - 32)
-        return None
 
-    pals = palettes(rom, 0x41, 0x5380)
-    folder = os.path.join(outdir, "worldmap")
-    os.makedirs(folder, exist_ok=True)
+def worldmap_sprites(rom):
+    """Yields (metasprite, x, y, tile number, attributes) for the 21 entries."""
     table = 0x4022
-    count, missing = 0, 0
     for k in range(21):
         p = rom[off(5, table + 2 * k)] | rom[off(5, table + 2 * k + 1)] << 8
         if not p:
             continue
-        pic = Picture()
         y = x = 0
         q = p
         while rom[off(5, q)] != 0x80:
             dy, dx, tn, at = rom[off(5, q):off(5, q) + 4]
             y += dy - 256 if dy >= 128 else dy
             x += dx - 256 if dx >= 128 else dx
-            ta = tile_addr(tn, k)
-            if ta is None:
-                missing += 1
-            else:
-                pic.sprite(rom, ta[0], ta[1], x, y, pals[at & 7], True, bool(at & 0x20), bool(at & 0x40))
+            yield k, x, y, tn, at
             q += 4
-        strip([pic], scale=3).save(os.path.join(folder, "WorldMapMetasprite%02d.png" % k))
+
+
+def worldmap(rom, outdir):
+    pals = palettes(rom, 0x41, 0x5380)
+    folder = os.path.join(outdir, "worldmap")
+    os.makedirs(folder, exist_ok=True)
+    count, missing = 0, 0
+    pics = {}
+    for k, x, y, tn, at in worldmap_sprites(rom):
+        pic = pics.setdefault(k, Picture())
+        ta = worldmap_tile_addr(rom, tn, k)
+        if ta is None:
+            missing += 1
+        else:
+            pic.sprite(rom, ta[0], ta[1], x, y, pals[at & 7], True, bool(at & 0x20), bool(at & 0x40))
+    for k, pic in sorted(pics.items()):
+        strip([pic], scale=SCALE).save(os.path.join(folder, "WorldMapMetasprite%02d.png" % k))
         count += 1
     return count, missing
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    global SCALE
+    argv = sys.argv[1:]
+    if "--scale" in argv:
+        i = argv.index("--scale")
+        SCALE = int(argv[i + 1])
+        del argv[i:i + 2]
+    args = [a for a in argv if not a.startswith("--")]
     rom = open(args[0] if args else os.path.join(ROOT, "baserom.gbc"), "rb").read()
     out = args[1] if len(args) > 1 else os.path.join(ROOT, "gfx", "composed")
     n = main_animations(rom, os.path.join(out, "animations"))

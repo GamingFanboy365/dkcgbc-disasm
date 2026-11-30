@@ -25,3 +25,9 @@ data/samples/
 *.planar
 gfx/credits/
 gfx/composed/
+gfx/frames_colour/
+gfx/bgtiles_colour/
+# enlarged copies (tools/upscale.py)
+gfx_*x/
+# audio exports (tools/soundexport.py)
+audio/

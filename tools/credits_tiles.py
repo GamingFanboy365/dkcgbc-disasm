@@ -102,7 +102,7 @@ def main():
     if "--mask" in sys.argv:
         from PIL import Image, ImageDraw
         pics = [(b, a) for b, a in credits][:28]
-        cols, sc = 6, 2
+        cols, sc = 6, 1
         rows = (len(pics) + cols - 1) // cols
         sheet = Image.new("RGB", (cols * (160 * sc + 8), rows * (144 * sc + 22)), (40, 40, 40))
         d = ImageDraw.Draw(sheet)

@@ -1719,9 +1719,9 @@ NAMES = {
     (0x05, 0x4001): "WorldMap_DrawMetasprite",  # from WorldMapMetasprites
     (0x05, 0x416E): "WorldMap_DrawKong",  # Donkey Kong, Diddy or both, by $c30f and $c310
     (0x05, 0x41A6): "WorldMap_DrawLevelMarkers",
-    (0x05, 0x41E5): "WorldMap_DrawShopSign",
+    (0x05, 0x41E5): "WorldMap_DrawGalleon",  # worlds 0 and 7: King K. Rool's galleon, metasprite $0d + levels cleared (14-19)
     (0x05, 0x4202): "WorldMap_DrawCursor",
-    (0x05, 0x4274): "WorldMap_LoadSignTiles",
+    (0x05, 0x4274): "WorldMap_LoadGalleonTiles",
     (0x05, 0x42A6): "WorldMap_SetUpMarkers",
     (0x05, 0x444C): "WorldMap_GetLevelState",  # 1 entered, 2 cleared with the flag of $c30e, 3 not yet
     (0x05, 0x446A): "WorldMap_GetPathBits",

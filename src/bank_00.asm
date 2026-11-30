@@ -4690,7 +4690,7 @@ State_WorldMapInit::
 	ld a, $05
 	ld [rROMB0], a
 	call WorldMap_SetUpMarkers
-	call WorldMap_LoadSignTiles
+	call WorldMap_LoadGalleonTiles
 	call WorldMap_ReadNode
 	call DrawWorldMapScreen
 	call UpdateWorldMapSprites
@@ -5651,7 +5651,7 @@ UpdateWorldMapSprites::
 	call WorldMap_DrawKong
 	call WorldMap_DrawLevelMarkers
 	call WorldMap_DrawCursor
-	call WorldMap_DrawShopSign
+	call WorldMap_DrawGalleon
 	ld a, l
 .loop:
 	cp $a0

@@ -94,7 +94,7 @@ Only the first 64 bytes of each block (8 BG palettes) reach the screen, so the c
 
 Bank `$05` also has two well-formed lists of level markers that no world map record points to (`WorldMapMarkersUnused`). One at `$45D6` has ten points ending at locations `$2D`, `$2E`, `$2F` and `$3C`; the other at `$48CA` has a single point (location `$3B`) and sits right after the end marker of the previous list. Map 0 (DK Isle) uses the eight points just before the first one, so it may once have continued with these.
 
-World map 7 is reached by no location in the location table, but `WorldMap_LoadSignTiles` checks for it by number, so code uses it directly. It shows the same island as map 0, with a different list of level markers.
+World map 7 is reached by no location in the location table, but `WorldMap_LoadGalleonTiles` checks for it by number, so code uses it directly. It shows the same island as map 0, with a different list of level markers.
 
 ## Title screen
 

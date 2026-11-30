@@ -273,7 +273,7 @@ WorldMap_DrawLevelMarkers::
 	jr .loop_41da
 
 
-WorldMap_DrawShopSign::
+WorldMap_DrawGalleon::
 	ld a, [wWorld]
 	cp $07
 	jr z, .skip
@@ -374,7 +374,7 @@ WorldMapSpriteOffsets::
 	db $fc, $f0, $44, $23
 	db $f4, $f4, $42, $23
 
-WorldMap_LoadSignTiles::
+WorldMap_LoadGalleonTiles::
 	ld a, [wWorld]
 	cp $07
 	jr z, .skip

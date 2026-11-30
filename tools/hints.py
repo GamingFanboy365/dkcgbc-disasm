@@ -329,7 +329,7 @@ EXTRA_TILES = [
     (0xF2, 0x5760, 256, "front-end tiles after the letter piece records; no user found yet"),
     (0xF1, 0x6F40, 9, "front-end tiles copied to VRAM $8e60 (Func_f1_54xx)"),
     (0xF1, 0x6A40, 80, "front-end sprite words (8x16); loader not found yet"),
-    # the strip runs on from BGTiles_1b_4000 ($5fd0); WorldMap_LoadSignTiles copies a
+    # the strip runs on from BGTiles_1b_4000 ($5fd0); WorldMap_LoadGalleonTiles copies a
     # 20-tile window of it to VRAM $8200, picked by [$c607] (WorldMapTileSources)
     (0x1B, 0x6000, 79, "world map animated tiles (rest of the $5fd0 strip)"),
     (0x31, 0x5CA0, 62, "sparkle sprite tiles (8x16) after the last frame tiles; no frame points here"),

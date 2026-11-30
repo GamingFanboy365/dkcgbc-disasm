@@ -88,7 +88,7 @@ DEF wMapScrollMax          EQU $c602 ; rightmost scroll of this world map
 DEF wMapUnused_c603        EQU $c603 ; copied from the world map record, never read
 DEF wMapNodes              EQU $c604 ; (2 bytes) pointer to the world map's node table (4 bytes a node: x, y, ...)
 DEF wMapColumnToDraw       EQU $c606 ; next BG column DrawWorldMapColumn draws
-DEF wMapLevelsCleared      EQU $c607 ; cleared levels counted by WorldMap_SetUpMarkers; picks the sign tiles
+DEF wMapLevelsCleared      EQU $c607 ; cleared levels counted by WorldMap_SetUpMarkers; picks the size of King K. Rool's galleon on the map
 DEF wMapNode               EQU $c608 ; node the Kong stands at or walks to
 DEF wMapKongXVel           EQU $c609 ; (2 bytes) X step per frame while walking (AddSignedWordTo24 onto wMapKongX)
 DEF wMapKongX              EQU $c60b ; (3 bytes) Kong's X: fraction, then pixels (word)

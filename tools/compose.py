@@ -23,10 +23,11 @@ Writes, from your own ROM (nothing here is committed):
   fishing/FishingAnimNN.png
       Funky's Fishing's sprite animations ($52:41EE, Fishing_DrawAnimFrame):
       every frame of each, in a strip.
-  worldmap/WorldMapMetaspriteNN.png
+  worldmap/WorldMapMetaspriteNN.png and .gif
       the world map's metasprites ($05:4022, WorldMap_DrawMetasprite), with
       the tiles the map loads into sprite VRAM and its object palettes
-      ($41:5380).
+      ($41:5380): a strip of the animation frames AnimateWorldMapTiles
+      swaps into the Kongs' and shopkeepers' tiles, and a GIF of them.
 
 The front end and Funky's Fishing choose a sprite's palette in the code that
 draws it, not in the animation, so those pictures are gray, plus a copy in
@@ -329,20 +330,34 @@ def worldmap_sprites(rom):
 
 
 def worldmap(rom, outdir):
+    """Each metasprite as a strip of its animation frames (and a GIF when
+    it has several): AnimateWorldMapTiles updates slot (frame counter & 7)
+    with frame (counter >> 4) & 7, or & 3 for slots 4-7, so each slot
+    moves on one frame every 16 frames."""
     pals = palettes(rom, 0x41, 0x5380)
     folder = os.path.join(outdir, "worldmap")
     os.makedirs(folder, exist_ok=True)
     count, missing = 0, 0
-    pics = {}
+    steps = {}
     for k, x, y, tn, at in worldmap_sprites(rom):
-        pic = pics.setdefault(k, Picture())
-        ta = worldmap_tile_addr(rom, tn, k)
-        if ta is None:
-            missing += 1
-        else:
-            pic.sprite(rom, ta[0], ta[1], x, y, pals[at & 7], True, bool(at & 0x20), bool(at & 0x40))
-    for k, pic in sorted(pics.items()):
-        strip([pic], scale=SCALE).save(os.path.join(folder, "WorldMapMetasprite%02d.png" % k))
+        steps.setdefault(k, []).append((x, y, tn, at))
+    for k, sprites in sorted(steps.items()):
+        nf = max([8 if tn < 16 else 4 for _, _, tn, _ in sprites if tn < 32] or [1])
+        pics = []
+        for f in range(nf):
+            pic = Picture()
+            for x, y, tn, at in sprites:
+                ta = worldmap_tile_addr(rom, tn, k)
+                if ta is None:
+                    missing += f == 0
+                    continue
+                a = ta[1] + (64 * (f % (8 if tn < 16 else 4)) if tn < 32 else 0)
+                pic.sprite(rom, ta[0], a, x, y, pals[at & 7], True, bool(at & 0x20), bool(at & 0x40))
+            pics.append(pic)
+        name = os.path.join(folder, "WorldMapMetasprite%02d" % k)
+        strip(pics, scale=SCALE).save(name + ".png")
+        if nf > 1:
+            gif(pics, [round(1000 * 16 / FPS)] * nf, name + ".gif")
         count += 1
     return count, missing
 

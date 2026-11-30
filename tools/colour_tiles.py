@@ -25,7 +25,11 @@ and where the colour came from:
            it is drawn with most; index.csv counts such tiles. Tiles nothing
            draws stay gray.
 
-Sprite colour 0 is transparent. Needs Pillow.
+A sheet of 8x16 sprites stored with the BG tiles (the world map's
+sprites, the animal buddy icons and a few more) is laid out as top and
+bottom pairs, like the sprite sheets. These are tiles in the order the ROM
+stores them; the assembled pictures are in gfx/preview, gfx/backgrounds and
+gfx/composed. Sprite colour 0 is transparent. Needs Pillow.
 
     python3 tools/colour_tiles.py
 """
@@ -192,10 +196,22 @@ def bg_colours(rom):
     pals = palettes(rom, 0x41, 0x5380)
     for k, _, _, tn, at in worldmap_sprites(rom):
         ta = worldmap_tile_addr(rom, tn, k)
-        if ta:
+        if not ta:
+            continue
+        addrs = [ta[1]]
+        if tn < 32:
+            # AnimateWorldMapTiles copies frame f of slot tn // 4 from
+            # its source + 64 * f into the same four tiles (8 frames for
+            # slots 0-3, 4 for slots 4-7), so every frame shares the palette
+            addrs = [ta[1] + 64 * f for f in range(8 if tn < 16 else 4)]
+        for a in addrs:
             for h in (0, 16):
-                seen[(ta[0], ta[1] + h)][pal_tuple(pals[at & 7])] += 1
+                seen[(ta[0], a + h)][pal_tuple(pals[at & 7])] += 1
     return seen
+
+
+# sheets stored with the BG tiles that hold 8x16 sprites (tile pairs)
+TALL_SHEETS = {(0x41, 0x4000), (0x08, 0x7800), (0xF1, 0x6A40), (0x31, 0x5CA0), (0x1B, 0x6000)}
 
 
 def write_bg(rom, outdir):
@@ -204,8 +220,15 @@ def write_bg(rom, outdir):
     rows = [["file", "tiles", "coloured", "several_palettes"]]
     for (gb, _), pieces in sorted(bg.bg_tile_pieces(rom).items()):
         for (rel, a, n, w) in pieces:
-            h = (n + w - 1) // w
-            img = Image.new("RGB", (w * 8, h * 8), GRAY[0])
+            tall = (gb, int(os.path.basename(rel)[:4], 16)) in TALL_SHEETS
+            if tall:
+                # 8x16 sprites: tile 2k on top of tile 2k+1, 16 sprites a row
+                w2 = min(16, (n + 1) // 2)
+                spot = lambda i: ((i // 2) % 16 * 8, (i // 2) // 16 * 16 + (i % 2) * 8)  # noqa: E731
+                img = Image.new("RGB", (w2 * 8, ((n + 1) // 2 + 15) // 16 * 16), GRAY[0])
+            else:
+                spot = lambda i: ((i % w) * 8, (i // w) * 8)  # noqa: E731
+                img = Image.new("RGB", (w * 8, (n + w - 1) // w * 8), GRAY[0])
             px = img.load()
             got = several = 0
             for i in range(n):
@@ -214,9 +237,10 @@ def write_bg(rom, outdir):
                 cols = votes.most_common(1)[0][0] if votes else GRAY
                 got += bool(votes)
                 several += bool(votes) and len(votes) > 1
+                sx, sy = spot(i)
                 for y, row in enumerate(tile_rows(rom, gb, ta)):
                     for x, v in enumerate(row):
-                        px[(i % w) * 8 + x, (i // w) * 8 + y] = cols[v]
+                        px[sx + x, sy + y] = cols[v]
             out = os.path.join(outdir, os.path.relpath(rel, os.path.join("gfx", "bgtiles")))
             os.makedirs(os.path.dirname(out), exist_ok=True)
             img.save(out)

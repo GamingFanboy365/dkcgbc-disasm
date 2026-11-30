@@ -17,8 +17,7 @@ writes, from your own ROM (nothing is committed):
 
   audio/music/song_NN[_what].wav   the song: its intro, the looping part
                                    twice, then an 8-second fade (songs that
-                                   end are played to the end; the ending's
-                                   song plays one pass, see index.csv)
+                                   end are played to the end)
   audio/music/song_NN[_what].mid   the same notes as MIDI: one track per
                                    channel, 16 driver ticks to a quarter
                                    note, the song's tempo, pitch bends for
@@ -465,7 +464,7 @@ def same_notes(a, b):
 def trace_song(rom, song, extra_loops=1.0, extra_s=0.0):
     """Run the driver for a song until it ends or loops, then on for
     extra_loops more passes of the loop plus extra_s seconds.
-    Returns (frames, loop_start, loop_length, ended, rising): frames is
+    Returns (frames, loop_start, loop_length, ended): frames is
     [(register writes, tempo, tick, tempo counter)], loop_start the frame
     where the looping part starts and loop_length its length in frames.
 
@@ -473,16 +472,18 @@ def trace_song(rom, song, extra_loops=1.0, extra_s=0.0):
     on a music tick equals its state on an earlier tick. That leaves out the
     tempo counter, which carries the fraction of a tick and for most tempos
     takes many passes to come back to the same value though the music has
-    looped, and the channels' transposes (see below). Then its start: the
+    looped, and the channels' transposes. Then its start: the
     state can match late, because bytes nothing reads any more (return
     addresses of finished calls, settings of effects that are off) only line
     up on a later pass, so the start moves back to the earliest tick from
     which the notes played (note_signature) repeat one loop later.
 
-    The ending's song never repeats: before jumping back, its channel 1
-    adds to its transpose (mus_transpose_add), so every pass is higher. For
-    a song that never repeats, a pass ends where channel 1 jumps back to
-    the start of its stream, and `rising` says whether a transpose changed."""
+    The ending's song never repeats the driver's state exactly (leftover
+    bytes, and channel 4 keeps the +12 transpose it picks up 27.6 s into the
+    first pass, so later passes start with different noise settings). For
+    such a song the loop length is channel 1's pass, from the start of its
+    stream until it jumps back there, and the start is found from the notes
+    as above."""
     m = Machine(rom)
     m.init()
     init_writes = m.writes
@@ -513,7 +514,6 @@ def trace_song(rom, song, extra_loops=1.0, extra_s=0.0):
             left_start = True
         elif left_start and pass_end is None:
             pass_end = f - 1
-            pass_transposes = bytes(wr[0x28 + 0x100 * k] for k in range(4))
         if tick and ls is None:
             st = bytearray(wr[:0x400])
             for k in range(4):
@@ -526,6 +526,10 @@ def trace_song(rom, song, extra_loops=1.0, extra_s=0.0):
                 seen[st] = f
         if ls is not None and f >= target:
             break
+    if ls is None and pass_end is not None and not ended:
+        # no exact repeat of the state (the ending's song): take channel 1's
+        # pass as the loop length and find where the notes start repeating
+        ls, ll = pass_end, pass_end
     if ls is not None:
         # move the start back while the notes repeat one loop later
         ticks = [i for i, fr in enumerate(frames) if fr[2]]
@@ -534,19 +538,22 @@ def trace_song(rom, song, extra_loops=1.0, extra_s=0.0):
         first = min((i for i in ticks if i >= ls - 1), default=None)
         if first is not None:
             n0 = tpos[first]
-            period = sum(1 for i in ticks if first <= i < first + ll)
-            n = n0
-            while n > 0 and n - 1 + period < len(ticks) and same_notes(sig[ticks[n - 1]], sig[ticks[n - 1 + period]]):
-                n -= 1
-            new_ls = ticks[n]
-            if n == 0:
-                new_ls = 0
-            ls = min(ls, new_ls)
-    rising = False
-    if ls is None and pass_end is not None and not ended:
-        ls, ll = 0, pass_end
-        rising = any(pass_transposes)   # PlaySong starts every transpose at 0
-    return frames, ls, ll, ended, rising
+            p0 = sum(1 for i in ticks if first <= i < first + ll)
+            best = None
+            # a loop measured in frames can be a tick off: try the neighbours
+            for period in (p0, p0 - 1, p0 + 1):
+                n = n0
+                while n > 0 and n - 1 + period < len(ticks) and same_notes(sig[ticks[n - 1]], sig[ticks[n - 1 + period]]):
+                    n -= 1
+                if best is None or n < best[0]:
+                    best = (n, period)
+            n, period = best
+            ls = min(ls, 0 if n == 0 else ticks[n])
+            if 0 < n and n + period < len(ticks):
+                ll = ticks[n + period] - ticks[n]
+        if ls + 2 * ll > len(frames) - int(extra_s * FPS) and pass_end is not None and ll == pass_end:
+            frames = frames[:ls + int((1 + extra_loops) * ll + extra_s * FPS)]
+    return frames, ls, ll, ended
 
 
 def play(frames, order, rate, midi=None, fade_from=None, tail_s=0.0):
@@ -628,12 +635,10 @@ def song_name(n):
 
 
 def export_song(rom, n, outdir, rate):
-    frames, ls, ll, ended, rising = trace_song(rom, n, extra_loops=1.0, extra_s=FADE_S)
+    frames, ls, ll, ended = trace_song(rom, n, extra_loops=1.0, extra_s=FADE_S)
     name = song_name(n)
     order = list(range(len(frames)))
-    if ls is not None and rising:
-        fade_from = (ls + ll) * FRAME_S            # one pass: the next one is transposed
-    elif ls is not None:
+    if ls is not None:
         fade_from = (ls + 2 * ll) * FRAME_S       # intro, the loop twice, then fade
     elif ended:
         fade_from = None
@@ -655,8 +660,7 @@ def export_song(rom, n, outdir, rate):
     midi.save(os.path.join(outdir, name + ".mid"), t_end)
     secs = lambda f: "%.2f" % (f * FRAME_S) if f is not None else ""  # noqa: E731
     return [name, "song", "$%02x" % n, "ends" if ended else "loops" if ls is not None else "cut off at 8 min",
-            secs(ls), secs(ll), "%.1f" % (len(L) / rate),
-            "one pass: the driver transposes each later pass higher (mus_transpose_add)" if rising else ""]
+            secs(ls), secs(ll), "%.1f" % (len(L) / rate), ""]
 
 
 # ------------------------------------------------------------------ SFX

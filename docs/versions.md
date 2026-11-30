@@ -1,0 +1,73 @@
+# Other versions of the ROM
+
+This repository disassembles the retail ROM (`DK COUNTRY`, game code `BDDE`). Two other builds have been compared with it so far: the Japanese release, *Donkey Kong 2001*, and a USA kiosk demo. Neither ROM is in the repository; like `baserom.gbc`, each person supplies their own. The earlier demo build (`Donkey Kong Country (U) [demo]`) will get its own repository and is not covered here.
+
+Everything below was found by comparing the ROMs byte by byte, by disassembling the parts that differ, by running each version's own sound driver through `tools/sounddriver.py`, and by booting each version in PyBoy. What has not been checked yet is listed at the end.
+
+## Cartridge headers
+
+| | Retail | Japan | Kiosk demo |
+|---|---|---|---|
+| Title | `DK COUNTRY` | `DKC 2001` | `DKC DISPLAY` |
+| Game code | `BDDE` | `BDDJ` | `BDYE` |
+| Destination | 1 (outside Japan) | 0 (Japan) | 1 (outside Japan) |
+| Header checksum | `$7C` | `$A6` | `$42` |
+| Global checksum | `$D439` | `$71E7` | `$387F` |
+
+All three are 4 MB MBC5 cartridges with battery-backed RAM (type `$1B`, ROM size `$07`, RAM size `$02`), Game Boy Color only (`$C0`), licensee `01`, version 0.
+
+## How much differs
+
+Every label of the retail disassembly marks a block of bytes (up to the next label). Looking each block up in the other ROM sorts it into one of four kinds: unchanged at the same address, moved within its bank, moved to another bank, or changed.
+
+| | Japan | Kiosk demo |
+|---|---|---|
+| Banks with any difference | 71 of 256 | 104 of 256 |
+| Blocks unchanged in place | 8,340 | 5,055 |
+| Moved within the bank | 1,211 | 3,138 |
+| Moved to another bank | 75 | 113 |
+| Changed | 3,484 | 4,804 |
+
+A changed block is not necessarily a changed thing. Code and tables that hold addresses change whenever what they point to moves, and much of both builds has moved. The counts say where to look, not how much was redesigned.
+
+## Donkey Kong 2001 (Japan)
+
+The differences are mostly about language. The Japanese release boots without the "Nintendo presents" screen and without the language select: after the Rareware logo and the copyright screen it goes straight to a title screen whose logo reads "2001" over the same picture of Donkey Kong, Diddy and the shark. The menus and level names are in Japanese (the main menu's first item reads アドベンチャー, the first world's levels コンゴジャングル and バナナジャングル).
+
+**Text.** Bank `$10` holds all 274 strings, in the same group structure as the English bank of the retail ROM. Banks `$11`–`$14`, the German, French, Italian and Spanish text in retail, are entirely empty. The European dialogue font at `$40:4000` is replaced by a 256-character Japanese one: hiragana, katakana, digits, punctuation and about sixty kanji (今, 日, 前, 会, 思, 大 and so on). A text byte is simply the position of its character in that font. The first string of group 12, "Well done, my boy!" in English, starts `$09 $40 $26 $27 $05 $B0`, which is お, め, で, と, う, ! in the font: おめでとう! ("Congratulations!"). Bytes `$FD` and `$FE` appear to be control codes such as line breaks; that has not been confirmed.
+
+**Code and RAM.** Much of the code is the retail code shifted. The sound driver, for example, sits `$53` bytes earlier in bank 0 (`InitSound` at `$2EBB`, `PlaySong` at `$309E`, `UpdateSound` at `$3114`), and the game-state variables around `$C328` are one byte later (`wSong` is `$C329`), so something before them in WRAM grew by a byte. Changed blocks gather in the text, the front end (`$F0`–`$FF`), the front end's pictures (`$5C`–`$76`), the language select, the title screen tables and the flow states, as a language change would explain.
+
+**Music.** Run through each version's own driver, 32 of the 35 songs write exactly the same values to the sound chip as in retail for two minutes or to their end. The other three are:
+
+| Song | What differs | Why |
+|---|---|---|
+| `$03` (water levels) | the wave channel's waveform, from the first second | see *Two sound quirks* below: the song borrows bytes of the song tables as a waveform, and those tables moved |
+| `$05` (logo jingle) | the whole jingle; it lasts 296 frames instead of 569 | a new, shorter jingle, which fits the boot without the "Nintendo presents" screen |
+| `$13` (ending) | the noise channel, from 27.4 seconds in | see *Two sound quirks*: one noise note reads a byte of code that moved |
+
+So the music itself was not rearranged; the two in-song differences are side effects of moved data.
+
+## Kiosk demo (`DKC DISPLAY`)
+
+This is a different build of the whole game rather than retail with a few patches. Routines and RAM variables sit at different addresses throughout (the sound variables, for example, are four bytes earlier: `wSong` is `$C324`), and besides code, text and the front end, the level data differs: 237 level entrances, 128 level descriptors, 112 map headers, 102 level object lists and 42 of the compressed map layers no longer match. Map headers and object lists hold pointers, so many of those only moved; the 42 compressed maps are the ones to decompress and compare.
+
+**Boot.** The order is the same as retail (Rareware logo, "Nintendo presents", copyright, language select, title), but the Rareware logo is drawn in yellow and blue instead of retail's green, and the title screen shows a different picture: Donkey Kong in a miner's helmet with its lamp lit, in place of retail's Donkey Kong, Diddy and the shark.
+
+**Two teams.** In every language, entries 1–5 and 9–12 of text group 12 are results for a race between a Red Team and a Yellow Team: "Great job, Red Team!", "Hoorah, Yellow Team!", "You beat the crafty crocodiles and were first past the post!", "What happened to the Red Team? Those guys need more practice!", "The Yellow Team finished ages ago! Not up to scratch?" and so on ("Prima, Rotes Team!", "Bravo, équipe rouge!", "¡Buen trabajo, Equipo Rojo!"). The display build was evidently made for an event with two competing teams. Retail still has those slots: entries 1–7 all point to the "If I was playing, I'd have found everything! There must be some bonus rooms you haven't found!" message and entries 9–12 to "DK, my boy! Where is your pal Diddy?", and its code loads only entries 0, 7 and 8 (`ld de, $1800`, `$1807`, `$1808` in bank `$0F`). In the kiosk build those two sentences are still separate strings (entries 6 and 7); retail joined them. Where the kiosk build shows the team messages has not been found yet.
+
+**Other text.** The kiosk strings have no blank lines inside long messages, where retail adds them (in "I never liked those sticker packs. They make your bananas turn green!", for instance), which looks like retail reflowing its text into pages. The Crosshair Cranky game names are on one line each ("Kremling Krackdown" rather than "Kremling / Krackdown"), the fourth is spelt "Buddy's Beware" rather than "Buddies Beware", and the strings for "Galleon Gunner" and "Return to island map" are empty, so that game and that menu item may not exist in this build. The hint group (group 4: "Gnawty beaver can be rolled or jumped on." and the like) ends with the sticker pack line once; in retail that line fills five slots (entries 32–36 point to the same string), which is why retail has 274 string slots per language and the kiosk build 270.
+
+**Music.** All 35 songs write the same values to the sound chip as retail, except the ending's noise channel, for the same reason as in the Japanese version.
+
+## Two sound quirks of the retail ROM
+
+Comparing the music turned up two places where retail songs read data that is not what it looks like, which is why moving code or tables changes their sound.
+
+`mus_wave` selects the wave channel's waveform by a byte offset into `WavePatterns` (`$36F8`), which holds nine 16-byte patterns, offsets `$00`–`$80`. Song `$03`, the water levels' theme, also uses `$A0` and `$E0`, past the end of the table. `LoadWavePattern` copies the 16 bytes found there into the wave RAM regardless: for `$A0` part of `SongTempos`, for `$E0` part of the `SongChannels` pointer table. The Japanese build moved song data, so those pointers, and with them the waveform, differ.
+
+A note is an index into `NotePeriods` (`$3607`), which has 63 entries, and the channel's transpose is added first. The ending's noise channel plays notes 69 and 78 and, after `mus_octave_up`, 81 and 90. Notes 63–79 read the 17-entry table that follows (`$3685`, which the bank map lists as of unknown purpose), so the ending's percussion uses it. Note 81 reads the code of `ResetSoundHardware` and note 90 the operand of `ld bc, WavePatterns` inside `LoadWavePattern`: `$F8` in retail, `$A5` in the Japanese build and a different value again in the kiosk build, because the table sits elsewhere in each. That is the one difference in their endings.
+
+## Not checked yet
+
+For the Japanese version: decoding all of its text with the font (and confirming the control codes), its title screen graphics and the other front-end changes, and whether the moved code hides any change in behaviour. For the kiosk demo: what makes it a kiosk build (a time limit, an attract mode, restricted levels), where it shows the team messages, how its 42 differing level maps differ from retail's, its title screen and logo graphics, and whether Galleon Gunner is really absent.

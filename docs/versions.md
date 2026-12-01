@@ -74,7 +74,22 @@ This is a different build of the whole game rather than retail with a few patche
 
 The terrain layer is the collision map (what each 32×32 cell counts as for walking and falling), so most changes are invisible adjustments to where the Kongs can stand. No level was redesigned.
 
-**Objects.** The object lists are almost the same as well. Jungle Hijinxs has the same 68 records at the same positions with the same object blocks, apart from small moves (one item at x 696 in retail is at 688 in the kiosk build, another at 307 is at 347) and one extra record at the end. Yet the start of the level plays differently: reading the object slots in PyBoy, retail creates a Gnawty (`Gnawty_Red_Walk`) from the record at x 304, which walks to Donkey Kong and hits him within three seconds, while the kiosk build creates a banana bunch there (the same handler as the bunch at x 176 that both builds have), and Donkey Kong can stand at the start indefinitely. The record and its 16-byte block in bank `$03` are identical, so what kind of object a record becomes must be decided by data elsewhere that differs between the builds; that has not been found yet.
+**Objects.** What a level object becomes is decided by its record. Each record in a level's object list (8 bytes: index, flags, x, y, pointer) is copied into the tables at `$A8xx`–`$AExx` by `LoadLevelObjects`, and `SpawnLevelObjects` reads bits 4–5 of the flags: `$00` makes the pointer a 16-byte banana string block in bank `$03` (`SpawnBananaString`), `$10` a group of objects (`SpawnObjectGroup`), and `$20`/`$30` an object initialiser list in bank `$0E`, applied by `InitObject`, which sets the object's handler and the rest. So the type of an object is the handler its initialiser list sets. Comparing every level's list by type and position (kiosk handlers named after the retail handler found at the same positions), 67 of the 112 lists have the same objects, 28 more differ only by small moves (mostly a few pixels), and 17 have objects one build has and the other does not:
+
+| Level | Only in retail | Only in the kiosk build |
+|---|---|---|
+| Torchlight Trouble | all 4 Squawks crates | none; no level of the kiosk build has a Squawks crate |
+| Misty Mine | 36 `SetBrightness` objects along the level | none; no level of the kiosk build has them |
+| Tree Top Town | 2 barrel cannons and 2 object groups near the end | |
+| Manic Mincers, Poison Pond, Elevator Antics | 4, 4 and 2 object groups beside existing ones | |
+| Snow Barrel Blast | a barrel cannon and a KONG letter | |
+| Barrel Cannon Canyon, area 1 | a third column of banana strings | |
+| Platform Perils, Mine Cart Madness | a banana string each | |
+| the level descriptor `LevelTable_1` | | a crate, a balloon, 8 banana strings and an item |
+| Tanked Up Trouble, Blackout Basement area 1, Jungle Hijinxs | | an item and 2 banana strings; an item; an item |
+| Very Gnawty's Lair, Necky's Nuts, Gang-Plank Galleon | `DKBarrel2` at x 71 (and Very Gnawty at x 240) | an object at x 92 (and one at x 160) whose handler could not be matched to retail; probably their counterparts |
+
+The Gnawty at the start of Jungle Hijinxs is one of the small moves: it is a `Gnawty_Red` in both builds, but it starts at x 347 in the kiosk build instead of 307. In retail it is created as the level begins and walks into Donkey Kong within three seconds; in the kiosk build it only appeared once the Kongs moved right.
 
 **Music.** All 35 songs write the same values to the sound chip as retail, except the ending's noise channel, for the same reason as in the Japanese version.
 
@@ -88,4 +103,4 @@ A note is an index into `NotePeriods` (`$3607`), which has 63 entries, and the c
 
 ## Not checked yet
 
-For the Japanese version: decoding all of its text with the font (and confirming the control codes), its title screen graphics and the other front-end changes, and whether the moved code hides any change in behaviour. For the kiosk demo: whether the team messages are reached by some path the static search misses, what the fixed starting location does in play, where the type of a level object is decided, so that the Jungle Hijinxs Gnawty and the other object differences can be listed, whether the Tree Top Town row and the other visible map changes can be seen in play, and whether Galleon Gunner is really absent.
+For the Japanese version: decoding all of its text with the font (and confirming the control codes), its title screen graphics and the other front-end changes, and whether the moved code hides any change in behaviour. For the kiosk demo: whether the team messages are reached by some path the static search misses, what the fixed starting location does in play, what the two unmatched boss-level objects are, how Torchlight Trouble plays without Squawks and Misty Mine without its brightness objects, whether the Tree Top Town row and the other visible map changes can be seen in play, and whether Galleon Gunner is really absent.

@@ -3,10 +3,10 @@ INCLUDE "include/common.inc"
 
 SECTION "Bank $88", ROMX[$4000], BANK[$88]
 
-BGTiles_TrickTrackTrek::
+BGTiles_Girders::
 	INCBIN "gfx/bgtiles/88/4000.2bpp"
 
-BGTiles_RambiBonus::
+BGTiles_BonusSnow::
 	INCBIN "gfx/bgtiles/88/5b00.2bpp"
 	ds 1280, $00 ; $7b00
 

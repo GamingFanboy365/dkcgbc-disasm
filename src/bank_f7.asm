@@ -483,7 +483,7 @@ FESprites_SpriteAnim40_6::
 FESprites_SpriteAnim40_7::
 	INCBIN "gfx/frames/f7/7ec0.2bpp"
 
-BGTiles_TilesAfterTheFront::
+BGTiles_AfterFESprites_Unused::
 	INCBIN "gfx/bgtiles/f7/7f60.2bpp"
 	ds 96, $00 ; $7fa0
 

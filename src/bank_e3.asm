@@ -12,13 +12,13 @@ LevelMap_BarrelCannonCanyon_2::
 LevelMap_BarrelCannonCanyon_3::
 	INCBIN "data/maps/e3_4848_attrs.lz"
 
-LevelMap_LevelTable_1::
+LevelMap_UnusedRoom1_1::
 	INCBIN "data/maps/e3_4c40_terrain.lz"
 
-LevelMap_LevelTable_2::
+LevelMap_UnusedRoom1_2::
 	INCBIN "data/maps/e3_4c87_blocks.lz"
 
-LevelMap_LevelTable_3::
+LevelMap_UnusedRoom1_3::
 	INCBIN "data/maps/e3_4ce0_attrs.lz"
 
 LevelMap_NeckysNuts_1::

@@ -3908,7 +3908,7 @@ AnimalToken_Count::
 	jp NextObject
 
 
-Entrances_AnimalToken_Count::
+AnimalBonusEntrances::
 	dw LevelEntrance_RambiBonus_0, LevelEntrance_ExpressoBonus_0, LevelEntrance_EnguardeBonus_0, LevelEntrance_WinkyBonus_0 ; wLevelEntrance by OBJ_VAR_2F
 
 Bananas::

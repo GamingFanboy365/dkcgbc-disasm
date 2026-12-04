@@ -9,7 +9,7 @@ Bank0D_Number::
 Bank0D_Padding::
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-BGTiles_RareLogo_Init::
+BGTiles_RareLogoCorners::
 	INCBIN "gfx/bgtiles/0d/4010.2bpp"
 
 RareLogoCornerOAM::
@@ -114,7 +114,7 @@ RareLogo_Init::
 	ld hl, wShadowOAM
 	ld bc, $0020
 	call CopyBytes
-	ld de, BGTiles_RareLogo_Init
+	ld de, BGTiles_RareLogoCorners
 	ld hl, $05a0
 	ld bc, $000f
 	call HDMACopy
@@ -161,7 +161,7 @@ RareLogo_LoadAttributes::
 	call HDMACopy
 	xor a
 	ldh [rVBK], a
-	ld de, BGTiles_RareLogo_LoadAttributes
+	ld de, BGTiles_RareLogo
 	ld hl, $c800
 	ld bc, $0580
 	call CopyBytes
@@ -3061,7 +3061,7 @@ RareLogoAnimation::
 	db $80 + 23 ; skip
 	db 0 ; end of frame 60
 
-BGTiles_RareLogo_LoadAttributes::
+BGTiles_RareLogo::
 	INCBIN "gfx/bgtiles/0d/5980.2bpp"
 	INCBIN "gfx/bgtiles/0d/5980_end.2bpp"
 
@@ -3078,7 +3078,7 @@ RareLogoAttributes::
 	db $04, $06, $06, $06, $06, $06, $06, $01
 	db $04, $04, $04, $04, $04, $04, $04, $04
 
-Flow_Init::
+Flow_Boot::
 	flow_fade $08
 	flow_play_song $05
 	db $10
@@ -3088,7 +3088,7 @@ Flow_Init::
 	flow_wait 120
 	flow_fade $00
 	db $16
-	flow_load_screen Screen_Init_1
+	flow_load_screen Screen_NintendoPresents
 	db FLOW_SCREEN_PALETTES
 	db FLOW_SCREEN_MAP
 	db FLOW_SCREEN_TILES_0
@@ -3096,7 +3096,7 @@ Flow_Init::
 	flow_fade $01
 	flow_wait 120
 	flow_fade $00
-	flow_load_screen Screen_Init_2
+	flow_load_screen Screen_Copyright
 	db FLOW_SCREEN_PALETTES
 	db FLOW_SCREEN_MAP
 	db FLOW_SCREEN_TILES_0
@@ -3107,37 +3107,37 @@ Flow_Init::
 	flow_play_song $0e
 	db $28
 
-Flow_State_Level_Sub::
+Flow_Title::
 	flow_play_song $0e
 	db $16
 	db $07
 	db $25
 	db $0a
-	flow_jump Flow_WorldMap_ReadNode_Sub_2
+	flow_jump Flow_WorldMap
 
-Flow_WorldMap_ReadNode_Sub_1::
+Flow_FadeToWorldMap::
 	flow_fade $0c
 
-Flow_WorldMap_ReadNode_Sub_2::
+Flow_WorldMap::
 	db FLOW_WORLD_MAP_INIT
 	flow_fade $0d
 	db FLOW_WORLD_MAP
 
-Flow_WorldMap_ReadNode_1::
+Flow_EnterLevel::
 	flow_fade $0c
 	db $04
-	flow_jump Flow_WorldMap_ReadNode_Sub_2
+	flow_jump Flow_WorldMap
 
-Flow_WorldMap_ReadNode_2::
+Flow_EnterShop::
 	flow_fade $0c
 	db $22
 	flow_fade $0d
 	db $34
-	flow_jump Flow_WorldMap_ReadNode_Sub_1
+	flow_jump Flow_FadeToWorldMap
 
-Flow_State_Level::
+Flow_GameOver::
 	flow_play_song $19
-	flow_load_screen Screen_State_Level
+	flow_load_screen Screen_GameOver
 	db FLOW_SCREEN_PALETTES
 	db FLOW_SCREEN_MAP
 	db FLOW_SCREEN_TILES_0
@@ -3145,16 +3145,16 @@ Flow_State_Level::
 	flow_fade $09
 	db FLOW_WAIT_BUTTON
 	flow_fade $00
-	flow_jump Flow_State_Level_Sub
+	flow_jump Flow_Title
 
-Flow_Shop_Leave::
+Flow_CandysChallenge::
 	flow_fade $0c
 	db FLOW_LOAD_LEVEL
 	db FLOW_WORLD_MAP_INIT
 	flow_fade $0d
 	db FLOW_WORLD_MAP
 
-Flow_WorldMap_ReadNode_3::
+Flow_CrosshairCranky::
 	flow_fade $0c
 	db FLOW_RUN_SECOND_PROGRAM
 
@@ -3462,6 +3462,6 @@ Flow_TheEnd::
 	flow_fade $01
 	db FLOW_WAIT_MUSIC_END
 	flow_fade $00
-	flow_jump Flow_State_Level_Sub
+	flow_jump Flow_Title
 	ds 7718, $00 ; $61da
 

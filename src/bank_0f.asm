@@ -810,19 +810,19 @@ Shop_Leave::
 	add a, a
 	ld e, a
 	ld d, $00
-	ld hl, Entrances_Shop_Leave
+	ld hl, CandysChallengeEntrances
 	add hl, de
 	ld a, [hli]
 	ld d, [hl]
 	ld hl, wLevelEntrance
 	ld [hli], a
 	ld [hl], d
-	ld de, Flow_Shop_Leave
+	ld de, Flow_CandysChallenge
 	jp SetFlowPointer
 
 
-Entrances_Shop_Leave::
-	dw LevelEntrance_Shop_Leave0, LevelEntrance_Shop_Leave1, LevelEntrance_Shop_Leave2, LevelEntrance_Shop_Leave3, LevelEntrance_Shop_Leave4, LevelEntrance_Shop_Leave5 ; wLevelEntrance
+CandysChallengeEntrances::
+	dw LevelEntrance_CandysChallenge1, LevelEntrance_CandysChallenge2, LevelEntrance_CandysChallenge3, LevelEntrance_CandysChallenge4, LevelEntrance_CandysChallenge5, LevelEntrance_CandysChallenge6 ; wLevelEntrance
 
 Shop_SetDestination::
 	ld a, [wWorld]

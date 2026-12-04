@@ -7,7 +7,7 @@ BGTiles_JungleHijinxs_Area3::
 	INCBIN "gfx/bgtiles/86/4000.2bpp"
 	INCBIN "gfx/bgtiles/86/4000_end.2bpp"
 
-BGTiles_SnowBarrelBlast::
+BGTiles_Snow::
 	INCBIN "gfx/bgtiles/86/5460.2bpp"
 	ds 2976, $00 ; $7460
 

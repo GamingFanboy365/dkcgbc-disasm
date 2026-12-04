@@ -1561,17 +1561,17 @@ HiScoreDefaults::
 Padding_HiScoreDefaults::
 	ds 13, $00 ; padding
 
-BGTiles_HiScoreDefaults_1::
+BGTiles_HiScore_1::
 	INCBIN "gfx/bgtiles/55/4870.2bpp"
 	INCBIN "gfx/bgtiles/55/4870_end.2bpp"
 
-BGTiles_HiScoreDefaults_2::
+BGTiles_HiScore_2::
 	INCBIN "gfx/bgtiles/55/4be0.2bpp"
 
-BGTiles_HiScoreDefaults_3::
+BGTiles_HiScore_3::
 	INCBIN "gfx/bgtiles/55/53e0.2bpp"
 
-BGTiles_HiScoreDefaults_4::
+BGTiles_HiScore_4::
 	INCBIN "gfx/bgtiles/55/5be0.2bpp"
 
 HiScoreMap::

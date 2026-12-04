@@ -295,6 +295,9 @@ def main():
                 return min(owners)[1] + "_Loop"     # shared by several: the first one's
         return None
 
+    banana_index = {n: i for i, n in enumerate(sorted((x for x in order if kind(x) in ("LevelObjBlock", "LevelObjBlockUnused")),
+                                                      key=lambda x: syms.get(x, (0, 0))))}
+
     def resolve(n, depth=0):
         """base name for placeholder label n, or None"""
         if n in base:
@@ -307,6 +310,11 @@ def main():
         body = bodies.get(n, [])
         if syms.get(n) in hint_names and hint_names[syms[n]]:
             base[n] = hint_names[syms[n]]
+            return base[n]
+        if k in ("LevelObjBlock", "LevelObjBlockUnused"):
+            # the 16-byte blocks of bank $03 are banana strings (SpawnBananaString), shared between
+            # levels: numbered by their position in the bank
+            base[n] = ("FULL", "%s_%03d" % ("BananaString" if k == "LevelObjBlock" else "BananaStringUnused", banana_index[n]))
             return base[n]
         if k == "ObjScript" and "no object list points here" in raw_comment.get(n, ""):
             m = re.search(r"-- Run(\w+?)Script", raw_comment[n])

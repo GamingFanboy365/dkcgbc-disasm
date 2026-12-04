@@ -7,7 +7,7 @@ BGTiles_MineCartMadness::
 	INCBIN "gfx/bgtiles/87/4000.2bpp"
 	INCBIN "gfx/bgtiles/87/4000_end.2bpp"
 
-BGTiles_ReptileRumble::
+BGTiles_Cave::
 	INCBIN "gfx/bgtiles/87/5f70.2bpp"
 	ds 144, $00 ; $7f70
 

@@ -4472,7 +4472,7 @@ FE_Printer_InitPackets::
 	ret
 
 
-Defaults_FE_Printer_InitPackets::
+PrinterPacketDefaults::
 	db $88, $33, $01, $00, $00, $00, $01, $00, $00, $00 ; copied to $c9e6
 	db $88, $33, $04, $00, $00, $00, $04, $00, $00, $00 ; copied to $c9fe
 	db $88, $33, $0f, $00, $00, $00, $0f, $00, $00, $00 ; copied to $ca08
@@ -5779,7 +5779,7 @@ FE_Printer_ShowError::
 	ret
 
 
-MenuBytes_FE_Printer_ShowError::
+PrintDarknessLevels::
 	db $48, $24, $00, $10, $10, $10, $10, $10, $10, $10, $10, $10, $10, $10, $10, $10
 	db $10, $10, $10, $10, $10, $10, $10, $10, $10, $10, $10, $12, $01, $14, $08, $00
 	db $00, $00, $00, $80, $07, $12, $01, $10, $09, $00, $01, $fa, $64, $80, $07, $08
@@ -5997,13 +5997,13 @@ RingCircle::
 	db -4, 47
 	db 0, 48
 
-Unused_RingCircle::
+Unused_AfterRingCircle::
 	db $00, $60, $5b, $1d, $38, $b3, $c8, $b3, $a5, $1d ; not read in any session, nothing points here
 	dw $6798, $67a1
 	db $20, $02, $b0, $20, $0c, $20, $14, $29, $22
 	db $20, $03, $b0, $20, $2a, $2b, $2c, $2d, $2e
 
-ByteTable_RingCircle::
+ByteTable_FE_IsRingItemHidden::
 	db $04, $00, $ff, $05, $07, $03, $ff, $ff, $ff, $ff, $01, $01, $02, $ff, $ff, $06, $ff, $ff, $ff, $ff, $ff ; by [$c96e], $ff for none (FE_IsRingItemHidden)
 
 RingTable::
@@ -6108,48 +6108,48 @@ Ring_11::
 	db $44, $ff, $21
 	db $13, $5a
 
-MenuTable_RingTable::
-	db 3, LOW(MenuItems_Ring0), HIGH(MenuItems_Ring0) ; items, list
-	db 1, LOW(MenuItems_Ring1), HIGH(MenuItems_Ring1) ; items, list
-	db 3, LOW(MenuItems_Ring2), HIGH(MenuItems_Ring2) ; items, list
-	db 2, LOW(MenuItems_Ring3), HIGH(MenuItems_Ring3) ; items, list
-	db 1, LOW(MenuItems_Ring4), HIGH(MenuItems_Ring4) ; items, list
+StickerPages::
+	db 3, LOW(StickerPage_0), HIGH(StickerPage_0) ; items, list
+	db 1, LOW(StickerPage_1), HIGH(StickerPage_1) ; items, list
+	db 3, LOW(StickerPage_2), HIGH(StickerPage_2) ; items, list
+	db 2, LOW(StickerPage_3), HIGH(StickerPage_3) ; items, list
+	db 1, LOW(StickerPage_4), HIGH(StickerPage_4) ; items, list
 
-MenuItems_Ring0::
+StickerPage_0::
 	db $ff, $02, $80, $01, $18, $20, $05, $06, $00, $00, $00, $01
 	db $ff, $02, $00, $02, $48, $30, $06, $0a, $01, $00, $01, $02
 	db $00, $ff, $01, $40, $18, $58, $05, $06, $02, $00, $03, $01
 
-MenuItems_Ring1::
+StickerPage_1::
 	db $ff, $ff, $82, $40, $18, $30, $0c, $0a, $03, $00, $04, $04
 
-MenuItems_Ring2::
+StickerPage_2::
 	db $ff, $02, $80, $01, $18, $20, $06, $05, $04, $00, $08, $01
 	db $ff, $02, $00, $02, $48, $40, $06, $05, $05, $00, $09, $01
 	db $00, $ff, $01, $40, $18, $68, $06, $05, $06, $00, $0a, $01
 
-MenuItems_Ring3::
+StickerPage_3::
 	db $ff, $ff, $82, $01, $18, $40, $05, $06, $07, $00, $0b, $01
 	db $ff, $ff, $00, $40, $48, $30, $06, $0a, $08, $00, $0c, $02
 
-MenuItems_Ring4::
+StickerPage_4::
 	db $ff, $ff, $81, $40, $18, $30, $0c, $0a, $09, $00, $0e, $04
 
-SpriteLists_RingTable::
-	dw SpriteList_RingTable_1, SpriteList_RingTable_2, SpriteList_RingTable_3, SpriteList_RingTable_3 ; by [$c989] - 1 (Func_f1_754x)
+SubMenuSpriteLists::
+	dw SubMenuSpriteList_1, SubMenuSpriteList_2, SubMenuSpriteList_3, SubMenuSpriteList_3 ; by [$c989] - 1 (Func_f1_754x)
 
-SpriteList_RingTable_1::
+SubMenuSpriteList_1::
 	db 2 ; count
 	db $18, $18, $b0 ; variant, x, y
 	db $2f, $30, $b0 ; variant, x, y
 
-SpriteList_RingTable_2::
+SubMenuSpriteList_2::
 	db 3 ; count
 	db $1a, $18, $b0 ; variant, x, y
 	db $06, $30, $b0 ; variant, x, y
 	db $1b, $48, $b0 ; variant, x, y
 
-SpriteList_RingTable_3::
+SubMenuSpriteList_3::
 	db 2 ; count
 	db $05, $18, $b0 ; variant, x, y
 	db $19, $30, $b0 ; variant, x, y
@@ -6174,42 +6174,42 @@ ThumbnailTable::
 	db $44, 8, 4, BANK(BGTiles_Thumbnail15), LOW(BGTiles_Thumbnail15), HIGH(BGTiles_Thumbnail15), 6, 5
 	db $62, 8, 9, BANK(BGTiles_Thumbnail16), LOW(BGTiles_Thumbnail16), HIGH(BGTiles_Thumbnail16), 6, 5
 
-ByteTable_ThumbnailTable_1::
+StickerBytes_ScrollDown::
 	db 18, 26, 26, 18, 18, 18, 18, 26, 26, 18 ; by index (Func_f1_7xxx)
 
-ByteTable_ThumbnailTable_2::
+StickerBytes_ShowSticker::
 	db 0, 1, 6, 10, 3, 5, 4, 2, 7, 11 ; x offsets
 
-ByteTable_ThumbnailTable_3::
+StickerBytes_PrintMenu::
 	db 0, 1, 6, 8, 3, 5, 4, 2, 7, 9
 
-RAMPointers_ThumbnailTable::
+OptionVariables::
 	dw $c976, $c978, $c977, $c979 ; RAM addresses
 
-Columns_ThumbnailTable::
-	dw LanguageColumns_Thumbnail0, $c976
+OptionLabelColumns::
+	dw OptionColumns_SFX, $c976
 	dw $0000, $0000
-	dw LanguageColumns_Thumbnail1, $c978
-	dw LanguageColumns_Thumbnail2, $c977
-	dw LanguageColumns_Thumbnail3, $c979
+	dw OptionColumns_StarBarrels, $c978
+	dw OptionColumns_DKBarrels, $c977
+	dw OptionColumns_RingExtra, $c979
 
-LanguageColumns_Thumbnail0::
+OptionColumns_SFX::
 	db 11, 11, 16, 14, 11 ; by language ([$c805])
 
-LanguageColumns_ThumbnailTable::
+OptionColumns_Unused::
 	db 12, 17, 15, 13, 14 ; by language ([$c805])
 
-LanguageColumns_Thumbnail2::
+OptionColumns_DKBarrels::
 	db 14, 14, 14, 14, 13 ; by language ([$c805])
 
-LanguageColumns_Thumbnail1::
+OptionColumns_StarBarrels::
 	db 14, 16, 16, 16, 15 ; by language ([$c805])
 
-LanguageColumns_Thumbnail3::
+OptionColumns_RingExtra::
 	db 12, 12, 12, 12, 12 ; by language ([$c805])
 
 LanguageWordTiles::
-	dw BGTiles_LanguageWordTiles_1, $6ac0 ; English
+	dw BGTiles_LanguageWords, $6ac0 ; English
 	dw $6c40, $6cc0 ; German
 	dw $6b40, $6bc0 ; French
 	dw $6e40, $6ec0 ; Italian
@@ -6217,16 +6217,16 @@ LanguageWordTiles::
 .pad_6a31:
 	ds 15, $00 ; padding
 
-BGTiles_LanguageWordTiles_1::
+BGTiles_LanguageWords::
 	INCBIN "gfx/bgtiles/f1/6a40.2bpp"
 
-BGTiles_LanguageWordTiles_2::
+BGTiles_LanguageWordExtras::
 	INCBIN "gfx/bgtiles/f1/6f40.2bpp"
 
-Tile_LanguageWordTiles::
+Tile_LanguageWordExtrasEnd::
 	db $73, $7e, $13, $1e, $f3, $fe, $83, $fe, $86, $fc, $fc, $78, $78, $00, $00, $00
 
-Pairs_LanguageWordTiles::
+Pairs_FE_SoundTest_DrawNumber::
 	db $01, $02, $03, $02, $05, $02, $07, $02, $08, $02, $0a, $02, $0c, $02, $0e, $02
 	db $10, $02, $12, $04, $14, $04, $16, $04, $18, $04, $1a, $02, $1d, $02, $1e, $02
 	db $20, $04, $22, $04, $24, $02, $27, $02, $28, $02, $2b, $02, $2c, $02, $2e, $02

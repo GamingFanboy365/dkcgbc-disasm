@@ -1716,6 +1716,240 @@ NAMES = {
     (0x04, 0x5755): "Diddy_ThrowCap",  # anim_call from Diddy's exit animation: the cap object (handler Coconut)
     (0x04, 0x577E): "Diddy_ThrowCapHigh",
     (0x04, 0x57A7): "Diddy_RemoveCap",
+    # ---- data named by hand: what each is was read from its users (these replace names the
+    # generator had taken from whatever label came before the data)
+    (0x04, 0x5C34): "LevelEntrance_UnusedRoom1_0",  # nothing points to these six entrance records (see docs/unused.md)
+    (0x04, 0x5C3C): "LevelEntrance_UnusedRoom1_1",
+    (0x04, 0x5A8C): "LevelEntrance_UnusedRoom2",
+    (0x04, 0x5B04): "LevelEntrance_UnusedRoom3",
+    (0x04, 0x5B0C): "LevelEntrance_UnusedRoom4",
+    (0x04, 0x5EE4): "LevelEntrance_UnusedShuffleBonus",
+    (0x04, 0x5FF4): "LevelDesc_UnusedRoom1",  # an empty jungle room, bonus music
+    (0x04, 0x6054): "LevelDesc_UnusedRoom2",  # an empty room: a rope bridge before a waterfall
+    (0x04, 0x61E0): "LevelDesc_UnusedRoom3",  # an empty factory room
+    (0x04, 0x61EC): "LevelDesc_UnusedRoom4",  # the same factory room in other colours
+    (0x04, 0x6474): "LevelDesc_UnusedShuffleBonus",  # the cave bonus room with a ShuffleBonus in place of its MatchBonus
+    (0x04, 0x5EDC): "LevelEntrance_CaveMatchBonus",  # a bonus room reached from Manic Mincers and from Elevator Antics
+    (0x04, 0x6468): "LevelDesc_CaveMatchBonus",
+    (0x04, 0x5F7C): "LevelEntrance_CandysChallenge1",  # Candy's Challenge of world 1 (Shop_Leave)
+    (0x04, 0x65AC): "LevelDesc_CandysChallenge1",
+    (0x04, 0x5ECC): "LevelEntrance_CandysChallenge2",
+    (0x04, 0x63A8): "LevelDesc_CandysChallenge2",
+    (0x04, 0x5F2C): "LevelEntrance_CandysChallenge3",
+    (0x04, 0x6534): "LevelDesc_CandysChallenge3",
+    (0x04, 0x5A24): "LevelEntrance_CandysChallenge4",
+    (0x04, 0x6270): "LevelDesc_CandysChallenge4",
+    (0x04, 0x5A3C): "LevelEntrance_CandysChallenge5",
+    (0x04, 0x6294): "LevelDesc_CandysChallenge5",
+    (0x04, 0x5B14): "LevelEntrance_CandysChallenge6",
+    (0x04, 0x61F8): "LevelDesc_CandysChallenge6",
+    (0x0F, 0x4595): "CandysChallengeEntrances",  # by world: the level Shop_Leave enters when the challenge is not beaten yet
+    (0x0A, 0x58C0): "AnimalBonusEntrances",
+    (0x04, 0x6DCD): "MapPatch_Unused_1",  # no object points to these eight patches
+    (0x04, 0x6E02): "MapPatch_Unused_2",
+    (0x04, 0x6E16): "MapPatch_Unused_3",
+    (0x04, 0x6F8E): "MapPatch_Unused_4",
+    (0x04, 0x6F9E): "MapPatch_Unused_5",
+    (0x04, 0x6FAE): "MapPatch_Unused_6",
+    (0x04, 0x6FBE): "MapPatch_Unused_7",
+    (0x04, 0x6FFD): "MapPatch_Unused_8",
+    (0x80, 0x4238): "ObjPalPreload_Levels",  # used by 121 of the 128 level descriptors
+    (0x80, 0x423C): "ObjPalPreload_Shop_1",
+    (0x80, 0x4245): "ObjPalPreload_Shop_2",
+    (0x80, 0x424E): "ObjPalPreload_Shop_3",
+    (0x0D, 0x5F58): "Flow_Boot",  # Rareware logo, Nintendo presents, copyright, language select
+    (0x0D, 0x5F87): "Flow_Title",  # title screen, main menu, new game, world map
+    (0x0D, 0x5F90): "Flow_FadeToWorldMap",
+    (0x0D, 0x5F92): "Flow_WorldMap",
+    (0x0D, 0x5F96): "Flow_EnterLevel",
+    (0x0D, 0x5F9C): "Flow_EnterShop",
+    (0x0D, 0x5FBE): "Flow_CrosshairCranky",  # an island node of Crosshair Cranky: runs the second program
+    (0x0D, 0x5FA5): "Flow_GameOver",  # song $19, the Game Over screen, a button, then the title
+    (0x0D, 0x5FB7): "Flow_CandysChallenge",
+    (0x44, 0x5BE6): "Screen_NintendoPresents",
+    (0x44, 0x5BEC): "Screen_Copyright",
+    (0x44, 0x5BE0): "Screen_GameOver",
+    (0x51, 0x4D00): "BGTiles_Fishing_1",  # 126 tiles to $8000
+    (0x51, 0x54E0): "BGTiles_Fishing_2",  # 128 tiles to $9000
+    (0x51, 0x5CE0): "BGTiles_Fishing_3",  # 120 tiles to $8800
+    (0x51, 0x6460): "BGTiles_Fishing_4",  # 2 tiles to VRAM bank 1 $9000
+    (0x51, 0x6480): "BGTiles_Fishing_5",  # 54 tiles to VRAM bank 1 $8CA0
+    (0x51, 0x67E0): "BGTiles_Fishing_6",  # 43 tiles to VRAM bank 1 $8800
+    (0x51, 0x7090): "FishingBGPalettes",
+    (0x51, 0x70D0): "FishingOBJPalettes",
+    (0x51, 0x7030): "FishingBox",  # 12x4 tiles drawn at $98b4
+    (0x51, 0x6A90): "FishingScreen_OnePlayer",
+    (0x51, 0x6D60): "FishingScreen_Link",
+    (0x50, 0x7753): "FishPoints_1",
+    (0x50, 0x7773): "FishPoints_2",
+    (0x50, 0x7793): "FishPoints_3",
+    (0x50, 0x77B3): "FishPoints_4",
+    (0x50, 0x77D3): "FishPoints_5",
+    (0x50, 0x7817): "FishingSequence_1",
+    (0x50, 0x781B): "FishingSequence_2",
+    (0x50, 0x782F): "FishingSequence_3",
+    (0x52, 0x54F0): "FishingLayoutUnused_10",  # one more frame after animation 10 than its header counts
+    (0x52, 0x5528): "FishingTilesUnused_10",
+    (0x52, 0x58A8): "FishingLayoutUnused_11",
+    (0x52, 0x58E0): "FishingTilesUnused_11",
+    (0x55, 0x4870): "BGTiles_HiScore_1",  # 55 tiles to VRAM bank 1 $8C90
+    (0x55, 0x4BE0): "BGTiles_HiScore_2",  # 128 tiles to $9000
+    (0x55, 0x53E0): "BGTiles_HiScore_3",  # 128 tiles to $8800
+    (0x55, 0x5BE0): "BGTiles_HiScore_4",  # 32 tiles to VRAM bank 1 $9000
+    (0x07, 0x6000): "BGTiles_TitleSprites",
+    (0x08, 0x7800): "BGTiles_AnimalIcons",  # Rambi, Expresso, Enguarde, Winky (8x16 sprites)
+    (0x0D, 0x4010): "BGTiles_RareLogoCorners",
+    (0x0D, 0x5980): "BGTiles_RareLogo",
+    (0x40, 0x4000): "BGTiles_DialogueFont",
+    (0x40, 0x4800): "BGTiles_WorldMapIcons",
+    (0x40, 0x4A28): "BGTiles_NotGBC",
+    (0x42, 0x5300): "BGTiles_Title_Underwater",
+    (0x45, 0x4000): "BGTiles_Title_Mines",
+    (0x45, 0x5F50): "BGTiles_Title_Jungle",
+    (0xF1, 0x6A40): "BGTiles_LanguageWords",
+    (0xF1, 0x6F40): "BGTiles_LanguageWordExtras",  # 9 tiles LoadLanguageWordTiles copies to $8e60
+    (0xF1, 0x6FD0): "Tile_LanguageWordExtrasEnd",
+    (0xF7, 0x7F60): "BGTiles_AfterFESprites_Unused",
+    (0xF5, 0x4AF0): "BGTiles_CrankyAnim_BuddiesBeware",  # background animation frames
+    (0xF5, 0x4FF0): "BGTiles_CrankyAnim_KremlingsAndKongs",
+    (0xF5, 0x63F0): "BGTiles_CrankyAnim_KremlingKrackdown",
+    (0xF5, 0x77F0): "BGTiles_CrankyAnim_GalleonGunner",
+    (0xF5, 0x4DF0): "BGTiles_CrankyAmmo",  # copied by Cranky_DrawAmmo
+    (0x18, 0x4000): "BGTiles_WorldMap0",  # world map tilesets (map 7 uses map 0's)
+    (0x18, 0x55C0): "BGTiles_WorldMap1",
+    (0x19, 0x4000): "BGTiles_WorldMap2",
+    (0x19, 0x5FA0): "BGTiles_WorldMap3",
+    (0x1A, 0x4000): "BGTiles_WorldMap4",
+    (0x1A, 0x5FE0): "BGTiles_WorldMap5",
+    (0x1B, 0x4000): "BGTiles_WorldMap6",
+    (0x81, 0x4000): "BGTiles_Temple",  # level tilesets, by the kind of level that uses them
+    (0x81, 0x6000): "BGTiles_Treetops",
+    (0x82, 0x4000): "BGTiles_IceCave",
+    (0x83, 0x4000): "BGTiles_Jungle",
+    (0x83, 0x5FF0): "BGTiles_BossArena",  # all six bosses before the last
+    (0x84, 0x59F0): "BGTiles_Underwater",
+    (0x85, 0x4000): "BGTiles_Factory",
+    (0x85, 0x5FC0): "BGTiles_Forest",
+    (0x86, 0x5460): "BGTiles_Snow",
+    (0x87, 0x5F70): "BGTiles_Cave",
+    (0x88, 0x4000): "BGTiles_Girders",
+    (0x88, 0x5B00): "BGTiles_BonusSnow",  # bonus rooms
+    (0x89, 0x4000): "BGTiles_Mine",
+    (0x89, 0x5E10): "BGTiles_BonusCave",
+    (0x8A, 0x4000): "BGTiles_BonusJungle",
+    (0x8A, 0x5FF0): "BGTiles_BananaHoard",
+    (0x07, 0x462E): "TitleMap_Underwater",
+    (0x07, 0x4DCE): "TitleMap_Jungle",
+    (0x07, 0x556E): "TitleMap_Mines",
+    (0x07, 0x442E): "TitlePalettes_Underwater",
+    (0x07, 0x4BCE): "TitlePalettes_Jungle",
+    (0x07, 0x536E): "TitlePalettes_Mines",
+    (0x07, 0x452E): "TitlePalettesExtra_Underwater",
+    (0x07, 0x4CCE): "TitlePalettesExtra_Jungle",
+    (0x07, 0x546E): "TitlePalettesExtra_Mines",
+    (0x07, 0x413B): "TitlePaletteSwaps_Underwater",
+    (0x07, 0x415D): "TitlePaletteSwaps_Mines",
+    (0x07, 0x4179): "TitlePaletteSwaps_Jungle",
+    (0x07, 0x429A): "TitleSpriteFrame_0",
+    (0x07, 0x42C2): "TitleSpriteFrame_1",
+    (0x07, 0x42EA): "TitleSpriteFrame_2",
+    (0x07, 0x4312): "TitleSpriteFrame_3",
+    (0x07, 0x433A): "TitleSpriteFrame_4",
+    (0x07, 0x4362): "TitleSpriteFrame_5",
+    (0x07, 0x438A): "TitleSpriteFrame_6",
+    (0x05, 0x404C): "WorldMapMetasprite_DKHead",  # level markers and shop signs
+    (0x05, 0x4055): "WorldMapMetasprite_DiddyHead",
+    (0x05, 0x409B): "WorldMapMetasprite_KremlingHead",
+    (0x05, 0x4070): "WorldMapMetasprite_CrankyHead",
+    (0x05, 0x4079): "WorldMapMetasprite_FunkyHead",
+    (0x05, 0x408A): "WorldMapMetasprite_CandyHead",
+    (0x05, 0x405E): "WorldMapMetasprite_DKWalk",  # the Kong on the map
+    (0x05, 0x40A8): "WorldMapMetasprite_DKWalkFlipped",
+    (0x05, 0x4067): "WorldMapMetasprite_DiddyWalk",
+    (0x05, 0x40B1): "WorldMapMetasprite_DiddyWalkFlipped",
+    (0x05, 0x40BA): "WorldMapMetasprite_BarrelPlaneFlipped",  # Funky's Flights
+    (0x05, 0x40C7): "WorldMapMetasprite_BarrelPlane",
+    (0x05, 0x4154): "WorldMapMetasprite_Galleon1",  # King K. Rool's galleon: metasprite $0d + wMapBossesBeaten
+    (0x05, 0x4137): "WorldMapMetasprite_Galleon2",
+    (0x05, 0x411A): "WorldMapMetasprite_Galleon3",
+    (0x05, 0x40FD): "WorldMapMetasprite_Galleon4",
+    (0x05, 0x40D4): "WorldMapMetasprite_Galleon5",  # also metasprite 19
+    (0x05, 0x4169): "WorldMapMetasprite_Arrow",
+    (0xF1, 0x6893): "StickerPages",  # the Sticker Book: five pages of 12-byte sticker records (byte 8 is the sticker number)
+    (0xF1, 0x69CA): "StickerBytes_ScrollDown",  # by sticker number
+    (0xF1, 0x69D4): "StickerBytes_ShowSticker",
+    (0xF1, 0x69DE): "StickerBytes_PrintMenu",
+    (0xF1, 0x69E8): "OptionVariables",  # FE_SelectRingItem
+    (0xF1, 0x69F0): "OptionLabelColumns",  # FE_DrawRingExtras: column list by language, option variable
+    (0xF1, 0x6A04): "OptionColumns_SFX",
+    (0xF1, 0x6A09): "OptionColumns_Unused",  # no entry of OptionLabelColumns points here
+    (0xF1, 0x6A13): "OptionColumns_StarBarrels",
+    (0xF1, 0x6A0E): "OptionColumns_DKBarrels",
+    (0xF1, 0x6A18): "OptionColumns_RingExtra",
+    (0xF1, 0x691A): "SubMenuSpriteLists",  # FE_DrawSubMenu
+    (0xF1, 0x67AA): "ByteTable_FE_IsRingItemHidden",
+    (0xF1, 0x678A): "Unused_AfterRingCircle",
+    (0xF1, 0x64CB): "PrintDarknessLevels",  # FE_SetPrintDarkness, FE_GetPrintDarkness
+    (0xF1, 0x5D0A): "PrinterPacketDefaults",  # FE_Printer_InitInitPacket
+    (0xF1, 0x6FE0): "Pairs_FE_SoundTest_DrawNumber",
+    (0xF1, 0x68A2): "StickerPage_0",
+    (0xF1, 0x68C6): "StickerPage_1",
+    (0xF1, 0x68D2): "StickerPage_2",
+    (0xF1, 0x68F6): "StickerPage_3",
+    (0xF1, 0x690E): "StickerPage_4",
+    (0xF1, 0x6922): "SubMenuSpriteList_1",
+    (0xF1, 0x6929): "SubMenuSpriteList_2",
+    (0xF1, 0x6933): "SubMenuSpriteList_3",
+    (0xF5, 0x4607): "CrankyBackground_BuddiesBeware",  # picture, song
+    (0xF5, 0x4609): "CrankyBackground_BarrelOKremlings",
+    (0xF5, 0x460B): "CrankyBackground_Wanted",
+    (0xF5, 0x460D): "CrankyBackground_KremlingKrackdown",
+    (0xF5, 0x460F): "CrankyBackground_KremlingsAndKongs",
+    (0xF5, 0x4611): "CrankyBackground_GalleonGunner",
+    (0xFE, 0x79E1): "CrankyTileAnimSlots_BuddiesBeware",
+    (0xFE, 0x7967): "CrankyTileAnimInit_0",
+    (0xFE, 0x7A17): "CrankyTileAnimSlots_KremlingKrackdown",
+    (0xFE, 0x7985): "CrankyTileAnimInit_1",
+    (0xFE, 0x7A8F): "CrankyTileAnimSlots_KremlingsAndKongs",
+    (0xFE, 0x798B): "CrankyTileAnimInit_2",
+    (0xFE, 0x7B07): "CrankyTileAnimSlots_GalleonGunner",
+    (0xFE, 0x79B1): "CrankyTileAnimInit_3",
+    (0xFE, 0x79ED): "CrankyTileAnim_BuddiesBeware_0",
+    (0xFE, 0x79F4): "CrankyTileAnim_BuddiesBeware_1",
+    (0xFE, 0x79FB): "CrankyTileAnim_BuddiesBeware_2",
+    (0xFE, 0x7A02): "CrankyTileAnim_BuddiesBeware_3",
+    (0xFE, 0x7A09): "CrankyTileAnim_BuddiesBeware_4",
+    (0xFE, 0x7A10): "CrankyTileAnim_BuddiesBeware_5",
+    (0xFE, 0x7A27): "CrankyTileAnim_KremlingKrackdown_0",
+    (0xFE, 0x7A34): "CrankyTileAnim_KremlingKrackdown_1",
+    (0xFE, 0x7A41): "CrankyTileAnim_KremlingKrackdown_2",
+    (0xFE, 0x7A4E): "CrankyTileAnim_KremlingKrackdown_3",
+    (0xFE, 0x7A5B): "CrankyTileAnim_KremlingKrackdown_4",
+    (0xFE, 0x7A68): "CrankyTileAnim_KremlingKrackdown_5",
+    (0xFE, 0x7A75): "CrankyTileAnim_KremlingKrackdown_6",
+    (0xFE, 0x7A82): "CrankyTileAnim_KremlingKrackdown_7",
+    (0xFE, 0x7A9F): "CrankyTileAnim_KremlingsAndKongs_0",
+    (0xFE, 0x7AAC): "CrankyTileAnim_KremlingsAndKongs_1",
+    (0xFE, 0x7AB9): "CrankyTileAnim_KremlingsAndKongs_2",
+    (0xFE, 0x7AC6): "CrankyTileAnim_KremlingsAndKongs_3",
+    (0xFE, 0x7AD3): "CrankyTileAnim_KremlingsAndKongs_4",
+    (0xFE, 0x7AE0): "CrankyTileAnim_KremlingsAndKongs_5",
+    (0xFE, 0x7AED): "CrankyTileAnim_KremlingsAndKongs_6",
+    (0xFE, 0x7AFA): "CrankyTileAnim_KremlingsAndKongs_7",
+    (0xFE, 0x7B13): "CrankyTileAnim_GalleonGunner_0",
+    (0xFE, 0x7B2C): "CrankyTileAnim_GalleonGunner_1",
+    (0xFE, 0x7B45): "CrankyTileAnim_GalleonGunner_2",
+    (0xFE, 0x7B5E): "CrankyTileAnim_GalleonGunner_3",
+    (0xFE, 0x7B77): "CrankyTileAnim_GalleonGunner_4",
+    (0xFE, 0x7B90): "CrankyTileAnim_GalleonGunner_5",
+    (0xFE, 0x7C0C): "CrankyLevel_Unused1",  # not in CrankyLevelTable
+    (0xFE, 0x7C24): "CrankyLevel_Unused2",
+    (0xFE, 0x7C83): "CrankyLevelList_Unused1_1",
+    (0xFE, 0x7C8A): "CrankyLevelList_Unused1_2",
+    (0xFE, 0x7C91): "CrankyLevelList_Unused1_3",
+    (0xFE, 0x7CCA): "CrankyLevelList_Unused2_1",
+    (0xFE, 0x7CD1): "CrankyLevelList_Unused2_2",
+    (0xFE, 0x7CD8): "CrankyLevelList_Unused2_3",
     # per world map (WorldMap_0-7): the list copied to $c500 and the level markers
     (0x05, 0x4502): "WorldMapList_0",
     (0x05, 0x4526): "WorldMapList_1",

@@ -6,7 +6,7 @@ SECTION "Bank $42", ROMX[$4000], BANK[$42]
 BGTiles_FunkysFlights::
 	INCBIN "gfx/bgtiles/42/4000.2bpp"
 
-BGTiles_TitleTables_1::
+BGTiles_Title_Underwater::
 	INCBIN "gfx/bgtiles/42/5300.2bpp"
 	INCBIN "gfx/bgtiles/42/5300_end.2bpp"
 

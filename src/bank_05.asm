@@ -40,95 +40,95 @@ WorldMap_DrawMetasprite::
 
 WorldMapMetasprites::
 	dw 0
-	dw WorldMapMetasprite_MapMetasprites00
-	dw WorldMapMetasprite_MapMetasprites01
-	dw WorldMapMetasprite_MapMetasprites02
-	dw WorldMapMetasprite_MapMetasprites03
-	dw WorldMapMetasprite_MapMetasprites04
-	dw WorldMapMetasprite_MapMetasprites05
+	dw WorldMapMetasprite_DKHead
+	dw WorldMapMetasprite_DiddyHead
+	dw WorldMapMetasprite_KremlingHead
+	dw WorldMapMetasprite_CrankyHead
+	dw WorldMapMetasprite_FunkyHead
+	dw WorldMapMetasprite_CandyHead
 	dw 0
-	dw WorldMapMetasprite_MapMetasprites06
-	dw WorldMapMetasprite_MapMetasprites07
-	dw WorldMapMetasprite_MapMetasprites08
-	dw WorldMapMetasprite_MapMetasprites09
-	dw WorldMapMetasprite_MapMetasprites10
-	dw WorldMapMetasprite_MapMetasprites11
-	dw WorldMapMetasprite_MapMetasprites12
-	dw WorldMapMetasprite_MapMetasprites13
-	dw WorldMapMetasprite_MapMetasprites14
-	dw WorldMapMetasprite_MapMetasprites15
-	dw WorldMapMetasprite_MapMetasprites16
-	dw WorldMapMetasprite_MapMetasprites16
-	dw WorldMapMetasprite_MapMetasprites17
+	dw WorldMapMetasprite_DKWalk
+	dw WorldMapMetasprite_DKWalkFlipped
+	dw WorldMapMetasprite_DiddyWalk
+	dw WorldMapMetasprite_DiddyWalkFlipped
+	dw WorldMapMetasprite_BarrelPlaneFlipped
+	dw WorldMapMetasprite_BarrelPlane
+	dw WorldMapMetasprite_Galleon1
+	dw WorldMapMetasprite_Galleon2
+	dw WorldMapMetasprite_Galleon3
+	dw WorldMapMetasprite_Galleon4
+	dw WorldMapMetasprite_Galleon5
+	dw WorldMapMetasprite_Galleon5
+	dw WorldMapMetasprite_Arrow
 
-WorldMapMetasprite_MapMetasprites00::
+WorldMapMetasprite_DKHead::
 	db -8, -8, $00, $00 ; dy, dx, tile, attributes
 	db 0, 8, $02, $00
 	db $80 ; end
 
-WorldMapMetasprite_MapMetasprites01::
+WorldMapMetasprite_DiddyHead::
 	db -8, -8, $04, $04 ; dy, dx, tile, attributes
 	db 0, 8, $06, $04
 	db $80 ; end
 
-WorldMapMetasprite_MapMetasprites06::
+WorldMapMetasprite_DKWalk::
 	db -8, -8, $08, $00 ; dy, dx, tile, attributes
 	db 0, 8, $0a, $00
 	db $80 ; end
 
-WorldMapMetasprite_MapMetasprites08::
+WorldMapMetasprite_DiddyWalk::
 	db -8, -8, $0c, $04 ; dy, dx, tile, attributes
 	db 0, 8, $0e, $04
 	db $80 ; end
 
-WorldMapMetasprite_MapMetasprites03::
+WorldMapMetasprite_CrankyHead::
 	db -8, -8, $10, $01 ; dy, dx, tile, attributes
 	db 0, 8, $12, $00
 	db $80 ; end
 
-WorldMapMetasprite_MapMetasprites04::
+WorldMapMetasprite_FunkyHead::
 	db -8, -8, $52, $02 ; dy, dx, tile, attributes
 	db 0, 8, $54, $02
 	db 0, -8, $14, $00
 	db 0, 8, $16, $00
 	db $80 ; end
 
-WorldMapMetasprite_MapMetasprites05::
+WorldMapMetasprite_CandyHead::
 	db -8, -8, $4c, $02 ; dy, dx, tile, attributes
 	db 0, 8, $4e, $02
 	db 0, -8, $18, $00
 	db 0, 8, $1a, $00
 	db $80 ; end
 
-WorldMapMetasprite_MapMetasprites02::
+WorldMapMetasprite_KremlingHead::
 	db -8, -8, $1c, $05 ; dy, dx, tile, attributes
 	db 0, 8, $1e, $01
 	db 0, 0, $50, $05
 	db $80 ; end
 
-WorldMapMetasprite_MapMetasprites07::
+WorldMapMetasprite_DKWalkFlipped::
 	db -8, -8, $0a, $20 ; dy, dx, tile, attributes
 	db 0, 8, $08, $20
 	db $80 ; end
 
-WorldMapMetasprite_MapMetasprites09::
+WorldMapMetasprite_DiddyWalkFlipped::
 	db -8, -8, $0e, $24 ; dy, dx, tile, attributes
 	db 0, 8, $0c, $24
 	db $80 ; end
 
-WorldMapMetasprite_MapMetasprites10::
+WorldMapMetasprite_BarrelPlaneFlipped::
 	db -8, -12, $4a, $23 ; dy, dx, tile, attributes
 	db 0, 8, $48, $23
 	db 0, 8, $46, $23
 	db $80 ; end
 
-WorldMapMetasprite_MapMetasprites11::
+WorldMapMetasprite_BarrelPlane::
 	db -8, -12, $46, $03 ; dy, dx, tile, attributes
 	db 0, 8, $48, $03
 	db 0, 8, $4a, $03
 	db $80 ; end
 
-WorldMapMetasprite_MapMetasprites16::
+WorldMapMetasprite_Galleon5::
 	db 98, -128, $20, $06 ; dy, dx, tile, attributes
 	db 0, 8, $22, $06
 	db 0, 8, $24, $06
@@ -141,7 +141,7 @@ WorldMapMetasprite_MapMetasprites16::
 	db 0, 8, $32, $06
 	db $80 ; end
 
-WorldMapMetasprite_MapMetasprites15::
+WorldMapMetasprite_Galleon4::
 	db 98, -128, $20, $06 ; dy, dx, tile, attributes
 	db 0, 8, $22, $06
 	db 1, 8, $24, $06
@@ -151,7 +151,7 @@ WorldMapMetasprite_MapMetasprites15::
 	db -14, -5, $2c, $06
 	db $80 ; end
 
-WorldMapMetasprite_MapMetasprites14::
+WorldMapMetasprite_Galleon3::
 	db 98, -128, $20, $06 ; dy, dx, tile, attributes
 	db 1, 8, $22, $06
 	db 0, 8, $24, $06
@@ -161,7 +161,7 @@ WorldMapMetasprite_MapMetasprites14::
 	db -11, -5, $2c, $06
 	db $80 ; end
 
-WorldMapMetasprite_MapMetasprites13::
+WorldMapMetasprite_Galleon2::
 	db 98, -128, $20, $06 ; dy, dx, tile, attributes
 	db 0, 8, $22, $06
 	db 0, 8, $24, $06
@@ -171,7 +171,7 @@ WorldMapMetasprite_MapMetasprites13::
 	db 8, 6, $2c, $07
 	db $80 ; end
 
-WorldMapMetasprite_MapMetasprites12::
+WorldMapMetasprite_Galleon1::
 	db 98, -128, $20, $06 ; dy, dx, tile, attributes
 	db 1, 8, $22, $06
 	db 0, 8, $24, $06
@@ -179,7 +179,7 @@ WorldMapMetasprite_MapMetasprites12::
 	db -6, 2, $28, $06
 	db $80 ; end
 
-WorldMapMetasprite_MapMetasprites17::
+WorldMapMetasprite_Arrow::
 	db -4, -4, $40, $23 ; dy, dx, tile, attributes
 	db $80 ; end
 
@@ -761,64 +761,64 @@ WorldMap_0::
 	dw WorldTileMap_0 ; tile map
 	dw $4502 ; list copied to $c500
 	dw WorldPalettes_0 ; BG palettes
-	dw BGTiles_0
-	db BANK(BGTiles_0) ; tileset
+	dw BGTiles_WorldMap0
+	db BANK(BGTiles_WorldMap0) ; tileset
 
 WorldMap_1::
 	db $b0, $00, $02, $46 ; scroll limit, ?, level markers (pointer)
 	dw WorldTileMap_1 ; tile map
 	dw $454a ; list copied to $c500
 	dw WorldPalettes_1 ; BG palettes
-	dw BGTiles_1
-	db BANK(BGTiles_1) ; tileset
+	dw BGTiles_WorldMap1
+	db BANK(BGTiles_WorldMap1) ; tileset
 
 WorldMap_2::
 	db $d8, $00, $76, $46 ; scroll limit, ?, level markers (pointer)
 	dw WorldTileMap_2 ; tile map
 	dw $4556 ; list copied to $c500
 	dw WorldPalettes_2 ; BG palettes
-	dw BGTiles_2
-	db BANK(BGTiles_2) ; tileset
+	dw BGTiles_WorldMap2
+	db BANK(BGTiles_WorldMap2) ; tileset
 
 WorldMap_3::
 	db $b0, $00, $ee, $46 ; scroll limit, ?, level markers (pointer)
 	dw WorldTileMap_3 ; tile map
 	dw $4572 ; list copied to $c500
 	dw WorldPalettes_3 ; BG palettes
-	dw BGTiles_3
-	db BANK(BGTiles_3) ; tileset
+	dw BGTiles_WorldMap3
+	db BANK(BGTiles_WorldMap3) ; tileset
 
 WorldMap_4::
 	db $b8, $00, $5e, $47 ; scroll limit, ?, level markers (pointer)
 	dw WorldTileMap_4 ; tile map
 	dw $4586 ; list copied to $c500
 	dw WorldPalettes_4 ; BG palettes
-	dw BGTiles_4
-	db BANK(BGTiles_4) ; tileset
+	dw BGTiles_WorldMap4
+	db BANK(BGTiles_WorldMap4) ; tileset
 
 WorldMap_5::
 	db $a8, $00, $ca, $47 ; scroll limit, ?, level markers (pointer)
 	dw WorldTileMap_5 ; tile map
 	dw $459a ; list copied to $c500
 	dw WorldPalettes_5 ; BG palettes
-	dw BGTiles_5
-	db BANK(BGTiles_5) ; tileset
+	dw BGTiles_WorldMap5
+	db BANK(BGTiles_WorldMap5) ; tileset
 
 WorldMap_6::
 	db $88, $00, $46, $48 ; scroll limit, ?, level markers (pointer)
 	dw WorldTileMap_6 ; tile map
 	dw $45ae ; list copied to $c500
 	dw WorldPalettes_6 ; BG palettes
-	dw BGTiles_6
-	db BANK(BGTiles_6) ; tileset
+	dw BGTiles_WorldMap6
+	db BANK(BGTiles_WorldMap6) ; tileset
 
 WorldMap_7::
 	db $80, $00, $d2, $48 ; scroll limit, ?, level markers (pointer)
 	dw WorldTileMap_0 ; tile map
 	dw $4526 ; list copied to $c500
 	dw WorldPalettes_0 ; BG palettes
-	dw BGTiles_0
-	db BANK(BGTiles_0) ; tileset
+	dw BGTiles_WorldMap0
+	db BANK(BGTiles_WorldMap0) ; tileset
 
 WorldMapList_0::
 	db $14, $00, $c4, $20, $01, $a0, $60, $30, $01, $a8, $58, $38, $01, $a0, $20, $45

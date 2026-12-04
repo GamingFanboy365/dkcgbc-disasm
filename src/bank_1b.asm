@@ -3,7 +3,7 @@ INCLUDE "include/common.inc"
 
 SECTION "Bank $1b", ROMX[$4000], BANK[$1b]
 
-BGTiles_6::
+BGTiles_WorldMap6::
 	INCBIN "gfx/bgtiles/1b/4000.2bpp"
 
 BGTiles_WorldMapAnimatedTiles::

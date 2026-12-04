@@ -12,13 +12,13 @@ LevelMap_WinkyBonus_2::
 LevelMap_WinkyBonus_3::
 	INCBIN "data/maps/eb_430d_attrs.lz"
 
-LevelMap_BreakableWall_21_1::
+LevelMap_CaveMatchBonus_1::
 	INCBIN "data/maps/eb_4354_terrain.lz"
 
-LevelMap_BreakableWall_21_2::
+LevelMap_CaveMatchBonus_2::
 	INCBIN "data/maps/eb_439b_blocks.lz"
 
-LevelMap_BreakableWall_21_3::
+LevelMap_CaveMatchBonus_3::
 	INCBIN "data/maps/eb_4406_attrs.lz"
 
 LevelMap_BouncyBonanza_Area3_1::
@@ -66,31 +66,31 @@ LevelMap_OilDrumAlley_Area3_2::
 LevelMap_OilDrumAlley_Area3_3::
 	INCBIN "data/maps/eb_49a6_attrs.lz"
 
-LevelMap_LevelTable_4::
+LevelMap_UnusedRoom3_1::
 	INCBIN "data/maps/eb_4a0d_terrain.lz"
 
-LevelMap_LevelTable_5::
+LevelMap_UnusedRoom3_2::
 	INCBIN "data/maps/eb_4a5c_blocks.lz"
 
-LevelMap_LevelTable_6::
+LevelMap_UnusedRoom3_3::
 	INCBIN "data/maps/eb_4ae7_attrs.lz"
 
-LevelMap_LevelTable_7::
+LevelMap_UnusedRoom4_1::
 	INCBIN "data/maps/eb_4b52_terrain.lz"
 
-LevelMap_LevelTable_8::
+LevelMap_UnusedRoom4_2::
 	INCBIN "data/maps/eb_4b9d_blocks.lz"
 
-LevelMap_LevelTable_9::
+LevelMap_UnusedRoom4_3::
 	INCBIN "data/maps/eb_4c28_attrs.lz"
 
-LevelMap_LevelTable_10::
+LevelMap_UnusedRoom2_1::
 	INCBIN "data/maps/eb_4c93_terrain.lz"
 
-LevelMap_LevelTable_11::
+LevelMap_UnusedRoom2_2::
 	INCBIN "data/maps/eb_4cdf_blocks.lz"
 
-LevelMap_LevelTable_12::
+LevelMap_UnusedRoom2_3::
 	INCBIN "data/maps/eb_4d45_attrs.lz"
 
 LevelMap_TreeTopTown_Area1_1::

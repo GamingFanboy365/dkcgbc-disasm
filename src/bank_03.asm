@@ -3,354 +3,354 @@ INCLUDE "include/common.inc"
 
 SECTION "Bank $03", ROMX[$4000], BANK[$03]
 
-LevelObjBlock_CoralCapers::
+BananaString_000::
 	db $00, $10, $00, $00, $10, $00, $00, $00, $44, $10, $00, $28, $10, $00, $00, $00
 
-LevelObjBlock_SnowBarrelBlast::
+BananaString_001::
 	db $41, $08, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_LoopyLights_1::
+BananaString_002::
 	db $10, $80, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_MistyMine::
+BananaString_003::
 	db $80, $00, $00, $10, $02, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_OilDrumAlley::
+BananaString_004::
 	db $01, $00, $00, $08, $40, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_BarrelCannonCanyon_1::
+BananaString_005::
 	db $00, $00, $01, $08, $40, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_01::
+BananaStringUnused_006::
 	db $10, $00, $00, $04, $00, $00, $89, $20, $00, $00, $00, $04, $10, $00, $00, $00
 
-LevelObjBlock_ClamCity_1::
+BananaString_007::
 	db $00, $00, $10, $00, $00, $20, $51, $04, $00, $20, $10, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_02::
+BananaStringUnused_008::
 	db $10, $00, $00, $28, $44, $10, $00, $00, $10, $00, $00, $00, $00, $10, $00, $00
 
-LevelObjBlock_MineCartCarnage7::
+BananaString_009::
 	db $80, $00, $00, $08, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_03::
+BananaStringUnused_010::
 	db $00, $08, $80, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_BouncyBonanza_1::
+BananaString_011::
 	db $00, $80, $00, $00, $00, $00, $80, $00, $00, $00, $00, $00, $00, $80, $00, $00
 
-LevelObjBlock_PoisonPond::
+BananaString_012::
 	db $80, $20, $00, $00, $00, $00, $20, $80, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_BlackoutBasement2::
+BananaString_013::
 	db $80, $08, $00, $00, $00, $00, $08, $80, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_RopeyRampage_Area1::
+BananaString_014::
 	db $00, $80, $00, $00, $00, $00, $80, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_LoopyLights_2::
+BananaString_015::
 	db $80, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_04::
+BananaStringUnused_016::
 	db $80, $00, $02, $10, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_BlackoutBasement::
+BananaString_017::
 	db $08, $40, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_RopeyRampage3::
+BananaString_018::
 	db $80, $00, $00, $00, $00, $10, $02, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_BouncyBonanza_2::
+BananaString_019::
 	db $00, $01, $00, $00, $08, $00, $00, $40, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_BouncyBonanza_3::
+BananaString_020::
 	db $80, $00, $00, $20, $08, $00, $00, $00, $00, $02, $00, $00, $01, $00, $00, $00
 
-LevelObjBlock_OrangUtanGang::
+BananaString_021::
 	db $88, $20, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_BarrelCannonCanyon_2::
+BananaString_022::
 	db $08, $80, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_05::
+BananaStringUnused_023::
 	db $08, $80, $00, $00, $00, $00, $80, $00, $00, $00, $00, $00, $08, $80, $00, $00
 
-LevelObjBlock_BarrelCannonCanyon_3::
+BananaString_024::
 	db $00, $02, $00, $00, $08, $00, $00, $00, $00, $20, $00, $00, $80, $00, $00, $00
 
-LevelObjBlock_ForestFrenzy::
+BananaString_025::
 	db $00, $40, $00, $00, $10, $00, $00, $00, $00, $04, $00, $00, $01, $00, $00, $00
 
-LevelObjBlock_WinkysWalkway_1::
+BananaString_026::
 	db $01, $00, $00, $00, $00, $08, $00, $00, $40, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_CoralCapers8::
+BananaString_027::
 	db $88, $22, $00, $00, $22, $88, $00, $00, $88, $22, $00, $00, $22, $88, $00, $00
 
-LevelObjBlock_ClamCity_2::
+BananaString_028::
 	db $88, $22, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_TrickTrackTrek_1::
+BananaString_029::
 	db $01, $04, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_CroctopusChase::
+BananaString_030::
 	db $10, $00, $00, $00, $00, $00, $00, $82, $00, $00, $00, $00, $10, $00, $00, $00
 
-LevelObjBlock_VultureCulture::
+BananaString_031::
 	db $04, $00, $00, $10, $00, $00, $40, $00, $00, $00, $00, $00, $00, $80, $00, $00
 
-LevelObjBlock_OrangUtanGang0::
+BananaString_032::
 	db $00, $00, $01, $00, $00, $04, $10, $00, $00, $40, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_RopeyRampage7::
+BananaString_033::
 	db $80, $20, $00, $00, $00, $00, $20, $80, $00, $00, $00, $00, $80, $20, $00, $00
 
-LevelObjBlock_ReptileRumble_1::
+BananaString_034::
 	db $00, $02, $08, $00, $00, $00, $00, $20, $00, $00, $00, $00, $40, $00, $00, $00
 
-LevelObjBlock_TrickTrackTrek_2::
+BananaString_035::
 	db $41, $08, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_MineCartMadness::
+BananaString_036::
 	db $08, $41, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_ReptileRumble_2::
+BananaString_037::
 	db $00, $10, $00, $00, $80, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_06::
+BananaStringUnused_038::
 	db $00, $02, $00, $00, $08, $00, $00, $20, $80, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_07::
+BananaStringUnused_039::
 	db $00, $00, $00, $00, $00, $00, $00, $01, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_TrickTrackTrek_Area2_1::
+BananaString_040::
 	db $41, $08, $00, $00, $00, $00, $08, $41, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_08::
+BananaStringUnused_041::
 	db $08, $80, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_MineCartCarnage::
+BananaString_042::
 	db $40, $00, $00, $10, $00, $00, $04, $00, $00, $00, $00, $00, $00, $02, $00, $00
 
-LevelObjBlock_MineCartCarnage6::
+BananaString_043::
 	db $00, $00, $00, $00, $00, $00, $00, $00, $02, $00, $00, $10, $00, $00, $80, $00
 
-LevelObjBlock_BarrelCannonCanyon11::
+BananaString_044::
 	db $00, $40, $00, $00, $10, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_BarrelCannonCanyon12::
+BananaString_045::
 	db $00, $02, $00, $00, $08, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_TempleTempest7::
+BananaString_046::
 	db $10, $80, $00, $00, $00, $02, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_BarrelCannonCanyon08::
+BananaString_047::
 	db $08, $80, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_TempleTempest2::
+BananaString_048::
 	db $80, $02, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_09::
+BananaStringUnused_049::
 	db $80, $08, $00, $00, $00, $00, $08, $80, $00, $00, $00, $00, $80, $08, $00, $00
 
-LevelObjBlock_WinkysWalkway2::
+BananaString_050::
 	db $88, $20, $00, $00, $00, $00, $20, $88, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_BouncyBonanza10::
+BananaString_051::
 	db $08, $80, $00, $00, $00, $00, $00, $00, $80, $08, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_ForestFrenzy2::
+BananaString_052::
 	db $88, $00, $00, $22, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_OrangUtanGang6::
+BananaString_053::
 	db $88, $22, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_10::
+BananaStringUnused_054::
 	db $00, $02, $00, $00, $08, $00, $00, $00, $00, $20, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_11::
+BananaStringUnused_055::
 	db $00, $40, $00, $00, $10, $00, $00, $00, $00, $04, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_SnowBarrelBlast03::
+BananaString_056::
 	db $00, $00, $04, $00, $00, $00, $00, $00, $00, $20, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_SnowBarrelBlast04::
+BananaString_057::
 	db $00, $00, $00, $20, $00, $00, $00, $00, $04, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_12::
+BananaStringUnused_058::
 	db $80, $01, $00, $00, $00, $00, $01, $80, $00, $00, $00, $00, $80, $01, $00, $00
 
-LevelObjBlockUnused_13::
+BananaStringUnused_059::
 	db $82, $10, $00, $00, $00, $00, $10, $82, $00, $00, $00, $00, $82, $10, $00, $00
 
-LevelObjBlock_JungleHijinxs_Area1_2::
+BananaString_060::
 	db $08, $02, $00, $20, $80, $00, $02, $08, $20, $00, $00, $80, $00, $00, $00, $00
 
-LevelObjBlock_JungleHijinxs_Area1_0::
+BananaString_061::
 	db $00, $40, $10, $00, $01, $04, $40, $00, $00, $10, $04, $01, $00, $00, $00, $00
 
-LevelObjBlockUnused_14::
+BananaStringUnused_062::
 	db $02, $00, $00, $00, $00, $00, $80, $02, $00, $00, $00, $00, $00, $80, $00, $00
 
-LevelObjBlock_PoisonPond4::
+BananaString_063::
 	db $02, $00, $00, $00, $00, $00, $00, $04, $00, $00, $10, $00, $00, $40, $00, $00
 
-LevelObjBlock_PoisonPond8::
+BananaString_064::
 	db $88, $00, $00, $00, $00, $22, $00, $00, $88, $00, $00, $00, $00, $22, $00, $00
 
-LevelObjBlock_SlipslideRide_Area3_1::
+BananaString_065::
 	db $80, $02, $00, $00, $00, $00, $02, $80, $00, $00, $00, $00, $80, $02, $00, $00
 
-LevelObjBlock_RopeyRampage0::
+BananaString_066::
 	db $00, $00, $80, $10, $02, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_15::
+BananaStringUnused_067::
 	db $80, $00, $00, $00, $00, $20, $02, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_16::
+BananaStringUnused_068::
 	db $00, $01, $00, $00, $04, $00, $00, $40, $00, $00, $00, $00, $00, $00, $00, $00
 	ds 2224, $00 ; $4450
 
 
-LevelObjBlock_SlipslideRide_Area3_2::
+BananaString_069::
 	db $80, $02, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_MineCartMadness7::
+BananaString_070::
 	db $00, $00, $00, $80, $10, $00, $00, $00, $00, $02, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_SlipslideRide2::
+BananaString_071::
 	db $00, $02, $00, $00, $80, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_SlipslideRide::
+BananaString_072::
 	db $00, $80, $00, $00, $00, $00, $00, $00, $80, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_ElevatorAntics_Area1_1::
+BananaString_073::
 	db $82, $10, $00, $00, $00, $00, $00, $00, $10, $82, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_ElevatorAntics_Area1_2::
+BananaString_074::
 	db $10, $80, $00, $00, $00, $00, $00, $00, $80, $10, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_ForestFrenzy_Area2::
+BananaString_075::
 	db $82, $10, $00, $00, $00, $00, $00, $00, $10, $82, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_OilDrumAlley_Area1::
+BananaString_076::
 	db $02, $05, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_TrickTrackTrek_Area2_2::
+BananaString_077::
 	db $80, $10, $00, $00, $00, $00, $10, $80, $00, $00, $00, $00, $80, $10, $00, $00
 
-LevelObjBlock_WinkysWalkway_Area1::
+BananaString_078::
 	db $80, $08, $00, $00, $00, $00, $08, $80, $00, $00, $00, $00, $80, $08, $00, $00
 
-LevelObjBlock_BarrelCannonCanyon_Area2::
+BananaString_079::
 	db $01, $02, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_RopeBridgeRumble_Area1::
+BananaString_080::
 	db $82, $10, $00, $00, $00, $00, $10, $82, $00, $00, $00, $00, $82, $10, $00, $00
 
-LevelObjBlock_ManicMincers4::
+BananaString_081::
 	db $00, $00, $28, $00, $00, $82, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_TankedUpTrouble6::
+BananaString_082::
 	db $00, $00, $00, $00, $00, $20, $00, $00, $88, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_TankedUpTrouble5::
+BananaString_083::
 	db $00, $00, $00, $00, $00, $22, $00, $00, $88, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_TankedUpTrouble7::
+BananaString_084::
 	db $00, $00, $00, $00, $44, $00, $00, $00, $00, $11, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_BlackoutBasement6::
+BananaString_085::
 	db $00, $01, $08, $00, $00, $40, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_BlackoutBasement5::
+BananaString_086::
 	db $80, $00, $00, $10, $02, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_17::
+BananaStringUnused_087::
 	db $08, $02, $00, $00, $80, $20, $02, $08, $00, $00, $20, $80, $00, $00, $00, $00
 
-LevelObjBlockUnused_18::
+BananaStringUnused_088::
 	db $10, $40, $00, $00, $01, $04, $40, $10, $00, $00, $04, $01, $00, $00, $00, $00
 
-LevelObjBlock_RopeBridgeRumble4::
+BananaString_089::
 	db $80, $10, $00, $00, $00, $00, $10, $80, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_19::
+BananaStringUnused_090::
 	db $00, $00, $80, $00, $00, $00, $00, $80, $00, $00, $80, $00, $00, $00, $00, $00
 
-LevelObjBlock_MistyMine_Area1::
+BananaString_091::
 	db $80, $00, $00, $00, $00, $10, $00, $00, $02, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_20::
+BananaStringUnused_092::
 	db $80, $00, $00, $20, $00, $00, $08, $00, $00, $00, $00, $00, $00, $04, $00, $00
 
-LevelObjBlock_TrickTrackTrek_Area2_3::
+BananaString_093::
 	db $82, $10, $00, $00, $00, $00, $10, $82, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_RopeBridgeRumble::
+BananaString_094::
 	db $00, $00, $00, $00, $80, $00, $02, $10, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_21::
+BananaStringUnused_095::
 	db $80, $00, $00, $00, $00, $10, $00, $00, $00, $00, $02, $00, $00, $00, $00, $00
 
-LevelObjBlock_WinkysWalkway_2::
+BananaString_096::
 	db $80, $00, $00, $00, $00, $10, $00, $00, $02, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_22::
+BananaStringUnused_097::
 	db $00, $40, $00, $00, $00, $00, $40, $00, $00, $00, $00, $00, $00, $80, $00, $00
 
-LevelObjBlockUnused_23::
+BananaStringUnused_098::
 	db $00, $00, $00, $00, $40, $00, $00, $00, $00, $00, $00, $00, $00, $40, $00, $00
 
-LevelObjBlockUnused_24::
+BananaStringUnused_099::
 	db $00, $00, $00, $00, $00, $02, $00, $00, $08, $00, $00, $20, $80, $00, $00, $00
 
-LevelObjBlockUnused_25::
+BananaStringUnused_100::
 	db $80, $00, $00, $00, $00, $00, $00, $80, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_26::
+BananaStringUnused_101::
 	db $80, $00, $00, $10, $02, $00, $00, $00, $00, $80, $10, $00, $00, $02, $00, $00
 
-LevelObjBlock_OrangUtanGang_Area2::
+BananaString_102::
 	db $00, $00, $08, $00, $00, $04, $8a, $20, $00, $04, $08, $00, $00, $00, $00, $00
 
-LevelObjBlock_PoisonPond6::
+BananaString_103::
 	db $10, $00, $00, $04, $00, $00, $89, $20, $00, $00, $00, $04, $10, $00, $00, $00
 
-LevelObjBlockUnused_27::
+BananaStringUnused_104::
 	db $88, $20, $00, $00, $00, $00, $20, $88, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_28::
+BananaStringUnused_105::
 	db $80, $00, $00, $00, $00, $80, $00, $80, $80, $00, $00, $00, $00, $80, $00, $00
 
-LevelObjBlock_JungleHijinxs_Area1::
+BananaString_106::
 	db $88, $22, $00, $00, $00, $00, $22, $88, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlock_ElevatorAntics::
+BananaString_107::
 	db $88, $20, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_29::
+BananaStringUnused_108::
 	db $00, $00, $80, $00, $00, $20, $08, $00, $00, $02, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_30::
+BananaStringUnused_109::
 	db $00, $40, $00, $00, $00, $00, $00, $00, $40, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_31::
+BananaStringUnused_110::
 	db $00, $02, $00, $00, $08, $00, $00, $20, $80, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_32::
+BananaStringUnused_111::
 	db $00, $00, $00, $00, $00, $00, $00, $01, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_33::
+BananaStringUnused_112::
 	db $41, $08, $00, $00, $00, $00, $08, $41, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_34::
+BananaStringUnused_113::
 	db $08, $80, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-LevelObjBlockUnused_35::
+BananaStringUnused_114::
 	db $40, $00, $00, $10, $00, $00, $04, $00, $00, $00, $00, $00, $00, $02, $00, $00
 
-LevelObjBlockUnused_36::
+BananaStringUnused_115::
 	db $00, $00, $00, $00, $00, $00, $00, $00, $02, $00, $00, $10, $00, $00, $80, $00
 	ds 12304, $00 ; $4ff0
 

@@ -1048,7 +1048,7 @@ FishingTiles_09_6::
 FishingTiles_09_7::
 	INCBIN "gfx/frames/52/5490.2bpp"
 
-FishingLayout_FishingAnimTable_1::
+FishingLayoutUnused_10::
 	db -9, -16
 	db 8, -2
 	db 2, 4
@@ -1090,7 +1090,7 @@ FishingLayout_10_5::
 	db 8, 1
 	db 2, 4
 
-FishingTiles_FishingAnimTable_1::
+FishingTilesUnused_10::
 	INCBIN "gfx/frames/52/5528.2bpp"
 
 FishingTiles_10_0::
@@ -1111,7 +1111,7 @@ FishingTiles_10_4::
 FishingTiles_10_5::
 	INCBIN "gfx/frames/52/5848.2bpp"
 
-FishingLayout_FishingAnimTable_2::
+FishingLayoutUnused_11::
 	db -5, -18
 	db -2, 4
 	db 10, -4
@@ -1153,7 +1153,7 @@ FishingLayout_11_5::
 	db 2, -4
 	db 8, -1
 
-FishingTiles_FishingAnimTable_2::
+FishingTilesUnused_11::
 	INCBIN "gfx/frames/52/58e0.2bpp"
 
 FishingTiles_11_0::

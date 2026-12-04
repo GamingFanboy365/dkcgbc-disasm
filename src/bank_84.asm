@@ -7,7 +7,7 @@ BGTiles_GangPlankGalleon::
 	INCBIN "gfx/bgtiles/84/4000.2bpp"
 	INCBIN "gfx/bgtiles/84/4000_end.2bpp"
 
-BGTiles_CoralCapers::
+BGTiles_Underwater::
 	INCBIN "gfx/bgtiles/84/59f0.2bpp"
 	ds 1552, $00 ; $79f0
 

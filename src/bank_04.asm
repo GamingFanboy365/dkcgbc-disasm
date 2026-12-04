@@ -3878,8 +3878,8 @@ LevelEntrance_SlipslideRide_Area1_0::
 	dw LevelDesc_SlipslideRide_Area1
 	db $43, $8c, $00, $88, $00, $00
 
-LevelEntrance_Shop_Leave3::
-	dw LevelDesc_Shop_Leave3
+LevelEntrance_CandysChallenge4::
+	dw LevelDesc_CandysChallenge4
 	db $63, $8c, $00, $88, $00, $00
 
 LevelEntrance_SlipslideRide_Area2_0::
@@ -3890,8 +3890,8 @@ LevelEntrance_SlipslideRide_Area3_0::
 	dw LevelDesc_SlipslideRide_Area3
 	db $03, $43, $00, $7f, $00, $00
 
-LevelEntrance_Shop_Leave4::
-	dw LevelDesc_Shop_Leave4
+LevelEntrance_CandysChallenge5::
+	dw LevelDesc_CandysChallenge5
 	db $23, $43, $00, $7f, $00, $00
 
 LevelEntrance_TreeTopTown_0::
@@ -3930,8 +3930,8 @@ LevelEntrance_RopeBridgeRumble_Area1_0::
 	dw LevelDesc_RopeBridgeRumble_Area1
 	db $03, $67, $00, $87, $00, $00
 
-LevelEntrance_LevelTable_1::
-	dw LevelDesc_LevelTable_2
+LevelEntrance_UnusedRoom2::
+	dw LevelDesc_UnusedRoom2
 	db $03, $67, $00, $87, $00, $00
 
 LevelEntrance_TreeTopTown_Area1_0::
@@ -3990,16 +3990,16 @@ LevelEntrance_OilDrumAlley_Area3_0::
 	dw LevelDesc_OilDrumAlley_Area3
 	db $03, $08, $00, $ab, $00, $00
 
-LevelEntrance_LevelTable_2::
-	dw LevelDesc_LevelTable_3
+LevelEntrance_UnusedRoom3::
+	dw LevelDesc_UnusedRoom3
 	db $03, $20, $00, $ab, $00, $00
 
-LevelEntrance_LevelTable_3::
-	dw LevelDesc_LevelTable_4
+LevelEntrance_UnusedRoom4::
+	dw LevelDesc_UnusedRoom4
 	db $03, $32, $00, $ab, $00, $00
 
-LevelEntrance_Shop_Leave5::
-	dw LevelDesc_Shop_Leave5
+LevelEntrance_CandysChallenge6::
+	dw LevelDesc_CandysChallenge6
 	db $23, $30, $00, $4b, $02, $00
 
 LevelEntrance_VultureCulture_0::
@@ -4142,12 +4142,12 @@ LevelEntrance_BarrelCannonCanyon_3::
 	dw LevelDesc_BarrelCannonCanyon
 	db $43, $1b, $12, $fa, $00, $00
 
-LevelEntrance_LevelTable_4::
-	dw LevelDesc_LevelTable_1
+LevelEntrance_UnusedRoom1_0::
+	dw LevelDesc_UnusedRoom1
 	db $01, $48, $00, $4a, $01, $00
 
-LevelEntrance_LevelTable_5::
-	dw LevelDesc_LevelTable_1
+LevelEntrance_UnusedRoom1_1::
+	dw LevelDesc_UnusedRoom1
 	db $02, $8a, $00, $72, $00, $03
 
 LevelEntrance_OrangUtanGang_Area1_0::
@@ -4474,20 +4474,20 @@ LevelEntrance_MillstoneMayhem_Area3_0::
 	dw LevelDesc_MillstoneMayhem_Area3
 	db $03, $36, $00, $70, $00, $00
 
-LevelEntrance_Shop_Leave1::
-	dw LevelDesc_Shop_Leave1
+LevelEntrance_CandysChallenge2::
+	dw LevelDesc_CandysChallenge2
 	db $23, $36, $00, $70, $00, $00
 
 LevelEntrance_WinkyBonus_0::
 	dw LevelDesc_WinkyBonus
 	db $43, $10, $08, $6a, $01, $00
 
-LevelEntrance_BreakableWall_21::
-	dw LevelDesc_BreakableWall_21
+LevelEntrance_CaveMatchBonus::
+	dw LevelDesc_CaveMatchBonus
 	db $03, $1e, $00, $7e, $00, $00
 
-LevelEntrance_LevelTable_6::
-	dw LevelDesc_LevelTable_5
+LevelEntrance_UnusedShuffleBonus::
+	dw LevelDesc_UnusedShuffleBonus
 	db $03, $1e, $00, $7e, $00, $00
 
 LevelEntrance_BouncyBonanza_Area3_0::
@@ -4522,8 +4522,8 @@ LevelEntrance_SnowBarrelBlast_Area3_0::
 	dw LevelDesc_SnowBarrelBlast_Area3
 	db $03, $29, $00, $60, $00, $00
 
-LevelEntrance_Shop_Leave2::
-	dw LevelDesc_Shop_Leave2
+LevelEntrance_CandysChallenge3::
+	dw LevelDesc_CandysChallenge3
 	db $23, $29, $00, $60, $00, $00
 
 LevelEntrance_IceAgeAlley_Area2_0::
@@ -4562,8 +4562,8 @@ LevelEntrance_OrangUtanGang_Area5_0::
 	dw LevelDesc_OrangUtanGang_Area5
 	db $03, $3d, $00, $69, $00, $00
 
-LevelEntrance_Shop_Leave0::
-	dw LevelDesc_Shop_Leave0
+LevelEntrance_CandysChallenge1::
+	dw LevelDesc_CandysChallenge1
 	db $23, $3d, $00, $69, $00, $00
 
 LevelEntrance_VeryGnawtysLair_0::
@@ -4601,7 +4601,7 @@ LevelEntrance_JungleHijinxs_Area3_0::
 LevelDesc_JungleHijinxs::
 	db $00
 	dw BGPaletteSet_03 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_JungleHijinxs, LevelObjects_JungleHijinxs ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_JungleHijinxs) ; bank of the level objects
 	db $02, $00
@@ -4609,7 +4609,7 @@ LevelDesc_JungleHijinxs::
 LevelDesc_OrangUtanGang::
 	db $00
 	dw BGPaletteSet_06 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_OrangUtanGang, LevelObjects_OrangUtanGang ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_OrangUtanGang) ; bank of the level objects
 	db $02, $00
@@ -4617,7 +4617,7 @@ LevelDesc_OrangUtanGang::
 LevelDesc_RopeyRampage::
 	db $00
 	dw BGPaletteSet_04 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_RopeyRampage, LevelObjects_RopeyRampage ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_RopeyRampage) ; bank of the level objects
 	db $02, $00
@@ -4625,23 +4625,23 @@ LevelDesc_RopeyRampage::
 LevelDesc_BarrelCannonCanyon::
 	db $00
 	dw BGPaletteSet_05 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_BarrelCannonCanyon, LevelObjects_BarrelCannonCanyon ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_BarrelCannonCanyon) ; bank of the level objects
 	db $02, $00
 
-LevelDesc_LevelTable_1::
+LevelDesc_UnusedRoom1::
 	db $88
 	dw BGPaletteSet_03 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
-	dw MapHeader_LevelTable_2, LevelObjects_LevelTable_4 ; map header (LoadMap), level objects (LoadLevelObjects)
-	db BANK(LevelObjects_LevelTable_4) ; bank of the level objects
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
+	dw MapHeader_UnusedRoom1, LevelObjects_UnusedRoom1 ; map header (LoadMap), level objects (LoadLevelObjects)
+	db BANK(LevelObjects_UnusedRoom1) ; bank of the level objects
 	db $0b, $00
 
 LevelDesc_OrangUtanGang_Area1::
 	db $88
 	dw BGPaletteSet_06 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_OrangUtanGang_Area1, LevelObjects_OrangUtanGang_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_OrangUtanGang_Area1) ; bank of the level objects
 	db $0b, $00
@@ -4649,7 +4649,7 @@ LevelDesc_OrangUtanGang_Area1::
 LevelDesc_RopeyRampage_Area1::
 	db $80
 	dw BGPaletteSet_04 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_RopeyRampage_Area1, LevelObjects_RopeyRampage_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_RopeyRampage_Area1) ; bank of the level objects
 	db $0b, $00
@@ -4657,7 +4657,7 @@ LevelDesc_RopeyRampage_Area1::
 LevelDesc_BarrelCannonCanyon_Area1::
 	db $88
 	dw BGPaletteSet_05 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_BarrelCannonCanyon_Area1, LevelObjects_BarrelCannonCanyon_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_BarrelCannonCanyon_Area1) ; bank of the level objects
 	db $0b, $00
@@ -4665,7 +4665,7 @@ LevelDesc_BarrelCannonCanyon_Area1::
 LevelDesc_OrangUtanGang_Area2::
 	db $80
 	dw BGPaletteSet_06 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_OrangUtanGang_Area2, LevelObjects_OrangUtanGang_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_OrangUtanGang_Area2) ; bank of the level objects
 	db $0b, $00
@@ -4673,7 +4673,7 @@ LevelDesc_OrangUtanGang_Area2::
 LevelDesc_TreeTopTown::
 	db $00
 	dw BGPaletteSet_0B ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_TreeTopTown, LevelObjects_TreeTopTown ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_TreeTopTown) ; bank of the level objects
 	db $17, $00
@@ -4681,7 +4681,7 @@ LevelDesc_TreeTopTown::
 LevelDesc_RopeBridgeRumble::
 	db $00
 	dw BGPaletteSet_0C ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_RopeBridgeRumble, LevelObjects_RopeBridgeRumble ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_RopeBridgeRumble) ; bank of the level objects
 	db $17, $00
@@ -4689,23 +4689,23 @@ LevelDesc_RopeBridgeRumble::
 LevelDesc_RopeBridgeRumble_Area1::
 	db $88
 	dw BGPaletteSet_0C ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_RopeBridgeRumble_Area1, LevelObjects_RopeBridgeRumble_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_RopeBridgeRumble_Area1) ; bank of the level objects
 	db $0b, $00
 
-LevelDesc_LevelTable_2::
+LevelDesc_UnusedRoom2::
 	db $88
 	dw BGPaletteSet_0B ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
-	dw MapHeader_LevelTable_1, LevelObjects_LevelTable_1 ; map header (LoadMap), level objects (LoadLevelObjects)
-	db BANK(LevelObjects_LevelTable_1) ; bank of the level objects
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
+	dw MapHeader_UnusedRoom2, LevelObjects_UnusedRoom2 ; map header (LoadMap), level objects (LoadLevelObjects)
+	db BANK(LevelObjects_UnusedRoom2) ; bank of the level objects
 	db $0b, $00
 
 LevelDesc_TreeTopTown_Area1::
 	db $88
 	dw BGPaletteSet_0B ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_TreeTopTown_Area1, LevelObjects_TreeTopTown_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_TreeTopTown_Area1) ; bank of the level objects
 	db $0b, $00
@@ -4713,7 +4713,7 @@ LevelDesc_TreeTopTown_Area1::
 LevelDesc_ReptileRumble::
 	db $00
 	dw BGPaletteSet_18 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_ReptileRumble, LevelObjects_ReptileRumble ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_ReptileRumble) ; bank of the level objects
 	db $07, $00
@@ -4721,7 +4721,7 @@ LevelDesc_ReptileRumble::
 LevelDesc_BouncyBonanza::
 	db $00
 	dw BGPaletteSet_19 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_BouncyBonanza, LevelObjects_BouncyBonanza ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_BouncyBonanza) ; bank of the level objects
 	db $07, $00
@@ -4729,7 +4729,7 @@ LevelDesc_BouncyBonanza::
 LevelDesc_TorchlightTrouble::
 	db $00
 	dw BGPaletteSet_1F ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_TorchlightTrouble, LevelObjects_TorchlightTrouble ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_TorchlightTrouble) ; bank of the level objects
 	db $07, $00
@@ -4737,7 +4737,7 @@ LevelDesc_TorchlightTrouble::
 LevelDesc_ManicMincers::
 	db $00
 	dw BGPaletteSet_1C ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_ManicMincers, LevelObjects_ManicMincers ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_ManicMincers) ; bank of the level objects
 	db $07, $00
@@ -4745,7 +4745,7 @@ LevelDesc_ManicMincers::
 LevelDesc_ElevatorAntics::
 	db $00
 	dw BGPaletteSet_1B ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_ElevatorAntics, LevelObjects_ElevatorAntics ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_ElevatorAntics) ; bank of the level objects
 	db $07, $00
@@ -4753,7 +4753,7 @@ LevelDesc_ElevatorAntics::
 LevelDesc_NeckyNutmare::
 	db $00
 	dw BGPaletteSet_18 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_NeckyNutmare, LevelObjects_NeckyNutmare ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_NeckyNutmare) ; bank of the level objects
 	db $07, $00
@@ -4761,7 +4761,7 @@ LevelDesc_NeckyNutmare::
 LevelDesc_JungleHijinxs_Area1::
 	db $80
 	dw BGPaletteSet_18 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_JungleHijinxs_Area1, LevelObjects_JungleHijinxs_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_JungleHijinxs_Area1) ; bank of the level objects
 	db $0b, $00
@@ -4769,7 +4769,7 @@ LevelDesc_JungleHijinxs_Area1::
 LevelDesc_ReptileRumble_Area1::
 	db $88
 	dw BGPaletteSet_18 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_ReptileRumble_Area1, LevelObjects_ReptileRumble_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_ReptileRumble_Area1) ; bank of the level objects
 	db $0b, $00
@@ -4777,7 +4777,7 @@ LevelDesc_ReptileRumble_Area1::
 LevelDesc_ReptileRumble_Area2::
 	db $80
 	dw BGPaletteSet_18 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_ReptileRumble_Area2, LevelObjects_ReptileRumble_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_ReptileRumble_Area2) ; bank of the level objects
 	db $0b, $00
@@ -4785,7 +4785,7 @@ LevelDesc_ReptileRumble_Area2::
 LevelDesc_ReptileRumble_Area3::
 	db $80
 	dw BGPaletteSet_18 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_ReptileRumble_Area3, LevelObjects_ReptileRumble_Area3 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_ReptileRumble_Area3) ; bank of the level objects
 	db $0b, $00
@@ -4793,7 +4793,7 @@ LevelDesc_ReptileRumble_Area3::
 LevelDesc_BarrelCannonCanyon_Area2::
 	db $80
 	dw BGPaletteSet_18 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_BarrelCannonCanyon_Area2, LevelObjects_BarrelCannonCanyon_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_BarrelCannonCanyon_Area2) ; bank of the level objects
 	db $0b, $00
@@ -4801,7 +4801,7 @@ LevelDesc_BarrelCannonCanyon_Area2::
 LevelDesc_BouncyBonanza_Area1::
 	db $88
 	dw BGPaletteSet_19 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_BouncyBonanza_Area1, LevelObjects_BouncyBonanza_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_BouncyBonanza_Area1) ; bank of the level objects
 	db $0b, $00
@@ -4809,7 +4809,7 @@ LevelDesc_BouncyBonanza_Area1::
 LevelDesc_BouncyBonanza_Area2::
 	db $88
 	dw BGPaletteSet_19 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_BouncyBonanza_Area2, LevelObjects_BouncyBonanza_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_BouncyBonanza_Area2) ; bank of the level objects
 	db $0b, $00
@@ -4817,7 +4817,7 @@ LevelDesc_BouncyBonanza_Area2::
 LevelDesc_ElevatorAntics_Area1::
 	db $88
 	dw BGPaletteSet_1B ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_ElevatorAntics_Area1, LevelObjects_ElevatorAntics_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_ElevatorAntics_Area1) ; bank of the level objects
 	db $0b, $00
@@ -4825,7 +4825,7 @@ LevelDesc_ElevatorAntics_Area1::
 LevelDesc_ManicMincers_Area1::
 	db $80
 	dw BGPaletteSet_1C ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_ManicMincers_Area1, LevelObjects_ManicMincers_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_ManicMincers_Area1) ; bank of the level objects
 	db $0b, $00
@@ -4833,7 +4833,7 @@ LevelDesc_ManicMincers_Area1::
 LevelDesc_TorchlightTrouble_Area1::
 	db $88
 	dw BGPaletteSet_1A ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_TorchlightTrouble_Area1, LevelObjects_TorchlightTrouble_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_TorchlightTrouble_Area1) ; bank of the level objects
 	db $0b, $00
@@ -4841,7 +4841,7 @@ LevelDesc_TorchlightTrouble_Area1::
 LevelDesc_ElevatorAntics_Area2::
 	db $80
 	dw BGPaletteSet_1B ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_ElevatorAntics_Area2, LevelObjects_ElevatorAntics_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_ElevatorAntics_Area2) ; bank of the level objects
 	db $0b, $00
@@ -4849,7 +4849,7 @@ LevelDesc_ElevatorAntics_Area2::
 LevelDesc_ManicMincers_Area2::
 	db $88
 	dw BGPaletteSet_1C ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_ManicMincers_Area2, LevelObjects_ManicMincers_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_ManicMincers_Area2) ; bank of the level objects
 	db $0b, $00
@@ -4857,7 +4857,7 @@ LevelDesc_ManicMincers_Area2::
 LevelDesc_NeckyNutmare_Area1::
 	db $88
 	dw BGPaletteSet_1C ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_ManicMincers_Area2, LevelObjects_NeckyNutmare_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_NeckyNutmare_Area1) ; bank of the level objects
 	db $0b, $00
@@ -4865,7 +4865,7 @@ LevelDesc_NeckyNutmare_Area1::
 LevelDesc_MineCartMadness_Area1::
 	db $80
 	dw BGPaletteSet_18 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_MineCartMadness_Area1, LevelObjects_MineCartMadness_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_MineCartMadness_Area1) ; bank of the level objects
 	db $0b, $00
@@ -4873,7 +4873,7 @@ LevelDesc_MineCartMadness_Area1::
 LevelDesc_CoralCapers::
 	db $07
 	dw BGPaletteSet_2B ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_CoralCapers, LevelObjects_CoralCapers ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_CoralCapers) ; bank of the level objects
 	db $03, $00
@@ -4881,7 +4881,7 @@ LevelDesc_CoralCapers::
 LevelDesc_ClamCity::
 	db $07
 	dw BGPaletteSet_2C ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_ClamCity, LevelObjects_ClamCity ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_ClamCity) ; bank of the level objects
 	db $03, $00
@@ -4889,7 +4889,7 @@ LevelDesc_ClamCity::
 LevelDesc_CroctopusChase::
 	db $07
 	dw BGPaletteSet_2D ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_CroctopusChase, LevelObjects_CroctopusChase ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_CroctopusChase) ; bank of the level objects
 	db $03, $00
@@ -4897,7 +4897,7 @@ LevelDesc_CroctopusChase::
 LevelDesc_PoisonPond::
 	db $07
 	dw BGPaletteSet_2E ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_PoisonPond, LevelObjects_PoisonPond ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_PoisonPond) ; bank of the level objects
 	db $03, $00
@@ -4905,7 +4905,7 @@ LevelDesc_PoisonPond::
 LevelDesc_EnguardeBonus::
 	db $b7
 	dw BGPaletteSet_2F ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_EnguardeBonus, LevelObjects_EnguardeBonus ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_EnguardeBonus) ; bank of the level objects
 	db $0b, $00
@@ -4913,7 +4913,7 @@ LevelDesc_EnguardeBonus::
 LevelDesc_OilDrumAlley::
 	db $00
 	dw BGPaletteSet_23 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_OilDrumAlley, LevelObjects_OilDrumAlley ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_OilDrumAlley) ; bank of the level objects
 	db $12, $00
@@ -4921,7 +4921,7 @@ LevelDesc_OilDrumAlley::
 LevelDesc_BlackoutBasement::
 	db $06
 	dw BGPaletteSet_24 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_BlackoutBasement, LevelObjects_BlackoutBasement ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_BlackoutBasement) ; bank of the level objects
 	db $12, $00
@@ -4929,7 +4929,7 @@ LevelDesc_BlackoutBasement::
 LevelDesc_BlackoutBasement_Area1::
 	db $8e
 	dw BGPaletteSet_24 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_BlackoutBasement_Area1, LevelObjects_BlackoutBasement_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_BlackoutBasement_Area1) ; bank of the level objects
 	db $0b, $00
@@ -4937,7 +4937,7 @@ LevelDesc_BlackoutBasement_Area1::
 LevelDesc_OilDrumAlley_Area1::
 	db $88
 	dw BGPaletteSet_23 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_OilDrumAlley_Area1, LevelObjects_OilDrumAlley_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_OilDrumAlley_Area1) ; bank of the level objects
 	db $0b, $00
@@ -4945,7 +4945,7 @@ LevelDesc_OilDrumAlley_Area1::
 LevelDesc_OilDrumAlley_Area2::
 	db $88
 	dw BGPaletteSet_23 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_OilDrumAlley_Area2, LevelObjects_OilDrumAlley_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_OilDrumAlley_Area2) ; bank of the level objects
 	db $0b, $00
@@ -4953,39 +4953,39 @@ LevelDesc_OilDrumAlley_Area2::
 LevelDesc_OilDrumAlley_Area3::
 	db $88
 	dw BGPaletteSet_23 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_OilDrumAlley_Area3, LevelObjects_OilDrumAlley_Area3 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_OilDrumAlley_Area3) ; bank of the level objects
 	db $0b, $00
 
-LevelDesc_LevelTable_3::
+LevelDesc_UnusedRoom3::
 	db $88
 	dw BGPaletteSet_23 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
-	dw MapHeader_LevelTable_3, LevelObjects_LevelTable_2 ; map header (LoadMap), level objects (LoadLevelObjects)
-	db BANK(LevelObjects_LevelTable_2) ; bank of the level objects
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
+	dw MapHeader_UnusedRoom3, LevelObjects_UnusedRoom3 ; map header (LoadMap), level objects (LoadLevelObjects)
+	db BANK(LevelObjects_UnusedRoom3) ; bank of the level objects
 	db $0b, $00
 
-LevelDesc_LevelTable_4::
+LevelDesc_UnusedRoom4::
 	db $88
 	dw BGPaletteSet_26 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
-	dw MapHeader_LevelTable_4, LevelObjects_LevelTable_3 ; map header (LoadMap), level objects (LoadLevelObjects)
-	db BANK(LevelObjects_LevelTable_3) ; bank of the level objects
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
+	dw MapHeader_UnusedRoom4, LevelObjects_UnusedRoom4 ; map header (LoadMap), level objects (LoadLevelObjects)
+	db BANK(LevelObjects_UnusedRoom4) ; bank of the level objects
 	db $0b, $00
 
-LevelDesc_Shop_Leave5::
+LevelDesc_CandysChallenge6::
 	db $88
 	dw BGPaletteSet_26 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
-	dw MapHeader_Shop_Leave5, LevelObjects_Shop_Leave5 ; map header (LoadMap), level objects (LoadLevelObjects)
-	db BANK(LevelObjects_Shop_Leave5) ; bank of the level objects
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
+	dw MapHeader_CandysChallenge6, LevelObjects_CandysChallenge6 ; map header (LoadMap), level objects (LoadLevelObjects)
+	db BANK(LevelObjects_CandysChallenge6) ; bank of the level objects
 	db $0b, $00
 
 LevelDesc_VultureCulture::
 	db $00
 	dw BGPaletteSet_29 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_VultureCulture, LevelObjects_VultureCulture ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_VultureCulture) ; bank of the level objects
 	db $08, $00
@@ -4993,7 +4993,7 @@ LevelDesc_VultureCulture::
 LevelDesc_ForestFrenzy::
 	db $00
 	dw BGPaletteSet_2A ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_ForestFrenzy, LevelObjects_ForestFrenzy ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_ForestFrenzy) ; bank of the level objects
 	db $08, $00
@@ -5001,7 +5001,7 @@ LevelDesc_ForestFrenzy::
 LevelDesc_VultureCulture_Area1::
 	db $88
 	dw BGPaletteSet_29 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_VultureCulture_Area1, LevelObjects_VultureCulture_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_VultureCulture_Area1) ; bank of the level objects
 	db $0b, $00
@@ -5009,7 +5009,7 @@ LevelDesc_VultureCulture_Area1::
 LevelDesc_VultureCulture_Area2::
 	db $88
 	dw BGPaletteSet_29 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_VultureCulture_Area1, LevelObjects_VultureCulture_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_VultureCulture_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5017,7 +5017,7 @@ LevelDesc_VultureCulture_Area2::
 LevelDesc_ForestFrenzy_Area1::
 	db $88
 	dw BGPaletteSet_2A ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_ForestFrenzy_Area1, LevelObjects_ForestFrenzy_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_ForestFrenzy_Area1) ; bank of the level objects
 	db $0b, $00
@@ -5025,7 +5025,7 @@ LevelDesc_ForestFrenzy_Area1::
 LevelDesc_VultureCulture_Area3::
 	db $80
 	dw BGPaletteSet_29 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_VultureCulture_Area3, LevelObjects_VultureCulture_Area3 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_VultureCulture_Area3) ; bank of the level objects
 	db $0b, $00
@@ -5033,7 +5033,7 @@ LevelDesc_VultureCulture_Area3::
 LevelDesc_ForestFrenzy_Area2::
 	db $88
 	dw BGPaletteSet_2A ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_ForestFrenzy_Area2, LevelObjects_ForestFrenzy_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_ForestFrenzy_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5041,7 +5041,7 @@ LevelDesc_ForestFrenzy_Area2::
 LevelDesc_SlipslideRide::
 	db $03
 	dw BGPaletteSet_20 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_SlipslideRide, LevelObjects_SlipslideRide ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_SlipslideRide) ; bank of the level objects
 	db $0d, $00
@@ -5049,23 +5049,23 @@ LevelDesc_SlipslideRide::
 LevelDesc_SlipslideRide_Area1::
 	db $8b
 	dw BGPaletteSet_21 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_SlipslideRide_Area1, LevelObjects_SlipslideRide_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_SlipslideRide_Area1) ; bank of the level objects
 	db $0b, $00
 
-LevelDesc_Shop_Leave3::
+LevelDesc_CandysChallenge4::
 	db $8b
 	dw BGPaletteSet_21 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
-	dw MapHeader_SlipslideRide_Area1, LevelObjects_Shop_Leave3 ; map header (LoadMap), level objects (LoadLevelObjects)
-	db BANK(LevelObjects_Shop_Leave3) ; bank of the level objects
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
+	dw MapHeader_SlipslideRide_Area1, LevelObjects_CandysChallenge4 ; map header (LoadMap), level objects (LoadLevelObjects)
+	db BANK(LevelObjects_CandysChallenge4) ; bank of the level objects
 	db $0b, $00
 
 LevelDesc_SlipslideRide_Area2::
 	db $8b
 	dw BGPaletteSet_22 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_SlipslideRide_Area2, LevelObjects_SlipslideRide_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_SlipslideRide_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5073,23 +5073,23 @@ LevelDesc_SlipslideRide_Area2::
 LevelDesc_SlipslideRide_Area3::
 	db $83
 	dw BGPaletteSet_20 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_SlipslideRide_Area3, LevelObjects_SlipslideRide_Area3 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_SlipslideRide_Area3) ; bank of the level objects
 	db $0b, $00
 
-LevelDesc_Shop_Leave4::
+LevelDesc_CandysChallenge5::
 	db $8b
 	dw BGPaletteSet_20 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
-	dw MapHeader_Shop_Leave4, LevelObjects_Shop_Leave4 ; map header (LoadMap), level objects (LoadLevelObjects)
-	db BANK(LevelObjects_Shop_Leave4) ; bank of the level objects
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
+	dw MapHeader_CandysChallenge5, LevelObjects_CandysChallenge5 ; map header (LoadMap), level objects (LoadLevelObjects)
+	db BANK(LevelObjects_CandysChallenge5) ; bank of the level objects
 	db $0b, $00
 
 LevelDesc_MineCartCarnage::
 	db $01
 	dw BGPaletteSet_11 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_MineCartCarnage, LevelObjects_MineCartCarnage ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_MineCartCarnage) ; bank of the level objects
 	db $10, $00
@@ -5097,7 +5097,7 @@ LevelDesc_MineCartCarnage::
 LevelDesc_StopAndGoStation::
 	db $04
 	dw BGPaletteSet_0F ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_StopAndGoStation, LevelObjects_StopAndGoStation ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_StopAndGoStation) ; bank of the level objects
 	db $10, $00
@@ -5105,7 +5105,7 @@ LevelDesc_StopAndGoStation::
 LevelDesc_MistyMine::
 	db $00
 	dw BGPaletteSet_0E ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_MistyMine, LevelObjects_MistyMine ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_MistyMine) ; bank of the level objects
 	db $10, $00
@@ -5113,7 +5113,7 @@ LevelDesc_MistyMine::
 LevelDesc_LoopyLights::
 	db $05
 	dw BGPaletteSet_0E ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_LoopyLights, LevelObjects_LoopyLights ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_LoopyLights) ; bank of the level objects
 	db $10, $00
@@ -5121,7 +5121,7 @@ LevelDesc_LoopyLights::
 LevelDesc_MistyMine_Area1::
 	db $80
 	dw BGPaletteSet_0E ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_MistyMine_Area1, LevelObjects_MistyMine_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_MistyMine_Area1) ; bank of the level objects
 	db $0b, $00
@@ -5129,7 +5129,7 @@ LevelDesc_MistyMine_Area1::
 LevelDesc_MistyMine_Area2::
 	db $88
 	dw BGPaletteSet_0E ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_MistyMine_Area2, LevelObjects_MistyMine_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_MistyMine_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5137,7 +5137,7 @@ LevelDesc_MistyMine_Area2::
 LevelDesc_LoopyLights_Area1::
 	db $85
 	dw BGPaletteSet_0E ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_LoopyLights_Area1, LevelObjects_LoopyLights_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_LoopyLights_Area1) ; bank of the level objects
 	db $0b, $00
@@ -5145,7 +5145,7 @@ LevelDesc_LoopyLights_Area1::
 LevelDesc_StopAndGoStation_Area1::
 	db $80
 	dw BGPaletteSet_0F ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_StopAndGoStation_Area1, LevelObjects_StopAndGoStation_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_StopAndGoStation_Area1) ; bank of the level objects
 	db $0b, $00
@@ -5153,7 +5153,7 @@ LevelDesc_StopAndGoStation_Area1::
 LevelDesc_StopAndGoStation_Area2::
 	db $88
 	dw BGPaletteSet_0F ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_StopAndGoStation_Area2, LevelObjects_StopAndGoStation_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_StopAndGoStation_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5161,7 +5161,7 @@ LevelDesc_StopAndGoStation_Area2::
 LevelDesc_LoopyLights_Area2::
 	db $85
 	dw BGPaletteSet_0E ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_LoopyLights_Area2, LevelObjects_LoopyLights_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_LoopyLights_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5169,7 +5169,7 @@ LevelDesc_LoopyLights_Area2::
 LevelDesc_SnowBarrelBlast::
 	db $03
 	dw BGPaletteSet_30 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_SnowBarrelBlast, LevelObjects_SnowBarrelBlast ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_SnowBarrelBlast) ; bank of the level objects
 	db $18, $00
@@ -5177,7 +5177,7 @@ LevelDesc_SnowBarrelBlast::
 LevelDesc_IceAgeAlley::
 	db $03
 	dw BGPaletteSet_31 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_IceAgeAlley, LevelObjects_IceAgeAlley ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_IceAgeAlley) ; bank of the level objects
 	db $18, $00
@@ -5185,7 +5185,7 @@ LevelDesc_IceAgeAlley::
 LevelDesc_SnowBarrelBlast_Area1::
 	db $8b
 	dw BGPaletteSet_30 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_SnowBarrelBlast_Area1, LevelObjects_SnowBarrelBlast_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_SnowBarrelBlast_Area1) ; bank of the level objects
 	db $0b, $00
@@ -5193,7 +5193,7 @@ LevelDesc_SnowBarrelBlast_Area1::
 LevelDesc_SnowBarrelBlast_Area2::
 	db $83
 	dw BGPaletteSet_30 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_SnowBarrelBlast_Area2, LevelObjects_SnowBarrelBlast_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_SnowBarrelBlast_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5201,7 +5201,7 @@ LevelDesc_SnowBarrelBlast_Area2::
 LevelDesc_IceAgeAlley_Area1::
 	db $83
 	dw BGPaletteSet_31 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_IceAgeAlley_Area1, LevelObjects_IceAgeAlley_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_IceAgeAlley_Area1) ; bank of the level objects
 	db $0b, $00
@@ -5209,7 +5209,7 @@ LevelDesc_IceAgeAlley_Area1::
 LevelDesc_MillstoneMayhem::
 	db $00
 	dw BGPaletteSet_35 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_MillstoneMayhem, LevelObjects_MillstoneMayhem ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_MillstoneMayhem) ; bank of the level objects
 	db $04, $00
@@ -5217,7 +5217,7 @@ LevelDesc_MillstoneMayhem::
 LevelDesc_TempleTempest::
 	db $00
 	dw BGPaletteSet_36 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_TempleTempest, LevelObjects_TempleTempest ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_TempleTempest) ; bank of the level objects
 	db $04, $00
@@ -5225,7 +5225,7 @@ LevelDesc_TempleTempest::
 LevelDesc_MillstoneMayhem_Area1::
 	db $88
 	dw BGPaletteSet_35 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_MillstoneMayhem_Area1, LevelObjects_MillstoneMayhem_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_MillstoneMayhem_Area1) ; bank of the level objects
 	db $0b, $00
@@ -5233,7 +5233,7 @@ LevelDesc_MillstoneMayhem_Area1::
 LevelDesc_MillstoneMayhem_Area2::
 	db $88
 	dw BGPaletteSet_35 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_MillstoneMayhem_Area2, LevelObjects_MillstoneMayhem_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_MillstoneMayhem_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5241,7 +5241,7 @@ LevelDesc_MillstoneMayhem_Area2::
 LevelDesc_TempleTempest_Area1::
 	db $88
 	dw BGPaletteSet_36 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_MillstoneMayhem_Area2, LevelObjects_TempleTempest_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_TempleTempest_Area1) ; bank of the level objects
 	db $0b, $00
@@ -5249,7 +5249,7 @@ LevelDesc_TempleTempest_Area1::
 LevelDesc_TempleTempest_Area2::
 	db $88
 	dw BGPaletteSet_36 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_TempleTempest_Area2, LevelObjects_TempleTempest_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_TempleTempest_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5257,23 +5257,23 @@ LevelDesc_TempleTempest_Area2::
 LevelDesc_MillstoneMayhem_Area3::
 	db $88
 	dw BGPaletteSet_35 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_MillstoneMayhem_Area3, LevelObjects_MillstoneMayhem_Area3 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_MillstoneMayhem_Area3) ; bank of the level objects
 	db $0b, $00
 
-LevelDesc_Shop_Leave1::
+LevelDesc_CandysChallenge2::
 	db $88
 	dw BGPaletteSet_35 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
-	dw MapHeader_MillstoneMayhem_Area3, LevelObjects_Shop_Leave1 ; map header (LoadMap), level objects (LoadLevelObjects)
-	db BANK(LevelObjects_Shop_Leave1) ; bank of the level objects
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
+	dw MapHeader_MillstoneMayhem_Area3, LevelObjects_CandysChallenge2 ; map header (LoadMap), level objects (LoadLevelObjects)
+	db BANK(LevelObjects_CandysChallenge2) ; bank of the level objects
 	db $0b, $00
 
 LevelDesc_TrickTrackTrek::
 	db $00
 	dw BGPaletteSet_14 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_TrickTrackTrek, LevelObjects_TrickTrackTrek ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_TrickTrackTrek) ; bank of the level objects
 	db $15, $00
@@ -5281,7 +5281,7 @@ LevelDesc_TrickTrackTrek::
 LevelDesc_PlatformPerils::
 	db $00
 	dw BGPaletteSet_17 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_PlatformPerils, LevelObjects_PlatformPerils ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_PlatformPerils) ; bank of the level objects
 	db $15, $00
@@ -5289,7 +5289,7 @@ LevelDesc_PlatformPerils::
 LevelDesc_TankedUpTrouble::
 	db $00
 	dw BGPaletteSet_16 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_TankedUpTrouble, LevelObjects_TankedUpTrouble ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_TankedUpTrouble) ; bank of the level objects
 	db $15, $00
@@ -5297,7 +5297,7 @@ LevelDesc_TankedUpTrouble::
 LevelDesc_TrickTrackTrek_Area1::
 	db $88
 	dw BGPaletteSet_14 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_TrickTrackTrek_Area1, LevelObjects_TrickTrackTrek_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_TrickTrackTrek_Area1) ; bank of the level objects
 	db $0b, $00
@@ -5305,7 +5305,7 @@ LevelDesc_TrickTrackTrek_Area1::
 LevelDesc_MineCartMadness_Area2::
 	db $88
 	dw BGPaletteSet_14 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_TrickTrackTrek_Area1, LevelObjects_MineCartMadness_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_MineCartMadness_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5313,7 +5313,7 @@ LevelDesc_MineCartMadness_Area2::
 LevelDesc_WinkysWalkway::
 	db $00
 	dw BGPaletteSet_13 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_WinkysWalkway, LevelObjects_WinkysWalkway ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_WinkysWalkway) ; bank of the level objects
 	db $15, $00
@@ -5321,7 +5321,7 @@ LevelDesc_WinkysWalkway::
 LevelDesc_TrickTrackTrek_Area2::
 	db $88
 	dw BGPaletteSet_14 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_TrickTrackTrek_Area2, LevelObjects_TrickTrackTrek_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_TrickTrackTrek_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5329,7 +5329,7 @@ LevelDesc_TrickTrackTrek_Area2::
 LevelDesc_MineCartMadness_Area3::
 	db $80
 	dw BGPaletteSet_15 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_MineCartMadness_Area3, LevelObjects_MineCartMadness_Area3 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_MineCartMadness_Area3) ; bank of the level objects
 	db $0b, $00
@@ -5337,7 +5337,7 @@ LevelDesc_MineCartMadness_Area3::
 LevelDesc_TankedUpTrouble_Area1::
 	db $88
 	dw BGPaletteSet_16 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_TankedUpTrouble_Area1, LevelObjects_TankedUpTrouble_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_TankedUpTrouble_Area1) ; bank of the level objects
 	db $0b, $00
@@ -5345,7 +5345,7 @@ LevelDesc_TankedUpTrouble_Area1::
 LevelDesc_PlatformPerils_Area1::
 	db $88
 	dw BGPaletteSet_17 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_TankedUpTrouble_Area1, LevelObjects_PlatformPerils_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_PlatformPerils_Area1) ; bank of the level objects
 	db $0b, $00
@@ -5353,7 +5353,7 @@ LevelDesc_PlatformPerils_Area1::
 LevelDesc_PlatformPerils_Area2::
 	db $88
 	dw BGPaletteSet_17 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_TankedUpTrouble_Area1, LevelObjects_PlatformPerils_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_PlatformPerils_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5361,7 +5361,7 @@ LevelDesc_PlatformPerils_Area2::
 LevelDesc_WinkysWalkway_Area1::
 	db $80
 	dw BGPaletteSet_13 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_WinkysWalkway_Area1, LevelObjects_WinkysWalkway_Area1 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_WinkysWalkway_Area1) ; bank of the level objects
 	db $0b, $00
@@ -5369,7 +5369,7 @@ LevelDesc_WinkysWalkway_Area1::
 LevelDesc_TrickTrackTrek_Area3::
 	db $80
 	dw BGPaletteSet_14 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_TrickTrackTrek_Area3, LevelObjects_TrickTrackTrek_Area3 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_TrickTrackTrek_Area3) ; bank of the level objects
 	db $0b, $00
@@ -5377,7 +5377,7 @@ LevelDesc_TrickTrackTrek_Area3::
 LevelDesc_MineCartMadness::
 	db $01
 	dw BGPaletteSet_15 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_MineCartMadness, LevelObjects_MineCartMadness ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_MineCartMadness) ; bank of the level objects
 	db $10, $00
@@ -5385,31 +5385,31 @@ LevelDesc_MineCartMadness::
 LevelDesc_WinkyBonus::
 	db $c0
 	dw BGPaletteSet_1D ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_WinkyBonus, LevelObjects_WinkyBonus ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_WinkyBonus) ; bank of the level objects
 	db $0b, $00
 
-LevelDesc_BreakableWall_21::
+LevelDesc_CaveMatchBonus::
 	db $88
 	dw BGPaletteSet_1D ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
-	dw MapHeader_BreakableWall_21, LevelObjects_BreakableWall_21 ; map header (LoadMap), level objects (LoadLevelObjects)
-	db BANK(LevelObjects_BreakableWall_21) ; bank of the level objects
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
+	dw MapHeader_CaveMatchBonus, LevelObjects_CaveMatchBonus ; map header (LoadMap), level objects (LoadLevelObjects)
+	db BANK(LevelObjects_CaveMatchBonus) ; bank of the level objects
 	db $0b, $00
 
-LevelDesc_LevelTable_5::
+LevelDesc_UnusedShuffleBonus::
 	db $88
 	dw BGPaletteSet_1D ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
-	dw MapHeader_BreakableWall_21, LevelObjects_LevelTable_5 ; map header (LoadMap), level objects (LoadLevelObjects)
-	db BANK(LevelObjects_LevelTable_5) ; bank of the level objects
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
+	dw MapHeader_CaveMatchBonus, LevelObjects_UnusedShuffleBonus ; map header (LoadMap), level objects (LoadLevelObjects)
+	db BANK(LevelObjects_UnusedShuffleBonus) ; bank of the level objects
 	db $0b, $00
 
 LevelDesc_BouncyBonanza_Area3::
 	db $88
 	dw BGPaletteSet_1D ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_BouncyBonanza_Area3, LevelObjects_BouncyBonanza_Area3 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_BouncyBonanza_Area3) ; bank of the level objects
 	db $0b, $00
@@ -5417,7 +5417,7 @@ LevelDesc_BouncyBonanza_Area3::
 LevelDesc_TorchlightTrouble_Area2::
 	db $88
 	dw BGPaletteSet_1D ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_BouncyBonanza_Area3, LevelObjects_TorchlightTrouble_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_TorchlightTrouble_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5425,7 +5425,7 @@ LevelDesc_TorchlightTrouble_Area2::
 LevelDesc_JungleHijinxs_Area2::
 	db $88
 	dw BGPaletteSet_1D ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_JungleHijinxs_Area2, LevelObjects_JungleHijinxs_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_JungleHijinxs_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5433,7 +5433,7 @@ LevelDesc_JungleHijinxs_Area2::
 LevelDesc_TreeTopTown_Area2::
 	db $88
 	dw BGPaletteSet_12 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_TreeTopTown_Area2, LevelObjects_TreeTopTown_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_TreeTopTown_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5441,7 +5441,7 @@ LevelDesc_TreeTopTown_Area2::
 LevelDesc_RopeBridgeRumble_Area2::
 	db $88
 	dw BGPaletteSet_12 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_RopeBridgeRumble_Area2, LevelObjects_RopeBridgeRumble_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_RopeBridgeRumble_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5505,7 +5505,7 @@ LevelDesc_GangPlankGalleon::
 LevelDesc_JungleHijinxs_Area3::
 	db $00
 	dw BGPaletteSet_02 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_JungleHijinxs_Area3, LevelObjects_JungleHijinxs_Area3 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_JungleHijinxs_Area3) ; bank of the level objects
 	db $01, $00
@@ -5513,7 +5513,7 @@ LevelDesc_JungleHijinxs_Area3::
 LevelDesc_RambiBonus::
 	db $93
 	dw BGPaletteSet_32 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_RambiBonus, LevelObjects_RambiBonus ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_RambiBonus) ; bank of the level objects
 	db $0b, $00
@@ -5521,23 +5521,23 @@ LevelDesc_RambiBonus::
 LevelDesc_SnowBarrelBlast_Area3::
 	db $8b
 	dw BGPaletteSet_33 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_SnowBarrelBlast_Area3, LevelObjects_SnowBarrelBlast_Area3 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_SnowBarrelBlast_Area3) ; bank of the level objects
 	db $0b, $00
 
-LevelDesc_Shop_Leave2::
+LevelDesc_CandysChallenge3::
 	db $8b
 	dw BGPaletteSet_33 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
-	dw MapHeader_SnowBarrelBlast_Area3, LevelObjects_Shop_Leave2 ; map header (LoadMap), level objects (LoadLevelObjects)
-	db BANK(LevelObjects_Shop_Leave2) ; bank of the level objects
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
+	dw MapHeader_SnowBarrelBlast_Area3, LevelObjects_CandysChallenge3 ; map header (LoadMap), level objects (LoadLevelObjects)
+	db BANK(LevelObjects_CandysChallenge3) ; bank of the level objects
 	db $0b, $00
 
 LevelDesc_IceAgeAlley_Area2::
 	db $8b
 	dw BGPaletteSet_34 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_IceAgeAlley_Area2, LevelObjects_IceAgeAlley_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_IceAgeAlley_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5545,7 +5545,7 @@ LevelDesc_IceAgeAlley_Area2::
 LevelDesc_ExpressoBonus::
 	db $a0
 	dw BGPaletteSet_07 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_ExpressoBonus, LevelObjects_ExpressoBonus ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_ExpressoBonus) ; bank of the level objects
 	db $0b, $00
@@ -5553,7 +5553,7 @@ LevelDesc_ExpressoBonus::
 LevelDesc_RopeyRampage_Area2::
 	db $88
 	dw BGPaletteSet_09 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_RopeyRampage_Area2, LevelObjects_RopeyRampage_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_RopeyRampage_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5561,7 +5561,7 @@ LevelDesc_RopeyRampage_Area2::
 LevelDesc_JungleHijinxs_Area4::
 	db $88
 	dw BGPaletteSet_08 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_JungleHijinxs_Area4, LevelObjects_JungleHijinxs_Area4 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_JungleHijinxs_Area4) ; bank of the level objects
 	db $0b, $00
@@ -5569,7 +5569,7 @@ LevelDesc_JungleHijinxs_Area4::
 LevelDesc_BlackoutBasement_Area2::
 	db $8e
 	dw BGPaletteSet_28 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_BlackoutBasement_Area2, LevelObjects_BlackoutBasement_Area2 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_BlackoutBasement_Area2) ; bank of the level objects
 	db $0b, $00
@@ -5577,7 +5577,7 @@ LevelDesc_BlackoutBasement_Area2::
 LevelDesc_OilDrumAlley_Area4::
 	db $88
 	dw BGPaletteSet_27 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_OilDrumAlley_Area4, LevelObjects_OilDrumAlley_Area4 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_OilDrumAlley_Area4) ; bank of the level objects
 	db $0b, $00
@@ -5585,7 +5585,7 @@ LevelDesc_OilDrumAlley_Area4::
 LevelDesc_OrangUtanGang_Area3::
 	db $80
 	dw BGPaletteSet_06 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_OrangUtanGang_Area3, LevelObjects_OrangUtanGang_Area3 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_OrangUtanGang_Area3) ; bank of the level objects
 	db $0b, $00
@@ -5593,7 +5593,7 @@ LevelDesc_OrangUtanGang_Area3::
 LevelDesc_OrangUtanGang_Area4::
 	db $80
 	dw BGPaletteSet_06 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_OrangUtanGang_Area4, LevelObjects_OrangUtanGang_Area4 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_OrangUtanGang_Area4) ; bank of the level objects
 	db $0b, $00
@@ -5601,23 +5601,23 @@ LevelDesc_OrangUtanGang_Area4::
 LevelDesc_OrangUtanGang_Area5::
 	db $80
 	dw BGPaletteSet_06 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_OrangUtanGang_Area5, LevelObjects_OrangUtanGang_Area5 ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_OrangUtanGang_Area5) ; bank of the level objects
 	db $0b, $00
 
-LevelDesc_Shop_Leave0::
+LevelDesc_CandysChallenge1::
 	db $88
 	dw BGPaletteSet_06 ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
-	dw MapHeader_OrangUtanGang_Area5, LevelObjects_Shop_Leave0 ; map header (LoadMap), level objects (LoadLevelObjects)
-	db BANK(LevelObjects_Shop_Leave0) ; bank of the level objects
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
+	dw MapHeader_OrangUtanGang_Area5, LevelObjects_CandysChallenge1 ; map header (LoadMap), level objects (LoadLevelObjects)
+	db BANK(LevelObjects_CandysChallenge1) ; bank of the level objects
 	db $0b, $00
 
 LevelDesc_BananaHoard::
 	db $88
 	dw BGPaletteSet_1E ; BG palettes
-	dw ObjPalPreload_LevelTable ; OBJ palettes to preload
+	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_BananaHoard, LevelObjects_BananaHoard ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_BananaHoard) ; bank of the level objects
 	db $0b, $00
@@ -5625,16 +5625,16 @@ LevelDesc_BananaHoard::
 MapHeader_MillstoneMayhem::
 	db BANK(LevelBlocks_90), BANK(LevelTerrain_92), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_MillstoneMayhem ; camera regions (wCameraRegion)
-	db BANK(BGTiles_MillstoneMayhem)
-	dw BGTiles_MillstoneMayhem ; tileset
+	db BANK(BGTiles_Temple)
+	dw BGTiles_Temple ; tileset
 	db BANK(LevelMap_MillstoneMayhem_2)
 	dw LevelMap_MillstoneMayhem_2, LevelMap_MillstoneMayhem_3, LevelMap_MillstoneMayhem_1 ; block numbers, block attributes, terrain
 
 MapHeader_TempleTempest::
 	db BANK(LevelBlocks_90), BANK(LevelTerrain_92), $02 ; block bank, terrain bank, flags
 	dw CameraRegions_TempleTempest ; camera regions (wCameraRegion)
-	db BANK(BGTiles_MillstoneMayhem)
-	dw BGTiles_MillstoneMayhem ; tileset
+	db BANK(BGTiles_Temple)
+	dw BGTiles_Temple ; tileset
 	db BANK(LevelMap_TempleTempest0)
 	dw LevelMap_TempleTempest0, LevelMap_TempleTempest1, LevelMap_TempleTempest2 ; block numbers, block attributes, terrain
 	dw LevelMap_TempleTempest3, LevelMap_TempleTempest4, LevelMap_TempleTempest5 ; same, second half
@@ -5642,80 +5642,80 @@ MapHeader_TempleTempest::
 MapHeader_MillstoneMayhem_Area1::
 	db BANK(LevelBlocks_90), BANK(LevelTerrain_92), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_MillstoneMayhem_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_MillstoneMayhem)
-	dw BGTiles_MillstoneMayhem ; tileset
+	db BANK(BGTiles_Temple)
+	dw BGTiles_Temple ; tileset
 	db BANK(LevelMap_MillstoneMayhem_Area1_2)
 	dw LevelMap_MillstoneMayhem_Area1_2, LevelMap_MillstoneMayhem_Area1_3, LevelMap_MillstoneMayhem_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_MillstoneMayhem_Area2::
 	db BANK(LevelBlocks_90), BANK(LevelTerrain_92), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_MillstoneMayhem_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_MillstoneMayhem)
-	dw BGTiles_MillstoneMayhem ; tileset
+	db BANK(BGTiles_Temple)
+	dw BGTiles_Temple ; tileset
 	db BANK(LevelMap_MillstoneMayhem_Area2_2)
 	dw LevelMap_MillstoneMayhem_Area2_2, LevelMap_MillstoneMayhem_Area2_3, LevelMap_MillstoneMayhem_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_TempleTempest_Area2::
 	db BANK(LevelBlocks_90), BANK(LevelTerrain_92), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_TempleTempest_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_MillstoneMayhem)
-	dw BGTiles_MillstoneMayhem ; tileset
+	db BANK(BGTiles_Temple)
+	dw BGTiles_Temple ; tileset
 	db BANK(LevelMap_TempleTempest_Area2_2)
 	dw LevelMap_TempleTempest_Area2_2, LevelMap_TempleTempest_Area2_3, LevelMap_TempleTempest_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_MillstoneMayhem_Area3::
 	db BANK(LevelBlocks_90), BANK(LevelTerrain_92), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_MillstoneMayhem_Area3 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_MillstoneMayhem)
-	dw BGTiles_MillstoneMayhem ; tileset
+	db BANK(BGTiles_Temple)
+	dw BGTiles_Temple ; tileset
 	db BANK(LevelMap_MillstoneMayhem_Area3_2)
 	dw LevelMap_MillstoneMayhem_Area3_2, LevelMap_MillstoneMayhem_Area3_3, LevelMap_MillstoneMayhem_Area3_1 ; block numbers, block attributes, terrain
 
 MapHeader_TreeTopTown::
 	db BANK(LevelBlocks_93), BANK(LevelTerrain_95), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_TreeTopTown ; camera regions (wCameraRegion)
-	db BANK(BGTiles_TreeTopTown)
-	dw BGTiles_TreeTopTown ; tileset
+	db BANK(BGTiles_Treetops)
+	dw BGTiles_Treetops ; tileset
 	db BANK(LevelMap_TreeTopTown_2)
 	dw LevelMap_TreeTopTown_2, LevelMap_TreeTopTown_3, LevelMap_TreeTopTown_1 ; block numbers, block attributes, terrain
 
 MapHeader_RopeBridgeRumble::
 	db BANK(LevelBlocks_93), BANK(LevelTerrain_95), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_RopeBridgeRumble ; camera regions (wCameraRegion)
-	db BANK(BGTiles_TreeTopTown)
-	dw BGTiles_TreeTopTown ; tileset
+	db BANK(BGTiles_Treetops)
+	dw BGTiles_Treetops ; tileset
 	db BANK(LevelMap_RopeBridgeRumble_2)
 	dw LevelMap_RopeBridgeRumble_2, LevelMap_RopeBridgeRumble_3, LevelMap_RopeBridgeRumble_1 ; block numbers, block attributes, terrain
 
 MapHeader_RopeBridgeRumble_Area1::
 	db BANK(LevelBlocks_93), BANK(LevelTerrain_95), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_RopeBridgeRumble_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_TreeTopTown)
-	dw BGTiles_TreeTopTown ; tileset
+	db BANK(BGTiles_Treetops)
+	dw BGTiles_Treetops ; tileset
 	db BANK(LevelMap_RopeBridgeRumble_Area1_2)
 	dw LevelMap_RopeBridgeRumble_Area1_2, LevelMap_RopeBridgeRumble_Area1_3, LevelMap_RopeBridgeRumble_Area1_1 ; block numbers, block attributes, terrain
 
-MapHeader_LevelTable_1::
+MapHeader_UnusedRoom2::
 	db BANK(LevelBlocks_93), BANK(LevelTerrain_95), $00 ; block bank, terrain bank, flags
-	dw CameraRegions_LevelTable_1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_TreeTopTown)
-	dw BGTiles_TreeTopTown ; tileset
-	db BANK(LevelMap_LevelTable_11)
-	dw LevelMap_LevelTable_11, LevelMap_LevelTable_12, LevelMap_LevelTable_10 ; block numbers, block attributes, terrain
+	dw CameraRegions_UnusedRoom2 ; camera regions (wCameraRegion)
+	db BANK(BGTiles_Treetops)
+	dw BGTiles_Treetops ; tileset
+	db BANK(LevelMap_UnusedRoom2_2)
+	dw LevelMap_UnusedRoom2_2, LevelMap_UnusedRoom2_3, LevelMap_UnusedRoom2_1 ; block numbers, block attributes, terrain
 
 MapHeader_TreeTopTown_Area1::
 	db BANK(LevelBlocks_93), BANK(LevelTerrain_95), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_TreeTopTown_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_TreeTopTown)
-	dw BGTiles_TreeTopTown ; tileset
+	db BANK(BGTiles_Treetops)
+	dw BGTiles_Treetops ; tileset
 	db BANK(LevelMap_TreeTopTown_Area1_2)
 	dw LevelMap_TreeTopTown_Area1_2, LevelMap_TreeTopTown_Area1_3, LevelMap_TreeTopTown_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_SlipslideRide::
 	db BANK(LevelBlocks_96), BANK(LevelTerrain_98), $03 ; block bank, terrain bank, flags
 	dw CameraRegions_SlipslideRide ; camera regions (wCameraRegion)
-	db BANK(BGTiles_SlipslideRide)
-	dw BGTiles_SlipslideRide ; tileset
+	db BANK(BGTiles_IceCave)
+	dw BGTiles_IceCave ; tileset
 	db BANK(LevelMap_SlipslideRide0)
 	dw LevelMap_SlipslideRide0, LevelMap_SlipslideRide1, LevelMap_SlipslideRide2 ; block numbers, block attributes, terrain
 	dw LevelMap_SlipslideRide3, LevelMap_SlipslideRide4, LevelMap_SlipslideRide5 ; same, second half
@@ -5723,34 +5723,34 @@ MapHeader_SlipslideRide::
 MapHeader_SlipslideRide_Area1::
 	db BANK(LevelBlocks_96), BANK(LevelTerrain_98), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_SlipslideRide_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_SlipslideRide)
-	dw BGTiles_SlipslideRide ; tileset
+	db BANK(BGTiles_IceCave)
+	dw BGTiles_IceCave ; tileset
 	db BANK(LevelMap_SlipslideRide_Area1_2)
 	dw LevelMap_SlipslideRide_Area1_2, LevelMap_SlipslideRide_Area1_3, LevelMap_SlipslideRide_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_SlipslideRide_Area2::
 	db BANK(LevelBlocks_96), BANK(LevelTerrain_98), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_SlipslideRide_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_SlipslideRide)
-	dw BGTiles_SlipslideRide ; tileset
+	db BANK(BGTiles_IceCave)
+	dw BGTiles_IceCave ; tileset
 	db BANK(LevelMap_SlipslideRide_Area2_2)
 	dw LevelMap_SlipslideRide_Area2_2, LevelMap_SlipslideRide_Area2_3, LevelMap_SlipslideRide_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_SlipslideRide_Area3::
 	db BANK(LevelBlocks_96), BANK(LevelTerrain_98), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_SlipslideRide_Area3 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_SlipslideRide)
-	dw BGTiles_SlipslideRide ; tileset
+	db BANK(BGTiles_IceCave)
+	dw BGTiles_IceCave ; tileset
 	db BANK(LevelMap_SlipslideRide_Area3_2)
 	dw LevelMap_SlipslideRide_Area3_2, LevelMap_SlipslideRide_Area3_3, LevelMap_SlipslideRide_Area3_1 ; block numbers, block attributes, terrain
 
-MapHeader_Shop_Leave4::
+MapHeader_CandysChallenge5::
 	db BANK(LevelBlocks_96), BANK(LevelTerrain_98), $00 ; block bank, terrain bank, flags
-	dw CameraRegions_Shop_Leave4 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_SlipslideRide)
-	dw BGTiles_SlipslideRide ; tileset
-	db BANK(LevelMap_Shop_Leave4_2)
-	dw LevelMap_Shop_Leave4_2, LevelMap_Shop_Leave4_3, LevelMap_Shop_Leave4_1 ; block numbers, block attributes, terrain
+	dw CameraRegions_CandysChallenge5 ; camera regions (wCameraRegion)
+	db BANK(BGTiles_IceCave)
+	dw BGTiles_IceCave ; tileset
+	db BANK(LevelMap_CandysChallenge5_2)
+	dw LevelMap_CandysChallenge5_2, LevelMap_CandysChallenge5_3, LevelMap_CandysChallenge5_1 ; block numbers, block attributes, terrain
 
 MapHeader_MineCartCarnage::
 	db BANK(LevelBlocks_99), BANK(LevelTerrain_9b), $02 ; block bank, terrain bank, flags
@@ -5764,112 +5764,112 @@ MapHeader_MineCartCarnage::
 MapHeader_JungleHijinxs::
 	db BANK(LevelBlocks_9c), BANK(LevelTerrain_9e), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_JungleHijinxs ; camera regions (wCameraRegion)
-	db BANK(BGTiles_JungleHijinxs)
-	dw BGTiles_JungleHijinxs ; tileset
+	db BANK(BGTiles_Jungle)
+	dw BGTiles_Jungle ; tileset
 	db BANK(LevelMap_JungleHijinxs_2)
 	dw LevelMap_JungleHijinxs_2, LevelMap_JungleHijinxs_3, LevelMap_JungleHijinxs_1 ; block numbers, block attributes, terrain
 
 MapHeader_OrangUtanGang::
 	db BANK(LevelBlocks_9c), BANK(LevelTerrain_9e), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_OrangUtanGang ; camera regions (wCameraRegion)
-	db BANK(BGTiles_JungleHijinxs)
-	dw BGTiles_JungleHijinxs ; tileset
+	db BANK(BGTiles_Jungle)
+	dw BGTiles_Jungle ; tileset
 	db BANK(LevelMap_OrangUtanGang_2)
 	dw LevelMap_OrangUtanGang_2, LevelMap_OrangUtanGang_3, LevelMap_OrangUtanGang_1 ; block numbers, block attributes, terrain
 
 MapHeader_RopeyRampage::
 	db BANK(LevelBlocks_9c), BANK(LevelTerrain_9e), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_RopeyRampage ; camera regions (wCameraRegion)
-	db BANK(BGTiles_JungleHijinxs)
-	dw BGTiles_JungleHijinxs ; tileset
+	db BANK(BGTiles_Jungle)
+	dw BGTiles_Jungle ; tileset
 	db BANK(LevelMap_RopeyRampage_2)
 	dw LevelMap_RopeyRampage_2, LevelMap_RopeyRampage_3, LevelMap_RopeyRampage_1 ; block numbers, block attributes, terrain
 
 MapHeader_BarrelCannonCanyon::
 	db BANK(LevelBlocks_9c), BANK(LevelTerrain_9e), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_BarrelCannonCanyon ; camera regions (wCameraRegion)
-	db BANK(BGTiles_JungleHijinxs)
-	dw BGTiles_JungleHijinxs ; tileset
+	db BANK(BGTiles_Jungle)
+	dw BGTiles_Jungle ; tileset
 	db BANK(LevelMap_BarrelCannonCanyon_2)
 	dw LevelMap_BarrelCannonCanyon_2, LevelMap_BarrelCannonCanyon_3, LevelMap_BarrelCannonCanyon_1 ; block numbers, block attributes, terrain
 
-MapHeader_LevelTable_2::
+MapHeader_UnusedRoom1::
 	db BANK(LevelBlocks_9c), BANK(LevelTerrain_9e), $00 ; block bank, terrain bank, flags
-	dw CameraRegions_LevelTable_2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_JungleHijinxs)
-	dw BGTiles_JungleHijinxs ; tileset
-	db BANK(LevelMap_LevelTable_2)
-	dw LevelMap_LevelTable_2, LevelMap_LevelTable_3, LevelMap_LevelTable_1 ; block numbers, block attributes, terrain
+	dw CameraRegions_UnusedRoom1 ; camera regions (wCameraRegion)
+	db BANK(BGTiles_Jungle)
+	dw BGTiles_Jungle ; tileset
+	db BANK(LevelMap_UnusedRoom1_2)
+	dw LevelMap_UnusedRoom1_2, LevelMap_UnusedRoom1_3, LevelMap_UnusedRoom1_1 ; block numbers, block attributes, terrain
 
 MapHeader_OrangUtanGang_Area1::
 	db BANK(LevelBlocks_9c), BANK(LevelTerrain_9e), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_OrangUtanGang_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_JungleHijinxs)
-	dw BGTiles_JungleHijinxs ; tileset
+	db BANK(BGTiles_Jungle)
+	dw BGTiles_Jungle ; tileset
 	db BANK(LevelMap_OrangUtanGang_Area1_2)
 	dw LevelMap_OrangUtanGang_Area1_2, LevelMap_OrangUtanGang_Area1_3, LevelMap_OrangUtanGang_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_RopeyRampage_Area1::
 	db BANK(LevelBlocks_9c), BANK(LevelTerrain_9e), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_RopeyRampage_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_JungleHijinxs)
-	dw BGTiles_JungleHijinxs ; tileset
+	db BANK(BGTiles_Jungle)
+	dw BGTiles_Jungle ; tileset
 	db BANK(LevelMap_RopeyRampage_Area1_2)
 	dw LevelMap_RopeyRampage_Area1_2, LevelMap_RopeyRampage_Area1_3, LevelMap_RopeyRampage_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_BarrelCannonCanyon_Area1::
 	db BANK(LevelBlocks_9c), BANK(LevelTerrain_9e), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_BarrelCannonCanyon_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_JungleHijinxs)
-	dw BGTiles_JungleHijinxs ; tileset
+	db BANK(BGTiles_Jungle)
+	dw BGTiles_Jungle ; tileset
 	db BANK(LevelMap_BarrelCannonCanyon_Area1_2)
 	dw LevelMap_BarrelCannonCanyon_Area1_2, LevelMap_BarrelCannonCanyon_Area1_3, LevelMap_BarrelCannonCanyon_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_OrangUtanGang_Area2::
 	db BANK(LevelBlocks_9c), BANK(LevelTerrain_9e), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_OrangUtanGang_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_JungleHijinxs)
-	dw BGTiles_JungleHijinxs ; tileset
+	db BANK(BGTiles_Jungle)
+	dw BGTiles_Jungle ; tileset
 	db BANK(LevelMap_OrangUtanGang_Area2_2)
 	dw LevelMap_OrangUtanGang_Area2_2, LevelMap_OrangUtanGang_Area2_3, LevelMap_OrangUtanGang_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_NeckysNuts::
 	db BANK(LevelBlocks_9f), BANK(LevelTerrain_a1), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_NeckysNuts ; camera regions (wCameraRegion)
-	db BANK(BGTiles_NeckysNuts)
-	dw BGTiles_NeckysNuts ; tileset
+	db BANK(BGTiles_BossArena)
+	dw BGTiles_BossArena ; tileset
 	db BANK(LevelMap_NeckysNuts_2)
 	dw LevelMap_NeckysNuts_2, LevelMap_NeckysNuts_3, LevelMap_NeckysNuts_1 ; block numbers, block attributes, terrain
 
 MapHeader_VeryGnawtysLair::
 	db BANK(LevelBlocks_9f), BANK(LevelTerrain_a1), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_VeryGnawtysLair ; camera regions (wCameraRegion)
-	db BANK(BGTiles_NeckysNuts)
-	dw BGTiles_NeckysNuts ; tileset
+	db BANK(BGTiles_BossArena)
+	dw BGTiles_BossArena ; tileset
 	db BANK(LevelMap_VeryGnawtysLair_2)
 	dw LevelMap_VeryGnawtysLair_2, LevelMap_VeryGnawtysLair_3, LevelMap_VeryGnawtysLair_1 ; block numbers, block attributes, terrain
 
 MapHeader_CoralCapers::
 	db BANK(LevelBlocks_a5), BANK(LevelTerrain_a7), $01 ; block bank, terrain bank, flags
 	dw CameraRegions_CoralCapers ; camera regions (wCameraRegion)
-	db BANK(BGTiles_CoralCapers)
-	dw BGTiles_CoralCapers ; tileset
+	db BANK(BGTiles_Underwater)
+	dw BGTiles_Underwater ; tileset
 	db BANK(LevelMap_CoralCapers_2)
 	dw LevelMap_CoralCapers_2, LevelMap_CoralCapers_3, LevelMap_CoralCapers_1 ; block numbers, block attributes, terrain
 
 MapHeader_ClamCity::
 	db BANK(LevelBlocks_a5), BANK(LevelTerrain_a7), $01 ; block bank, terrain bank, flags
 	dw CameraRegions_ClamCity ; camera regions (wCameraRegion)
-	db BANK(BGTiles_CoralCapers)
-	dw BGTiles_CoralCapers ; tileset
+	db BANK(BGTiles_Underwater)
+	dw BGTiles_Underwater ; tileset
 	db BANK(LevelMap_ClamCity_2)
 	dw LevelMap_ClamCity_2, LevelMap_ClamCity_3, LevelMap_ClamCity_1 ; block numbers, block attributes, terrain
 
 MapHeader_CroctopusChase::
 	db BANK(LevelBlocks_a5), BANK(LevelTerrain_a7), $03 ; block bank, terrain bank, flags
 	dw CameraRegions_CroctopusChase ; camera regions (wCameraRegion)
-	db BANK(BGTiles_CoralCapers)
-	dw BGTiles_CoralCapers ; tileset
+	db BANK(BGTiles_Underwater)
+	dw BGTiles_Underwater ; tileset
 	db BANK(LevelMap_CroctopusChase0)
 	dw LevelMap_CroctopusChase0, LevelMap_CroctopusChase1, LevelMap_CroctopusChase2 ; block numbers, block attributes, terrain
 	dw LevelMap_CroctopusChase3, LevelMap_CroctopusChase4, LevelMap_CroctopusChase5 ; same, second half
@@ -5877,8 +5877,8 @@ MapHeader_CroctopusChase::
 MapHeader_PoisonPond::
 	db BANK(LevelBlocks_a5), BANK(LevelTerrain_a7), $03 ; block bank, terrain bank, flags
 	dw CameraRegions_PoisonPond ; camera regions (wCameraRegion)
-	db BANK(BGTiles_CoralCapers)
-	dw BGTiles_CoralCapers ; tileset
+	db BANK(BGTiles_Underwater)
+	dw BGTiles_Underwater ; tileset
 	db BANK(LevelMap_PoisonPond0)
 	dw LevelMap_PoisonPond0, LevelMap_PoisonPond1, LevelMap_PoisonPond2 ; block numbers, block attributes, terrain
 	dw LevelMap_PoisonPond3, LevelMap_PoisonPond4, LevelMap_PoisonPond5 ; same, second half
@@ -5886,24 +5886,24 @@ MapHeader_PoisonPond::
 MapHeader_EnguardeBonus::
 	db BANK(LevelBlocks_a5), BANK(LevelTerrain_a7), $01 ; block bank, terrain bank, flags
 	dw CameraRegions_EnguardeBonus ; camera regions (wCameraRegion)
-	db BANK(BGTiles_CoralCapers)
-	dw BGTiles_CoralCapers ; tileset
+	db BANK(BGTiles_Underwater)
+	dw BGTiles_Underwater ; tileset
 	db BANK(LevelMap_EnguardeBonus_2)
 	dw LevelMap_EnguardeBonus_2, LevelMap_EnguardeBonus_3, LevelMap_EnguardeBonus_1 ; block numbers, block attributes, terrain
 
 MapHeader_OilDrumAlley::
 	db BANK(LevelBlocks_a8), BANK(LevelTerrain_aa), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_OilDrumAlley ; camera regions (wCameraRegion)
-	db BANK(BGTiles_LevelTable_1)
-	dw BGTiles_LevelTable_1 ; tileset
+	db BANK(BGTiles_Factory)
+	dw BGTiles_Factory ; tileset
 	db BANK(LevelMap_OilDrumAlley_2)
 	dw LevelMap_OilDrumAlley_2, LevelMap_OilDrumAlley_3, LevelMap_OilDrumAlley_1 ; block numbers, block attributes, terrain
 
 MapHeader_BlackoutBasement::
 	db BANK(LevelBlocks_a8), BANK(LevelTerrain_aa), $02 ; block bank, terrain bank, flags
 	dw CameraRegions_BlackoutBasement ; camera regions (wCameraRegion)
-	db BANK(BGTiles_LevelTable_1)
-	dw BGTiles_LevelTable_1 ; tileset
+	db BANK(BGTiles_Factory)
+	dw BGTiles_Factory ; tileset
 	db BANK(LevelMap_BlackoutBasement0)
 	dw LevelMap_BlackoutBasement0, LevelMap_BlackoutBasement1, LevelMap_BlackoutBasement2 ; block numbers, block attributes, terrain
 	dw LevelMap_BlackoutBasement3, LevelMap_BlackoutBasement4, LevelMap_BlackoutBasement5 ; same, second half
@@ -5911,112 +5911,112 @@ MapHeader_BlackoutBasement::
 MapHeader_BlackoutBasement_Area1::
 	db BANK(LevelBlocks_a8), BANK(LevelTerrain_aa), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_BlackoutBasement_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_LevelTable_1)
-	dw BGTiles_LevelTable_1 ; tileset
+	db BANK(BGTiles_Factory)
+	dw BGTiles_Factory ; tileset
 	db BANK(LevelMap_BlackoutBasement_Area1_2)
 	dw LevelMap_BlackoutBasement_Area1_2, LevelMap_BlackoutBasement_Area1_3, LevelMap_BlackoutBasement_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_OilDrumAlley_Area1::
 	db BANK(LevelBlocks_a8), BANK(LevelTerrain_aa), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_OilDrumAlley_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_LevelTable_1)
-	dw BGTiles_LevelTable_1 ; tileset
+	db BANK(BGTiles_Factory)
+	dw BGTiles_Factory ; tileset
 	db BANK(LevelMap_OilDrumAlley_Area1_2)
 	dw LevelMap_OilDrumAlley_Area1_2, LevelMap_OilDrumAlley_Area1_3, LevelMap_OilDrumAlley_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_OilDrumAlley_Area2::
 	db BANK(LevelBlocks_a8), BANK(LevelTerrain_aa), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_OilDrumAlley_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_LevelTable_1)
-	dw BGTiles_LevelTable_1 ; tileset
+	db BANK(BGTiles_Factory)
+	dw BGTiles_Factory ; tileset
 	db BANK(LevelMap_OilDrumAlley_Area2_2)
 	dw LevelMap_OilDrumAlley_Area2_2, LevelMap_OilDrumAlley_Area2_3, LevelMap_OilDrumAlley_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_OilDrumAlley_Area3::
 	db BANK(LevelBlocks_a8), BANK(LevelTerrain_aa), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_OilDrumAlley_Area3 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_LevelTable_1)
-	dw BGTiles_LevelTable_1 ; tileset
+	db BANK(BGTiles_Factory)
+	dw BGTiles_Factory ; tileset
 	db BANK(LevelMap_OilDrumAlley_Area3_2)
 	dw LevelMap_OilDrumAlley_Area3_2, LevelMap_OilDrumAlley_Area3_3, LevelMap_OilDrumAlley_Area3_1 ; block numbers, block attributes, terrain
 
-MapHeader_LevelTable_3::
+MapHeader_UnusedRoom3::
 	db BANK(LevelBlocks_a8), BANK(LevelTerrain_aa), $00 ; block bank, terrain bank, flags
-	dw CameraRegions_LevelTable_3 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_LevelTable_1)
-	dw BGTiles_LevelTable_1 ; tileset
-	db BANK(LevelMap_LevelTable_5)
-	dw LevelMap_LevelTable_5, LevelMap_LevelTable_6, LevelMap_LevelTable_4 ; block numbers, block attributes, terrain
+	dw CameraRegions_UnusedRoom3 ; camera regions (wCameraRegion)
+	db BANK(BGTiles_Factory)
+	dw BGTiles_Factory ; tileset
+	db BANK(LevelMap_UnusedRoom3_2)
+	dw LevelMap_UnusedRoom3_2, LevelMap_UnusedRoom3_3, LevelMap_UnusedRoom3_1 ; block numbers, block attributes, terrain
 
-MapHeader_LevelTable_4::
+MapHeader_UnusedRoom4::
 	db BANK(LevelBlocks_a8), BANK(LevelTerrain_aa), $00 ; block bank, terrain bank, flags
-	dw CameraRegions_LevelTable_4 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_LevelTable_1)
-	dw BGTiles_LevelTable_1 ; tileset
-	db BANK(LevelMap_LevelTable_8)
-	dw LevelMap_LevelTable_8, LevelMap_LevelTable_9, LevelMap_LevelTable_7 ; block numbers, block attributes, terrain
+	dw CameraRegions_UnusedRoom4 ; camera regions (wCameraRegion)
+	db BANK(BGTiles_Factory)
+	dw BGTiles_Factory ; tileset
+	db BANK(LevelMap_UnusedRoom4_2)
+	dw LevelMap_UnusedRoom4_2, LevelMap_UnusedRoom4_3, LevelMap_UnusedRoom4_1 ; block numbers, block attributes, terrain
 
-MapHeader_Shop_Leave5::
+MapHeader_CandysChallenge6::
 	db BANK(LevelBlocks_a8), BANK(LevelTerrain_aa), $01 ; block bank, terrain bank, flags
-	dw CameraRegions_Shop_Leave5 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_LevelTable_1)
-	dw BGTiles_LevelTable_1 ; tileset
-	db BANK(LevelMap_Shop_Leave5_2)
-	dw LevelMap_Shop_Leave5_2, LevelMap_Shop_Leave5_3, LevelMap_Shop_Leave5_1 ; block numbers, block attributes, terrain
+	dw CameraRegions_CandysChallenge6 ; camera regions (wCameraRegion)
+	db BANK(BGTiles_Factory)
+	dw BGTiles_Factory ; tileset
+	db BANK(LevelMap_CandysChallenge6_2)
+	dw LevelMap_CandysChallenge6_2, LevelMap_CandysChallenge6_3, LevelMap_CandysChallenge6_1 ; block numbers, block attributes, terrain
 
 MapHeader_VultureCulture::
 	db BANK(LevelBlocks_ab), BANK(LevelTerrain_ad), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_VultureCulture ; camera regions (wCameraRegion)
-	db BANK(BGTiles_VultureCulture)
-	dw BGTiles_VultureCulture ; tileset
+	db BANK(BGTiles_Forest)
+	dw BGTiles_Forest ; tileset
 	db BANK(LevelMap_VultureCulture_2)
 	dw LevelMap_VultureCulture_2, LevelMap_VultureCulture_3, LevelMap_VultureCulture_1 ; block numbers, block attributes, terrain
 
 MapHeader_ForestFrenzy::
 	db BANK(LevelBlocks_ab), BANK(LevelTerrain_ad), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_ForestFrenzy ; camera regions (wCameraRegion)
-	db BANK(BGTiles_VultureCulture)
-	dw BGTiles_VultureCulture ; tileset
+	db BANK(BGTiles_Forest)
+	dw BGTiles_Forest ; tileset
 	db BANK(LevelMap_ForestFrenzy_2)
 	dw LevelMap_ForestFrenzy_2, LevelMap_ForestFrenzy_3, LevelMap_ForestFrenzy_1 ; block numbers, block attributes, terrain
 
 MapHeader_VultureCulture_Area1::
 	db BANK(LevelBlocks_ab), BANK(LevelTerrain_ad), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_VultureCulture_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_VultureCulture)
-	dw BGTiles_VultureCulture ; tileset
+	db BANK(BGTiles_Forest)
+	dw BGTiles_Forest ; tileset
 	db BANK(LevelMap_VultureCulture_Area1_2)
 	dw LevelMap_VultureCulture_Area1_2, LevelMap_VultureCulture_Area1_3, LevelMap_VultureCulture_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_ForestFrenzy_Area1::
 	db BANK(LevelBlocks_ab), BANK(LevelTerrain_ad), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_ForestFrenzy_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_VultureCulture)
-	dw BGTiles_VultureCulture ; tileset
+	db BANK(BGTiles_Forest)
+	dw BGTiles_Forest ; tileset
 	db BANK(LevelMap_ForestFrenzy_Area1_2)
 	dw LevelMap_ForestFrenzy_Area1_2, LevelMap_ForestFrenzy_Area1_3, LevelMap_ForestFrenzy_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_VultureCulture_Area3::
 	db BANK(LevelBlocks_ab), BANK(LevelTerrain_ad), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_VultureCulture_Area3 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_VultureCulture)
-	dw BGTiles_VultureCulture ; tileset
+	db BANK(BGTiles_Forest)
+	dw BGTiles_Forest ; tileset
 	db BANK(LevelMap_VultureCulture_Area3_2)
 	dw LevelMap_VultureCulture_Area3_2, LevelMap_VultureCulture_Area3_3, LevelMap_VultureCulture_Area3_1 ; block numbers, block attributes, terrain
 
 MapHeader_ForestFrenzy_Area2::
 	db BANK(LevelBlocks_ab), BANK(LevelTerrain_ad), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_ForestFrenzy_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_VultureCulture)
-	dw BGTiles_VultureCulture ; tileset
+	db BANK(BGTiles_Forest)
+	dw BGTiles_Forest ; tileset
 	db BANK(LevelMap_ForestFrenzy_Area2_2)
 	dw LevelMap_ForestFrenzy_Area2_2, LevelMap_ForestFrenzy_Area2_3, LevelMap_ForestFrenzy_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_SnowBarrelBlast::
 	db BANK(LevelBlocks_b1), BANK(LevelTerrain_b3), $02 ; block bank, terrain bank, flags
 	dw CameraRegions_SnowBarrelBlast ; camera regions (wCameraRegion)
-	db BANK(BGTiles_SnowBarrelBlast)
-	dw BGTiles_SnowBarrelBlast ; tileset
+	db BANK(BGTiles_Snow)
+	dw BGTiles_Snow ; tileset
 	db BANK(LevelMap_SnowBarrelBlast0)
 	dw LevelMap_SnowBarrelBlast0, LevelMap_SnowBarrelBlast1, LevelMap_SnowBarrelBlast2 ; block numbers, block attributes, terrain
 	dw LevelMap_SnowBarrelBlast3, LevelMap_SnowBarrelBlast4, LevelMap_SnowBarrelBlast5 ; same, second half
@@ -6024,32 +6024,32 @@ MapHeader_SnowBarrelBlast::
 MapHeader_IceAgeAlley::
 	db BANK(LevelBlocks_b1), BANK(LevelTerrain_b3), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_IceAgeAlley ; camera regions (wCameraRegion)
-	db BANK(BGTiles_SnowBarrelBlast)
-	dw BGTiles_SnowBarrelBlast ; tileset
+	db BANK(BGTiles_Snow)
+	dw BGTiles_Snow ; tileset
 	db BANK(LevelMap_IceAgeAlley_2)
 	dw LevelMap_IceAgeAlley_2, LevelMap_IceAgeAlley_3, LevelMap_IceAgeAlley_1 ; block numbers, block attributes, terrain
 
 MapHeader_SnowBarrelBlast_Area1::
 	db BANK(LevelBlocks_b1), BANK(LevelTerrain_b3), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_SnowBarrelBlast_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_SnowBarrelBlast)
-	dw BGTiles_SnowBarrelBlast ; tileset
+	db BANK(BGTiles_Snow)
+	dw BGTiles_Snow ; tileset
 	db BANK(LevelMap_SnowBarrelBlast_Area1_2)
 	dw LevelMap_SnowBarrelBlast_Area1_2, LevelMap_SnowBarrelBlast_Area1_3, LevelMap_SnowBarrelBlast_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_SnowBarrelBlast_Area2::
 	db BANK(LevelBlocks_b1), BANK(LevelTerrain_b3), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_SnowBarrelBlast_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_SnowBarrelBlast)
-	dw BGTiles_SnowBarrelBlast ; tileset
+	db BANK(BGTiles_Snow)
+	dw BGTiles_Snow ; tileset
 	db BANK(LevelMap_SnowBarrelBlast_Area2_2)
 	dw LevelMap_SnowBarrelBlast_Area2_2, LevelMap_SnowBarrelBlast_Area2_3, LevelMap_SnowBarrelBlast_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_IceAgeAlley_Area1::
 	db BANK(LevelBlocks_b1), BANK(LevelTerrain_b3), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_IceAgeAlley_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_SnowBarrelBlast)
-	dw BGTiles_SnowBarrelBlast ; tileset
+	db BANK(BGTiles_Snow)
+	dw BGTiles_Snow ; tileset
 	db BANK(LevelMap_IceAgeAlley_Area1_2)
 	dw LevelMap_IceAgeAlley_Area1_2, LevelMap_IceAgeAlley_Area1_3, LevelMap_IceAgeAlley_Area1_1 ; block numbers, block attributes, terrain
 
@@ -6065,16 +6065,16 @@ MapHeader_MineCartMadness::
 MapHeader_ReptileRumble::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_ReptileRumble ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_ReptileRumble_2)
 	dw LevelMap_ReptileRumble_2, LevelMap_ReptileRumble_3, LevelMap_ReptileRumble_1 ; block numbers, block attributes, terrain
 
 MapHeader_BouncyBonanza::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $02 ; block bank, terrain bank, flags
 	dw CameraRegions_BouncyBonanza ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_BouncyBonanza0)
 	dw LevelMap_BouncyBonanza0, LevelMap_BouncyBonanza1, LevelMap_BouncyBonanza2 ; block numbers, block attributes, terrain
 	dw LevelMap_BouncyBonanza3, LevelMap_BouncyBonanza4, LevelMap_BouncyBonanza5 ; same, second half
@@ -6082,16 +6082,16 @@ MapHeader_BouncyBonanza::
 MapHeader_TorchlightTrouble::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_TorchlightTrouble ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_TorchlightTrouble_2)
 	dw LevelMap_TorchlightTrouble_2, LevelMap_TorchlightTrouble_3, LevelMap_TorchlightTrouble_1 ; block numbers, block attributes, terrain
 
 MapHeader_ManicMincers::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $02 ; block bank, terrain bank, flags
 	dw CameraRegions_ManicMincers ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_ManicMincers0)
 	dw LevelMap_ManicMincers0, LevelMap_ManicMincers1, LevelMap_ManicMincers2 ; block numbers, block attributes, terrain
 	dw LevelMap_ManicMincers3, LevelMap_ManicMincers4, LevelMap_ManicMincers5 ; same, second half
@@ -6099,8 +6099,8 @@ MapHeader_ManicMincers::
 MapHeader_ElevatorAntics::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $02 ; block bank, terrain bank, flags
 	dw CameraRegions_ElevatorAntics ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_ElevatorAntics0)
 	dw LevelMap_ElevatorAntics0, LevelMap_ElevatorAntics1, LevelMap_ElevatorAntics2 ; block numbers, block attributes, terrain
 	dw LevelMap_ElevatorAntics3, LevelMap_ElevatorAntics4, LevelMap_ElevatorAntics5 ; same, second half
@@ -6108,120 +6108,120 @@ MapHeader_ElevatorAntics::
 MapHeader_NeckyNutmare::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_NeckyNutmare ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_NeckyNutmare_2)
 	dw LevelMap_NeckyNutmare_2, LevelMap_NeckyNutmare_3, LevelMap_NeckyNutmare_1 ; block numbers, block attributes, terrain
 
 MapHeader_JungleHijinxs_Area1::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_JungleHijinxs_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_JungleHijinxs_Area1_2)
 	dw LevelMap_JungleHijinxs_Area1_2, LevelMap_JungleHijinxs_Area1_3, LevelMap_JungleHijinxs_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_ReptileRumble_Area1::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_ReptileRumble_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_ReptileRumble_Area1_2)
 	dw LevelMap_ReptileRumble_Area1_2, LevelMap_ReptileRumble_Area1_3, LevelMap_ReptileRumble_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_ReptileRumble_Area2::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_ReptileRumble_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_ReptileRumble_Area2_2)
 	dw LevelMap_ReptileRumble_Area2_2, LevelMap_ReptileRumble_Area2_3, LevelMap_ReptileRumble_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_ReptileRumble_Area3::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_ReptileRumble_Area3 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_ReptileRumble_Area3_2)
 	dw LevelMap_ReptileRumble_Area3_2, LevelMap_ReptileRumble_Area3_3, LevelMap_ReptileRumble_Area3_1 ; block numbers, block attributes, terrain
 
 MapHeader_BarrelCannonCanyon_Area2::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_BarrelCannonCanyon_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_BarrelCannonCanyon_Area2_2)
 	dw LevelMap_BarrelCannonCanyon_Area2_2, LevelMap_BarrelCannonCanyon_Area2_3, LevelMap_BarrelCannonCanyon_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_BouncyBonanza_Area1::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_BouncyBonanza_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_BouncyBonanza_Area1_2)
 	dw LevelMap_BouncyBonanza_Area1_2, LevelMap_BouncyBonanza_Area1_3, LevelMap_BouncyBonanza_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_BouncyBonanza_Area2::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_BouncyBonanza_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_BouncyBonanza_Area2_2)
 	dw LevelMap_BouncyBonanza_Area2_2, LevelMap_BouncyBonanza_Area2_3, LevelMap_BouncyBonanza_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_ElevatorAntics_Area1::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_ElevatorAntics_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_ElevatorAntics_Area1_2)
 	dw LevelMap_ElevatorAntics_Area1_2, LevelMap_ElevatorAntics_Area1_3, LevelMap_ElevatorAntics_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_ManicMincers_Area1::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_ManicMincers_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_ManicMincers_Area1_2)
 	dw LevelMap_ManicMincers_Area1_2, LevelMap_ManicMincers_Area1_3, LevelMap_ManicMincers_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_TorchlightTrouble_Area1::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_TorchlightTrouble_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_TorchlightTrouble_Area1_2)
 	dw LevelMap_TorchlightTrouble_Area1_2, LevelMap_TorchlightTrouble_Area1_3, LevelMap_TorchlightTrouble_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_ElevatorAntics_Area2::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_ElevatorAntics_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_ElevatorAntics_Area2_2)
 	dw LevelMap_ElevatorAntics_Area2_2, LevelMap_ElevatorAntics_Area2_3, LevelMap_ElevatorAntics_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_ManicMincers_Area2::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_ManicMincers_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_ManicMincers_Area2_2)
 	dw LevelMap_ManicMincers_Area2_2, LevelMap_ManicMincers_Area2_3, LevelMap_ManicMincers_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_MineCartMadness_Area1::
 	db BANK(LevelBlocks_b7), BANK(LevelTerrain_b9), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_MineCartMadness_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ReptileRumble)
-	dw BGTiles_ReptileRumble ; tileset
+	db BANK(BGTiles_Cave)
+	dw BGTiles_Cave ; tileset
 	db BANK(LevelMap_MineCartMadness_Area1_2)
 	dw LevelMap_MineCartMadness_Area1_2, LevelMap_MineCartMadness_Area1_3, LevelMap_MineCartMadness_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_TrickTrackTrek::
 	db BANK(LevelBlocks_bd), BANK(LevelTerrain_bf), $02 ; block bank, terrain bank, flags
 	dw CameraRegions_TrickTrackTrek ; camera regions (wCameraRegion)
-	db BANK(BGTiles_TrickTrackTrek)
-	dw BGTiles_TrickTrackTrek ; tileset
+	db BANK(BGTiles_Girders)
+	dw BGTiles_Girders ; tileset
 	db BANK(LevelMap_TrickTrackTrek0)
 	dw LevelMap_TrickTrackTrek0, LevelMap_TrickTrackTrek1, LevelMap_TrickTrackTrek2 ; block numbers, block attributes, terrain
 	dw LevelMap_TrickTrackTrek3, LevelMap_TrickTrackTrek4, LevelMap_TrickTrackTrek5 ; same, second half
@@ -6229,8 +6229,8 @@ MapHeader_TrickTrackTrek::
 MapHeader_PlatformPerils::
 	db BANK(LevelBlocks_bd), BANK(LevelTerrain_bf), $02 ; block bank, terrain bank, flags
 	dw CameraRegions_PlatformPerils ; camera regions (wCameraRegion)
-	db BANK(BGTiles_TrickTrackTrek)
-	dw BGTiles_TrickTrackTrek ; tileset
+	db BANK(BGTiles_Girders)
+	dw BGTiles_Girders ; tileset
 	db BANK(LevelMap_PlatformPerils0)
 	dw LevelMap_PlatformPerils0, LevelMap_PlatformPerils1, LevelMap_PlatformPerils2 ; block numbers, block attributes, terrain
 	dw LevelMap_PlatformPerils3, LevelMap_PlatformPerils4, LevelMap_PlatformPerils5 ; same, second half
@@ -6238,8 +6238,8 @@ MapHeader_PlatformPerils::
 MapHeader_TankedUpTrouble::
 	db BANK(LevelBlocks_bd), BANK(LevelTerrain_bf), $02 ; block bank, terrain bank, flags
 	dw CameraRegions_TankedUpTrouble ; camera regions (wCameraRegion)
-	db BANK(BGTiles_TrickTrackTrek)
-	dw BGTiles_TrickTrackTrek ; tileset
+	db BANK(BGTiles_Girders)
+	dw BGTiles_Girders ; tileset
 	db BANK(LevelMap_TankedUpTrouble0)
 	dw LevelMap_TankedUpTrouble0, LevelMap_TankedUpTrouble1, LevelMap_TankedUpTrouble2 ; block numbers, block attributes, terrain
 	dw LevelMap_TankedUpTrouble3, LevelMap_TankedUpTrouble4, LevelMap_TankedUpTrouble5 ; same, second half
@@ -6247,72 +6247,72 @@ MapHeader_TankedUpTrouble::
 MapHeader_TrickTrackTrek_Area1::
 	db BANK(LevelBlocks_bd), BANK(LevelTerrain_bf), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_TrickTrackTrek_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_TrickTrackTrek)
-	dw BGTiles_TrickTrackTrek ; tileset
+	db BANK(BGTiles_Girders)
+	dw BGTiles_Girders ; tileset
 	db BANK(LevelMap_TrickTrackTrek_Area1_2)
 	dw LevelMap_TrickTrackTrek_Area1_2, LevelMap_TrickTrackTrek_Area1_3, LevelMap_TrickTrackTrek_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_WinkysWalkway::
 	db BANK(LevelBlocks_bd), BANK(LevelTerrain_bf), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_WinkysWalkway ; camera regions (wCameraRegion)
-	db BANK(BGTiles_TrickTrackTrek)
-	dw BGTiles_TrickTrackTrek ; tileset
+	db BANK(BGTiles_Girders)
+	dw BGTiles_Girders ; tileset
 	db BANK(LevelMap_WinkysWalkway_2)
 	dw LevelMap_WinkysWalkway_2, LevelMap_WinkysWalkway_3, LevelMap_WinkysWalkway_1 ; block numbers, block attributes, terrain
 
 MapHeader_TrickTrackTrek_Area2::
 	db BANK(LevelBlocks_bd), BANK(LevelTerrain_bf), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_TrickTrackTrek_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_TrickTrackTrek)
-	dw BGTiles_TrickTrackTrek ; tileset
+	db BANK(BGTiles_Girders)
+	dw BGTiles_Girders ; tileset
 	db BANK(LevelMap_TrickTrackTrek_Area2_2)
 	dw LevelMap_TrickTrackTrek_Area2_2, LevelMap_TrickTrackTrek_Area2_3, LevelMap_TrickTrackTrek_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_MineCartMadness_Area3::
 	db BANK(LevelBlocks_bd), BANK(LevelTerrain_bf), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_MineCartMadness_Area3 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_TrickTrackTrek)
-	dw BGTiles_TrickTrackTrek ; tileset
+	db BANK(BGTiles_Girders)
+	dw BGTiles_Girders ; tileset
 	db BANK(LevelMap_MineCartMadness_Area3_2)
 	dw LevelMap_MineCartMadness_Area3_2, LevelMap_MineCartMadness_Area3_3, LevelMap_MineCartMadness_Area3_1 ; block numbers, block attributes, terrain
 
 MapHeader_TankedUpTrouble_Area1::
 	db BANK(LevelBlocks_bd), BANK(LevelTerrain_bf), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_TankedUpTrouble_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_TrickTrackTrek)
-	dw BGTiles_TrickTrackTrek ; tileset
+	db BANK(BGTiles_Girders)
+	dw BGTiles_Girders ; tileset
 	db BANK(LevelMap_TankedUpTrouble_Area1_2)
 	dw LevelMap_TankedUpTrouble_Area1_2, LevelMap_TankedUpTrouble_Area1_3, LevelMap_TankedUpTrouble_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_WinkysWalkway_Area1::
 	db BANK(LevelBlocks_bd), BANK(LevelTerrain_bf), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_WinkysWalkway_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_TrickTrackTrek)
-	dw BGTiles_TrickTrackTrek ; tileset
+	db BANK(BGTiles_Girders)
+	dw BGTiles_Girders ; tileset
 	db BANK(LevelMap_WinkysWalkway_Area1_2)
 	dw LevelMap_WinkysWalkway_Area1_2, LevelMap_WinkysWalkway_Area1_3, LevelMap_WinkysWalkway_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_TrickTrackTrek_Area3::
 	db BANK(LevelBlocks_bd), BANK(LevelTerrain_bf), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_TrickTrackTrek_Area3 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_TrickTrackTrek)
-	dw BGTiles_TrickTrackTrek ; tileset
+	db BANK(BGTiles_Girders)
+	dw BGTiles_Girders ; tileset
 	db BANK(LevelMap_TrickTrackTrek_Area3_2)
 	dw LevelMap_TrickTrackTrek_Area3_2, LevelMap_TrickTrackTrek_Area3_3, LevelMap_TrickTrackTrek_Area3_1 ; block numbers, block attributes, terrain
 
 MapHeader_StopAndGoStation::
 	db BANK(LevelBlocks_c0), BANK(LevelTerrain_c2), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_StopAndGoStation ; camera regions (wCameraRegion)
-	db BANK(BGTiles_StopAndGoStation)
-	dw BGTiles_StopAndGoStation ; tileset
+	db BANK(BGTiles_Mine)
+	dw BGTiles_Mine ; tileset
 	db BANK(LevelMap_StopAndGoStation_2)
 	dw LevelMap_StopAndGoStation_2, LevelMap_StopAndGoStation_3, LevelMap_StopAndGoStation_1 ; block numbers, block attributes, terrain
 
 MapHeader_MistyMine::
 	db BANK(LevelBlocks_c0), BANK(LevelTerrain_c2), $02 ; block bank, terrain bank, flags
 	dw CameraRegions_MistyMine ; camera regions (wCameraRegion)
-	db BANK(BGTiles_StopAndGoStation)
-	dw BGTiles_StopAndGoStation ; tileset
+	db BANK(BGTiles_Mine)
+	dw BGTiles_Mine ; tileset
 	db BANK(LevelMap_MistyMine0)
 	dw LevelMap_MistyMine0, LevelMap_MistyMine1, LevelMap_MistyMine2 ; block numbers, block attributes, terrain
 	dw LevelMap_MistyMine3, LevelMap_MistyMine4, LevelMap_MistyMine5 ; same, second half
@@ -6320,8 +6320,8 @@ MapHeader_MistyMine::
 MapHeader_LoopyLights::
 	db BANK(LevelBlocks_c0), BANK(LevelTerrain_c2), $02 ; block bank, terrain bank, flags
 	dw CameraRegions_LoopyLights ; camera regions (wCameraRegion)
-	db BANK(BGTiles_StopAndGoStation)
-	dw BGTiles_StopAndGoStation ; tileset
+	db BANK(BGTiles_Mine)
+	dw BGTiles_Mine ; tileset
 	db BANK(LevelMap_LoopyLights0)
 	dw LevelMap_LoopyLights0, LevelMap_LoopyLights1, LevelMap_LoopyLights2 ; block numbers, block attributes, terrain
 	dw LevelMap_LoopyLights3, LevelMap_LoopyLights4, LevelMap_LoopyLights5 ; same, second half
@@ -6329,184 +6329,184 @@ MapHeader_LoopyLights::
 MapHeader_MistyMine_Area1::
 	db BANK(LevelBlocks_c0), BANK(LevelTerrain_c2), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_MistyMine_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_StopAndGoStation)
-	dw BGTiles_StopAndGoStation ; tileset
+	db BANK(BGTiles_Mine)
+	dw BGTiles_Mine ; tileset
 	db BANK(LevelMap_MistyMine_Area1_2)
 	dw LevelMap_MistyMine_Area1_2, LevelMap_MistyMine_Area1_3, LevelMap_MistyMine_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_MistyMine_Area2::
 	db BANK(LevelBlocks_c0), BANK(LevelTerrain_c2), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_MistyMine_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_StopAndGoStation)
-	dw BGTiles_StopAndGoStation ; tileset
+	db BANK(BGTiles_Mine)
+	dw BGTiles_Mine ; tileset
 	db BANK(LevelMap_MistyMine_Area2_2)
 	dw LevelMap_MistyMine_Area2_2, LevelMap_MistyMine_Area2_3, LevelMap_MistyMine_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_LoopyLights_Area1::
 	db BANK(LevelBlocks_c0), BANK(LevelTerrain_c2), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_LoopyLights_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_StopAndGoStation)
-	dw BGTiles_StopAndGoStation ; tileset
+	db BANK(BGTiles_Mine)
+	dw BGTiles_Mine ; tileset
 	db BANK(LevelMap_LoopyLights_Area1_2)
 	dw LevelMap_LoopyLights_Area1_2, LevelMap_LoopyLights_Area1_3, LevelMap_LoopyLights_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_StopAndGoStation_Area1::
 	db BANK(LevelBlocks_c0), BANK(LevelTerrain_c2), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_StopAndGoStation_Area1 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_StopAndGoStation)
-	dw BGTiles_StopAndGoStation ; tileset
+	db BANK(BGTiles_Mine)
+	dw BGTiles_Mine ; tileset
 	db BANK(LevelMap_StopAndGoStation_Area1_2)
 	dw LevelMap_StopAndGoStation_Area1_2, LevelMap_StopAndGoStation_Area1_3, LevelMap_StopAndGoStation_Area1_1 ; block numbers, block attributes, terrain
 
 MapHeader_StopAndGoStation_Area2::
 	db BANK(LevelBlocks_c0), BANK(LevelTerrain_c2), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_StopAndGoStation_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_StopAndGoStation)
-	dw BGTiles_StopAndGoStation ; tileset
+	db BANK(BGTiles_Mine)
+	dw BGTiles_Mine ; tileset
 	db BANK(LevelMap_StopAndGoStation_Area2_2)
 	dw LevelMap_StopAndGoStation_Area2_2, LevelMap_StopAndGoStation_Area2_3, LevelMap_StopAndGoStation_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_LoopyLights_Area2::
 	db BANK(LevelBlocks_c0), BANK(LevelTerrain_c2), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_LoopyLights_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_StopAndGoStation)
-	dw BGTiles_StopAndGoStation ; tileset
+	db BANK(BGTiles_Mine)
+	dw BGTiles_Mine ; tileset
 	db BANK(LevelMap_LoopyLights_Area2_2)
 	dw LevelMap_LoopyLights_Area2_2, LevelMap_LoopyLights_Area2_3, LevelMap_LoopyLights_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_RambiBonus::
 	db BANK(LevelBlocks_c6), BANK(LevelTerrain_c8), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_RambiBonus ; camera regions (wCameraRegion)
-	db BANK(BGTiles_RambiBonus)
-	dw BGTiles_RambiBonus ; tileset
+	db BANK(BGTiles_BonusSnow)
+	dw BGTiles_BonusSnow ; tileset
 	db BANK(LevelMap_RambiBonus_2)
 	dw LevelMap_RambiBonus_2, LevelMap_RambiBonus_3, LevelMap_RambiBonus_1 ; block numbers, block attributes, terrain
 
 MapHeader_SnowBarrelBlast_Area3::
 	db BANK(LevelBlocks_c6), BANK(LevelTerrain_c8), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_SnowBarrelBlast_Area3 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_RambiBonus)
-	dw BGTiles_RambiBonus ; tileset
+	db BANK(BGTiles_BonusSnow)
+	dw BGTiles_BonusSnow ; tileset
 	db BANK(LevelMap_SnowBarrelBlast_Area3_2)
 	dw LevelMap_SnowBarrelBlast_Area3_2, LevelMap_SnowBarrelBlast_Area3_3, LevelMap_SnowBarrelBlast_Area3_1 ; block numbers, block attributes, terrain
 
 MapHeader_IceAgeAlley_Area2::
 	db BANK(LevelBlocks_c6), BANK(LevelTerrain_c8), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_IceAgeAlley_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_RambiBonus)
-	dw BGTiles_RambiBonus ; tileset
+	db BANK(BGTiles_BonusSnow)
+	dw BGTiles_BonusSnow ; tileset
 	db BANK(LevelMap_IceAgeAlley_Area2_2)
 	dw LevelMap_IceAgeAlley_Area2_2, LevelMap_IceAgeAlley_Area2_3, LevelMap_IceAgeAlley_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_ExpressoBonus::
 	db BANK(LevelBlocks_c9), BANK(LevelTerrain_cb), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_ExpressoBonus ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ExpressoBonus)
-	dw BGTiles_ExpressoBonus ; tileset
+	db BANK(BGTiles_BonusJungle)
+	dw BGTiles_BonusJungle ; tileset
 	db BANK(LevelMap_ExpressoBonus_2)
 	dw LevelMap_ExpressoBonus_2, LevelMap_ExpressoBonus_3, LevelMap_ExpressoBonus_1 ; block numbers, block attributes, terrain
 
 MapHeader_RopeyRampage_Area2::
 	db BANK(LevelBlocks_c9), BANK(LevelTerrain_cb), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_RopeyRampage_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ExpressoBonus)
-	dw BGTiles_ExpressoBonus ; tileset
+	db BANK(BGTiles_BonusJungle)
+	dw BGTiles_BonusJungle ; tileset
 	db BANK(LevelMap_RopeyRampage_Area2_2)
 	dw LevelMap_RopeyRampage_Area2_2, LevelMap_RopeyRampage_Area2_3, LevelMap_RopeyRampage_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_JungleHijinxs_Area4::
 	db BANK(LevelBlocks_c9), BANK(LevelTerrain_cb), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_JungleHijinxs_Area4 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ExpressoBonus)
-	dw BGTiles_ExpressoBonus ; tileset
+	db BANK(BGTiles_BonusJungle)
+	dw BGTiles_BonusJungle ; tileset
 	db BANK(LevelMap_JungleHijinxs_Area4_2)
 	dw LevelMap_JungleHijinxs_Area4_2, LevelMap_JungleHijinxs_Area4_3, LevelMap_JungleHijinxs_Area4_1 ; block numbers, block attributes, terrain
 
 MapHeader_BlackoutBasement_Area2::
 	db BANK(LevelBlocks_c9), BANK(LevelTerrain_cb), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_BlackoutBasement_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ExpressoBonus)
-	dw BGTiles_ExpressoBonus ; tileset
+	db BANK(BGTiles_BonusJungle)
+	dw BGTiles_BonusJungle ; tileset
 	db BANK(LevelMap_BlackoutBasement_Area2_2)
 	dw LevelMap_BlackoutBasement_Area2_2, LevelMap_BlackoutBasement_Area2_3, LevelMap_BlackoutBasement_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_OilDrumAlley_Area4::
 	db BANK(LevelBlocks_c9), BANK(LevelTerrain_cb), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_OilDrumAlley_Area4 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ExpressoBonus)
-	dw BGTiles_ExpressoBonus ; tileset
+	db BANK(BGTiles_BonusJungle)
+	dw BGTiles_BonusJungle ; tileset
 	db BANK(LevelMap_OilDrumAlley_Area4_2)
 	dw LevelMap_OilDrumAlley_Area4_2, LevelMap_OilDrumAlley_Area4_3, LevelMap_OilDrumAlley_Area4_1 ; block numbers, block attributes, terrain
 
 MapHeader_OrangUtanGang_Area3::
 	db BANK(LevelBlocks_c9), BANK(LevelTerrain_cb), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_OrangUtanGang_Area3 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ExpressoBonus)
-	dw BGTiles_ExpressoBonus ; tileset
+	db BANK(BGTiles_BonusJungle)
+	dw BGTiles_BonusJungle ; tileset
 	db BANK(LevelMap_OrangUtanGang_Area3_2)
 	dw LevelMap_OrangUtanGang_Area3_2, LevelMap_OrangUtanGang_Area3_3, LevelMap_OrangUtanGang_Area3_1 ; block numbers, block attributes, terrain
 
 MapHeader_OrangUtanGang_Area4::
 	db BANK(LevelBlocks_c9), BANK(LevelTerrain_cb), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_OrangUtanGang_Area4 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ExpressoBonus)
-	dw BGTiles_ExpressoBonus ; tileset
+	db BANK(BGTiles_BonusJungle)
+	dw BGTiles_BonusJungle ; tileset
 	db BANK(LevelMap_OrangUtanGang_Area4_2)
 	dw LevelMap_OrangUtanGang_Area4_2, LevelMap_OrangUtanGang_Area4_3, LevelMap_OrangUtanGang_Area4_1 ; block numbers, block attributes, terrain
 
 MapHeader_OrangUtanGang_Area5::
 	db BANK(LevelBlocks_c9), BANK(LevelTerrain_cb), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_OrangUtanGang_Area5 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_ExpressoBonus)
-	dw BGTiles_ExpressoBonus ; tileset
+	db BANK(BGTiles_BonusJungle)
+	dw BGTiles_BonusJungle ; tileset
 	db BANK(LevelMap_OrangUtanGang_Area5_2)
 	dw LevelMap_OrangUtanGang_Area5_2, LevelMap_OrangUtanGang_Area5_3, LevelMap_OrangUtanGang_Area5_1 ; block numbers, block attributes, terrain
 
 MapHeader_WinkyBonus::
 	db BANK(LevelBlocks_c3), BANK(LevelTerrain_c5), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_WinkyBonus ; camera regions (wCameraRegion)
-	db BANK(BGTiles_WinkyBonus)
-	dw BGTiles_WinkyBonus ; tileset
+	db BANK(BGTiles_BonusCave)
+	dw BGTiles_BonusCave ; tileset
 	db BANK(LevelMap_WinkyBonus_2)
 	dw LevelMap_WinkyBonus_2, LevelMap_WinkyBonus_3, LevelMap_WinkyBonus_1 ; block numbers, block attributes, terrain
 
-MapHeader_BreakableWall_21::
+MapHeader_CaveMatchBonus::
 	db BANK(LevelBlocks_c3), BANK(LevelTerrain_c5), $00 ; block bank, terrain bank, flags
-	dw CameraRegions_BreakableWall_21 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_WinkyBonus)
-	dw BGTiles_WinkyBonus ; tileset
-	db BANK(LevelMap_BreakableWall_21_2)
-	dw LevelMap_BreakableWall_21_2, LevelMap_BreakableWall_21_3, LevelMap_BreakableWall_21_1 ; block numbers, block attributes, terrain
+	dw CameraRegions_CaveMatchBonus ; camera regions (wCameraRegion)
+	db BANK(BGTiles_BonusCave)
+	dw BGTiles_BonusCave ; tileset
+	db BANK(LevelMap_CaveMatchBonus_2)
+	dw LevelMap_CaveMatchBonus_2, LevelMap_CaveMatchBonus_3, LevelMap_CaveMatchBonus_1 ; block numbers, block attributes, terrain
 
 MapHeader_BouncyBonanza_Area3::
 	db BANK(LevelBlocks_c3), BANK(LevelTerrain_c5), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_BouncyBonanza_Area3 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_WinkyBonus)
-	dw BGTiles_WinkyBonus ; tileset
+	db BANK(BGTiles_BonusCave)
+	dw BGTiles_BonusCave ; tileset
 	db BANK(LevelMap_BouncyBonanza_Area3_2)
 	dw LevelMap_BouncyBonanza_Area3_2, LevelMap_BouncyBonanza_Area3_3, LevelMap_BouncyBonanza_Area3_1 ; block numbers, block attributes, terrain
 
 MapHeader_JungleHijinxs_Area2::
 	db BANK(LevelBlocks_c3), BANK(LevelTerrain_c5), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_JungleHijinxs_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_WinkyBonus)
-	dw BGTiles_WinkyBonus ; tileset
+	db BANK(BGTiles_BonusCave)
+	dw BGTiles_BonusCave ; tileset
 	db BANK(LevelMap_JungleHijinxs_Area2_2)
 	dw LevelMap_JungleHijinxs_Area2_2, LevelMap_JungleHijinxs_Area2_3, LevelMap_JungleHijinxs_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_TreeTopTown_Area2::
 	db BANK(LevelBlocks_c3), BANK(LevelTerrain_c5), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_TreeTopTown_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_WinkyBonus)
-	dw BGTiles_WinkyBonus ; tileset
+	db BANK(BGTiles_BonusCave)
+	dw BGTiles_BonusCave ; tileset
 	db BANK(LevelMap_TreeTopTown_Area2_2)
 	dw LevelMap_TreeTopTown_Area2_2, LevelMap_TreeTopTown_Area2_3, LevelMap_TreeTopTown_Area2_1 ; block numbers, block attributes, terrain
 
 MapHeader_RopeBridgeRumble_Area2::
 	db BANK(LevelBlocks_c3), BANK(LevelTerrain_c5), $00 ; block bank, terrain bank, flags
 	dw CameraRegions_RopeBridgeRumble_Area2 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_WinkyBonus)
-	dw BGTiles_WinkyBonus ; tileset
+	db BANK(BGTiles_BonusCave)
+	dw BGTiles_BonusCave ; tileset
 	db BANK(LevelMap_RopeBridgeRumble_Area2_2)
 	dw LevelMap_RopeBridgeRumble_Area2_2, LevelMap_RopeBridgeRumble_Area2_3, LevelMap_RopeBridgeRumble_Area2_1 ; block numbers, block attributes, terrain
 
@@ -6528,11 +6528,11 @@ MapHeader_GangPlankGalleon::
 
 MapHeader_BananaHoard::
 	db BANK(LevelBlocks_ba), BANK(LevelTerrain_bc), $00 ; block bank, terrain bank, flags
-	dw CameraRegions_LevelTable_5 ; camera regions (wCameraRegion)
-	db BANK(BGTiles_LevelTable_2)
-	dw BGTiles_LevelTable_2 ; tileset
-	db BANK(LevelMap_LevelTable_14)
-	dw LevelMap_LevelTable_14, LevelMap_LevelTable_15, LevelMap_LevelTable_13 ; block numbers, block attributes, terrain
+	dw CameraRegions_BananaHoard ; camera regions (wCameraRegion)
+	db BANK(BGTiles_BananaHoard)
+	dw BGTiles_BananaHoard ; tileset
+	db BANK(LevelMap_BananaHoard_2)
+	dw LevelMap_BananaHoard_2, LevelMap_BananaHoard_3, LevelMap_BananaHoard_1 ; block numbers, block attributes, terrain
 
 MapPatch_HiddenKongLetter_14::
 	db $03, $05, 1, 1 ; block x, y, width, height
@@ -6674,7 +6674,7 @@ MapPatch_Entrance_5::
 	db $74, $03, $00, $40, $06, $d1
 	db $30, $06, $a8, $50, $06, $f9
 
-MapPatch_LevelTable_1::
+MapPatch_Unused_1::
 	db $67, $05, 2, 2 ; block x, y, width, height
 	db $a8, $06, $f2, $b8, $06, $00
 	db $36, $03, $f9, $c8, $06, $00
@@ -6696,7 +6696,7 @@ MapPatch_Entrance_7::
 	db $74, $03, $00, $92, $06, $aa
 	db $30, $06, $a8, $50, $06, $a9
 
-MapPatch_LevelTable_2::
+MapPatch_Unused_2::
 	db $7c, $05, 1, 2 ; block x, y, width, height
 	db $ae, $03, $c1
 	db $be, $03, $40
@@ -6706,7 +6706,7 @@ MapPatch_BreakableWall_4::
 	db $ae, $03, $c1
 	db $be, $03, $40
 
-MapPatch_LevelTable_3::
+MapPatch_Unused_3::
 	db $91, $06, 1, 2 ; block x, y, width, height
 	db $d4, $06, $a1
 	db $e4, $06, $a0
@@ -6880,22 +6880,22 @@ MapPatch_BlackDrum_12::
 	db $b2, $01, $00
 	db $c2, $01, $16
 
-MapPatch_LevelTable_4::
+MapPatch_Unused_4::
 	db $14, $86, 2, 2 ; block x, y (second layer), width, height
 	db $ea, $03, $1c, $3a, $04, $2d
 	db $fa, $03, $2a, $4a, $04, $2c
 
-MapPatch_LevelTable_5::
+MapPatch_Unused_5::
 	db $16, $86, 2, 2 ; block x, y (second layer), width, height
 	db $ea, $03, $1c, $3a, $04, $2d
 	db $fa, $03, $2a, $4a, $04, $2c
 
-MapPatch_LevelTable_6::
+MapPatch_Unused_6::
 	db $18, $86, 2, 2 ; block x, y (second layer), width, height
 	db $ea, $03, $1c, $3a, $04, $2d
 	db $fa, $03, $2a, $4a, $04, $2c
 
-MapPatch_LevelTable_7::
+MapPatch_Unused_7::
 	db $1a, $86, 2, 2 ; block x, y (second layer), width, height
 	db $ea, $03, $1c, $3a, $04, $2d
 	db $fa, $03, $2a, $4a, $04, $2c
@@ -6922,7 +6922,7 @@ MapPatch_HiddenKongLetter_4::
 	db $87, $08, 1, 1 ; block x, y, width, height
 	db $12, $03, $3c
 
-MapPatch_LevelTable_8::
+MapPatch_Unused_8::
 	db $2e, $06, 2, 2 ; block x, y, width, height
 	db $f0, $01, $00, $f2, $01, $13
 	db $f4, $01, $12, $f6, $01, $ff

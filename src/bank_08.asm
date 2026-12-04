@@ -5366,5 +5366,5 @@ AnimalBonus_DrawCount::
 	ds 5206, $00 ; $63aa
 
 
-BGTiles_AnimalBonus_DrawCount::
+BGTiles_AnimalIcons::
 	INCBIN "gfx/bgtiles/08/7800.2bpp"

@@ -216,16 +216,16 @@ ObjPalPreload_NeckysRevenge::
 ObjPalPreload_GangPlankGalleon::
 	obj_pal_preload 0, 1, 2, 46, 47, 42, 43
 
-ObjPalPreload_LevelTable::
+ObjPalPreload_Levels::
 	obj_pal_preload 0, 1, 2
 
-ObjPalPreload_State_EnterShop_1::
+ObjPalPreload_Shop_1::
 	obj_pal_preload 0, 1, 2, 52, 53, 54, 63, 58
 
-ObjPalPreload_State_EnterShop_2::
+ObjPalPreload_Shop_2::
 	obj_pal_preload 0, 2, 48, 1, 55, 56, 1, 58
 
-ObjPalPreload_State_EnterShop_3::
+ObjPalPreload_Shop_3::
 	obj_pal_preload 0, 1, 2, 49, 50, 51, 63, 58
 
 BGPaletteSet_00::

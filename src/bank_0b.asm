@@ -7,35 +7,35 @@ SECTION "Bank $0b", ROMX[$4000], BANK[$0b]
 
 LevelObjects_ReptileRumble::
 	db $01, $80
-	dw $00d4, $00a0, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $00d4, $00a0, BananaString_001 ; x, y, block in bank $03
 	db $02, $80
-	dw $0124, $00a0, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $0124, $00a0, BananaString_002 ; x, y, block in bank $03
 	db $03, $80
-	dw $0370, $00e0, LevelObjBlock_BarrelCannonCanyon_1 ; x, y, block in bank $03
+	dw $0370, $00e0, BananaString_005 ; x, y, block in bank $03
 	db $04, $80
-	dw $0520, $00d0, LevelObjBlock_ReptileRumble_1 ; x, y, block in bank $03
+	dw $0520, $00d0, BananaString_034 ; x, y, block in bank $03
 	db $05, $80
-	dw $0560, $00c8, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $0560, $00c8, BananaString_015 ; x, y, block in bank $03
 	db $06, $80
-	dw $0770, $0158, LevelObjBlock_MistyMine ; x, y, block in bank $03
+	dw $0770, $0158, BananaString_003 ; x, y, block in bank $03
 	db $07, $80
-	dw $07b8, $0150, LevelObjBlock_ReptileRumble_2 ; x, y, block in bank $03
+	dw $07b8, $0150, BananaString_037 ; x, y, block in bank $03
 	db $08, $80
-	dw $0818, $00e8, LevelObjBlock_ReptileRumble_1 ; x, y, block in bank $03
+	dw $0818, $00e8, BananaString_034 ; x, y, block in bank $03
 	db $09, $80
-	dw $0858, $00e0, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $0858, $00e0, BananaString_015 ; x, y, block in bank $03
 	db $0a, $80
-	dw $0994, $010c, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $0994, $010c, BananaString_001 ; x, y, block in bank $03
 	db $0b, $80
-	dw $09e4, $010c, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $09e4, $010c, BananaString_002 ; x, y, block in bank $03
 	db $0c, $80
-	dw $0cdc, $00d8, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $0cdc, $00d8, BananaString_001 ; x, y, block in bank $03
 	db $0d, $80
-	dw $0d78, $00a0, LevelObjBlock_ReptileRumble_1 ; x, y, block in bank $03
+	dw $0d78, $00a0, BananaString_034 ; x, y, block in bank $03
 	db $0e, $80
-	dw $0db8, $0098, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $0db8, $0098, BananaString_015 ; x, y, block in bank $03
 	db $0f, $80
-	dw $0fdc, $00b0, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $0fdc, $00b0, BananaString_001 ; x, y, block in bank $03
 	db $60, $b0
 	dw $009c, $00aa, ObjInit_Barrel_11 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -184,61 +184,61 @@ LevelObjects_ReptileRumble::
 
 LevelObjects_BouncyBonanza::
 	db $01, $80
-	dw $0088, $0158, LevelObjBlock_MistyMine ; x, y, block in bank $03
+	dw $0088, $0158, BananaString_003 ; x, y, block in bank $03
 	db $02, $80
-	dw $02c8, $00e8, LevelObjBlock_BarrelCannonCanyon_1 ; x, y, block in bank $03
+	dw $02c8, $00e8, BananaString_005 ; x, y, block in bank $03
 	db $03, $80
-	dw $0318, $00f0, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $0318, $00f0, BananaString_002 ; x, y, block in bank $03
 	db $04, $80
-	dw $040c, $0090, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $040c, $0090, BananaString_011 ; x, y, block in bank $03
 	db $05, $80
-	dw $04cc, $00f8, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $04cc, $00f8, BananaString_001 ; x, y, block in bank $03
 	db $06, $80
-	dw $054c, $00f8, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $054c, $00f8, BananaString_001 ; x, y, block in bank $03
 	db $07, $80
-	dw $0668, $0098, LevelObjBlock_BouncyBonanza_3 ; x, y, block in bank $03
+	dw $0668, $0098, BananaString_020 ; x, y, block in bank $03
 	db $08, $80
-	dw $0830, $0098, LevelObjBlock_TrickTrackTrek_Area2_1 ; x, y, block in bank $03
+	dw $0830, $0098, BananaString_040 ; x, y, block in bank $03
 	db $09, $80
-	dw $0998, $0138, LevelObjBlock_BlackoutBasement ; x, y, block in bank $03
+	dw $0998, $0138, BananaString_017 ; x, y, block in bank $03
 	db $0a, $80
-	dw $09e0, $0150, LevelObjBlock_BlackoutBasement ; x, y, block in bank $03
+	dw $09e0, $0150, BananaString_017 ; x, y, block in bank $03
 	db $0b, $80
-	dw $0a20, $0168, LevelObjBlock_BlackoutBasement ; x, y, block in bank $03
+	dw $0a20, $0168, BananaString_017 ; x, y, block in bank $03
 	db $0c, $80
-	dw $0db8, $00c0, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0db8, $00c0, BananaString_011 ; x, y, block in bank $03
 	db $0d, $80
-	dw $0e7c, $01b8, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $0e7c, $01b8, BananaString_001 ; x, y, block in bank $03
 	db $0e, $80
-	dw $0f80, $01a0, LevelObjBlock_MineCartMadness ; x, y, block in bank $03
+	dw $0f80, $01a0, BananaString_036 ; x, y, block in bank $03
 	db $0f, $80
-	dw $0fd0, $01a0, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $0fd0, $01a0, BananaString_015 ; x, y, block in bank $03
 	db $10, $80
-	dw $10bc, $00a0, LevelObjBlock_BouncyBonanza10 ; x, y, block in bank $03
+	dw $10bc, $00a0, BananaString_051 ; x, y, block in bank $03
 	db $11, $80
-	dw $11c0, $0158, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $11c0, $0158, BananaString_001 ; x, y, block in bank $03
 	db $12, $80
-	dw $1200, $01f8, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $1200, $01f8, BananaString_001 ; x, y, block in bank $03
 	db $13, $80
-	dw $1248, $01e0, LevelObjBlock_BouncyBonanza_2 ; x, y, block in bank $03
+	dw $1248, $01e0, BananaString_019 ; x, y, block in bank $03
 	db $14, $80
-	dw $12d8, $01c8, LevelObjBlock_ReptileRumble_2 ; x, y, block in bank $03
+	dw $12d8, $01c8, BananaString_037 ; x, y, block in bank $03
 	db $15, $80
-	dw $147c, $01b8, LevelObjBlock_OrangUtanGang ; x, y, block in bank $03
+	dw $147c, $01b8, BananaString_021 ; x, y, block in bank $03
 	db $16, $80
-	dw $15c0, $0110, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $15c0, $0110, BananaString_011 ; x, y, block in bank $03
 	db $17, $80
-	dw $1620, $0110, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $1620, $0110, BananaString_011 ; x, y, block in bank $03
 	db $18, $80
-	dw $1720, $0110, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $1720, $0110, BananaString_011 ; x, y, block in bank $03
 	db $19, $80
-	dw $1788, $0110, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $1788, $0110, BananaString_011 ; x, y, block in bank $03
 	db $1a, $80
-	dw $17f0, $0110, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $17f0, $0110, BananaString_011 ; x, y, block in bank $03
 	db $1b, $80
-	dw $19c8, $0110, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $19c8, $0110, BananaString_011 ; x, y, block in bank $03
 	db $1c, $80
-	dw $1eb8, $00d0, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $1eb8, $00d0, BananaString_011 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0055, $00d5, ObjInit_AnimalToken_10 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -403,29 +403,29 @@ LevelObjects_BouncyBonanza::
 
 LevelObjects_TorchlightTrouble::
 	db $01, $80
-	dw $0258, $00f8, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $0258, $00f8, BananaString_002 ; x, y, block in bank $03
 	db $02, $80
-	dw $0488, $00b8, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0488, $00b8, BananaString_011 ; x, y, block in bank $03
 	db $03, $80
-	dw $04b8, $00c0, LevelObjBlock_RopeBridgeRumble ; x, y, block in bank $03
+	dw $04b8, $00c0, BananaString_094 ; x, y, block in bank $03
 	db $04, $80
-	dw $064c, $00b8, LevelObjBlock_ElevatorAntics ; x, y, block in bank $03
+	dw $064c, $00b8, BananaString_107 ; x, y, block in bank $03
 	db $05, $80
-	dw $0750, $0108, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $0750, $0108, BananaString_002 ; x, y, block in bank $03
 	db $06, $80
-	dw $0790, $0108, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $0790, $0108, BananaString_002 ; x, y, block in bank $03
 	db $07, $80
-	dw $08c8, $00b8, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $08c8, $00b8, BananaString_001 ; x, y, block in bank $03
 	db $08, $80
-	dw $0a30, $0098, LevelObjBlock_ReptileRumble_1 ; x, y, block in bank $03
+	dw $0a30, $0098, BananaString_034 ; x, y, block in bank $03
 	db $09, $80
-	dw $0bc0, $0078, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $0bc0, $0078, BananaString_002 ; x, y, block in bank $03
 	db $0a, $80
-	dw $0cd0, $00b0, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $0cd0, $00b0, BananaString_002 ; x, y, block in bank $03
 	db $0b, $80
-	dw $0f98, $0098, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0f98, $0098, BananaString_011 ; x, y, block in bank $03
 	db $0c, $80
-	dw $0f98, $00e0, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0f98, $00e0, BananaString_011 ; x, y, block in bank $03
 	db $60, $b0
 	dw $004e, $00cd, ObjInit_DKBarrel_2 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -530,31 +530,31 @@ LevelObjects_TorchlightTrouble::
 
 LevelObjects_ManicMincers::
 	db $01, $80
-	dw $01a0, $00f8, LevelObjBlock_OrangUtanGang ; x, y, block in bank $03
+	dw $01a0, $00f8, BananaString_021 ; x, y, block in bank $03
 	db $02, $80
-	dw $0260, $00f0, LevelObjBlock_OrangUtanGang ; x, y, block in bank $03
+	dw $0260, $00f0, BananaString_021 ; x, y, block in bank $03
 	db $03, $80
-	dw $0468, $00d0, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0468, $00d0, BananaString_011 ; x, y, block in bank $03
 	db $04, $80
-	dw $0468, $0118, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $0468, $0118, BananaString_015 ; x, y, block in bank $03
 	db $05, $80
-	dw $05c8, $0120, LevelObjBlock_TrickTrackTrek_1 ; x, y, block in bank $03
+	dw $05c8, $0120, BananaString_029 ; x, y, block in bank $03
 	db $06, $80
-	dw $0668, $0100, LevelObjBlock_TrickTrackTrek_1 ; x, y, block in bank $03
+	dw $0668, $0100, BananaString_029 ; x, y, block in bank $03
 	db $07, $80
-	dw $0b54, $00e8, LevelObjBlock_ManicMincers4 ; x, y, block in bank $03
+	dw $0b54, $00e8, BananaString_081 ; x, y, block in bank $03
 	db $08, $80
-	dw $0d18, $0108, LevelObjBlock_TrickTrackTrek_1 ; x, y, block in bank $03
+	dw $0d18, $0108, BananaString_029 ; x, y, block in bank $03
 	db $09, $80
-	dw $0d60, $0108, LevelObjBlock_TrickTrackTrek_1 ; x, y, block in bank $03
+	dw $0d60, $0108, BananaString_029 ; x, y, block in bank $03
 	db $0a, $80
-	dw $1358, $00f0, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $1358, $00f0, BananaString_011 ; x, y, block in bank $03
 	db $0b, $80
-	dw $1740, $0108, LevelObjBlock_RopeyRampage_Area1 ; x, y, block in bank $03
+	dw $1740, $0108, BananaString_014 ; x, y, block in bank $03
 	db $0c, $80
-	dw $1a00, $0150, LevelObjBlock_RopeyRampage_Area1 ; x, y, block in bank $03
+	dw $1a00, $0150, BananaString_014 ; x, y, block in bank $03
 	db $0d, $80
-	dw $1c08, $0180, LevelObjBlock_OrangUtanGang ; x, y, block in bank $03
+	dw $1c08, $0180, BananaString_021 ; x, y, block in bank $03
 	db $60, $b0
 	dw $00d0, $013a, ObjInit_Gnawty_Red_24 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -757,37 +757,37 @@ LevelObjString_ManicMincers3::
 
 LevelObjects_ElevatorAntics::
 	db $01, $80
-	dw $0100, $0140, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0100, $0140, BananaString_011 ; x, y, block in bank $03
 	db $02, $80
-	dw $03e8, $0108, LevelObjBlock_ReptileRumble_1 ; x, y, block in bank $03
+	dw $03e8, $0108, BananaString_034 ; x, y, block in bank $03
 	db $03, $80
-	dw $07d4, $0114, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $07d4, $0114, BananaString_011 ; x, y, block in bank $03
 	db $04, $80
-	dw $098c, $0150, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $098c, $0150, BananaString_011 ; x, y, block in bank $03
 	db $05, $80
-	dw $0b10, $0118, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0b10, $0118, BananaString_011 ; x, y, block in bank $03
 	db $06, $80
-	dw $0cac, $0148, LevelObjBlock_ElevatorAntics ; x, y, block in bank $03
+	dw $0cac, $0148, BananaString_107 ; x, y, block in bank $03
 	db $07, $80
-	dw $0ee4, $0188, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $0ee4, $0188, BananaString_028 ; x, y, block in bank $03
 	db $08, $80
-	dw $1004, $0188, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $1004, $0188, BananaString_028 ; x, y, block in bank $03
 	db $09, $80
-	dw $11b8, $0068, LevelObjBlock_ElevatorAntics ; x, y, block in bank $03
+	dw $11b8, $0068, BananaString_107 ; x, y, block in bank $03
 	db $0a, $80
-	dw $1298, $0100, LevelObjBlock_ElevatorAntics ; x, y, block in bank $03
+	dw $1298, $0100, BananaString_107 ; x, y, block in bank $03
 	db $0b, $80
-	dw $14d8, $00d0, LevelObjBlock_ElevatorAntics ; x, y, block in bank $03
+	dw $14d8, $00d0, BananaString_107 ; x, y, block in bank $03
 	db $0c, $80
-	dw $1538, $00e8, LevelObjBlock_ElevatorAntics ; x, y, block in bank $03
+	dw $1538, $00e8, BananaString_107 ; x, y, block in bank $03
 	db $0d, $80
-	dw $18e8, $0088, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $18e8, $0088, BananaString_015 ; x, y, block in bank $03
 	db $0e, $80
-	dw $18e8, $00a0, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $18e8, $00a0, BananaString_011 ; x, y, block in bank $03
 	db $0f, $80
-	dw $2088, $01c8, LevelObjBlock_ElevatorAntics ; x, y, block in bank $03
+	dw $2088, $01c8, BananaString_107 ; x, y, block in bank $03
 	db $10, $80
-	dw $23f0, $0128, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $23f0, $0128, BananaString_028 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0117, $0037, ObjInit_Rope_22 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -985,43 +985,43 @@ LevelObjString_ElevatorAntics::
 
 LevelObjects_NeckyNutmare::
 	db $01, $80
-	dw $0100, $00f8, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $0100, $00f8, BananaString_002 ; x, y, block in bank $03
 	db $02, $80
-	dw $0300, $0148, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $0300, $0148, BananaString_001 ; x, y, block in bank $03
 	db $03, $80
-	dw $03a4, $00e0, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $03a4, $00e0, BananaString_015 ; x, y, block in bank $03
 	db $04, $80
-	dw $0460, $0138, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $0460, $0138, BananaString_002 ; x, y, block in bank $03
 	db $05, $80
-	dw $0508, $00f8, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $0508, $00f8, BananaString_002 ; x, y, block in bank $03
 	db $06, $80
-	dw $05f0, $0108, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $05f0, $0108, BananaString_002 ; x, y, block in bank $03
 	db $07, $80
-	dw $069c, $00b8, LevelObjBlock_BlackoutBasement ; x, y, block in bank $03
+	dw $069c, $00b8, BananaString_017 ; x, y, block in bank $03
 	db $08, $80
-	dw $0780, $0100, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0780, $0100, BananaString_011 ; x, y, block in bank $03
 	db $09, $80
-	dw $09e8, $00d8, LevelObjBlock_SlipslideRide ; x, y, block in bank $03
+	dw $09e8, $00d8, BananaString_072 ; x, y, block in bank $03
 	db $0a, $80
-	dw $0b9c, $0168, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $0b9c, $0168, BananaString_015 ; x, y, block in bank $03
 	db $0b, $80
-	dw $0c3c, $0168, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $0c3c, $0168, BananaString_015 ; x, y, block in bank $03
 	db $0c, $80
-	dw $0cdc, $0168, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $0cdc, $0168, BananaString_015 ; x, y, block in bank $03
 	db $0d, $80
-	dw $0e98, $017c, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $0e98, $017c, BananaString_028 ; x, y, block in bank $03
 	db $0e, $80
-	dw $0f2c, $016c, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $0f2c, $016c, BananaString_028 ; x, y, block in bank $03
 	db $0f, $80
-	dw $15f8, $0158, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $15f8, $0158, BananaString_011 ; x, y, block in bank $03
 	db $10, $80
-	dw $1828, $01d0, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $1828, $01d0, BananaString_015 ; x, y, block in bank $03
 	db $11, $80
-	dw $18b0, $01d0, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $18b0, $01d0, BananaString_015 ; x, y, block in bank $03
 	db $12, $80
-	dw $1b40, $011c, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $1b40, $011c, BananaString_028 ; x, y, block in bank $03
 	db $13, $80
-	dw $1bd8, $014c, LevelObjBlock_BlackoutBasement ; x, y, block in bank $03
+	dw $1bd8, $014c, BananaString_017 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0146, $00fd, ObjInit_MiniNecky_2 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -1162,17 +1162,17 @@ LevelObjects_NeckyNutmare::
 
 LevelObjects_JungleHijinxs_Area1::
 	db $01, $80
-	dw $0090, $0068, LevelObjBlock_JungleHijinxs_Area1_0 ; x, y, block in bank $03
+	dw $0090, $0068, BananaString_061 ; x, y, block in bank $03
 	db $02, $80
-	dw $00d8, $0078, LevelObjBlock_JungleHijinxs_Area1 ; x, y, block in bank $03
+	dw $00d8, $0078, BananaString_106 ; x, y, block in bank $03
 	db $03, $80
-	dw $0118, $0078, LevelObjBlock_JungleHijinxs_Area1 ; x, y, block in bank $03
+	dw $0118, $0078, BananaString_106 ; x, y, block in bank $03
 	db $04, $80
-	dw $0158, $0068, LevelObjBlock_JungleHijinxs_Area1_2 ; x, y, block in bank $03
+	dw $0158, $0068, BananaString_060 ; x, y, block in bank $03
 	db $05, $80
-	dw $0198, $0068, LevelObjBlock_JungleHijinxs_Area1 ; x, y, block in bank $03
+	dw $0198, $0068, BananaString_106 ; x, y, block in bank $03
 	db $06, $80
-	dw $01d8, $0068, LevelObjBlock_RopeyRampage_Area1 ; x, y, block in bank $03
+	dw $01d8, $0068, BananaString_014 ; x, y, block in bank $03
 	db $60, $b0
 	dw $021d, $003e, ObjInit_ExtraLifeBalloon_8 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -1181,13 +1181,13 @@ LevelObjects_JungleHijinxs_Area1::
 
 LevelObjects_ReptileRumble_Area1::
 	db $01, $80
-	dw $00dc, $00a8, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $00dc, $00a8, BananaString_028 ; x, y, block in bank $03
 	db $02, $80
-	dw $011c, $00a8, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $011c, $00a8, BananaString_015 ; x, y, block in bank $03
 	db $03, $80
-	dw $01fc, $00a8, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $01fc, $00a8, BananaString_028 ; x, y, block in bank $03
 	db $04, $80
-	dw $023c, $00a8, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $023c, $00a8, BananaString_015 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0170, $0057, ObjInit_ExtraLifeBalloon_8 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -1196,15 +1196,15 @@ LevelObjects_ReptileRumble_Area1::
 
 LevelObjects_ReptileRumble_Area2::
 	db $01, $80
-	dw $0084, $00e4, LevelObjBlock_BarrelCannonCanyon_3 ; x, y, block in bank $03
+	dw $0084, $00e4, BananaString_024 ; x, y, block in bank $03
 	db $02, $80
-	dw $00b8, $0068, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $00b8, $0068, BananaString_028 ; x, y, block in bank $03
 	db $03, $80
-	dw $00f0, $00e4, LevelObjBlock_BarrelCannonCanyon_3 ; x, y, block in bank $03
+	dw $00f0, $00e4, BananaString_024 ; x, y, block in bank $03
 	db $04, $80
-	dw $0120, $0134, LevelObjBlock_OrangUtanGang ; x, y, block in bank $03
+	dw $0120, $0134, BananaString_021 ; x, y, block in bank $03
 	db $05, $80
-	dw $013c, $0090, LevelObjBlock_RopeyRampage_Area1 ; x, y, block in bank $03
+	dw $013c, $0090, BananaString_014 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0050, $0050, ObjInit_BarrelCannon_91 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -1225,13 +1225,13 @@ LevelObjects_ReptileRumble_Area2::
 
 LevelObjects_ReptileRumble_Area3::
 	db $01, $80
-	dw $0080, $0078, LevelObjBlock_TrickTrackTrek_Area2_1 ; x, y, block in bank $03
+	dw $0080, $0078, BananaString_040 ; x, y, block in bank $03
 	db $02, $80
-	dw $0088, $0030, LevelObjBlock_RopeBridgeRumble_Area1 ; x, y, block in bank $03
+	dw $0088, $0030, BananaString_080 ; x, y, block in bank $03
 	db $03, $80
-	dw $00c8, $0078, LevelObjBlock_TrickTrackTrek_Area2_1 ; x, y, block in bank $03
+	dw $00c8, $0078, BananaString_040 ; x, y, block in bank $03
 	db $04, $80
-	dw $00d0, $0030, LevelObjBlock_RopeBridgeRumble_Area1 ; x, y, block in bank $03
+	dw $00d0, $0030, BananaString_080 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0061, $0108, ObjInit_TireHalf ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -1242,9 +1242,9 @@ LevelObjects_ReptileRumble_Area3::
 
 LevelObjects_BarrelCannonCanyon_Area2::
 	db $01, $80
-	dw $00c0, $0068, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $00c0, $0068, BananaString_015 ; x, y, block in bank $03
 	db $02, $80
-	dw $00f0, $0068, LevelObjBlock_BarrelCannonCanyon_Area2 ; x, y, block in bank $03
+	dw $00f0, $0068, BananaString_079 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0076, $0050, ObjInit_BarrelCannon_62 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -1269,13 +1269,13 @@ LevelObjects_BarrelCannonCanyon_Area2::
 
 LevelObjects_BouncyBonanza_Area1::
 	db $01, $80
-	dw $0048, $0058, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0048, $0058, BananaString_011 ; x, y, block in bank $03
 	db $02, $80
-	dw $006c, $00a0, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $006c, $00a0, BananaString_011 ; x, y, block in bank $03
 	db $03, $80
-	dw $006c, $00e8, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $006c, $00e8, BananaString_011 ; x, y, block in bank $03
 	db $04, $80
-	dw $0090, $0058, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0090, $0058, BananaString_011 ; x, y, block in bank $03
 	db $60, $b0
 	dw $002c, $0018, ObjInit_Tire_PushDown ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -1297,32 +1297,32 @@ LevelObjects_BouncyBonanza_Area2::
 
 LevelObjects_ElevatorAntics_Area1::
 	db $01, $80
-	dw $003c, $0038, LevelObjBlock_ElevatorAntics_Area1_1 ; x, y, block in bank $03
+	dw $003c, $0038, BananaString_073 ; x, y, block in bank $03
 	db $02, $80
-	dw $003c, $0078, LevelObjBlock_ElevatorAntics_Area1_1 ; x, y, block in bank $03
+	dw $003c, $0078, BananaString_073 ; x, y, block in bank $03
 	db $03, $80
-	dw $003c, $00b8, LevelObjBlock_ElevatorAntics_Area1_1 ; x, y, block in bank $03
+	dw $003c, $00b8, BananaString_073 ; x, y, block in bank $03
 	db $04, $80
-	dw $003c, $00f8, LevelObjBlock_ElevatorAntics_Area1_1 ; x, y, block in bank $03
+	dw $003c, $00f8, BananaString_073 ; x, y, block in bank $03
 	db $05, $80
-	dw $0084, $0038, LevelObjBlock_ElevatorAntics_Area1_2 ; x, y, block in bank $03
+	dw $0084, $0038, BananaString_074 ; x, y, block in bank $03
 	db $06, $80
-	dw $0084, $0078, LevelObjBlock_ElevatorAntics_Area1_2 ; x, y, block in bank $03
+	dw $0084, $0078, BananaString_074 ; x, y, block in bank $03
 	db $07, $80
-	dw $0084, $00b8, LevelObjBlock_ElevatorAntics_Area1_2 ; x, y, block in bank $03
+	dw $0084, $00b8, BananaString_074 ; x, y, block in bank $03
 	db $08, $80
-	dw $0084, $00f8, LevelObjBlock_ElevatorAntics_Area1_2 ; x, y, block in bank $03
+	dw $0084, $00f8, BananaString_074 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0050, $011d, ObjInit_BarrelCannon_158 ; x, y, object (bank $0E list)
 	db 0 ; end
 
 LevelObjects_ManicMincers_Area1::
 	db $01, $80
-	dw $0060, $0048, LevelObjBlock_RopeyRampage_Area1 ; x, y, block in bank $03
+	dw $0060, $0048, BananaString_014 ; x, y, block in bank $03
 	db $02, $80
-	dw $00a8, $0048, LevelObjBlock_RopeyRampage_Area1 ; x, y, block in bank $03
+	dw $00a8, $0048, BananaString_014 ; x, y, block in bank $03
 	db $03, $80
-	dw $00f8, $0048, LevelObjBlock_RopeyRampage_Area1 ; x, y, block in bank $03
+	dw $00f8, $0048, BananaString_014 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0063, $0035, ObjInit_Zinger_Patrol_58 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -1337,9 +1337,9 @@ LevelObjects_ManicMincers_Area1::
 
 LevelObjects_ElevatorAntics_Area2::
 	db $01, $80
-	dw $00b8, $0070, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $00b8, $0070, BananaString_015 ; x, y, block in bank $03
 	db $02, $80
-	dw $00e8, $0070, LevelObjBlock_OilDrumAlley_Area1 ; x, y, block in bank $03
+	dw $00e8, $0070, BananaString_076 ; x, y, block in bank $03
 	db $60, $b0
 	dw $006f, $005a, ObjInit_BarrelCannon_71 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -1364,9 +1364,9 @@ LevelObjects_ElevatorAntics_Area2::
 
 LevelObjects_MineCartMadness_Area1::
 	db $01, $80
-	dw $00b8, $0070, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $00b8, $0070, BananaString_015 ; x, y, block in bank $03
 	db $02, $80
-	dw $00e8, $0070, LevelObjBlock_OilDrumAlley_Area1 ; x, y, block in bank $03
+	dw $00e8, $0070, BananaString_076 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0070, $0059, ObjInit_BarrelCannon_71 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -1391,47 +1391,47 @@ LevelObjects_MineCartMadness_Area1::
 
 LevelObjects_CoralCapers::
 	db $01, $80
-	dw $008c, $0130, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $008c, $0130, BananaString_011 ; x, y, block in bank $03
 	db $02, $80
-	dw $008c, $0178, LevelObjBlock_RopeyRampage_Area1 ; x, y, block in bank $03
+	dw $008c, $0178, BananaString_014 ; x, y, block in bank $03
 	db $03, $80
-	dw $00c8, $0450, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $00c8, $0450, BananaString_001 ; x, y, block in bank $03
 	db $04, $80
-	dw $00d0, $0344, LevelObjBlock_BlackoutBasement ; x, y, block in bank $03
+	dw $00d0, $0344, BananaString_017 ; x, y, block in bank $03
 	db $05, $80
-	dw $00e0, $00f4, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $00e0, $00f4, BananaString_002 ; x, y, block in bank $03
 	db $06, $80
-	dw $010c, $0230, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $010c, $0230, BananaString_011 ; x, y, block in bank $03
 	db $07, $80
-	dw $010c, $0298, LevelObjBlock_RopeyRampage_Area1 ; x, y, block in bank $03
+	dw $010c, $0298, BananaString_014 ; x, y, block in bank $03
 	db $08, $80
-	dw $0220, $0310, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0220, $0310, BananaString_011 ; x, y, block in bank $03
 	db $09, $80
-	dw $0220, $0358, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $0220, $0358, BananaString_015 ; x, y, block in bank $03
 	db $0a, $80
-	dw $0258, $0240, LevelObjBlock_CoralCapers ; x, y, block in bank $03
+	dw $0258, $0240, BananaString_000 ; x, y, block in bank $03
 	db $0b, $80
-	dw $02cc, $01b8, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $02cc, $01b8, BananaString_015 ; x, y, block in bank $03
 	db $0c, $80
-	dw $0328, $0420, LevelObjBlock_WinkysWalkway_1 ; x, y, block in bank $03
+	dw $0328, $0420, BananaString_026 ; x, y, block in bank $03
 	db $0d, $80
-	dw $0440, $0374, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $0440, $0374, BananaString_001 ; x, y, block in bank $03
 	db $0e, $80
-	dw $0478, $00e8, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $0478, $00e8, BananaString_002 ; x, y, block in bank $03
 	db $0f, $80
-	dw $0500, $00e0, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $0500, $00e0, BananaString_002 ; x, y, block in bank $03
 	db $10, $80
-	dw $050c, $0228, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $050c, $0228, BananaString_011 ; x, y, block in bank $03
 	db $11, $80
-	dw $0518, $03f0, LevelObjBlock_CoralCapers8 ; x, y, block in bank $03
+	dw $0518, $03f0, BananaString_027 ; x, y, block in bank $03
 	db $12, $80
-	dw $0518, $0430, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $0518, $0430, BananaString_028 ; x, y, block in bank $03
 	db $13, $80
-	dw $0538, $03b8, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $0538, $03b8, BananaString_015 ; x, y, block in bank $03
 	db $14, $80
-	dw $064c, $02b8, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $064c, $02b8, BananaString_011 ; x, y, block in bank $03
 	db $15, $80
-	dw $0658, $0380, LevelObjBlock_CoralCapers ; x, y, block in bank $03
+	dw $0658, $0380, BananaString_000 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0070, $0063, ObjInit_KongLetter_14 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -1512,31 +1512,31 @@ LevelObjects_CoralCapers::
 
 LevelObjects_ClamCity::
 	db $01, $80
-	dw $0120, $0090, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $0120, $0090, BananaString_028 ; x, y, block in bank $03
 	db $02, $80
-	dw $0250, $0150, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $0250, $0150, BananaString_028 ; x, y, block in bank $03
 	db $03, $80
-	dw $0268, $0398, LevelObjBlock_ElevatorAntics ; x, y, block in bank $03
+	dw $0268, $0398, BananaString_107 ; x, y, block in bank $03
 	db $04, $80
-	dw $0290, $0150, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $0290, $0150, BananaString_028 ; x, y, block in bank $03
 	db $05, $80
-	dw $02d0, $0150, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $02d0, $0150, BananaString_028 ; x, y, block in bank $03
 	db $06, $80
-	dw $02f8, $02b8, LevelObjBlock_ClamCity_1 ; x, y, block in bank $03
+	dw $02f8, $02b8, BananaString_007 ; x, y, block in bank $03
 	db $07, $80
-	dw $0330, $04d4, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $0330, $04d4, BananaString_028 ; x, y, block in bank $03
 	db $08, $80
-	dw $0408, $0090, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $0408, $0090, BananaString_028 ; x, y, block in bank $03
 	db $09, $80
-	dw $0450, $0488, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $0450, $0488, BananaString_028 ; x, y, block in bank $03
 	db $0a, $80
-	dw $04a8, $0204, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $04a8, $0204, BananaString_028 ; x, y, block in bank $03
 	db $0b, $80
-	dw $052c, $0400, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $052c, $0400, BananaString_011 ; x, y, block in bank $03
 	db $0c, $80
-	dw $0530, $0278, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0530, $0278, BananaString_011 ; x, y, block in bank $03
 	db $0d, $80
-	dw $0530, $0320, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0530, $0320, BananaString_011 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0078, $0040, ObjInit_KongLetter_14 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -1643,51 +1643,51 @@ LevelObjects_ClamCity::
 
 LevelObjects_CroctopusChase::
 	db $01, $80
-	dw $0100, $0590, LevelObjBlock_BarrelCannonCanyon_1 ; x, y, block in bank $03
+	dw $0100, $0590, BananaString_005 ; x, y, block in bank $03
 	db $02, $80
-	dw $0150, $0828, LevelObjBlock_CroctopusChase ; x, y, block in bank $03
+	dw $0150, $0828, BananaString_030 ; x, y, block in bank $03
 	db $03, $80
-	dw $01a0, $0a30, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $01a0, $0a30, BananaString_011 ; x, y, block in bank $03
 	db $04, $80
-	dw $01a0, $0a78, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $01a0, $0a78, BananaString_015 ; x, y, block in bank $03
 	db $05, $80
-	dw $01a8, $0488, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $01a8, $0488, BananaString_001 ; x, y, block in bank $03
 	db $06, $80
-	dw $0210, $07d8, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0210, $07d8, BananaString_011 ; x, y, block in bank $03
 	db $07, $80
-	dw $0210, $0820, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0210, $0820, BananaString_011 ; x, y, block in bank $03
 	db $08, $80
-	dw $0210, $0868, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0210, $0868, BananaString_011 ; x, y, block in bank $03
 	db $09, $80
-	dw $0210, $08b0, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $0210, $08b0, BananaString_015 ; x, y, block in bank $03
 	db $0a, $80
-	dw $0214, $0350, LevelObjBlock_RopeyRampage_Area1 ; x, y, block in bank $03
+	dw $0214, $0350, BananaString_014 ; x, y, block in bank $03
 	db $0b, $80
-	dw $0214, $0390, LevelObjBlock_RopeyRampage_Area1 ; x, y, block in bank $03
+	dw $0214, $0390, BananaString_014 ; x, y, block in bank $03
 	db $0c, $80
-	dw $02f8, $0488, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $02f8, $0488, BananaString_001 ; x, y, block in bank $03
 	db $0d, $80
-	dw $0310, $0878, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0310, $0878, BananaString_011 ; x, y, block in bank $03
 	db $0e, $80
-	dw $0348, $0488, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $0348, $0488, BananaString_015 ; x, y, block in bank $03
 	db $0f, $80
-	dw $0470, $08a0, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $0470, $08a0, BananaString_001 ; x, y, block in bank $03
 	db $10, $80
-	dw $0500, $0614, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $0500, $0614, BananaString_015 ; x, y, block in bank $03
 	db $11, $80
-	dw $0510, $0614, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $0510, $0614, BananaString_001 ; x, y, block in bank $03
 	db $12, $80
-	dw $0558, $0390, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0558, $0390, BananaString_011 ; x, y, block in bank $03
 	db $13, $80
-	dw $0558, $03d8, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0558, $03d8, BananaString_011 ; x, y, block in bank $03
 	db $14, $80
-	dw $0558, $0420, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0558, $0420, BananaString_011 ; x, y, block in bank $03
 	db $15, $80
-	dw $0564, $05b8, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0564, $05b8, BananaString_011 ; x, y, block in bank $03
 	db $16, $80
-	dw $0560, $0948, LevelObjBlock_RopeyRampage_Area1 ; x, y, block in bank $03
+	dw $0560, $0948, BananaString_014 ; x, y, block in bank $03
 	db $17, $80
-	dw $0560, $0990, LevelObjBlock_RopeyRampage_Area1 ; x, y, block in bank $03
+	dw $0560, $0990, BananaString_014 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0092, $023c, ObjInit_AnimalCrate_4 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -1794,45 +1794,45 @@ LevelObjects_CroctopusChase::
 
 LevelObjects_PoisonPond::
 	db $01, $80
-	dw $00c8, $00f0, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $00c8, $00f0, BananaString_001 ; x, y, block in bank $03
 	db $02, $80
-	dw $00e8, $0a30, LevelObjBlock_CoralCapers ; x, y, block in bank $03
+	dw $00e8, $0a30, BananaString_000 ; x, y, block in bank $03
 	db $03, $80
-	dw $01f0, $0a58, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $01f0, $0a58, BananaString_001 ; x, y, block in bank $03
 	db $04, $80
-	dw $0228, $0208, LevelObjBlock_ClamCity_1 ; x, y, block in bank $03
+	dw $0228, $0208, BananaString_007 ; x, y, block in bank $03
 	db $05, $80
-	dw $0268, $06a4, LevelObjBlock_PoisonPond ; x, y, block in bank $03
+	dw $0268, $06a4, BananaString_012 ; x, y, block in bank $03
 	db $06, $80
-	dw $0310, $09e0, LevelObjBlock_PoisonPond4 ; x, y, block in bank $03
+	dw $0310, $09e0, BananaString_063 ; x, y, block in bank $03
 	db $07, $80
-	dw $0340, $0950, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0340, $0950, BananaString_011 ; x, y, block in bank $03
 	db $08, $80
-	dw $0340, $0998, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0340, $0998, BananaString_011 ; x, y, block in bank $03
 	db $09, $80
-	dw $0350, $0500, LevelObjBlock_PoisonPond6 ; x, y, block in bank $03
+	dw $0350, $0500, BananaString_103 ; x, y, block in bank $03
 	db $0a, $80
-	dw $0370, $0300, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0370, $0300, BananaString_011 ; x, y, block in bank $03
 	db $0b, $80
-	dw $0468, $06e8, LevelObjBlock_BarrelCannonCanyon_2 ; x, y, block in bank $03
+	dw $0468, $06e8, BananaString_022 ; x, y, block in bank $03
 	db $0c, $80
-	dw $0540, $04c8, LevelObjBlock_PoisonPond4 ; x, y, block in bank $03
+	dw $0540, $04c8, BananaString_063 ; x, y, block in bank $03
 	db $0d, $80
-	dw $0570, $0480, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0570, $0480, BananaString_011 ; x, y, block in bank $03
 	db $0e, $80
-	dw $05a0, $0938, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $05a0, $0938, BananaString_001 ; x, y, block in bank $03
 	db $0f, $80
-	dw $0688, $0080, LevelObjBlock_PoisonPond8 ; x, y, block in bank $03
+	dw $0688, $0080, BananaString_064 ; x, y, block in bank $03
 	db $10, $80
-	dw $0688, $00c0, LevelObjBlock_PoisonPond8 ; x, y, block in bank $03
+	dw $0688, $00c0, BananaString_064 ; x, y, block in bank $03
 	db $11, $80
-	dw $0690, $0738, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0690, $0738, BananaString_011 ; x, y, block in bank $03
 	db $12, $80
-	dw $06f0, $0120, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $06f0, $0120, BananaString_011 ; x, y, block in bank $03
 	db $13, $80
-	dw $0708, $0080, LevelObjBlock_PoisonPond8 ; x, y, block in bank $03
+	dw $0708, $0080, BananaString_064 ; x, y, block in bank $03
 	db $14, $80
-	dw $0708, $00c0, LevelObjBlock_PoisonPond8 ; x, y, block in bank $03
+	dw $0708, $00c0, BananaString_064 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0079, $0186, ObjInit_Zinger_Patrol_49 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -2106,67 +2106,67 @@ LevelObjects_EnguardeBonus::
 
 LevelObjects_SlipslideRide::
 	db $01, $80
-	dw $0084, $00bc, LevelObjBlock_SlipslideRide ; x, y, block in bank $03
+	dw $0084, $00bc, BananaString_072 ; x, y, block in bank $03
 	db $02, $80
-	dw $0084, $00fc, LevelObjBlock_SlipslideRide ; x, y, block in bank $03
+	dw $0084, $00fc, BananaString_072 ; x, y, block in bank $03
 	db $03, $80
-	dw $0084, $013c, LevelObjBlock_SlipslideRide ; x, y, block in bank $03
+	dw $0084, $013c, BananaString_072 ; x, y, block in bank $03
 	db $04, $80
-	dw $0084, $017c, LevelObjBlock_SlipslideRide ; x, y, block in bank $03
+	dw $0084, $017c, BananaString_072 ; x, y, block in bank $03
 	db $05, $80
-	dw $0084, $01bc, LevelObjBlock_SlipslideRide ; x, y, block in bank $03
+	dw $0084, $01bc, BananaString_072 ; x, y, block in bank $03
 	db $06, $80
-	dw $00ec, $06bc, LevelObjBlock_SlipslideRide ; x, y, block in bank $03
+	dw $00ec, $06bc, BananaString_072 ; x, y, block in bank $03
 	db $07, $80
-	dw $00ec, $06fc, LevelObjBlock_SlipslideRide ; x, y, block in bank $03
+	dw $00ec, $06fc, BananaString_072 ; x, y, block in bank $03
 	db $08, $80
-	dw $00ec, $073c, LevelObjBlock_SlipslideRide ; x, y, block in bank $03
+	dw $00ec, $073c, BananaString_072 ; x, y, block in bank $03
 	db $09, $80
-	dw $00ec, $077c, LevelObjBlock_SlipslideRide ; x, y, block in bank $03
+	dw $00ec, $077c, BananaString_072 ; x, y, block in bank $03
 	db $0a, $80
-	dw $013c, $01a4, LevelObjBlock_SlipslideRide ; x, y, block in bank $03
+	dw $013c, $01a4, BananaString_072 ; x, y, block in bank $03
 	db $0b, $80
-	dw $0140, $05a8, LevelObjBlock_ClamCity_1 ; x, y, block in bank $03
+	dw $0140, $05a8, BananaString_007 ; x, y, block in bank $03
 	db $0c, $80
-	dw $014c, $0310, LevelObjBlock_SlipslideRide ; x, y, block in bank $03
+	dw $014c, $0310, BananaString_072 ; x, y, block in bank $03
 	db $0d, $80
-	dw $014c, $0350, LevelObjBlock_SlipslideRide ; x, y, block in bank $03
+	dw $014c, $0350, BananaString_072 ; x, y, block in bank $03
 	db $0e, $80
-	dw $01bc, $05ac, LevelObjBlock_SlipslideRide2 ; x, y, block in bank $03
+	dw $01bc, $05ac, BananaString_071 ; x, y, block in bank $03
 	db $0f, $80
-	dw $01ec, $0194, LevelObjBlock_SlipslideRide2 ; x, y, block in bank $03
+	dw $01ec, $0194, BananaString_071 ; x, y, block in bank $03
 	db $10, $80
-	dw $020c, $0780, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $020c, $0780, BananaString_015 ; x, y, block in bank $03
 	db $11, $80
-	dw $020c, $07a0, LevelObjBlock_SlipslideRide ; x, y, block in bank $03
+	dw $020c, $07a0, BananaString_072 ; x, y, block in bank $03
 	db $12, $80
-	dw $021c, $05b8, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $021c, $05b8, BananaString_015 ; x, y, block in bank $03
 	db $13, $80
-	dw $024c, $016c, LevelObjBlock_SlipslideRide2 ; x, y, block in bank $03
+	dw $024c, $016c, BananaString_071 ; x, y, block in bank $03
 	db $14, $80
-	dw $02ac, $0140, LevelObjBlock_SlipslideRide2 ; x, y, block in bank $03
+	dw $02ac, $0140, BananaString_071 ; x, y, block in bank $03
 	db $15, $80
-	dw $02ec, $03b8, LevelObjBlock_SlipslideRide2 ; x, y, block in bank $03
+	dw $02ec, $03b8, BananaString_071 ; x, y, block in bank $03
 	db $16, $80
-	dw $0308, $0568, LevelObjBlock_TrickTrackTrek_1 ; x, y, block in bank $03
+	dw $0308, $0568, BananaString_029 ; x, y, block in bank $03
 	db $17, $80
-	dw $034c, $0388, LevelObjBlock_SlipslideRide2 ; x, y, block in bank $03
+	dw $034c, $0388, BananaString_071 ; x, y, block in bank $03
 	db $18, $80
-	dw $0458, $04d8, LevelObjBlock_WinkysWalkway_2 ; x, y, block in bank $03
+	dw $0458, $04d8, BananaString_096 ; x, y, block in bank $03
 	db $19, $80
-	dw $048c, $06fc, LevelObjBlock_SlipslideRide ; x, y, block in bank $03
+	dw $048c, $06fc, BananaString_072 ; x, y, block in bank $03
 	db $1a, $80
-	dw $048c, $0738, LevelObjBlock_SlipslideRide ; x, y, block in bank $03
+	dw $048c, $0738, BananaString_072 ; x, y, block in bank $03
 	db $1b, $80
-	dw $048c, $077c, LevelObjBlock_SlipslideRide ; x, y, block in bank $03
+	dw $048c, $077c, BananaString_072 ; x, y, block in bank $03
 	db $1c, $80
-	dw $0584, $0554, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $0584, $0554, BananaString_015 ; x, y, block in bank $03
 	db $1d, $80
-	dw $0584, $05c0, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $0584, $05c0, BananaString_015 ; x, y, block in bank $03
 	db $1e, $80
-	dw $0584, $0638, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $0584, $0638, BananaString_015 ; x, y, block in bank $03
 	db $1f, $80
-	dw $05b4, $0678, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $05b4, $0678, BananaString_015 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0033, $06e8, ObjInit_BreakableWall_22 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -2476,17 +2476,17 @@ LevelObjString_SlipslideRide12::
 
 LevelObjects_SlipslideRide_Area3::
 	db $01, $80
-	dw $00cc, $00c0, LevelObjBlock_SlipslideRide_Area3_2 ; x, y, block in bank $03
+	dw $00cc, $00c0, BananaString_069 ; x, y, block in bank $03
 	db $02, $80
-	dw $00cc, $0030, LevelObjBlock_SlipslideRide_Area3_1 ; x, y, block in bank $03
+	dw $00cc, $0030, BananaString_065 ; x, y, block in bank $03
 	db $03, $80
-	dw $00cc, $0078, LevelObjBlock_SlipslideRide_Area3_1 ; x, y, block in bank $03
+	dw $00cc, $0078, BananaString_065 ; x, y, block in bank $03
 	db $04, $80
-	dw $012c, $00c0, LevelObjBlock_SlipslideRide_Area3_2 ; x, y, block in bank $03
+	dw $012c, $00c0, BananaString_069 ; x, y, block in bank $03
 	db $05, $80
-	dw $012c, $0030, LevelObjBlock_SlipslideRide_Area3_1 ; x, y, block in bank $03
+	dw $012c, $0030, BananaString_065 ; x, y, block in bank $03
 	db $06, $80
-	dw $012c, $0078, LevelObjBlock_SlipslideRide_Area3_1 ; x, y, block in bank $03
+	dw $012c, $0078, BananaString_065 ; x, y, block in bank $03
 	db $60, $b0
 	dw $00b0, $000d, ObjInit_Rope_40 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -2509,7 +2509,7 @@ LevelObjects_SlipslideRide_Area3::
 	dw $01f4, $0088, ObjInit_ReturnExit ; x, y, object (bank $0E list)
 	db 0 ; end
 
-LevelObjects_Shop_Leave4::
+LevelObjects_CandysChallenge5::
 	db $60, $b0
 	dw $0080, $0125, ObjInit_Zinger_Patrol_3 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -2542,29 +2542,29 @@ LevelObjects_Shop_Leave4::
 
 LevelObjects_TreeTopTown::
 	db $01, $80
-	dw $0154, $00d8, LevelObjBlock_RopeBridgeRumble ; x, y, block in bank $03
+	dw $0154, $00d8, BananaString_094 ; x, y, block in bank $03
 	db $02, $80
-	dw $019c, $00e8, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $019c, $00e8, BananaString_015 ; x, y, block in bank $03
 	db $03, $80
-	dw $04d4, $00b8, LevelObjBlock_RopeBridgeRumble ; x, y, block in bank $03
+	dw $04d4, $00b8, BananaString_094 ; x, y, block in bank $03
 	db $04, $80
-	dw $051c, $00c8, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $051c, $00c8, BananaString_015 ; x, y, block in bank $03
 	db $05, $80
-	dw $09d4, $0088, LevelObjBlock_RopeBridgeRumble ; x, y, block in bank $03
+	dw $09d4, $0088, BananaString_094 ; x, y, block in bank $03
 	db $06, $80
-	dw $0a1c, $0098, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $0a1c, $0098, BananaString_015 ; x, y, block in bank $03
 	db $07, $80
-	dw $0fc8, $0070, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0fc8, $0070, BananaString_011 ; x, y, block in bank $03
 	db $08, $80
-	dw $1154, $00b8, LevelObjBlock_RopeBridgeRumble ; x, y, block in bank $03
+	dw $1154, $00b8, BananaString_094 ; x, y, block in bank $03
 	db $09, $80
-	dw $119c, $00c8, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $119c, $00c8, BananaString_015 ; x, y, block in bank $03
 	db $0a, $80
-	dw $1470, $00f0, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $1470, $00f0, BananaString_015 ; x, y, block in bank $03
 	db $0b, $80
-	dw $18e0, $00b8, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $18e0, $00b8, BananaString_001 ; x, y, block in bank $03
 	db $0c, $80
-	dw $1930, $00b8, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $1930, $00b8, BananaString_002 ; x, y, block in bank $03
 	db $60, $b0
 	dw $002e, $0051, ObjInit_Entrance_17 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -2742,41 +2742,41 @@ LevelObjString_TreeTopTown::
 
 LevelObjects_RopeBridgeRumble::
 	db $01, $80
-	dw $00b4, $00d8, LevelObjBlock_RopeBridgeRumble ; x, y, block in bank $03
+	dw $00b4, $00d8, BananaString_094 ; x, y, block in bank $03
 	db $02, $80
-	dw $00fc, $00e8, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $00fc, $00e8, BananaString_015 ; x, y, block in bank $03
 	db $03, $80
-	dw $0278, $00a8, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0278, $00a8, BananaString_011 ; x, y, block in bank $03
 	db $04, $80
-	dw $03a0, $00b8, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $03a0, $00b8, BananaString_011 ; x, y, block in bank $03
 	db $05, $80
-	dw $04b8, $0098, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $04b8, $0098, BananaString_011 ; x, y, block in bank $03
 	db $06, $80
-	dw $0614, $0118, LevelObjBlock_RopeBridgeRumble ; x, y, block in bank $03
+	dw $0614, $0118, BananaString_094 ; x, y, block in bank $03
 	db $07, $80
-	dw $065c, $0128, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $065c, $0128, BananaString_015 ; x, y, block in bank $03
 	db $08, $80
-	dw $07f4, $00a8, LevelObjBlock_RopeBridgeRumble ; x, y, block in bank $03
+	dw $07f4, $00a8, BananaString_094 ; x, y, block in bank $03
 	db $09, $80
-	dw $083c, $00b8, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $083c, $00b8, BananaString_015 ; x, y, block in bank $03
 	db $0a, $80
-	dw $0a94, $00a8, LevelObjBlock_RopeBridgeRumble ; x, y, block in bank $03
+	dw $0a94, $00a8, BananaString_094 ; x, y, block in bank $03
 	db $0b, $80
-	dw $0adc, $00b8, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $0adc, $00b8, BananaString_015 ; x, y, block in bank $03
 	db $0c, $80
-	dw $0cd8, $0040, LevelObjBlock_TrickTrackTrek_Area2_3 ; x, y, block in bank $03
+	dw $0cd8, $0040, BananaString_093 ; x, y, block in bank $03
 	db $0d, $80
-	dw $0d20, $0040, LevelObjBlock_TrickTrackTrek_Area2_3 ; x, y, block in bank $03
+	dw $0d20, $0040, BananaString_093 ; x, y, block in bank $03
 	db $0e, $80
-	dw $0d68, $0040, LevelObjBlock_RopeBridgeRumble4 ; x, y, block in bank $03
+	dw $0d68, $0040, BananaString_089 ; x, y, block in bank $03
 	db $0f, $80
-	dw $0f40, $00f0, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0f40, $00f0, BananaString_011 ; x, y, block in bank $03
 	db $10, $80
-	dw $14a0, $00f8, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $14a0, $00f8, BananaString_015 ; x, y, block in bank $03
 	db $11, $80
-	dw $1734, $0138, LevelObjBlock_RopeBridgeRumble ; x, y, block in bank $03
+	dw $1734, $0138, BananaString_094 ; x, y, block in bank $03
 	db $12, $80
-	dw $177c, $0148, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $177c, $0148, BananaString_015 ; x, y, block in bank $03
 	db $60, $b0
 	dw $002f, $00d7, ObjInit_Barrel_9 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -2915,15 +2915,15 @@ LevelObjString_RopeBridgeRumble_2::
 
 LevelObjects_RopeBridgeRumble_Area1::
 	db $01, $80
-	dw $00d0, $0030, LevelObjBlock_RopeBridgeRumble_Area1 ; x, y, block in bank $03
+	dw $00d0, $0030, BananaString_080 ; x, y, block in bank $03
 	db $02, $80
-	dw $0138, $0030, LevelObjBlock_RopeBridgeRumble_Area1 ; x, y, block in bank $03
+	dw $0138, $0030, BananaString_080 ; x, y, block in bank $03
 	db $03, $80
-	dw $01a0, $0030, LevelObjBlock_RopeBridgeRumble_Area1 ; x, y, block in bank $03
+	dw $01a0, $0030, BananaString_080 ; x, y, block in bank $03
 	db $04, $80
-	dw $0208, $0030, LevelObjBlock_RopeBridgeRumble_Area1 ; x, y, block in bank $03
+	dw $0208, $0030, BananaString_080 ; x, y, block in bank $03
 	db $05, $80
-	dw $0270, $0030, LevelObjBlock_RopeBridgeRumble_Area1 ; x, y, block in bank $03
+	dw $0270, $0030, BananaString_080 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0097, $0093, ObjInit_Tire_Top_3 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -2942,26 +2942,26 @@ LevelObjects_RopeBridgeRumble_Area1::
 	dw $02f5, $0082, ObjInit_ReturnExit ; x, y, object (bank $0E list)
 	db 0 ; end
 
-LevelObjects_LevelTable_1::
+LevelObjects_UnusedRoom2::
 	db 0 ; end
 
 LevelObjects_TreeTopTown_Area1::
 	db $01, $80
-	dw $0034, $0108, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $0034, $0108, BananaString_001 ; x, y, block in bank $03
 	db $02, $80
-	dw $003c, $0048, LevelObjBlock_ElevatorAntics_Area1_1 ; x, y, block in bank $03
+	dw $003c, $0048, BananaString_073 ; x, y, block in bank $03
 	db $03, $80
-	dw $003c, $0088, LevelObjBlock_ElevatorAntics_Area1_1 ; x, y, block in bank $03
+	dw $003c, $0088, BananaString_073 ; x, y, block in bank $03
 	db $04, $80
-	dw $003c, $00c8, LevelObjBlock_ForestFrenzy_Area2 ; x, y, block in bank $03
+	dw $003c, $00c8, BananaString_075 ; x, y, block in bank $03
 	db $05, $80
-	dw $0084, $0048, LevelObjBlock_ElevatorAntics_Area1_2 ; x, y, block in bank $03
+	dw $0084, $0048, BananaString_074 ; x, y, block in bank $03
 	db $06, $80
-	dw $0084, $0088, LevelObjBlock_ElevatorAntics_Area1_2 ; x, y, block in bank $03
+	dw $0084, $0088, BananaString_074 ; x, y, block in bank $03
 	db $07, $80
-	dw $0084, $00c8, LevelObjBlock_ElevatorAntics_Area1_2 ; x, y, block in bank $03
+	dw $0084, $00c8, BananaString_074 ; x, y, block in bank $03
 	db $08, $80
-	dw $0084, $0108, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $0084, $0108, BananaString_002 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0050, $0016, ObjInit_KongLetter_14 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -2973,25 +2973,25 @@ LevelObjects_TreeTopTown_Area1_Pad::
 
 LevelObjects_OilDrumAlley::
 	db $01, $80
-	dw $010c, $0060, LevelObjBlock_ElevatorAntics ; x, y, block in bank $03
+	dw $010c, $0060, BananaString_107 ; x, y, block in bank $03
 	db $02, $80
-	dw $01d0, $0100, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $01d0, $0100, BananaString_011 ; x, y, block in bank $03
 	db $03, $80
-	dw $0740, $0070, LevelObjBlock_OilDrumAlley ; x, y, block in bank $03
+	dw $0740, $0070, BananaString_004 ; x, y, block in bank $03
 	db $04, $80
-	dw $0900, $0150, LevelObjBlock_OilDrumAlley ; x, y, block in bank $03
+	dw $0900, $0150, BananaString_004 ; x, y, block in bank $03
 	db $05, $80
-	dw $0e00, $00f0, LevelObjBlock_OilDrumAlley ; x, y, block in bank $03
+	dw $0e00, $00f0, BananaString_004 ; x, y, block in bank $03
 	db $06, $80
-	dw $100c, $00a0, LevelObjBlock_ElevatorAntics ; x, y, block in bank $03
+	dw $100c, $00a0, BananaString_107 ; x, y, block in bank $03
 	db $07, $80
-	dw $12f8, $0108, LevelObjBlock_OilDrumAlley ; x, y, block in bank $03
+	dw $12f8, $0108, BananaString_004 ; x, y, block in bank $03
 	db $08, $80
-	dw $1600, $00a0, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $1600, $00a0, BananaString_002 ; x, y, block in bank $03
 	db $09, $80
-	dw $1998, $0128, LevelObjBlock_ElevatorAntics ; x, y, block in bank $03
+	dw $1998, $0128, BananaString_107 ; x, y, block in bank $03
 	db $0a, $80
-	dw $1b60, $0130, LevelObjBlock_JungleHijinxs_Area1 ; x, y, block in bank $03
+	dw $1b60, $0130, BananaString_106 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0070, $00ab, ObjInit_HiddenKongLetter_14 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -3196,33 +3196,33 @@ LevelObjString_OilDrumAlley3::
 
 LevelObjects_BlackoutBasement::
 	db $01, $80
-	dw $0140, $00e8, LevelObjBlock_MistyMine ; x, y, block in bank $03
+	dw $0140, $00e8, BananaString_003 ; x, y, block in bank $03
 	db $02, $80
-	dw $0340, $00f0, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $0340, $00f0, BananaString_002 ; x, y, block in bank $03
 	db $03, $80
-	dw $0698, $0108, LevelObjBlock_BlackoutBasement2 ; x, y, block in bank $03
+	dw $0698, $0108, BananaString_013 ; x, y, block in bank $03
 	db $04, $80
-	dw $06d8, $0108, LevelObjBlock_BlackoutBasement2 ; x, y, block in bank $03
+	dw $06d8, $0108, BananaString_013 ; x, y, block in bank $03
 	db $05, $80
-	dw $0c38, $00e8, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $0c38, $00e8, BananaString_001 ; x, y, block in bank $03
 	db $06, $80
-	dw $1278, $00e0, LevelObjBlock_BlackoutBasement ; x, y, block in bank $03
+	dw $1278, $00e0, BananaString_017 ; x, y, block in bank $03
 	db $07, $80
-	dw $1480, $00d0, LevelObjBlock_BlackoutBasement5 ; x, y, block in bank $03
+	dw $1480, $00d0, BananaString_086 ; x, y, block in bank $03
 	db $08, $80
-	dw $14c0, $00d0, LevelObjBlock_BlackoutBasement6 ; x, y, block in bank $03
+	dw $14c0, $00d0, BananaString_085 ; x, y, block in bank $03
 	db $09, $80
-	dw $16a0, $00f0, LevelObjBlock_BlackoutBasement2 ; x, y, block in bank $03
+	dw $16a0, $00f0, BananaString_013 ; x, y, block in bank $03
 	db $0a, $80
-	dw $1c78, $0158, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $1c78, $0158, BananaString_015 ; x, y, block in bank $03
 	db $0b, $80
-	dw $1d70, $0108, LevelObjBlock_BlackoutBasement ; x, y, block in bank $03
+	dw $1d70, $0108, BananaString_017 ; x, y, block in bank $03
 	db $0c, $80
-	dw $1df8, $0128, LevelObjBlock_BlackoutBasement ; x, y, block in bank $03
+	dw $1df8, $0128, BananaString_017 ; x, y, block in bank $03
 	db $0d, $80
-	dw $1e98, $0108, LevelObjBlock_BlackoutBasement ; x, y, block in bank $03
+	dw $1e98, $0108, BananaString_017 ; x, y, block in bank $03
 	db $0e, $80
-	dw $1f38, $0128, LevelObjBlock_BlackoutBasement ; x, y, block in bank $03
+	dw $1f38, $0128, BananaString_017 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0013, $00ac, ObjInit_StickerPad_4 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -3352,21 +3352,21 @@ LevelObjString_BlackoutBasement::
 
 LevelObjects_BlackoutBasement_Area1::
 	db $01, $80
-	dw $006c, $0058, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $006c, $0058, BananaString_011 ; x, y, block in bank $03
 	db $02, $80
-	dw $006c, $00a0, LevelObjBlock_RopeyRampage_Area1 ; x, y, block in bank $03
+	dw $006c, $00a0, BananaString_014 ; x, y, block in bank $03
 	db $03, $80
-	dw $0088, $0028, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $0088, $0028, BananaString_001 ; x, y, block in bank $03
 	db $04, $80
-	dw $0088, $00e8, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $0088, $00e8, BananaString_001 ; x, y, block in bank $03
 	db $05, $80
-	dw $00d0, $0028, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $00d0, $0028, BananaString_001 ; x, y, block in bank $03
 	db $06, $80
-	dw $00d0, $00e8, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $00d0, $00e8, BananaString_001 ; x, y, block in bank $03
 	db $07, $80
-	dw $012c, $0058, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $012c, $0058, BananaString_011 ; x, y, block in bank $03
 	db $08, $80
-	dw $012c, $00a0, LevelObjBlock_RopeyRampage_Area1 ; x, y, block in bank $03
+	dw $012c, $00a0, BananaString_014 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0050, $0010, ObjInit_BarrelCannon_84 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -3383,13 +3383,13 @@ LevelObjects_BlackoutBasement_Area1::
 
 LevelObjects_OilDrumAlley_Area1::
 	db $01, $80
-	dw $00f0, $0064, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $00f0, $0064, BananaString_015 ; x, y, block in bank $03
 	db $02, $80
-	dw $0118, $0064, LevelObjBlock_BarrelCannonCanyon_Area2 ; x, y, block in bank $03
+	dw $0118, $0064, BananaString_079 ; x, y, block in bank $03
 	db $03, $80
-	dw $0180, $0064, LevelObjBlock_OilDrumAlley_Area1 ; x, y, block in bank $03
+	dw $0180, $0064, BananaString_076 ; x, y, block in bank $03
 	db $04, $80
-	dw $01e0, $0064, LevelObjBlock_OilDrumAlley_Area1 ; x, y, block in bank $03
+	dw $01e0, $0064, BananaString_076 ; x, y, block in bank $03
 	db $60, $b0
 	dw $00a1, $004c, ObjInit_BarrelCannon_62 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -3414,64 +3414,64 @@ LevelObjects_OilDrumAlley_Area1::
 
 LevelObjects_OilDrumAlley_Area2::
 	db $01, $80
-	dw $0034, $0110, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $0034, $0110, BananaString_001 ; x, y, block in bank $03
 	db $02, $80
-	dw $003c, $0050, LevelObjBlock_ElevatorAntics_Area1_1 ; x, y, block in bank $03
+	dw $003c, $0050, BananaString_073 ; x, y, block in bank $03
 	db $03, $80
-	dw $003c, $0090, LevelObjBlock_ForestFrenzy_Area2 ; x, y, block in bank $03
+	dw $003c, $0090, BananaString_075 ; x, y, block in bank $03
 	db $04, $80
-	dw $003c, $00d0, LevelObjBlock_ForestFrenzy_Area2 ; x, y, block in bank $03
+	dw $003c, $00d0, BananaString_075 ; x, y, block in bank $03
 	db $05, $80
-	dw $0084, $0050, LevelObjBlock_ElevatorAntics_Area1_2 ; x, y, block in bank $03
+	dw $0084, $0050, BananaString_074 ; x, y, block in bank $03
 	db $06, $80
-	dw $0084, $0090, LevelObjBlock_ElevatorAntics_Area1_2 ; x, y, block in bank $03
+	dw $0084, $0090, BananaString_074 ; x, y, block in bank $03
 	db $07, $80
-	dw $0084, $00d0, LevelObjBlock_ElevatorAntics_Area1_2 ; x, y, block in bank $03
+	dw $0084, $00d0, BananaString_074 ; x, y, block in bank $03
 	db $08, $80
-	dw $0084, $0110, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $0084, $0110, BananaString_002 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0050, $001b, ObjInit_ExtraLifeBalloon_12 ; x, y, object (bank $0E list)
 	db $61, $b0
 	dw $0050, $011c, ObjInit_BarrelCannon_86 ; x, y, object (bank $0E list)
 	db 0 ; end
 
-LevelObjects_LevelTable_2::
+LevelObjects_UnusedRoom3::
 	db 0 ; end
 
-LevelObjects_LevelTable_3::
+LevelObjects_UnusedRoom4::
 	db 0 ; end
 
 LevelObjects_VultureCulture::
 	db $01, $80
-	dw $00e8, $00b8, LevelObjBlock_OilDrumAlley ; x, y, block in bank $03
+	dw $00e8, $00b8, BananaString_004 ; x, y, block in bank $03
 	db $02, $80
-	dw $03d8, $0090, LevelObjBlock_VultureCulture ; x, y, block in bank $03
+	dw $03d8, $0090, BananaString_031 ; x, y, block in bank $03
 	db $03, $80
-	dw $0568, $0074, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0568, $0074, BananaString_011 ; x, y, block in bank $03
 	db $04, $80
-	dw $06a8, $00b8, LevelObjBlock_TrickTrackTrek_1 ; x, y, block in bank $03
+	dw $06a8, $00b8, BananaString_029 ; x, y, block in bank $03
 	db $05, $80
-	dw $0718, $00e8, LevelObjBlock_TrickTrackTrek_1 ; x, y, block in bank $03
+	dw $0718, $00e8, BananaString_029 ; x, y, block in bank $03
 	db $06, $80
-	dw $0758, $0100, LevelObjBlock_TrickTrackTrek_1 ; x, y, block in bank $03
+	dw $0758, $0100, BananaString_029 ; x, y, block in bank $03
 	db $07, $80
-	dw $0bf8, $0110, LevelObjBlock_ClamCity_2 ; x, y, block in bank $03
+	dw $0bf8, $0110, BananaString_028 ; x, y, block in bank $03
 	db $08, $80
-	dw $0e98, $00a0, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0e98, $00a0, BananaString_011 ; x, y, block in bank $03
 	db $09, $80
-	dw $1010, $00e8, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $1010, $00e8, BananaString_002 ; x, y, block in bank $03
 	db $0a, $80
-	dw $1070, $00e8, LevelObjBlock_LoopyLights_1 ; x, y, block in bank $03
+	dw $1070, $00e8, BananaString_002 ; x, y, block in bank $03
 	db $0b, $80
-	dw $1388, $00a0, LevelObjBlock_CroctopusChase ; x, y, block in bank $03
+	dw $1388, $00a0, BananaString_030 ; x, y, block in bank $03
 	db $0c, $80
-	dw $14e0, $00a8, LevelObjBlock_BlackoutBasement ; x, y, block in bank $03
+	dw $14e0, $00a8, BananaString_017 ; x, y, block in bank $03
 	db $0d, $80
-	dw $1720, $00b0, LevelObjBlock_MistyMine ; x, y, block in bank $03
+	dw $1720, $00b0, BananaString_003 ; x, y, block in bank $03
 	db $0e, $80
-	dw $1b98, $00a0, LevelObjBlock_OilDrumAlley ; x, y, block in bank $03
+	dw $1b98, $00a0, BananaString_004 ; x, y, block in bank $03
 	db $0f, $80
-	dw $1ec8, $0098, LevelObjBlock_OilDrumAlley ; x, y, block in bank $03
+	dw $1ec8, $0098, BananaString_004 ; x, y, block in bank $03
 	db $60, $b0
 	dw $00a5, $00e8, ObjInit_Barrel_11 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -3634,7 +3634,7 @@ LevelObjects_VultureCulture::
 	dw $1f3a, $0088, ObjInit_LevelExit_1 ; x, y, object (bank $0E list)
 	db 0 ; end
 
-LevelObjects_Shop_Leave5::
+LevelObjects_CandysChallenge6::
 	db $60, $b0
 	dw $0050, $0010, ObjInit_BarrelCannon_7 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -3699,25 +3699,25 @@ LevelObjects_Shop_Leave5::
 
 LevelObjects_TrickTrackTrek_Area2::
 	db $01, $80
-	dw $0030, $0040, LevelObjBlock_TrickTrackTrek_Area2_1 ; x, y, block in bank $03
+	dw $0030, $0040, BananaString_040 ; x, y, block in bank $03
 	db $02, $80
-	dw $0038, $0070, LevelObjBlock_TrickTrackTrek_Area2_2 ; x, y, block in bank $03
+	dw $0038, $0070, BananaString_077 ; x, y, block in bank $03
 	db $03, $80
-	dw $0038, $00b8, LevelObjBlock_TrickTrackTrek_Area2_3 ; x, y, block in bank $03
+	dw $0038, $00b8, BananaString_093 ; x, y, block in bank $03
 	db $04, $80
-	dw $0078, $0040, LevelObjBlock_TrickTrackTrek_Area2_1 ; x, y, block in bank $03
+	dw $0078, $0040, BananaString_040 ; x, y, block in bank $03
 	db $05, $80
-	dw $0080, $00b8, LevelObjBlock_TrickTrackTrek_Area2_3 ; x, y, block in bank $03
+	dw $0080, $00b8, BananaString_093 ; x, y, block in bank $03
 	db $06, $80
-	dw $00c0, $0040, LevelObjBlock_TrickTrackTrek_Area2_1 ; x, y, block in bank $03
+	dw $00c0, $0040, BananaString_040 ; x, y, block in bank $03
 	db $07, $80
-	dw $00c8, $00b8, LevelObjBlock_TrickTrackTrek_Area2_3 ; x, y, block in bank $03
+	dw $00c8, $00b8, BananaString_093 ; x, y, block in bank $03
 	db $08, $80
-	dw $0108, $0040, LevelObjBlock_TrickTrackTrek_Area2_1 ; x, y, block in bank $03
+	dw $0108, $0040, BananaString_040 ; x, y, block in bank $03
 	db $09, $80
-	dw $0110, $00b8, LevelObjBlock_TrickTrackTrek_Area2_3 ; x, y, block in bank $03
+	dw $0110, $00b8, BananaString_093 ; x, y, block in bank $03
 	db $0a, $80
-	dw $0128, $0070, LevelObjBlock_TrickTrackTrek_Area2_2 ; x, y, block in bank $03
+	dw $0128, $0070, BananaString_077 ; x, y, block in bank $03
 	db $0b, $b0
 	dw $005b, $011d, ObjInit_TrackPlatform_Wait_4 ; x, y, object (bank $0E list)
 	db $0c, $b0
@@ -3726,17 +3726,17 @@ LevelObjects_TrickTrackTrek_Area2::
 
 LevelObjects_MineCartMadness_Area3::
 	db $01, $80
-	dw $0054, $0080, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $0054, $0080, BananaString_001 ; x, y, block in bank $03
 	db $02, $80
-	dw $005c, $0038, LevelObjBlock_RopeBridgeRumble_Area1 ; x, y, block in bank $03
+	dw $005c, $0038, BananaString_080 ; x, y, block in bank $03
 	db $03, $80
-	dw $009c, $0080, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $009c, $0080, BananaString_001 ; x, y, block in bank $03
 	db $04, $80
-	dw $00a4, $0038, LevelObjBlock_RopeBridgeRumble_Area1 ; x, y, block in bank $03
+	dw $00a4, $0038, BananaString_080 ; x, y, block in bank $03
 	db $05, $80
-	dw $00e4, $0080, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $00e4, $0080, BananaString_001 ; x, y, block in bank $03
 	db $06, $80
-	dw $00ec, $0038, LevelObjBlock_RopeBridgeRumble_Area1 ; x, y, block in bank $03
+	dw $00ec, $0038, BananaString_080 ; x, y, block in bank $03
 	db $60, $b0
 	dw $00a0, $0096, ObjInit_Tire_Top_9 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -3745,11 +3745,11 @@ LevelObjects_MineCartMadness_Area3::
 
 LevelObjects_WinkysWalkway_Area1::
 	db $01, $80
-	dw $0040, $0058, LevelObjBlock_WinkysWalkway_Area1 ; x, y, block in bank $03
+	dw $0040, $0058, BananaString_078 ; x, y, block in bank $03
 	db $02, $80
-	dw $0080, $0058, LevelObjBlock_WinkysWalkway_Area1 ; x, y, block in bank $03
+	dw $0080, $0058, BananaString_078 ; x, y, block in bank $03
 	db $03, $80
-	dw $00c0, $0058, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $00c0, $0058, BananaString_011 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0024, $0028, ObjInit_BananaBunch_6 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -3764,29 +3764,29 @@ LevelObjects_WinkysWalkway_Area1::
 
 LevelObjects_ForestFrenzy_Area2::
 	db $01, $80
-	dw $0050, $0048, LevelObjBlock_ForestFrenzy_Area2 ; x, y, block in bank $03
+	dw $0050, $0048, BananaString_075 ; x, y, block in bank $03
 	db $02, $80
-	dw $0050, $0088, LevelObjBlock_ForestFrenzy_Area2 ; x, y, block in bank $03
+	dw $0050, $0088, BananaString_075 ; x, y, block in bank $03
 	db $03, $80
-	dw $0050, $00c8, LevelObjBlock_ForestFrenzy_Area2 ; x, y, block in bank $03
+	dw $0050, $00c8, BananaString_075 ; x, y, block in bank $03
 	db $04, $80
-	dw $0098, $0048, LevelObjBlock_ForestFrenzy_Area2 ; x, y, block in bank $03
+	dw $0098, $0048, BananaString_075 ; x, y, block in bank $03
 	db $05, $80
-	dw $0098, $0088, LevelObjBlock_ForestFrenzy_Area2 ; x, y, block in bank $03
+	dw $0098, $0088, BananaString_075 ; x, y, block in bank $03
 	db $06, $80
-	dw $0098, $00c8, LevelObjBlock_ForestFrenzy_Area2 ; x, y, block in bank $03
+	dw $0098, $00c8, BananaString_075 ; x, y, block in bank $03
 	db $07, $80
-	dw $00e0, $0048, LevelObjBlock_ForestFrenzy_Area2 ; x, y, block in bank $03
+	dw $00e0, $0048, BananaString_075 ; x, y, block in bank $03
 	db $08, $80
-	dw $00e0, $0088, LevelObjBlock_ForestFrenzy_Area2 ; x, y, block in bank $03
+	dw $00e0, $0088, BananaString_075 ; x, y, block in bank $03
 	db $09, $80
-	dw $00e0, $00c8, LevelObjBlock_ForestFrenzy_Area2 ; x, y, block in bank $03
+	dw $00e0, $00c8, BananaString_075 ; x, y, block in bank $03
 	db $0a, $80
-	dw $0128, $0048, LevelObjBlock_ForestFrenzy_Area2 ; x, y, block in bank $03
+	dw $0128, $0048, BananaString_075 ; x, y, block in bank $03
 	db $0b, $80
-	dw $0128, $0088, LevelObjBlock_ForestFrenzy_Area2 ; x, y, block in bank $03
+	dw $0128, $0088, BananaString_075 ; x, y, block in bank $03
 	db $0c, $80
-	dw $0128, $00c8, LevelObjBlock_ForestFrenzy_Area2 ; x, y, block in bank $03
+	dw $0128, $00c8, BananaString_075 ; x, y, block in bank $03
 	db $0d, $b0
 	dw $0042, $0003, ObjInit_Rope_24 ; x, y, object (bank $0E list)
 	db $0e, $b0
@@ -3797,9 +3797,9 @@ LevelObjects_ForestFrenzy_Area2::
 
 LevelObjects_VultureCulture_Area3::
 	db $01, $80
-	dw $00c0, $0078, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $00c0, $0078, BananaString_015 ; x, y, block in bank $03
 	db $02, $80
-	dw $00f0, $0078, LevelObjBlock_BarrelCannonCanyon_Area2 ; x, y, block in bank $03
+	dw $00f0, $0078, BananaString_079 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0076, $0060, ObjInit_BarrelCannon_62 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -3824,23 +3824,23 @@ LevelObjects_VultureCulture_Area3::
 
 LevelObjects_StopAndGoStation_Area2::
 	db $01, $80
-	dw $0040, $0048, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0040, $0048, BananaString_011 ; x, y, block in bank $03
 	db $02, $80
-	dw $0040, $0090, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0040, $0090, BananaString_011 ; x, y, block in bank $03
 	db $03, $80
-	dw $0040, $00d8, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0040, $00d8, BananaString_011 ; x, y, block in bank $03
 	db $04, $80
-	dw $006c, $0048, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $006c, $0048, BananaString_011 ; x, y, block in bank $03
 	db $05, $80
-	dw $006c, $0090, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $006c, $0090, BananaString_011 ; x, y, block in bank $03
 	db $06, $80
-	dw $006c, $00d8, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $006c, $00d8, BananaString_011 ; x, y, block in bank $03
 	db $07, $80
-	dw $0098, $0048, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0098, $0048, BananaString_011 ; x, y, block in bank $03
 	db $08, $80
-	dw $0098, $0090, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0098, $0090, BananaString_011 ; x, y, block in bank $03
 	db $09, $80
-	dw $0098, $00d8, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $0098, $00d8, BananaString_011 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0024, $0014, ObjInit_BananaBunch_6 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -3853,9 +3853,9 @@ LevelObjects_StopAndGoStation_Area2::
 
 LevelObjects_LoopyLights_Area2::
 	db $01, $80
-	dw $00c0, $01b8, LevelObjBlock_LoopyLights_2 ; x, y, block in bank $03
+	dw $00c0, $01b8, BananaString_015 ; x, y, block in bank $03
 	db $02, $80
-	dw $03a8, $00d8, LevelObjBlock_SnowBarrelBlast ; x, y, block in bank $03
+	dw $03a8, $00d8, BananaString_001 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0073, $016c, ObjInit_OnOffBarrel_5 ; x, y, object (bank $0E list)
 	db $61, $b0
@@ -3872,17 +3872,17 @@ LevelObjects_LoopyLights_Area2::
 
 LevelObjects_StopAndGoStation_Area1::
 	db $01, $80
-	dw $004c, $0070, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $004c, $0070, BananaString_011 ; x, y, block in bank $03
 	db $02, $80
-	dw $0068, $0028, LevelObjBlock_MineCartMadness ; x, y, block in bank $03
+	dw $0068, $0028, BananaString_036 ; x, y, block in bank $03
 	db $03, $80
-	dw $0068, $00e8, LevelObjBlock_MineCartMadness ; x, y, block in bank $03
+	dw $0068, $00e8, BananaString_036 ; x, y, block in bank $03
 	db $04, $80
-	dw $00b0, $0028, LevelObjBlock_MineCartMadness ; x, y, block in bank $03
+	dw $00b0, $0028, BananaString_036 ; x, y, block in bank $03
 	db $05, $80
-	dw $00b0, $00e8, LevelObjBlock_MineCartMadness ; x, y, block in bank $03
+	dw $00b0, $00e8, BananaString_036 ; x, y, block in bank $03
 	db $06, $80
-	dw $010c, $0070, LevelObjBlock_BouncyBonanza_1 ; x, y, block in bank $03
+	dw $010c, $0070, BananaString_011 ; x, y, block in bank $03
 	db $60, $b0
 	dw $0030, $0010, ObjInit_BarrelCannon_84 ; x, y, object (bank $0E list)
 	db $61, $b0

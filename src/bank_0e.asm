@@ -6151,7 +6151,7 @@ ObjInit_Entrance_23::
 
 ObjInit_BreakableWall_21::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_BreakableWall_21
+	obj_word OBJ_VAR_2E, LevelEntrance_CaveMatchBonus
 	obj_word OBJ_VAR_30, LevelEntrance_ManicMincers_4
 	obj_word OBJ_VAR_32, MapPatch_BreakableWall_21
 	obj_byte OBJ_VAR_34, $20
@@ -6478,7 +6478,7 @@ ObjInit_Entrance_45::
 
 ObjInit_Entrance_46::
 	obj_include ObjInit_Entrance_3
-	obj_word OBJ_VAR_2E, LevelEntrance_BreakableWall_21
+	obj_word OBJ_VAR_2E, LevelEntrance_CaveMatchBonus
 	obj_word OBJ_VAR_30, LevelEntrance_ElevatorAntics_2
 	obj_byte OBJ_VAR_34, $10
 	obj_byte OBJ_VAR_35, $04

@@ -9716,30 +9716,30 @@ CrankyCoords::
 	db 16, 24 ; Galleon Gunner
 
 CrankyTileAnimSetup::
-	dw CrankyTileAnimInit_TileAnimSetup0 ; Buddies Beware
-	dw CrankyTileAnimInit_TileAnimSetup1 ; Barrel O'Kremlings
-	dw CrankyTileAnimInit_TileAnimSetup1 ; Wanted
-	dw CrankyTileAnimInit_TileAnimSetup2 ; Kremling Krackdown
-	dw CrankyTileAnimInit_TileAnimSetup2 ; Kremlings and Kongs
-	dw CrankyTileAnimInit_TileAnimSetup3 ; Galleon Gunner
+	dw CrankyTileAnimInit_0 ; Buddies Beware
+	dw CrankyTileAnimInit_1 ; Barrel O'Kremlings
+	dw CrankyTileAnimInit_1 ; Wanted
+	dw CrankyTileAnimInit_2 ; Kremling Krackdown
+	dw CrankyTileAnimInit_2 ; Kremlings and Kongs
+	dw CrankyTileAnimInit_3 ; Galleon Gunner
 
-CrankyTileAnimInit_TileAnimSetup0::
+CrankyTileAnimInit_0::
 	db $3f, $06, $05, $03, $02, $02, $0d, $03
 	db $02, $02, $05, $07, $02, $02, $0d, $07
 	db $02, $02, $05, $0b, $02, $02, $0d, $0b
 	db $02, $02, $09, $08, $02, $02
 
-CrankyTileAnimInit_TileAnimSetup1::
+CrankyTileAnimInit_1::
 	db $00, $00, $09, $0a, $02, $02
 
-CrankyTileAnimInit_TileAnimSetup2::
+CrankyTileAnimInit_2::
 	db $ff, $08, $08, $07, $04, $02, $0c, $08
 	db $04, $02, $0f, $0b, $04, $02, $0c, $0e
 	db $04, $02, $08, $0f, $04, $02, $04, $0e
 	db $04, $02, $01, $0b, $04, $02, $04, $08
 	db $04, $02, $09, $0b, $02, $02
 
-CrankyTileAnimInit_TileAnimSetup3::
+CrankyTileAnimInit_3::
 	db $3f, $06, $03, $06, $02, $02, $09, $06
 	db $02, $02, $0f, $06, $02, $02, $03, $0b
 	db $02, $02, $09, $0c, $02, $02, $0f, $0b
@@ -9747,195 +9747,195 @@ CrankyTileAnimInit_TileAnimSetup3::
 
 CrankyTileAnimTable::
 	db $f5 ; Buddies Beware
-	dw CrankyTileAnimSlots_0
+	dw CrankyTileAnimSlots_BuddiesBeware
 	db $00 ; Barrel O'Kremlings
 	dw 0
 	db $00 ; Wanted
 	dw 0
 	db $f5 ; Kremling Krackdown
-	dw CrankyTileAnimSlots_1
+	dw CrankyTileAnimSlots_KremlingKrackdown
 	db $f5 ; Kremlings and Kongs
-	dw CrankyTileAnimSlots_2
+	dw CrankyTileAnimSlots_KremlingsAndKongs
 	db $f5 ; Galleon Gunner
-	dw CrankyTileAnimSlots_3
+	dw CrankyTileAnimSlots_GalleonGunner
 
-CrankyTileAnimSlots_0::
-	dw CrankyTileAnim_0_0, CrankyTileAnim_0_1, CrankyTileAnim_0_2, CrankyTileAnim_0_3, CrankyTileAnim_0_4, CrankyTileAnim_0_5
+CrankyTileAnimSlots_BuddiesBeware::
+	dw CrankyTileAnim_BuddiesBeware_0, CrankyTileAnim_BuddiesBeware_1, CrankyTileAnim_BuddiesBeware_2, CrankyTileAnim_BuddiesBeware_3, CrankyTileAnim_BuddiesBeware_4, CrankyTileAnim_BuddiesBeware_5
 
-CrankyTileAnim_0_0::
+CrankyTileAnim_BuddiesBeware_0::
 	db 4 ; tiles per frame
 	dw $8800 ; VRAM destination
-	dw BGTiles_0_0, $4c70 ; frames
+	dw BGTiles_CrankyAnim_BuddiesBeware, $4c70 ; frames
 
-CrankyTileAnim_0_1::
+CrankyTileAnim_BuddiesBeware_1::
 	db 4 ; tiles per frame
 	dw $8840 ; VRAM destination
 	dw $4b30, $4cb0 ; frames
 
-CrankyTileAnim_0_2::
+CrankyTileAnim_BuddiesBeware_2::
 	db 4 ; tiles per frame
 	dw $8880 ; VRAM destination
 	dw $4b70, $4cf0 ; frames
 
-CrankyTileAnim_0_3::
+CrankyTileAnim_BuddiesBeware_3::
 	db 4 ; tiles per frame
 	dw $88c0 ; VRAM destination
 	dw $4bb0, $4d30 ; frames
 
-CrankyTileAnim_0_4::
+CrankyTileAnim_BuddiesBeware_4::
 	db 4 ; tiles per frame
 	dw $8900 ; VRAM destination
 	dw $4bf0, $4d70 ; frames
 
-CrankyTileAnim_0_5::
+CrankyTileAnim_BuddiesBeware_5::
 	db 4 ; tiles per frame
 	dw $8940 ; VRAM destination
 	dw $4c30, $4db0 ; frames
 
-CrankyTileAnimSlots_1::
-	dw CrankyTileAnim_1_0, CrankyTileAnim_1_1, CrankyTileAnim_1_2, CrankyTileAnim_1_3, CrankyTileAnim_1_4, CrankyTileAnim_1_5, CrankyTileAnim_1_6, CrankyTileAnim_1_7
+CrankyTileAnimSlots_KremlingKrackdown::
+	dw CrankyTileAnim_KremlingKrackdown_0, CrankyTileAnim_KremlingKrackdown_1, CrankyTileAnim_KremlingKrackdown_2, CrankyTileAnim_KremlingKrackdown_3, CrankyTileAnim_KremlingKrackdown_4, CrankyTileAnim_KremlingKrackdown_5, CrankyTileAnim_KremlingKrackdown_6, CrankyTileAnim_KremlingKrackdown_7
 
-CrankyTileAnim_1_0::
+CrankyTileAnim_KremlingKrackdown_0::
 	db 8 ; tiles per frame
 	dw $8800 ; VRAM destination
-	dw BGTiles_1_0, $67f0, $6bf0, $6ff0 ; frames
+	dw BGTiles_CrankyAnim_KremlingKrackdown, $67f0, $6bf0, $6ff0 ; frames
 	dw $73f0
 
-CrankyTileAnim_1_1::
+CrankyTileAnim_KremlingKrackdown_1::
 	db 8 ; tiles per frame
 	dw $8880 ; VRAM destination
 	dw $6470, $6870, $6c70, $7070 ; frames
 	dw $7470
 
-CrankyTileAnim_1_2::
+CrankyTileAnim_KremlingKrackdown_2::
 	db 8 ; tiles per frame
 	dw $8900 ; VRAM destination
 	dw $64f0, $68f0, $6cf0, $70f0 ; frames
 	dw $74f0
 
-CrankyTileAnim_1_3::
+CrankyTileAnim_KremlingKrackdown_3::
 	db 8 ; tiles per frame
 	dw $8980 ; VRAM destination
 	dw $6570, $6970, $6d70, $7170 ; frames
 	dw $7570
 
-CrankyTileAnim_1_4::
+CrankyTileAnim_KremlingKrackdown_4::
 	db 8 ; tiles per frame
 	dw $8a00 ; VRAM destination
 	dw $65f0, $69f0, $6df0, $71f0 ; frames
 	dw $75f0
 
-CrankyTileAnim_1_5::
+CrankyTileAnim_KremlingKrackdown_5::
 	db 8 ; tiles per frame
 	dw $8a80 ; VRAM destination
 	dw $6670, $6a70, $6e70, $7270 ; frames
 	dw $7670
 
-CrankyTileAnim_1_6::
+CrankyTileAnim_KremlingKrackdown_6::
 	db 8 ; tiles per frame
 	dw $8b00 ; VRAM destination
 	dw $66f0, $6af0, $6ef0, $72f0 ; frames
 	dw $76f0
 
-CrankyTileAnim_1_7::
+CrankyTileAnim_KremlingKrackdown_7::
 	db 8 ; tiles per frame
 	dw $8b80 ; VRAM destination
 	dw $6770, $6b70, $6f70, $7370 ; frames
 	dw $7770
 
-CrankyTileAnimSlots_2::
-	dw CrankyTileAnim_2_0, CrankyTileAnim_2_1, CrankyTileAnim_2_2, CrankyTileAnim_2_3, CrankyTileAnim_2_4, CrankyTileAnim_2_5, CrankyTileAnim_2_6, CrankyTileAnim_2_7
+CrankyTileAnimSlots_KremlingsAndKongs::
+	dw CrankyTileAnim_KremlingsAndKongs_0, CrankyTileAnim_KremlingsAndKongs_1, CrankyTileAnim_KremlingsAndKongs_2, CrankyTileAnim_KremlingsAndKongs_3, CrankyTileAnim_KremlingsAndKongs_4, CrankyTileAnim_KremlingsAndKongs_5, CrankyTileAnim_KremlingsAndKongs_6, CrankyTileAnim_KremlingsAndKongs_7
 
-CrankyTileAnim_2_0::
+CrankyTileAnim_KremlingsAndKongs_0::
 	db 8 ; tiles per frame
 	dw $8800 ; VRAM destination
-	dw BGTiles_2_0, $53f0, $57f0, $5bf0 ; frames
+	dw BGTiles_CrankyAnim_KremlingsAndKongs, $53f0, $57f0, $5bf0 ; frames
 	dw $5ff0
 
-CrankyTileAnim_2_1::
+CrankyTileAnim_KremlingsAndKongs_1::
 	db 8 ; tiles per frame
 	dw $8880 ; VRAM destination
 	dw $5070, $5470, $5870, $5c70 ; frames
 	dw $6070
 
-CrankyTileAnim_2_2::
+CrankyTileAnim_KremlingsAndKongs_2::
 	db 8 ; tiles per frame
 	dw $8900 ; VRAM destination
 	dw $50f0, $54f0, $58f0, $5cf0 ; frames
 	dw $60f0
 
-CrankyTileAnim_2_3::
+CrankyTileAnim_KremlingsAndKongs_3::
 	db 8 ; tiles per frame
 	dw $8980 ; VRAM destination
 	dw $5170, $5570, $5970, $5d70 ; frames
 	dw $6170
 
-CrankyTileAnim_2_4::
+CrankyTileAnim_KremlingsAndKongs_4::
 	db 8 ; tiles per frame
 	dw $8a00 ; VRAM destination
 	dw $51f0, $55f0, $59f0, $5df0 ; frames
 	dw $61f0
 
-CrankyTileAnim_2_5::
+CrankyTileAnim_KremlingsAndKongs_5::
 	db 8 ; tiles per frame
 	dw $8a80 ; VRAM destination
 	dw $5270, $5670, $5a70, $5e70 ; frames
 	dw $6270
 
-CrankyTileAnim_2_6::
+CrankyTileAnim_KremlingsAndKongs_6::
 	db 8 ; tiles per frame
 	dw $8b00 ; VRAM destination
 	dw $52f0, $56f0, $5af0, $5ef0 ; frames
 	dw $62f0
 
-CrankyTileAnim_2_7::
+CrankyTileAnim_KremlingsAndKongs_7::
 	db 8 ; tiles per frame
 	dw $8b80 ; VRAM destination
 	dw $5370, $5770, $5b70, $5f70 ; frames
 	dw $6370
 
-CrankyTileAnimSlots_3::
-	dw CrankyTileAnim_3_0, CrankyTileAnim_3_1, CrankyTileAnim_3_2, CrankyTileAnim_3_3, CrankyTileAnim_3_4, CrankyTileAnim_3_5
+CrankyTileAnimSlots_GalleonGunner::
+	dw CrankyTileAnim_GalleonGunner_0, CrankyTileAnim_GalleonGunner_1, CrankyTileAnim_GalleonGunner_2, CrankyTileAnim_GalleonGunner_3, CrankyTileAnim_GalleonGunner_4, CrankyTileAnim_GalleonGunner_5
 
-CrankyTileAnim_3_0::
+CrankyTileAnim_GalleonGunner_0::
 	db 4 ; tiles per frame
 	dw $8800 ; VRAM destination
-	dw $7870, BGTiles_3_0, $7830, $78b0 ; frames
+	dw $7870, BGTiles_CrankyAnim_GalleonGunner, $7830, $78b0 ; frames
 	dw $78f0, $7930, $7970, $79b0
 	dw $79f0, $7a30, $7a70
 
-CrankyTileAnim_3_1::
+CrankyTileAnim_GalleonGunner_1::
 	db 4 ; tiles per frame
 	dw $8840 ; VRAM destination
-	dw $7870, BGTiles_3_0, $7830, $78b0 ; frames
+	dw $7870, BGTiles_CrankyAnim_GalleonGunner, $7830, $78b0 ; frames
 	dw $78f0, $7930, $7970, $79b0
 	dw $79f0, $7a30, $7a70
 
-CrankyTileAnim_3_2::
+CrankyTileAnim_GalleonGunner_2::
 	db 4 ; tiles per frame
 	dw $8880 ; VRAM destination
-	dw $7870, BGTiles_3_0, $7830, $78b0 ; frames
+	dw $7870, BGTiles_CrankyAnim_GalleonGunner, $7830, $78b0 ; frames
 	dw $78f0, $7930, $7970, $79b0
 	dw $79f0, $7a30, $7a70
 
-CrankyTileAnim_3_3::
+CrankyTileAnim_GalleonGunner_3::
 	db 4 ; tiles per frame
 	dw $88c0 ; VRAM destination
-	dw $7870, BGTiles_3_0, $7830, $78b0 ; frames
+	dw $7870, BGTiles_CrankyAnim_GalleonGunner, $7830, $78b0 ; frames
 	dw $78f0, $7930, $7970, $79b0
 	dw $79f0, $7a30, $7a70
 
-CrankyTileAnim_3_4::
+CrankyTileAnim_GalleonGunner_4::
 	db 4 ; tiles per frame
 	dw $8900 ; VRAM destination
-	dw $7870, BGTiles_3_0, $7830, $78b0 ; frames
+	dw $7870, BGTiles_CrankyAnim_GalleonGunner, $7830, $78b0 ; frames
 	dw $78f0, $7930, $7970, $79b0
 	dw $79f0, $7a30, $7a70
 
-CrankyTileAnim_3_5::
+CrankyTileAnim_GalleonGunner_5::
 	db 4 ; tiles per frame
 	dw $8940 ; VRAM destination
-	dw $7870, BGTiles_3_0, $7830, $78b0 ; frames
+	dw $7870, BGTiles_CrankyAnim_GalleonGunner, $7830, $78b0 ; frames
 	dw $78f0, $7930, $7970, $79b0
 	dw $79f0, $7a30, $7a70
 
@@ -9971,9 +9971,9 @@ CrankyLevel_2::
 	db 3, $40
 	dw CrankyLevelList_2_1, CrankyLevelList_2_2, CrankyLevelList_2_3
 
-CrankyLevel_CrankyLevelTable_1::
+CrankyLevel_Unused1::
 	db 3, $20
-	dw CrankyLevelList_CrankyLevelTable_1, CrankyLevelList_CrankyLevelTable_2, CrankyLevelList_CrankyLevelTable_3
+	dw CrankyLevelList_Unused1_1, CrankyLevelList_Unused1_2, CrankyLevelList_Unused1_3
 
 CrankyLevel_3::
 	db 3, $20
@@ -9983,9 +9983,9 @@ CrankyLevel_4::
 	db 3, $20
 	dw CrankyLevelList_4_1, CrankyLevelList_4_2, CrankyLevelList_4_3
 
-CrankyLevel_CrankyLevelTable_2::
+CrankyLevel_Unused2::
 	db 3, $10
-	dw CrankyLevelList_CrankyLevelTable_4, CrankyLevelList_CrankyLevelTable_5, CrankyLevelList_CrankyLevelTable_6
+	dw CrankyLevelList_Unused2_1, CrankyLevelList_Unused2_2, CrankyLevelList_Unused2_3
 
 CrankyLevel_5::
 	db 3, $10
@@ -10022,13 +10022,13 @@ CrankyLevelList_2_2::
 CrankyLevelList_2_3::
 	db $03, $04, $03, $03, $60, $04, $60, $05, $60
 
-CrankyLevelList_CrankyLevelTable_1::
+CrankyLevelList_Unused1_1::
 	db $02, $02, $01, $01, $50, $02, $50
 
-CrankyLevelList_CrankyLevelTable_2::
+CrankyLevelList_Unused1_2::
 	db $02, $03, $01, $02, $50, $04, $50
 
-CrankyLevelList_CrankyLevelTable_3::
+CrankyLevelList_Unused1_3::
 	db $02, $04, $01, $04, $50, $04, $50
 
 CrankyLevelList_3_1::
@@ -10049,13 +10049,13 @@ CrankyLevelList_4_2::
 CrankyLevelList_4_3::
 	db $03, $04, $03, $03, $50, $04, $50, $05, $50
 
-CrankyLevelList_CrankyLevelTable_4::
+CrankyLevelList_Unused2_1::
 	db $02, $02, $01, $01, $40, $02, $40
 
-CrankyLevelList_CrankyLevelTable_5::
+CrankyLevelList_Unused2_2::
 	db $02, $03, $01, $02, $40, $04, $40
 
-CrankyLevelList_CrankyLevelTable_6::
+CrankyLevelList_Unused2_3::
 	db $02, $04, $01, $04, $40, $04, $40
 
 CrankyLevelList_5_1::

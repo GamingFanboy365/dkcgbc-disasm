@@ -1108,29 +1108,29 @@ Cranky_UndimBackground::
 
 
 CrankyBackgrounds::
-	dw CrankyBackground_Backgrounds0 ; Buddies Beware
-	dw CrankyBackground_Backgrounds1 ; Barrel O'Kremlings
-	dw CrankyBackground_Backgrounds2 ; Wanted
-	dw CrankyBackground_Backgrounds3 ; Kremling Krackdown
-	dw CrankyBackground_Backgrounds4 ; Kremlings and Kongs
-	dw CrankyBackground_Backgrounds5 ; Galleon Gunner
+	dw CrankyBackground_BuddiesBeware ; Buddies Beware
+	dw CrankyBackground_BarrelOKremlings ; Barrel O'Kremlings
+	dw CrankyBackground_Wanted ; Wanted
+	dw CrankyBackground_KremlingKrackdown ; Kremling Krackdown
+	dw CrankyBackground_KremlingsAndKongs ; Kremlings and Kongs
+	dw CrankyBackground_GalleonGunner ; Galleon Gunner
 
-CrankyBackground_Backgrounds0::
+CrankyBackground_BuddiesBeware::
 	db 138, $02 ; picture, song
 
-CrankyBackground_Backgrounds1::
+CrankyBackground_BarrelOKremlings::
 	db 139, $08 ; picture, song
 
-CrankyBackground_Backgrounds2::
+CrankyBackground_Wanted::
 	db 140, $07 ; picture, song
 
-CrankyBackground_Backgrounds3::
+CrankyBackground_KremlingKrackdown::
 	db 141, $02 ; picture, song
 
-CrankyBackground_Backgrounds4::
+CrankyBackground_KremlingsAndKongs::
 	db 142, $04 ; picture, song
 
-CrankyBackground_Backgrounds5::
+CrankyBackground_GalleonGunner::
 	db 143, $06 ; picture, song
 
 Cranky_ResetState::
@@ -1797,19 +1797,19 @@ Cranky_GalleonGunner_SetGradient::
 Padding_Cranky_GalleonGunner_SetGradient::
 	ds 14, $00 ; padding
 
-BGTiles_0_0::
+BGTiles_CrankyAnim_BuddiesBeware::
 	INCBIN "gfx/bgtiles/f5/4af0.2bpp"
 
-BGTiles_Cranky_GalleonGunner_SetGradient::
+BGTiles_CrankyAmmo::
 	INCBIN "gfx/bgtiles/f5/4df0.2bpp"
 
-BGTiles_2_0::
+BGTiles_CrankyAnim_KremlingsAndKongs::
 	INCBIN "gfx/bgtiles/f5/4ff0.2bpp"
 
-BGTiles_1_0::
+BGTiles_CrankyAnim_KremlingKrackdown::
 	INCBIN "gfx/bgtiles/f5/63f0.2bpp"
 
-BGTiles_3_0::
+BGTiles_CrankyAnim_GalleonGunner::
 	INCBIN "gfx/bgtiles/f5/77f0.2bpp"
 	INCBIN "gfx/bgtiles/f5/77f0_end.2bpp"
 	ds 1360, $00 ; $7ab0

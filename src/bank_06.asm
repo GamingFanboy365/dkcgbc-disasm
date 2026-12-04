@@ -82,7 +82,7 @@ CameraRegions_RopeBridgeRumble::
 CameraRegions_RopeBridgeRumble_Area1::
 	dw $0000, $0030, $0000, $0308, $0000, $0008, $0000, $00a0 ; left, right, top, bottom
 
-CameraRegions_LevelTable_1::
+CameraRegions_UnusedRoom2::
 	dw $0000, $0000, $0000, $00c0, $0000, $0008, $0000, $0098 ; left, right, top, bottom
 
 CameraRegions_TreeTopTown_Area1::
@@ -131,7 +131,7 @@ CameraRegions_SlipslideRide_Area2::
 CameraRegions_SlipslideRide_Area3::
 	dw $0000, $0010, $0000, $0210, $0000, $0008, $0000, $00d8 ; left, right, top, bottom
 
-CameraRegions_Shop_Leave4::
+CameraRegions_CandysChallenge5::
 	dw $0000, $0018, $0000, $01e0, $0000, $0000, $0000, $0130 ; left, right, top, bottom
 
 CameraRegions_MineCartCarnage::
@@ -220,7 +220,7 @@ CameraRegions_BarrelCannonCanyon::
 	dw $4a63, $04b8, $4ac3, $0798, $0000, $0000, $0000, $0130
 	dw $0000, $0008, $4a63, $0148, $0000, $0000, $0000, $0180
 
-CameraRegions_LevelTable_2::
+CameraRegions_UnusedRoom1::
 	dw $0000, $0000, $0000, $00a0, $0000, $0008, $0000, $0098 ; left, right, top, bottom
 
 CameraRegions_OrangUtanGang_Area1::
@@ -465,13 +465,13 @@ CameraRegions_OilDrumAlley_Area2::
 CameraRegions_OilDrumAlley_Area3::
 	dw $0000, $0000, $0000, $00a0, $0000, $0028, $0000, $00d0 ; left, right, top, bottom
 
-CameraRegions_LevelTable_3::
+CameraRegions_UnusedRoom3::
 	dw $0000, $0010, $0000, $00f0, $0000, $0008, $0000, $00d8 ; left, right, top, bottom
 
-CameraRegions_LevelTable_4::
+CameraRegions_UnusedRoom4::
 	dw $0000, $0018, $0000, $00e8, $0000, $0028, $0000, $00d8 ; left, right, top, bottom
 
-CameraRegions_Shop_Leave5::
+CameraRegions_CandysChallenge6::
 	dw $0000, $0008, $0000, $0298, $0000, $0000, $0000, $0270 ; left, right, top, bottom
 
 CameraRegions_VultureCulture::
@@ -990,7 +990,7 @@ CameraRegions_WinkyBonus::
 	dw $71b3, $01c0, $0000, $07d0, $0000, $0000, $71a3, $0090
 	dw $0000, $00b8, $0000, $01b0, $71b3, $0090, $71c3, $00c0
 
-CameraRegions_BreakableWall_21::
+CameraRegions_CaveMatchBonus::
 	dw $0000, $0000, $0000, $00a0, $0000, $0000, $0000, $0090 ; left, right, top, bottom
 
 CameraRegions_BouncyBonanza_Area3::
@@ -1053,7 +1053,7 @@ CameraRegions_JungleHijinxs_Area3::
 CameraRegions_GangPlankGalleon::
 	dw $0000, $0020, $0000, $0160, $0000, $0008, $0000, $0098 ; left, right, top, bottom
 
-CameraRegions_LevelTable_5::
+CameraRegions_BananaHoard::
 	dw $0000, $0000, $0000, $00a0, $0000, $0000, $0000, $0090 ; left, right, top, bottom
 	ds 3120, $00 ; $73d0
 

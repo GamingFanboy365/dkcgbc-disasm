@@ -329,7 +329,7 @@ Init::
 	ld bc, $0200
 	call FillMemory
 	call InstallInterruptTrampolines
-	ld de, Flow_Init
+	ld de, Flow_Boot
 	call SetFlowPointer
 	ei
 .loop_021c:
@@ -848,7 +848,7 @@ State_EnterShop::
 	jr .else_05bf
 
 .else_05a8:
-	ld hl, ObjPalPreload_State_EnterShop_3
+	ld hl, ObjPalPreload_Shop_3
 	call PreloadObjPalettes
 	ld a, $20
 	call PlaySong
@@ -859,7 +859,7 @@ State_EnterShop::
 	jp RunFlowScript
 
 .else_05bf:
-	ld hl, ObjPalPreload_State_EnterShop_1
+	ld hl, ObjPalPreload_Shop_1
 	call PreloadObjPalettes
 	ld a, $11
 	call PlaySong
@@ -870,7 +870,7 @@ State_EnterShop::
 	jp RunFlowScript
 
 .else_05d6:
-	ld hl, ObjPalPreload_State_EnterShop_2
+	ld hl, ObjPalPreload_Shop_2
 	call PreloadObjPalettes
 	ld a, $14
 	call PlaySong
@@ -881,7 +881,7 @@ State_EnterShop::
 	jp RunFlowScript
 
 .else_05ed:
-	ld hl, ObjPalPreload_State_EnterShop_2
+	ld hl, ObjPalPreload_Shop_2
 	call PreloadObjPalettes
 	ld a, $09
 	call PlaySong
@@ -5078,13 +5078,13 @@ WorldMap_ReadNode::
 	ld [wLevel], a
 	ld hl, wMapFlags
 	res 7, [hl]
-	ld de, Flow_WorldMap_ReadNode_1
+	ld de, Flow_EnterLevel
 	jp SetFlowPointer
 
 .else_1d9c:
 	ld a, e
 	ld [wMapLocation], a
-	ld de, Flow_WorldMap_ReadNode_Sub_1
+	ld de, Flow_FadeToWorldMap
 	jp SetFlowPointer
 
 .else_1da6:
@@ -5092,7 +5092,7 @@ WorldMap_ReadNode::
 	ld [wLevel], a
 	ld hl, wMapFlags
 	res 7, [hl]
-	ld de, Flow_WorldMap_ReadNode_2
+	ld de, Flow_EnterShop
 	jp SetFlowPointer
 
 .unreached_1db5:
@@ -5102,7 +5102,7 @@ WorldMap_ReadNode::
 	or a
 	ret z
 	ld [wLevel], a
-	ld de, Flow_WorldMap_ReadNode_3
+	ld de, Flow_CrosshairCranky
 	jp SetFlowPointer
 
 .check_node:
@@ -6697,11 +6697,11 @@ State_Level::
 	ld hl, wMapFlags
 	bit 4, [hl]
 	jr nz, .else_275e
-	ld de, Flow_WorldMap_ReadNode_Sub_2
+	ld de, Flow_WorldMap
 	jp SetFlowPointer
 
 .else_2758:
-	ld de, Flow_State_Level
+	ld de, Flow_GameOver
 	jp SetFlowPointer
 
 .else_275e:

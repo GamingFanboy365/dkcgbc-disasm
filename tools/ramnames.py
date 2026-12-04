@@ -383,7 +383,8 @@ FE_MENUS = [
     (0xC976, 1, "wFE_OptionSFX", "SFX option, toggled by ring action $10: 1 = sound effects off (sOptions bit 2)"),
     (0xC977, 1, "wFE_OptionDKBarrels", "DK Barrels option, ring action $12 (sOptions bit 0)"),
     (0xC978, 1, "wFE_OptionStarBarrels", "Star Barrels option, ring action $11 (sOptions bit 1)"),
-    (0xC979, 1, "wFE_RingExtra", "picks the extra picture FE_DrawRingExtras draws"),
+    (0xC979, 1, "wFE_OptionTitle", "option 3, 0-4, shown as a digit 1-5 beside the fifth Options item; retail's ring "
+                                   "has no fifth item (the kiosk demo's has one, TITLE) and nothing else reads it"),
     (0xC97A, 7, "wFE_FileInfoDigits", "digits shown for a save file: completion and play time (FE_ReadSaveFileStatus)"),
     (0xC981, 1, "wFE_EntryMode", "how the front end was entered (d): 0 main menu, 1 language select, "
                                  "2 Crosshair Cranky, 3 Cranky unlocked message"),

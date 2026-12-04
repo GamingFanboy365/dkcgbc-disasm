@@ -492,7 +492,7 @@ FE_InitMenuState::
 	ld [wFE_OptionSFX], a
 	ld [wFE_OptionDKBarrels], a
 	ld [wFE_OptionStarBarrels], a
-	ld [wFE_RingExtra], a
+	ld [wFE_OptionTitle], a
 	call FE_ReadSaveFilesUsed
 	ret
 
@@ -3173,7 +3173,7 @@ FE_DrawRingExtras::
 	ld c, [hl]
 	ld hl, wFE_ScreenBuffer + $400
 	add hl, bc
-	ld a, [wFE_RingExtra]
+	ld a, [wFE_OptionTitle]
 	add a, a
 	add a, $e6
 	ld [hl], a
@@ -6191,12 +6191,12 @@ OptionLabelColumns::
 	dw $0000, $0000
 	dw OptionColumns_StarBarrels, $c978
 	dw OptionColumns_DKBarrels, $c977
-	dw OptionColumns_RingExtra, $c979
+	dw OptionColumns_Title, $c979
 
 OptionColumns_SFX::
 	db 11, 11, 16, 14, 11 ; by language ([$c805])
 
-OptionColumns_Unused::
+SaveDigitColumns::
 	db 12, 17, 15, 13, 14 ; by language ([$c805])
 
 OptionColumns_DKBarrels::
@@ -6205,7 +6205,7 @@ OptionColumns_DKBarrels::
 OptionColumns_StarBarrels::
 	db 14, 16, 16, 16, 15 ; by language ([$c805])
 
-OptionColumns_RingExtra::
+OptionColumns_Title::
 	db 12, 12, 12, 12, 12 ; by language ([$c805])
 
 LanguageWordTiles::

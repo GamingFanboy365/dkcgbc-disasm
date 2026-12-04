@@ -163,7 +163,7 @@ DEF wFE_ParentRing         EQU $c975 ; ring B goes back to
 DEF wFE_OptionSFX          EQU $c976 ; SFX option, toggled by ring action $10: 1 = sound effects off (sOptions bit 2)
 DEF wFE_OptionDKBarrels    EQU $c977 ; DK Barrels option, ring action $12 (sOptions bit 0)
 DEF wFE_OptionStarBarrels  EQU $c978 ; Star Barrels option, ring action $11 (sOptions bit 1)
-DEF wFE_RingExtra          EQU $c979 ; picks the extra picture FE_DrawRingExtras draws
+DEF wFE_OptionTitle        EQU $c979 ; option 3, 0-4, shown as a digit 1-5 beside the fifth Options item; retail's ring has no fifth item (the kiosk demo's has one, TITLE) and nothing else reads it
 DEF wFE_FileInfoDigits     EQU $c97a ; (7 bytes) digits shown for a save file: completion and play time (FE_ReadSaveFileStatus)
 DEF wFE_EntryMode          EQU $c981 ; how the front end was entered (d): 0 main menu, 1 language select, 2 Crosshair Cranky, 3 Cranky unlocked message
 DEF wFE_EntryArg           EQU $c982 ; second entry argument (e)

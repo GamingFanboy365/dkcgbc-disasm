@@ -1883,10 +1883,10 @@ NAMES = {
     (0xF1, 0x69E8): "OptionVariables",  # FE_SelectRingItem
     (0xF1, 0x69F0): "OptionLabelColumns",  # FE_DrawRingExtras: column list by language, option variable
     (0xF1, 0x6A04): "OptionColumns_SFX",
-    (0xF1, 0x6A09): "OptionColumns_Unused",  # no entry of OptionLabelColumns points here
+    (0xF1, 0x6A09): "SaveDigitColumns",  # FE_DrawRingExtras: column of the file number after "Save", by language
     (0xF1, 0x6A13): "OptionColumns_StarBarrels",
     (0xF1, 0x6A0E): "OptionColumns_DKBarrels",
-    (0xF1, 0x6A18): "OptionColumns_RingExtra",
+    (0xF1, 0x6A18): "OptionColumns_Title",  # digit column by language for the kiosk demo's TITLE option; unused in retail
     (0xF1, 0x691A): "SubMenuSpriteLists",  # FE_DrawSubMenu
     (0xF1, 0x67AA): "ByteTable_FE_IsRingItemHidden",
     (0xF1, 0x678A): "Unused_AfterRingCircle",

@@ -228,6 +228,8 @@ Funky's Fishing's sprite animations 10 and 11 each have one more frame's data af
 
 `Unused_AfterRingCircle` (32 bytes at `$F1:678A`, between `RingCircle` and a table read by `FE_IsRingItemHidden`) wasn't read in any emulator session, and no pointer anywhere in the ROM leads to it. It holds 10 bytes, a two-entry pointer table and the two 9-byte records it points to, so it was probably a small table of the menu code that lost its user.
 
+The Options ring has the remains of a fifth option. `OptionVariables` lists four variables, and the fourth, `wFE_OptionTitle`, has no ring item: `Ring_05` holds SFX, Sound Test, Star Barrels and DK Barrels, and no ring uses action `$13`, the one that would change it. The code for it is all there. `FE_SelectRingItem` counts option 3 from 0 to 4 where the others flip between 0 and 1, and `FE_DrawRingExtras` draws it as a digit when the Options ring's item 4 is selected, at the columns in `OptionColumns_Title`; the ring's items stop at 3. The kiosk demo shows what it was: its Options ring has a fifth item labelled TITLE with a number from 1 to 5 after it. Nothing reads the number there either (see `docs/versions.md`).
+
 The two `LanguageWordTiles` pointers per language name two 8-tile words, but `LoadLanguageWordTiles` only copies the first of each pair. The second words (at `$F1:6AC0`, `$6BC0`, `$6CC0`, `$6DC0` and `$6EC0`) may be loaded somewhere not found yet.
 
 ## Object data

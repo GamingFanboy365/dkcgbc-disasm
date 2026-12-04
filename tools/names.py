@@ -743,7 +743,7 @@ NAMES = {
     (0xF1, 0x4D0F): "FE_Action_CopyFrom",
     (0xF1, 0x4D12): "FE_Action_CopyTo",
     (0xF1, 0x4D15): "FE_Action_FunkysFishing",
-    (0xF1, 0x4D18): "FE_Action_StartGame8A",  # no ring item uses action $8a
+    (0xF1, 0x4D18): "FE_Action_CrankyFromRing",  # action $8a: no retail ring uses it; the kiosk demo's menu of games does (docs/versions.md)
     (0xF1, 0x4D1B): "FE_Action_SoundTest",
     (0xF1, 0x4D1E): "FE_Action_HiScore",
     (0xF1, 0x4D21): "FE_Action_CrosshairCranky",
@@ -761,7 +761,7 @@ NAMES = {
     (0xF1, 0x4EF3): "FE_ReturnToMenu",
     (0xF1, 0x4EFC): "FE_HiScore_Start",
     (0xF1, 0x4F36): "FE_RestoreAndReturnToMenu",
-    (0xF1, 0x4F4D): "FE_StartGame8A",
+    (0xF1, 0x4F4D): "FE_CrankyFromRing",  # starts CrosshairCranky with h = the ring item (the game)
     (0xF1, 0x4FA4): "FE_ReturnToMenuFromLink",
     (0xF1, 0x4FC1): "FE_Link_Start",
     (0xF1, 0x4FCA): "FE_CopyFrom_Start",  # remembers the source file, opens the target ring (12)

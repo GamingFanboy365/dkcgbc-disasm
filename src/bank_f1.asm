@@ -1956,8 +1956,8 @@ FE_Action_FunkysFishing::
 	jp FE_FunkysFishing_Start
 
 
-FE_Action_StartGame8A::
-	jp FE_StartGame8A
+FE_Action_CrankyFromRing::
+	jp FE_CrankyFromRing
 
 
 FE_Action_SoundTest::
@@ -2333,7 +2333,7 @@ FE_RestoreAndReturnToMenu::
 	ret
 
 
-FE_StartGame8A::
+FE_CrankyFromRing::
 	ldh a, [hFE_FrameCounter]
 	ld b, a
 	ld a, BANK(FE_SeedRandom)

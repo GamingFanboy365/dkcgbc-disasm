@@ -3,106 +3,106 @@ INCLUDE "include/common.inc"
 
 SECTION "Bank $26", ROMX[$4000], BANK[$26]
 
-FrameTiles_SetPlayerAnimation_149::
+FrameTiles_Diddy_RopeClimbUp_1::
 	INCBIN "gfx/frames/26/4000.2bpp"
 
-FrameTiles_SetPlayerAnimation_150::
+FrameTiles_Diddy_RopeClimbUp_2::
 	INCBIN "gfx/frames/26/40c0.2bpp"
 
-FrameTiles_SetPlayerAnimation_151::
+FrameTiles_Diddy_RopeClimbUp_3::
 	INCBIN "gfx/frames/26/41a0.2bpp"
 
-FrameTiles_SetPlayerAnimation_152::
+FrameTiles_Diddy_RopeClimbUp_4::
 	INCBIN "gfx/frames/26/4280.2bpp"
 
-FrameTiles_SetPlayerAnimation_153::
+FrameTiles_Diddy_RopeClimbUp_5::
 	INCBIN "gfx/frames/26/4340.2bpp"
 
-FrameTiles_SetPlayerAnimation_154::
+FrameTiles_Diddy_RopeClimbUp_6::
 	INCBIN "gfx/frames/26/4400.2bpp"
 
-FrameTiles_SetPlayerAnimation_155::
+FrameTiles_Diddy_Idle_1::
 	INCBIN "gfx/frames/26/44e0.2bpp"
 
-FrameTiles_SetPlayerAnimation_156::
+FrameTiles_Diddy_Idle_2::
 	INCBIN "gfx/frames/26/45a0.2bpp"
 
-FrameTiles_SetPlayerAnimation_157::
+FrameTiles_Diddy_Walk_1::
 	INCBIN "gfx/frames/26/4660.2bpp"
 
-FrameTiles_SetPlayerAnimation_158::
+FrameTiles_Diddy_Walk_2::
 	INCBIN "gfx/frames/26/4740.2bpp"
 
-FrameTiles_SetPlayerAnimation_159::
+FrameTiles_Diddy_Walk_3::
 	INCBIN "gfx/frames/26/4820.2bpp"
 
-FrameTiles_SetPlayerAnimation_160::
+FrameTiles_Diddy_Walk_4::
 	INCBIN "gfx/frames/26/4900.2bpp"
 
-FrameTiles_SetPlayerAnimation_161::
+FrameTiles_Diddy_Walk_5::
 	INCBIN "gfx/frames/26/49e0.2bpp"
 
-FrameTiles_SetPlayerAnimation_162::
+FrameTiles_Diddy_Walk_6::
 	INCBIN "gfx/frames/26/4ac0.2bpp"
 
-FrameTiles_SetPlayerAnimation_163::
+FrameTiles_Diddy_Roll_1::
 	INCBIN "gfx/frames/26/4b60.2bpp"
 
-FrameTiles_SetPlayerAnimation_164::
+FrameTiles_Diddy_Roll_2::
 	INCBIN "gfx/frames/26/4c40.2bpp"
 
-FrameTiles_SetPlayerAnimation_165::
+FrameTiles_Diddy_Roll_3::
 	INCBIN "gfx/frames/26/4d20.2bpp"
 
-FrameTiles_SetPlayerAnimation_166::
+FrameTiles_Diddy_Roll_4::
 	INCBIN "gfx/frames/26/4e00.2bpp"
 
-FrameTiles_SetPlayerAnimation_167::
+FrameTiles_Diddy_Roll_5::
 	INCBIN "gfx/frames/26/4ee0.2bpp"
 
-FrameTiles_SetPlayerAnimation_168::
+FrameTiles_Diddy_Roll_6::
 	INCBIN "gfx/frames/26/4fc0.2bpp"
 
-FrameTiles_SetPlayerAnimation_169::
+FrameTiles_Diddy_Roll_7::
 	INCBIN "gfx/frames/26/5080.2bpp"
 
-FrameTiles_SetPlayerAnimation_170::
+FrameTiles_Diddy_Roll_8::
 	INCBIN "gfx/frames/26/5160.2bpp"
 
-FrameTiles_SetPlayerAnimation_171::
+FrameTiles_Diddy_Roll_9::
 	INCBIN "gfx/frames/26/5260.2bpp"
 
-FrameTiles_SetPlayerAnimation_172::
+FrameTiles_Diddy_Roll_10::
 	INCBIN "gfx/frames/26/5360.2bpp"
 
-FrameTiles_SetPlayerAnimation_173::
+FrameTiles_DK_Crouch_1::
 	INCBIN "gfx/frames/26/5440.2bpp"
 
-FrameTiles_SetPlayerAnimation_174::
+FrameTiles_DK_Crouch_2::
 	INCBIN "gfx/frames/26/5560.2bpp"
 
-FrameTiles_SetPlayerAnimation_175::
+FrameTiles_DK_Crouch_3::
 	INCBIN "gfx/frames/26/5640.2bpp"
 
-FrameTiles_SetPlayerAnimation_176::
+FrameTiles_Anim_DK_HandSlap_1::
 	INCBIN "gfx/frames/26/5720.2bpp"
 
-FrameTiles_SetPlayerAnimation_177::
+FrameTiles_Anim_DK_HandSlap_2::
 	INCBIN "gfx/frames/26/57e0.2bpp"
 
-FrameTiles_SetPlayerAnimation_178::
+FrameTiles_Anim_DK_HandSlap_3::
 	INCBIN "gfx/frames/26/58a0.2bpp"
 
-FrameTiles_SetPlayerAnimation_179::
+FrameTiles_Anim_DK_HandSlap_4::
 	INCBIN "gfx/frames/26/5980.2bpp"
 
-FrameTiles_SetPlayerAnimation_180::
+FrameTiles_Anim_DK_HandSlap_5::
 	INCBIN "gfx/frames/26/5a60.2bpp"
 
-FrameTiles_SetPlayerAnimation_181::
+FrameTiles_Anim_DK_HandSlap_6::
 	INCBIN "gfx/frames/26/5b40.2bpp"
 
-FrameTiles_SetPlayerAnimation_182::
+FrameTiles_Anim_DK_HandSlap_7::
 	INCBIN "gfx/frames/26/5c20.2bpp"
 
 FrameTiles_SpawnCollectedBanana_17::
@@ -189,7 +189,7 @@ FrameTiles_SwingingRope_SetFrame_33::
 FrameTiles_SwingingRope_SetFrame_34::
 	INCBIN "gfx/frames/26/7400.2bpp"
 
-FrameSprites_SetPlayerAnimation_149::
+FrameSprites_Diddy_RopeClimbUp_1::
 	db -11, -15
 	db 0, 16
 	db 0, 16
@@ -197,7 +197,7 @@ FrameSprites_SetPlayerAnimation_149::
 	db 0, 16
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_150::
+FrameSprites_Diddy_RopeClimbUp_2::
 	db -11, -14
 	db 0, 16
 	db 8, -17
@@ -206,7 +206,7 @@ FrameSprites_SetPlayerAnimation_150::
 	db 8, -22
 	db 0, 18
 
-FrameSprites_SetPlayerAnimation_151::
+FrameSprites_Diddy_RopeClimbUp_3::
 	db -11, -14
 	db 0, 16
 	db 8, -17
@@ -215,7 +215,7 @@ FrameSprites_SetPlayerAnimation_151::
 	db 8, -27
 	db 0, 21
 
-FrameSprites_SetPlayerAnimation_152::
+FrameSprites_Diddy_RopeClimbUp_4::
 	db -11, -13
 	db 0, 16
 	db 8, -18
@@ -223,7 +223,7 @@ FrameSprites_SetPlayerAnimation_152::
 	db 0, 16
 	db 8, -8
 
-FrameSprites_SetPlayerAnimation_153::
+FrameSprites_Diddy_RopeClimbUp_5::
 	db -11, -14
 	db 0, 16
 	db 8, -17
@@ -231,7 +231,7 @@ FrameSprites_SetPlayerAnimation_153::
 	db 0, 16
 	db 8, -6
 
-FrameSprites_SetPlayerAnimation_154::
+FrameSprites_Diddy_RopeClimbUp_6::
 	db -11, -15
 	db 0, 16
 	db 0, 16
@@ -240,7 +240,7 @@ FrameSprites_SetPlayerAnimation_154::
 	db 0, 16
 	db 8, -4
 
-FrameSprites_SetPlayerAnimation_155::
+FrameSprites_Diddy_Idle_1::
 	db -5, -24
 	db 0, 16
 	db 8, -14
@@ -248,7 +248,7 @@ FrameSprites_SetPlayerAnimation_155::
 	db 8, -16
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_156::
+FrameSprites_Diddy_Idle_2::
 	db -5, -24
 	db 0, 16
 	db 8, -13
@@ -256,7 +256,7 @@ FrameSprites_SetPlayerAnimation_156::
 	db 8, -16
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_157::
+FrameSprites_Diddy_Walk_1::
 	db -6, -25
 	db 0, 16
 	db 8, -14
@@ -265,7 +265,7 @@ FrameSprites_SetPlayerAnimation_157::
 	db 0, 16
 	db 8, -14
 
-FrameSprites_SetPlayerAnimation_158::
+FrameSprites_Diddy_Walk_2::
 	db -7, -26
 	db 0, 16
 	db 8, -14
@@ -274,7 +274,7 @@ FrameSprites_SetPlayerAnimation_158::
 	db 0, 16
 	db 8, -12
 
-FrameSprites_SetPlayerAnimation_159::
+FrameSprites_Diddy_Walk_3::
 	db -10, -26
 	db 0, 16
 	db 8, -16
@@ -283,7 +283,7 @@ FrameSprites_SetPlayerAnimation_159::
 	db 0, 16
 	db 8, -13
 
-FrameSprites_SetPlayerAnimation_160::
+FrameSprites_Diddy_Walk_4::
 	db -10, -25
 	db 0, 16
 	db 8, -16
@@ -292,7 +292,7 @@ FrameSprites_SetPlayerAnimation_160::
 	db 0, 16
 	db 8, -13
 
-FrameSprites_SetPlayerAnimation_161::
+FrameSprites_Diddy_Walk_5::
 	db -9, -25
 	db 0, 16
 	db 8, -14
@@ -301,14 +301,14 @@ FrameSprites_SetPlayerAnimation_161::
 	db 0, 18
 	db 8, -16
 
-FrameSprites_SetPlayerAnimation_162::
+FrameSprites_Diddy_Walk_6::
 	db -6, -25
 	db 0, 16
 	db 8, -12
 	db 0, 16
 	db 8, -16
 
-FrameSprites_SetPlayerAnimation_163::
+FrameSprites_Diddy_Roll_1::
 	db -9, -23
 	db 0, 16
 	db 8, -17
@@ -317,7 +317,7 @@ FrameSprites_SetPlayerAnimation_163::
 	db 0, 16
 	db 8, -13
 
-FrameSprites_SetPlayerAnimation_164::
+FrameSprites_Diddy_Roll_2::
 	db -13, -16
 	db 8, -3
 	db 0, 16
@@ -326,7 +326,7 @@ FrameSprites_SetPlayerAnimation_164::
 	db 8, -12
 	db 0, 20
 
-FrameSprites_SetPlayerAnimation_165::
+FrameSprites_Diddy_Roll_3::
 	db -13, -16
 	db 8, -3
 	db 0, 16
@@ -335,7 +335,7 @@ FrameSprites_SetPlayerAnimation_165::
 	db 8, -17
 	db 0, 21
 
-FrameSprites_SetPlayerAnimation_166::
+FrameSprites_Diddy_Roll_4::
 	db -11, -30
 	db 0, 16
 	db 8, -12
@@ -344,7 +344,7 @@ FrameSprites_SetPlayerAnimation_166::
 	db 0, 16
 	db 8, -6
 
-FrameSprites_SetPlayerAnimation_167::
+FrameSprites_Diddy_Roll_5::
 	db -8, -26
 	db 0, 16
 	db 8, -19
@@ -353,7 +353,7 @@ FrameSprites_SetPlayerAnimation_167::
 	db 8, -30
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_168::
+FrameSprites_Diddy_Roll_6::
 	db -14, -17
 	db 8, -12
 	db 0, 16
@@ -361,7 +361,7 @@ FrameSprites_SetPlayerAnimation_168::
 	db 0, 16
 	db 8, -2
 
-FrameSprites_SetPlayerAnimation_169::
+FrameSprites_Diddy_Roll_7::
 	db -16, -22
 	db 8, -6
 	db 0, 16
@@ -370,7 +370,7 @@ FrameSprites_SetPlayerAnimation_169::
 	db 8, -14
 	db 0, 19
 
-FrameSprites_SetPlayerAnimation_170::
+FrameSprites_Diddy_Roll_8::
 	db -14, -15
 	db 8, -18
 	db 0, 16
@@ -380,7 +380,7 @@ FrameSprites_SetPlayerAnimation_170::
 	db 0, 16
 	db 8, -7
 
-FrameSprites_SetPlayerAnimation_171::
+FrameSprites_Diddy_Roll_9::
 	db -14, -24
 	db 0, 16
 	db 8, -15
@@ -390,7 +390,7 @@ FrameSprites_SetPlayerAnimation_171::
 	db 8, -14
 	db 8, 6
 
-FrameSprites_SetPlayerAnimation_172::
+FrameSprites_Diddy_Roll_10::
 	db -10, -20
 	db 0, 16
 	db 8, -17
@@ -399,7 +399,7 @@ FrameSprites_SetPlayerAnimation_172::
 	db 0, 16
 	db 8, -16
 
-FrameSprites_SetPlayerAnimation_173::
+FrameSprites_DK_Crouch_1::
 	db -13, -17
 	db 0, 16
 	db 8, -19
@@ -410,7 +410,7 @@ FrameSprites_SetPlayerAnimation_173::
 	db 0, 16
 	db 8, -1
 
-FrameSprites_SetPlayerAnimation_174::
+FrameSprites_DK_Crouch_2::
 	db -13, -17
 	db 0, 16
 	db 8, -18
@@ -419,7 +419,7 @@ FrameSprites_SetPlayerAnimation_174::
 	db 8, 1
 	db 8, 2
 
-FrameSprites_SetPlayerAnimation_175::
+FrameSprites_DK_Crouch_3::
 	db -14, -16
 	db 0, 16
 	db 8, -18
@@ -428,7 +428,7 @@ FrameSprites_SetPlayerAnimation_175::
 	db 0, 16
 	db 8, -15
 
-FrameSprites_SetPlayerAnimation_176::
+FrameSprites_Anim_DK_HandSlap_1::
 	db -14, -15
 	db 8, -3
 	db 0, 16
@@ -436,7 +436,7 @@ FrameSprites_SetPlayerAnimation_176::
 	db 0, 16
 	db 8, -14
 
-FrameSprites_SetPlayerAnimation_177::
+FrameSprites_Anim_DK_HandSlap_2::
 	db -14, -15
 	db 8, -7
 	db 0, 16
@@ -444,7 +444,7 @@ FrameSprites_SetPlayerAnimation_177::
 	db 0, 16
 	db 8, -15
 
-FrameSprites_SetPlayerAnimation_178::
+FrameSprites_Anim_DK_HandSlap_3::
 	db -14, -15
 	db 8, -9
 	db 0, 16
@@ -453,7 +453,7 @@ FrameSprites_SetPlayerAnimation_178::
 	db 8, -19
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_179::
+FrameSprites_Anim_DK_HandSlap_4::
 	db -14, -15
 	db 8, -9
 	db 0, 16
@@ -462,7 +462,7 @@ FrameSprites_SetPlayerAnimation_179::
 	db 8, -19
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_180::
+FrameSprites_Anim_DK_HandSlap_5::
 	db -14, -15
 	db 8, -9
 	db 0, 16
@@ -471,7 +471,7 @@ FrameSprites_SetPlayerAnimation_180::
 	db 8, -19
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_181::
+FrameSprites_Anim_DK_HandSlap_6::
 	db -14, -15
 	db 8, -9
 	db 0, 16
@@ -480,7 +480,7 @@ FrameSprites_SetPlayerAnimation_181::
 	db 8, -19
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_182::
+FrameSprites_Anim_DK_HandSlap_7::
 	db -14, -15
 	db 8, -9
 	db 0, 16

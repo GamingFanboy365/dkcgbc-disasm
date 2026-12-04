@@ -117,67 +117,67 @@ FrameTiles_Player_SetMineCartFrame_17::
 FrameTiles_Player_SetMineCartFrame_18::
 	INCBIN "gfx/frames/33/5ce0.2bpp"
 
-FrameTiles_SetPlayerAnimation_13::
+FrameTiles_DK_Hurt_1::
 	INCBIN "gfx/frames/33/5d20.2bpp"
 
-FrameTiles_SetPlayerAnimation_14::
+FrameTiles_DK_Hurt_2::
 	INCBIN "gfx/frames/33/5e60.2bpp"
 
-FrameTiles_SetPlayerAnimation_15::
+FrameTiles_DK_Hurt_3::
 	INCBIN "gfx/frames/33/5f80.2bpp"
 
-FrameTiles_SetPlayerAnimation_16::
+FrameTiles_DK_Hurt_4::
 	INCBIN "gfx/frames/33/6080.2bpp"
 
-FrameTiles_SetPlayerAnimation_17::
+FrameTiles_DK_Hurt_5::
 	INCBIN "gfx/frames/33/6180.2bpp"
 
-FrameTiles_SetPlayerAnimation_18::
+FrameTiles_DK_Hurt_6::
 	INCBIN "gfx/frames/33/6260.2bpp"
 
-FrameTiles_SetPlayerAnimation_19::
+FrameTiles_DK_Hurt_7::
 	INCBIN "gfx/frames/33/63a0.2bpp"
 
-FrameTiles_SetPlayerAnimation_20::
+FrameTiles_DK_Hurt_8::
 	INCBIN "gfx/frames/33/6480.2bpp"
 
-FrameTiles_SetPlayerAnimation_21::
+FrameTiles_DK_Hurt_9::
 	INCBIN "gfx/frames/33/6540.2bpp"
 
-FrameTiles_SetPlayerAnimation_22::
+FrameTiles_DK_Hurt_10::
 	INCBIN "gfx/frames/33/6640.2bpp"
 
-FrameTiles_SetPlayerAnimation_23::
+FrameTiles_DK_Hurt_11::
 	INCBIN "gfx/frames/33/6720.2bpp"
 
-FrameTiles_SetPlayerAnimation_33::
+FrameTiles_DK_Roll_1::
 	INCBIN "gfx/frames/33/6800.2bpp"
 
-FrameTiles_SetPlayerAnimation_34::
+FrameTiles_DK_Roll_2::
 	INCBIN "gfx/frames/33/68e0.2bpp"
 
-FrameTiles_SetPlayerAnimation_35::
+FrameTiles_DK_Roll_3::
 	INCBIN "gfx/frames/33/69c0.2bpp"
 
-FrameTiles_SetPlayerAnimation_36::
+FrameTiles_DK_Roll_4::
 	INCBIN "gfx/frames/33/6aa0.2bpp"
 
-FrameTiles_SetPlayerAnimation_37::
+FrameTiles_DK_Roll_5::
 	INCBIN "gfx/frames/33/6b80.2bpp"
 
-FrameTiles_SetPlayerAnimation_38::
+FrameTiles_DK_Roll_6::
 	INCBIN "gfx/frames/33/6c60.2bpp"
 
-FrameTiles_SetPlayerAnimation_39::
+FrameTiles_DK_Roll_7::
 	INCBIN "gfx/frames/33/6d40.2bpp"
 
-FrameTiles_SetPlayerAnimation_40::
+FrameTiles_DK_Roll_8::
 	INCBIN "gfx/frames/33/6e20.2bpp"
 
-FrameTiles_SetPlayerAnimation_41::
+FrameTiles_DK_Roll_9::
 	INCBIN "gfx/frames/33/6f00.2bpp"
 
-FrameTiles_SetPlayerAnimation_42::
+FrameTiles_DK_Roll_10::
 	INCBIN "gfx/frames/33/6fe0.2bpp"
 
 FrameSprites_Unused_75::
@@ -489,7 +489,7 @@ FrameSprites_Player_SetMineCartFrame_18::
 	db 16, -15
 	db 8, 1
 
-FrameSprites_SetPlayerAnimation_13::
+FrameSprites_DK_Hurt_1::
 	db -22, -38
 	db 8, 5
 	db 8, -10
@@ -501,7 +501,7 @@ FrameSprites_SetPlayerAnimation_13::
 	db 0, 16
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_14::
+FrameSprites_DK_Hurt_2::
 	db -8, -37
 	db 0, 16
 	db 8, -12
@@ -512,7 +512,7 @@ FrameSprites_SetPlayerAnimation_14::
 	db 0, 16
 	db 8, -7
 
-FrameSprites_SetPlayerAnimation_15::
+FrameSprites_DK_Hurt_3::
 	db -8, -24
 	db 0, 16
 	db 8, -29
@@ -522,7 +522,7 @@ FrameSprites_SetPlayerAnimation_15::
 	db 0, 16
 	db 8, -12
 
-FrameSprites_SetPlayerAnimation_16::
+FrameSprites_DK_Hurt_4::
 	db -8, -17
 	db 0, 16
 	db 8, -31
@@ -532,7 +532,7 @@ FrameSprites_SetPlayerAnimation_16::
 	db 0, 16
 	db 8, -12
 
-FrameSprites_SetPlayerAnimation_17::
+FrameSprites_DK_Hurt_5::
 	db -14, -17
 	db 8, -16
 	db 0, 16
@@ -541,7 +541,7 @@ FrameSprites_SetPlayerAnimation_17::
 	db 8, -6
 	db 8, -7
 
-FrameSprites_SetPlayerAnimation_18::
+FrameSprites_DK_Hurt_6::
 	db -15, -28
 	db 0, 16
 	db 8, -14
@@ -553,7 +553,7 @@ FrameSprites_SetPlayerAnimation_18::
 	db 8, -14
 	db 8, -1
 
-FrameSprites_SetPlayerAnimation_19::
+FrameSprites_DK_Hurt_7::
 	db -15, -16
 	db 8, -4
 	db 0, 16
@@ -562,7 +562,7 @@ FrameSprites_SetPlayerAnimation_19::
 	db 8, -9
 	db 8, 7
 
-FrameSprites_SetPlayerAnimation_20::
+FrameSprites_DK_Hurt_8::
 	db -15, -16
 	db 0, 16
 	db 8, -15
@@ -570,7 +570,7 @@ FrameSprites_SetPlayerAnimation_20::
 	db 8, -13
 	db 8, 3
 
-FrameSprites_SetPlayerAnimation_21::
+FrameSprites_DK_Hurt_9::
 	db -15, -21
 	db 0, 16
 	db 8, -22
@@ -580,7 +580,7 @@ FrameSprites_SetPlayerAnimation_21::
 	db 8, -14
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_22::
+FrameSprites_DK_Hurt_10::
 	db -11, -20
 	db 0, 16
 	db 8, -25
@@ -589,7 +589,7 @@ FrameSprites_SetPlayerAnimation_22::
 	db 0, 16
 	db 8, -14
 
-FrameSprites_SetPlayerAnimation_23::
+FrameSprites_DK_Hurt_11::
 	db -11, -20
 	db 0, 16
 	db 8, -25
@@ -598,7 +598,7 @@ FrameSprites_SetPlayerAnimation_23::
 	db 0, 16
 	db 8, -15
 
-FrameSprites_SetPlayerAnimation_33::
+FrameSprites_DK_Roll_1::
 	db -11, -20
 	db 0, 16
 	db 8, -18
@@ -607,7 +607,7 @@ FrameSprites_SetPlayerAnimation_33::
 	db 0, 16
 	db 8, -16
 
-FrameSprites_SetPlayerAnimation_34::
+FrameSprites_DK_Roll_2::
 	db -11, -18
 	db 0, 16
 	db 8, -18
@@ -616,7 +616,7 @@ FrameSprites_SetPlayerAnimation_34::
 	db 0, 16
 	db 8, -11
 
-FrameSprites_SetPlayerAnimation_35::
+FrameSprites_DK_Roll_3::
 	db -13, -20
 	db 0, 16
 	db 8, -17
@@ -625,7 +625,7 @@ FrameSprites_SetPlayerAnimation_35::
 	db 0, 16
 	db 8, -10
 
-FrameSprites_SetPlayerAnimation_36::
+FrameSprites_DK_Roll_4::
 	db -13, -21
 	db 0, 16
 	db 8, -18
@@ -634,7 +634,7 @@ FrameSprites_SetPlayerAnimation_36::
 	db 0, 16
 	db 8, -3
 
-FrameSprites_SetPlayerAnimation_37::
+FrameSprites_DK_Roll_5::
 	db -13, -23
 	db 0, 16
 	db 8, -17
@@ -643,7 +643,7 @@ FrameSprites_SetPlayerAnimation_37::
 	db 0, 16
 	db 8, -12
 
-FrameSprites_SetPlayerAnimation_38::
+FrameSprites_DK_Roll_6::
 	db -11, -17
 	db 0, 16
 	db 8, -22
@@ -652,7 +652,7 @@ FrameSprites_SetPlayerAnimation_38::
 	db 0, 16
 	db 8, -4
 
-FrameSprites_SetPlayerAnimation_39::
+FrameSprites_DK_Roll_7::
 	db -8, -21
 	db 0, 16
 	db 8, -16
@@ -661,7 +661,7 @@ FrameSprites_SetPlayerAnimation_39::
 	db 0, 16
 	db 8, -13
 
-FrameSprites_SetPlayerAnimation_40::
+FrameSprites_DK_Roll_8::
 	db -9, -26
 	db 0, 16
 	db 8, -16
@@ -670,7 +670,7 @@ FrameSprites_SetPlayerAnimation_40::
 	db 0, 16
 	db 8, -5
 
-FrameSprites_SetPlayerAnimation_41::
+FrameSprites_DK_Roll_9::
 	db -9, -24
 	db 0, 16
 	db 8, -20
@@ -679,7 +679,7 @@ FrameSprites_SetPlayerAnimation_41::
 	db 0, 16
 	db 8, -5
 
-FrameSprites_SetPlayerAnimation_42::
+FrameSprites_DK_Roll_10::
 	db -10, -24
 	db 0, 16
 	db 8, -22

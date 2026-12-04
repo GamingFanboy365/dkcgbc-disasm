@@ -6,458 +6,458 @@ SECTION "Bank $04", ROMX[$4000], BANK[$04]
 BankNumber_04::
 	db $04 ; bank number
 
-Anim_SetPlayerAnimation_1::
+Anim_DK_Idle::
 	anim_hitbox $2a
 	anim_speed 120
-	anim_frame Frame_SetPlayerAnimation_69
+	anim_frame Frame_DK_Idle_1
 	anim_speed 5
-	anim_frame Frame_SetPlayerAnimation_206
-	anim_frame Frame_SetPlayerAnimation_207
-	anim_frame Frame_SetPlayerAnimation_208
-	anim_frame Frame_SetPlayerAnimation_209
-	anim_frame Frame_SetPlayerAnimation_210
-	anim_frame Frame_SetPlayerAnimation_211
-	anim_frame Frame_SetPlayerAnimation_212
+	anim_frame Frame_DK_Idle_2
+	anim_frame Frame_DK_Idle_3
+	anim_frame Frame_DK_Idle_4
+	anim_frame Frame_DK_Idle_5
+	anim_frame Frame_DK_Idle_6
+	anim_frame Frame_DK_Idle_7
+	anim_frame Frame_DK_Idle_8
 	anim_sfx 4, $60
-	anim_frame Frame_SetPlayerAnimation_213
-	anim_frame Frame_SetPlayerAnimation_214
-	anim_frame Frame_SetPlayerAnimation_215
-	anim_frame Frame_SetPlayerAnimation_214
+	anim_frame Frame_DK_Idle_9
+	anim_frame Frame_DK_Idle_10
+	anim_frame Frame_DK_Idle_11
+	anim_frame Frame_DK_Idle_10
 	anim_sfx 4, $60
-	anim_frame Frame_SetPlayerAnimation_213
-	anim_frame Frame_SetPlayerAnimation_214
-	anim_frame Frame_SetPlayerAnimation_215
-	anim_frame Frame_SetPlayerAnimation_216
-	anim_frame Frame_SetPlayerAnimation_217
-	anim_frame Frame_SetPlayerAnimation_218
-	anim_frame Frame_SetPlayerAnimation_219
-	anim_frame Frame_SetPlayerAnimation_220
-	anim_frame Frame_SetPlayerAnimation_221
-	anim_frame Frame_SetPlayerAnimation_222
-	anim_frame Frame_SetPlayerAnimation_223
-	anim_frame Frame_SetPlayerAnimation_224
+	anim_frame Frame_DK_Idle_9
+	anim_frame Frame_DK_Idle_10
+	anim_frame Frame_DK_Idle_11
+	anim_frame Frame_DK_Idle_12
+	anim_frame Frame_DK_Idle_13
+	anim_frame Frame_DK_Idle_14
+	anim_frame Frame_DK_Idle_15
+	anim_frame Frame_DK_Idle_16
+	anim_frame Frame_DK_Idle_17
+	anim_frame Frame_DK_Idle_18
+	anim_frame Frame_DK_Idle_19
+	anim_frame Frame_DK_Idle_20
 	anim_speed 120
-	anim_frame Frame_SetPlayerAnimation_69
+	anim_frame Frame_DK_Idle_1
 	anim_speed 5
-	anim_frame Frame_SetPlayerAnimation_206
-	anim_frame Frame_SetPlayerAnimation_207
-	anim_frame Frame_SetPlayerAnimation_208
-	anim_frame Frame_SetPlayerAnimation_209
-	anim_frame Frame_SetPlayerAnimation_210
-	anim_frame Frame_SetPlayerAnimation_211
-	anim_frame Frame_SetPlayerAnimation_212
+	anim_frame Frame_DK_Idle_2
+	anim_frame Frame_DK_Idle_3
+	anim_frame Frame_DK_Idle_4
+	anim_frame Frame_DK_Idle_5
+	anim_frame Frame_DK_Idle_6
+	anim_frame Frame_DK_Idle_7
+	anim_frame Frame_DK_Idle_8
 	anim_sfx 4, $60
-	anim_frame Frame_SetPlayerAnimation_213
-	anim_frame Frame_SetPlayerAnimation_214
-	anim_frame Frame_SetPlayerAnimation_215
-	anim_frame Frame_SetPlayerAnimation_214
+	anim_frame Frame_DK_Idle_9
+	anim_frame Frame_DK_Idle_10
+	anim_frame Frame_DK_Idle_11
+	anim_frame Frame_DK_Idle_10
 	anim_sfx 4, $60
-	anim_frame Frame_SetPlayerAnimation_213
-	anim_frame Frame_SetPlayerAnimation_214
-	anim_frame Frame_SetPlayerAnimation_215
-	anim_frame Frame_SetPlayerAnimation_216
-	anim_frame Frame_SetPlayerAnimation_217
-	anim_frame Frame_SetPlayerAnimation_218
-	anim_frame Frame_SetPlayerAnimation_219
-	anim_frame Frame_SetPlayerAnimation_220
-	anim_frame Frame_SetPlayerAnimation_221
-	anim_frame Frame_SetPlayerAnimation_222
-	anim_frame Frame_SetPlayerAnimation_223
-	anim_frame Frame_SetPlayerAnimation_224
+	anim_frame Frame_DK_Idle_9
+	anim_frame Frame_DK_Idle_10
+	anim_frame Frame_DK_Idle_11
+	anim_frame Frame_DK_Idle_12
+	anim_frame Frame_DK_Idle_13
+	anim_frame Frame_DK_Idle_14
+	anim_frame Frame_DK_Idle_15
+	anim_frame Frame_DK_Idle_16
+	anim_frame Frame_DK_Idle_17
+	anim_frame Frame_DK_Idle_18
+	anim_frame Frame_DK_Idle_19
+	anim_frame Frame_DK_Idle_20
 	anim_speed 120
 
-Anim_SetPlayerAnimation_2::
-	anim_frame Frame_SetPlayerAnimation_69
-	anim_jump Anim_SetPlayerAnimation_2
+Anim_DK_Idle_Loop::
+	anim_frame Frame_DK_Idle_1
+	anim_jump Anim_DK_Idle_Loop
 
-Anim_SetPlayerAnimation_3::
+Anim_DK_Walk::
 	anim_hitbox $2a
 	anim_speed 5
 
-Anim_SetPlayerAnimation_4::
-	anim_frame Frame_SetPlayerAnimation_69
-	anim_frame Frame_SetPlayerAnimation_70
-	anim_frame Frame_SetPlayerAnimation_71
-	anim_frame Frame_SetPlayerAnimation_72
+Anim_DK_Walk_Loop::
+	anim_frame Frame_DK_Idle_1
+	anim_frame Frame_DK_Walk_1
+	anim_frame Frame_DK_Walk_2
+	anim_frame Frame_DK_Walk_3
 	anim_clear_flag
-	anim_frame Frame_SetPlayerAnimation_73
-	anim_frame Frame_SetPlayerAnimation_74
-	anim_frame Frame_SetPlayerAnimation_75
-	anim_jump Anim_SetPlayerAnimation_4
+	anim_frame Frame_DK_Walk_4
+	anim_frame Frame_DK_Walk_5
+	anim_frame Frame_DK_Walk_6
+	anim_jump Anim_DK_Walk_Loop
 
-Anim_SetPlayerAnimation_5::
+Anim_DK_Run::
 	anim_hitbox $29
 	anim_speed 4
 
-Anim_SetPlayerAnimation_6::
-	anim_frame Frame_SetPlayerAnimation_45
-	anim_frame Frame_SetPlayerAnimation_46
-	anim_frame Frame_SetPlayerAnimation_47
+Anim_DK_Run_Loop::
+	anim_frame Frame_DK_Run_1
+	anim_frame Frame_DK_Run_2
+	anim_frame Frame_DK_Run_3
 	anim_clear_flag
-	anim_frame Frame_SetPlayerAnimation_48
-	anim_frame Frame_SetPlayerAnimation_49
-	anim_frame Frame_SetPlayerAnimation_50
-	anim_jump Anim_SetPlayerAnimation_6
+	anim_frame Frame_DK_Run_4
+	anim_frame Frame_DK_Run_5
+	anim_frame Frame_DK_Run_6
+	anim_jump Anim_DK_Run_Loop
 
-Anim_SetPlayerAnimation_7::
+Anim_DK_Roll::
 	anim_hitbox $2b
 	anim_speed 4
-	anim_frame Frame_SetPlayerAnimation_33
-	anim_frame Frame_SetPlayerAnimation_34
-	anim_frame Frame_SetPlayerAnimation_35
-	anim_frame Frame_SetPlayerAnimation_36
-	anim_frame Frame_SetPlayerAnimation_37
-	anim_frame Frame_SetPlayerAnimation_38
-	anim_frame Frame_SetPlayerAnimation_39
-	anim_frame Frame_SetPlayerAnimation_40
-	anim_frame Frame_SetPlayerAnimation_41
+	anim_frame Frame_DK_Roll_1
+	anim_frame Frame_DK_Roll_2
+	anim_frame Frame_DK_Roll_3
+	anim_frame Frame_DK_Roll_4
+	anim_frame Frame_DK_Roll_5
+	anim_frame Frame_DK_Roll_6
+	anim_frame Frame_DK_Roll_7
+	anim_frame Frame_DK_Roll_8
+	anim_frame Frame_DK_Roll_9
 	anim_clear_flag
-	anim_frame Frame_SetPlayerAnimation_42
-	anim_jump Anim_SetPlayerAnimation_3
+	anim_frame Frame_DK_Roll_10
+	anim_jump Anim_DK_Walk
 
-Anim_SetPlayerAnimation_8::
+Anim_DK_RollOn::
 	anim_hitbox $2b
 	anim_speed 4
 
-Anim_SetPlayerAnimation_9::
-	anim_frame Frame_SetPlayerAnimation_33
-	anim_frame Frame_SetPlayerAnimation_34
-	anim_frame Frame_SetPlayerAnimation_35
-	anim_frame Frame_SetPlayerAnimation_36
-	anim_frame Frame_SetPlayerAnimation_37
-	anim_frame Frame_SetPlayerAnimation_38
-	anim_frame Frame_SetPlayerAnimation_39
-	anim_frame Frame_SetPlayerAnimation_40
+Anim_DK_RollOn_Loop::
+	anim_frame Frame_DK_Roll_1
+	anim_frame Frame_DK_Roll_2
+	anim_frame Frame_DK_Roll_3
+	anim_frame Frame_DK_Roll_4
+	anim_frame Frame_DK_Roll_5
+	anim_frame Frame_DK_Roll_6
+	anim_frame Frame_DK_Roll_7
+	anim_frame Frame_DK_Roll_8
 	anim_clear_flag
-	anim_jump Anim_SetPlayerAnimation_9
+	anim_jump Anim_DK_RollOn_Loop
 
-Anim_SetPlayerAnimation_10::
+Anim_DK_ArmsOut::
 	anim_speed 2
 
-Anim_SetPlayerAnimation_11::
-	anim_frame Frame_SetPlayerAnimation_24
-	anim_jump Anim_SetPlayerAnimation_11
+Anim_DK_ArmsOut_Loop::
+	anim_frame Frame_DK_ArmsOut
+	anim_jump Anim_DK_ArmsOut_Loop
 
-Anim_SetPlayerAnimation_12::
+Anim_DK_Jump::
 	anim_hitbox $28
 	anim_speed 2
-	anim_frame Frame_SetPlayerAnimation_25
+	anim_frame Frame_DK_Jump_1
 
-Anim_SetPlayerAnimation_13::
-	anim_frame Frame_SetPlayerAnimation_26
-	anim_jump Anim_SetPlayerAnimation_13
+Anim_DK_Jump_Loop::
+	anim_frame Frame_DK_Jump_2
+	anim_jump Anim_DK_Jump_Loop
 
-Anim_SetPlayerAnimation_14::
+Anim_DK_Fall::
 	anim_hitbox $28
 	anim_speed 10
-	anim_frame Frame_SetPlayerAnimation_26
+	anim_frame Frame_DK_Jump_2
 	anim_speed 2
 
-Anim_SetPlayerAnimation_15::
-	anim_frame Frame_SetPlayerAnimation_25
-	anim_jump Anim_SetPlayerAnimation_15
+Anim_DK_Fall_Loop::
+	anim_frame Frame_DK_Jump_1
+	anim_jump Anim_DK_Fall_Loop
 
-Anim_SetPlayerAnimation_16::
+Anim_DK_Turn::
 	anim_speed 4
-	anim_frame Frame_SetPlayerAnimation_63
-	anim_frame Frame_SetPlayerAnimation_64
+	anim_frame Frame_DK_Turn_1
+	anim_frame Frame_DK_Turn_2
 	anim_xor_attr $20
-	anim_frame Frame_SetPlayerAnimation_64
-	anim_frame Frame_SetPlayerAnimation_63
+	anim_frame Frame_DK_Turn_2
+	anim_frame Frame_DK_Turn_1
 	anim_clear_flag
-	anim_jump Anim_SetPlayerAnimation_1
+	anim_jump Anim_DK_Idle
 
-Anim_SetPlayerAnimation_17::
+Anim_DK_Hurt::
 	anim_speed 4
-	anim_frame Frame_SetPlayerAnimation_13
-	anim_frame Frame_SetPlayerAnimation_14
-	anim_frame Frame_SetPlayerAnimation_15
-	anim_frame Frame_SetPlayerAnimation_16
-	anim_frame Frame_SetPlayerAnimation_17
-	anim_frame Frame_SetPlayerAnimation_18
-	anim_frame Frame_SetPlayerAnimation_19
-	anim_frame Frame_SetPlayerAnimation_20
-	anim_frame Frame_SetPlayerAnimation_21
+	anim_frame Frame_DK_Hurt_1
+	anim_frame Frame_DK_Hurt_2
+	anim_frame Frame_DK_Hurt_3
+	anim_frame Frame_DK_Hurt_4
+	anim_frame Frame_DK_Hurt_5
+	anim_frame Frame_DK_Hurt_6
+	anim_frame Frame_DK_Hurt_7
+	anim_frame Frame_DK_Hurt_8
+	anim_frame Frame_DK_Hurt_9
 	anim_speed 8
 
-Anim_SetPlayerAnimation_18::
-	anim_frame Frame_SetPlayerAnimation_22
-	anim_frame Frame_SetPlayerAnimation_23
-	anim_jump Anim_SetPlayerAnimation_18
+Anim_DK_Hurt_Loop::
+	anim_frame Frame_DK_Hurt_10
+	anim_frame Frame_DK_Hurt_11
+	anim_jump Anim_DK_Hurt_Loop
 
-Anim_SetPlayerAnimation_19::
+Anim_DK_Recoil::
 	anim_hitbox $28
 	anim_speed 4
 
-Anim_SetPlayerAnimation_20::
-	anim_frame Frame_SetPlayerAnimation_25
-	anim_jump Anim_SetPlayerAnimation_20
+Anim_DK_Recoil_Loop::
+	anim_frame Frame_DK_Jump_1
+	anim_jump Anim_DK_Recoil_Loop
 
-Anim_SetPlayerAnimation_21::
+Anim_DK_Bounce::
 	anim_hitbox $21
 	anim_speed 4
 
-Anim_SetPlayerAnimation_22::
-	anim_frame Frame_SetPlayerAnimation_1
-	anim_frame Frame_SetPlayerAnimation_2
-	anim_frame Frame_SetPlayerAnimation_3
-	anim_frame Frame_SetPlayerAnimation_4
-	anim_frame Frame_SetPlayerAnimation_5
-	anim_jump Anim_SetPlayerAnimation_22
+Anim_DK_Bounce_Loop::
+	anim_frame Frame_DK_Bounce_1
+	anim_frame Frame_DK_Bounce_2
+	anim_frame Frame_DK_Bounce_3
+	anim_frame Frame_DK_Bounce_4
+	anim_frame Frame_DK_Bounce_5
+	anim_jump Anim_DK_Bounce_Loop
 
-Anim_SetPlayerAnimation_23::
+Anim_DK_PickUp::
 	anim_hitbox $23
 	anim_speed 4
 	anim_var38 $0005
-	anim_frame Frame_SetPlayerAnimation_27
-	anim_frame Frame_SetPlayerAnimation_28
+	anim_frame Frame_DK_PickUp_1
+	anim_frame Frame_DK_PickUp_2
 	anim_var38 $fe0c
-	anim_frame Frame_SetPlayerAnimation_29
+	anim_frame Frame_DK_PickUp_3
 	anim_var38 $f610
-	anim_frame Frame_SetPlayerAnimation_29
+	anim_frame Frame_DK_PickUp_3
 	anim_var38 $f212
-	anim_frame Frame_SetPlayerAnimation_30
+	anim_frame Frame_DK_PickUp_4
 	anim_var38 $ee14
-	anim_frame Frame_SetPlayerAnimation_30
+	anim_frame Frame_DK_PickUp_4
 	anim_var38 $e514
-	anim_frame Frame_SetPlayerAnimation_31
+	anim_frame Frame_DK_PickUp_5
 	anim_var38 $e302
 	anim_clear_flag
 
-Anim_SetPlayerAnimation_24::
-	anim_frame Frame_SetPlayerAnimation_32
-	anim_jump Anim_SetPlayerAnimation_24
+Anim_DK_PickUp_Loop::
+	anim_frame Frame_DK_PickUp_6
+	anim_jump Anim_DK_PickUp_Loop
 
-Anim_SetPlayerAnimation_25::
+Anim_DK_PutDown::
 	anim_hitbox $23
 	anim_speed 4
 	anim_var38 $e302
-	anim_frame Frame_SetPlayerAnimation_32
+	anim_frame Frame_DK_PickUp_6
 	anim_var38 $e514
-	anim_frame Frame_SetPlayerAnimation_31
+	anim_frame Frame_DK_PickUp_5
 	anim_var38 $ee14
-	anim_frame Frame_SetPlayerAnimation_30
+	anim_frame Frame_DK_PickUp_4
 	anim_var38 $fe0c
-	anim_frame Frame_SetPlayerAnimation_29
+	anim_frame Frame_DK_PickUp_3
 	anim_var38 $000c
-	anim_frame Frame_SetPlayerAnimation_28
+	anim_frame Frame_DK_PickUp_2
 	anim_clear_flag
 
-Anim_SetPlayerAnimation_26::
-	anim_frame Frame_SetPlayerAnimation_27
-	anim_jump Anim_SetPlayerAnimation_26
+Anim_DK_PutDown_Loop::
+	anim_frame Frame_DK_PickUp_1
+	anim_jump Anim_DK_PutDown_Loop
 
-Anim_SetPlayerAnimation_27::
+Anim_DK_Throw::
 	anim_hitbox $20
 	anim_speed 4
 	anim_var38 $e5f9
-	anim_frame Frame_SetPlayerAnimation_59
+	anim_frame Frame_DK_Throw_1
 	anim_var38 $e500
-	anim_frame Frame_SetPlayerAnimation_60
+	anim_frame Frame_DK_Throw_2
 	anim_clear_flag
-	anim_frame Frame_SetPlayerAnimation_61
-	anim_frame Frame_SetPlayerAnimation_62
-	anim_frame Frame_SetPlayerAnimation_63
+	anim_frame Frame_DK_Throw_3
+	anim_frame Frame_DK_Throw_4
+	anim_frame Frame_DK_Turn_1
 	anim_clear_flag
-	anim_jump Anim_SetPlayerAnimation_1
+	anim_jump Anim_DK_Idle
 
-Anim_SetPlayerAnimation_28::
+Anim_DK_CarryWalk::
 	anim_hitbox $22
 	anim_speed 4
 	anim_var38 $e20c
 
-Anim_SetPlayerAnimation_29::
-	anim_frame Frame_SetPlayerAnimation_6
-	anim_frame Frame_SetPlayerAnimation_7
-	anim_frame Frame_SetPlayerAnimation_8
-	anim_frame Frame_SetPlayerAnimation_9
+Anim_DK_CarryWalk_Loop::
+	anim_frame Frame_DK_CarryWalk_1
+	anim_frame Frame_DK_CarryWalk_2
+	anim_frame Frame_DK_CarryWalk_3
+	anim_frame Frame_DK_CarryWalk_4
 	anim_clear_flag
-	anim_frame Frame_SetPlayerAnimation_10
-	anim_frame Frame_SetPlayerAnimation_11
-	anim_frame Frame_SetPlayerAnimation_12
+	anim_frame Frame_DK_CarryWalk_5
+	anim_frame Frame_DK_CarryWalk_6
+	anim_frame Frame_DK_CarryWalk_7
 	anim_clear_flag
-	anim_jump Anim_SetPlayerAnimation_29
+	anim_jump Anim_DK_CarryWalk_Loop
 
-Anim_SetPlayerAnimation_30::
+Anim_DK_Carry::
 	anim_hitbox $22
 	anim_speed 4
 	anim_var38 $e302
 
-Anim_SetPlayerAnimation_31::
-	anim_frame Frame_SetPlayerAnimation_32
-	anim_jump Anim_SetPlayerAnimation_31
+Anim_DK_Carry_Loop::
+	anim_frame Frame_DK_PickUp_6
+	anim_jump Anim_DK_Carry_Loop
 
-Anim_SetPlayerAnimation_32::
+Anim_DK_CarryJump::
 	anim_hitbox $22
 	anim_speed 4
 
-Anim_SetPlayerAnimation_33::
-	anim_frame Frame_SetPlayerAnimation_6
-	anim_jump Anim_SetPlayerAnimation_33
+Anim_DK_CarryJump_Loop::
+	anim_frame Frame_DK_CarryWalk_1
+	anim_jump Anim_DK_CarryJump_Loop
 
-Anim_SetPlayerAnimation_34::
+Anim_DK_RopeHang::
 	anim_hitbox $24
 	anim_speed 4
 
-Anim_SetPlayerAnimation_35::
-	anim_frame Frame_SetPlayerAnimation_65
-	anim_jump Anim_SetPlayerAnimation_35
+Anim_DK_RopeHang_Loop::
+	anim_frame Frame_DK_RopeHang
+	anim_jump Anim_DK_RopeHang_Loop
 
-Anim_SetPlayerAnimation_36::
+Anim_DK_RopeTurn::
 	anim_speed 2
-	anim_frame Frame_SetPlayerAnimation_43
-	anim_frame Frame_SetPlayerAnimation_44
+	anim_frame Frame_DK_RopeTurn_1
+	anim_frame Frame_DK_RopeTurn_2
 	anim_xor_attr $20
-	anim_frame Frame_SetPlayerAnimation_44
-	anim_frame Frame_SetPlayerAnimation_43
+	anim_frame Frame_DK_RopeTurn_2
+	anim_frame Frame_DK_RopeTurn_1
 	anim_clear_flag
-	anim_jump Anim_SetPlayerAnimation_34
+	anim_jump Anim_DK_RopeHang
 
-Anim_SetPlayerAnimation_37::
+Anim_DK_RopeClimbUp::
 	anim_hitbox $24
 	anim_speed 2
 
-Anim_SetPlayerAnimation_38::
-	anim_frame Frame_SetPlayerAnimation_65
-	anim_frame Frame_SetPlayerAnimation_66
-	anim_frame Frame_SetPlayerAnimation_67
-	anim_frame Frame_SetPlayerAnimation_68
-	anim_frame Frame_SetPlayerAnimation_67
-	anim_frame Frame_SetPlayerAnimation_66
-	anim_jump Anim_SetPlayerAnimation_38
+Anim_DK_RopeClimbUp_Loop::
+	anim_frame Frame_DK_RopeHang
+	anim_frame Frame_DK_RopeClimbUp_1
+	anim_frame Frame_DK_RopeClimbUp_2
+	anim_frame Frame_DK_RopeClimbUp_3
+	anim_frame Frame_DK_RopeClimbUp_2
+	anim_frame Frame_DK_RopeClimbUp_1
+	anim_jump Anim_DK_RopeClimbUp_Loop
 
-Anim_SetPlayerAnimation_39::
+Anim_DK_Crouch::
 	anim_hitbox $27
 	anim_speed 4
-	anim_frame Frame_SetPlayerAnimation_173
-	anim_frame Frame_SetPlayerAnimation_174
-	anim_frame Frame_SetPlayerAnimation_175
+	anim_frame Frame_DK_Crouch_1
+	anim_frame Frame_DK_Crouch_2
+	anim_frame Frame_DK_Crouch_3
 	anim_clear_flag
-	anim_jump Anim_SetPlayerAnimation_40
+	anim_jump Anim_Anim_DK_HandSlap
 
-Anim_SetPlayerAnimation_40::
+Anim_Anim_DK_HandSlap::
 	anim_speed 50
-	anim_frame Frame_SetPlayerAnimation_176
+	anim_frame Frame_Anim_DK_HandSlap_1
 	anim_speed 8
-	anim_frame Frame_SetPlayerAnimation_177
-	anim_frame Frame_SetPlayerAnimation_178
-	anim_frame Frame_SetPlayerAnimation_181
-	anim_frame Frame_SetPlayerAnimation_182
-	anim_frame Frame_SetPlayerAnimation_181
-	anim_frame Frame_SetPlayerAnimation_180
-	anim_frame Frame_SetPlayerAnimation_179
-	anim_frame Frame_SetPlayerAnimation_180
-	anim_frame Frame_SetPlayerAnimation_181
-	anim_frame Frame_SetPlayerAnimation_182
-	anim_frame Frame_SetPlayerAnimation_181
-	anim_frame Frame_SetPlayerAnimation_178
-	anim_frame Frame_SetPlayerAnimation_177
-	anim_jump Anim_SetPlayerAnimation_40
+	anim_frame Frame_Anim_DK_HandSlap_2
+	anim_frame Frame_Anim_DK_HandSlap_3
+	anim_frame Frame_Anim_DK_HandSlap_6
+	anim_frame Frame_Anim_DK_HandSlap_7
+	anim_frame Frame_Anim_DK_HandSlap_6
+	anim_frame Frame_Anim_DK_HandSlap_5
+	anim_frame Frame_Anim_DK_HandSlap_4
+	anim_frame Frame_Anim_DK_HandSlap_5
+	anim_frame Frame_Anim_DK_HandSlap_6
+	anim_frame Frame_Anim_DK_HandSlap_7
+	anim_frame Frame_Anim_DK_HandSlap_6
+	anim_frame Frame_Anim_DK_HandSlap_3
+	anim_frame Frame_Anim_DK_HandSlap_2
+	anim_jump Anim_Anim_DK_HandSlap
 
-Anim_SetPlayerAnimation_41::
+Anim_DK_StandUp::
 	anim_hitbox $27
 	anim_speed 4
-	anim_frame Frame_SetPlayerAnimation_176
-	anim_frame Frame_SetPlayerAnimation_175
-	anim_frame Frame_SetPlayerAnimation_174
-	anim_frame Frame_SetPlayerAnimation_173
+	anim_frame Frame_Anim_DK_HandSlap_1
+	anim_frame Frame_DK_Crouch_3
+	anim_frame Frame_DK_Crouch_2
+	anim_frame Frame_DK_Crouch_1
 	anim_clear_flag
-	anim_jump Anim_SetPlayerAnimation_3
+	anim_jump Anim_DK_Walk
 
-Anim_SetPlayerAnimation_42::
+Anim_DK_Swim::
 	anim_hitbox $25
 	anim_speed 6
 
-Anim_SetPlayerAnimation_43::
-	anim_frame Frame_SetPlayerAnimation_51
-	anim_frame Frame_SetPlayerAnimation_52
-	anim_frame Frame_SetPlayerAnimation_53
-	anim_frame Frame_SetPlayerAnimation_54
-	anim_frame Frame_SetPlayerAnimation_55
-	anim_frame Frame_SetPlayerAnimation_56
-	anim_frame Frame_SetPlayerAnimation_57
-	anim_frame Frame_SetPlayerAnimation_58
-	anim_jump Anim_SetPlayerAnimation_43
+Anim_DK_Swim_Loop::
+	anim_frame Frame_DK_Swim_1
+	anim_frame Frame_DK_Swim_2
+	anim_frame Frame_DK_Swim_3
+	anim_frame Frame_DK_Swim_4
+	anim_frame Frame_DK_Swim_5
+	anim_frame Frame_DK_Swim_6
+	anim_frame Frame_DK_Swim_7
+	anim_frame Frame_DK_Swim_8
+	anim_jump Anim_DK_Swim_Loop
 
-Anim_SetPlayerAnimation_44::
+Anim_DK_SwimStroke::
 	anim_hitbox $25
 	anim_speed 4
-	anim_frame Frame_SetPlayerAnimation_51
-	anim_frame Frame_SetPlayerAnimation_52
-	anim_frame Frame_SetPlayerAnimation_53
-	anim_frame Frame_SetPlayerAnimation_54
-	anim_frame Frame_SetPlayerAnimation_55
-	anim_frame Frame_SetPlayerAnimation_56
-	anim_frame Frame_SetPlayerAnimation_57
-	anim_frame Frame_SetPlayerAnimation_58
+	anim_frame Frame_DK_Swim_1
+	anim_frame Frame_DK_Swim_2
+	anim_frame Frame_DK_Swim_3
+	anim_frame Frame_DK_Swim_4
+	anim_frame Frame_DK_Swim_5
+	anim_frame Frame_DK_Swim_6
+	anim_frame Frame_DK_Swim_7
+	anim_frame Frame_DK_Swim_8
 	anim_clear_flag
-	anim_jump Anim_SetPlayerAnimation_42
+	anim_jump Anim_DK_Swim
 
-Anim_SetPlayerAnimation_45::
+Anim_DK_Crawl::
 	anim_hitbox $27
 	anim_speed 6
 
-Anim_SetPlayerAnimation_46::
-	anim_frame Frame_SetPlayerAnimation_183
-	anim_frame Frame_SetPlayerAnimation_184
-	anim_frame Frame_SetPlayerAnimation_185
-	anim_frame Frame_SetPlayerAnimation_186
-	anim_frame Frame_SetPlayerAnimation_187
-	anim_frame Frame_SetPlayerAnimation_188
-	anim_frame Frame_SetPlayerAnimation_189
-	anim_frame Frame_SetPlayerAnimation_190
-	anim_frame Frame_SetPlayerAnimation_191
-	anim_frame Frame_SetPlayerAnimation_192
-	anim_frame Frame_SetPlayerAnimation_193
+Anim_DK_Crawl_Loop::
+	anim_frame Frame_DK_Crawl_1
+	anim_frame Frame_DK_Crawl_2
+	anim_frame Frame_DK_Crawl_3
+	anim_frame Frame_DK_Crawl_4
+	anim_frame Frame_DK_Crawl_5
+	anim_frame Frame_DK_Crawl_6
+	anim_frame Frame_DK_Crawl_7
+	anim_frame Frame_DK_Crawl_8
+	anim_frame Frame_DK_Crawl_9
+	anim_frame Frame_DK_Crawl_10
+	anim_frame Frame_DK_Crawl_11
 	anim_clear_flag
-	anim_jump Anim_SetPlayerAnimation_46
+	anim_jump Anim_DK_Crawl_Loop
 
-Anim_SetPlayerAnimation_47::
+Anim_DK_CrawlStop::
 	anim_hitbox $27
 	anim_speed 6
 
-Anim_SetPlayerAnimation_48::
-	anim_frame Frame_SetPlayerAnimation_183
-	anim_jump Anim_SetPlayerAnimation_48
+Anim_DK_CrawlStop_Loop::
+	anim_frame Frame_DK_Crawl_1
+	anim_jump Anim_DK_CrawlStop_Loop
 
-Anim_SetPlayerAnimation_49::
+Anim_DK_BarrelRide::
 	anim_hitbox $2c
 	anim_speed 3
 
-Anim_SetPlayerAnimation_50::
-	anim_frame Frame_SetPlayerAnimation_200
-	anim_frame Frame_SetPlayerAnimation_201
-	anim_frame Frame_SetPlayerAnimation_202
-	anim_frame Frame_SetPlayerAnimation_203
-	anim_frame Frame_SetPlayerAnimation_204
-	anim_frame Frame_SetPlayerAnimation_205
-	anim_jump Anim_SetPlayerAnimation_50
+Anim_DK_BarrelRide_Loop::
+	anim_frame Frame_DK_BarrelRide_1
+	anim_frame Frame_DK_BarrelRide_2
+	anim_frame Frame_DK_BarrelRide_3
+	anim_frame Frame_DK_BarrelRide_4
+	anim_frame Frame_DK_BarrelRide_5
+	anim_frame Frame_DK_BarrelRide_6
+	anim_jump Anim_DK_BarrelRide_Loop
 
-Anim_SetPlayerAnimation_51::
+Anim_DK_HandSlap::
 	anim_speed 3
-	anim_frame Frame_SetPlayerAnimation_235
-	anim_frame Frame_SetPlayerAnimation_236
-	anim_frame Frame_SetPlayerAnimation_237
-	anim_frame Frame_SetPlayerAnimation_238
-	anim_frame Frame_SetPlayerAnimation_239
-	anim_frame Frame_SetPlayerAnimation_240
-	anim_frame Frame_SetPlayerAnimation_241
-	anim_frame Frame_SetPlayerAnimation_242
+	anim_frame Frame_DK_HandSlap_1
+	anim_frame Frame_DK_HandSlap_2
+	anim_frame Frame_DK_HandSlap_3
+	anim_frame Frame_DK_HandSlap_4
+	anim_frame Frame_DK_HandSlap_5
+	anim_frame Frame_DK_HandSlap_6
+	anim_frame Frame_DK_HandSlap_7
+	anim_frame Frame_DK_HandSlap_8
 	anim_sfx 4, $60
-	anim_frame Frame_SetPlayerAnimation_243
-	anim_frame Frame_SetPlayerAnimation_244
+	anim_frame Frame_DK_HandSlap_9
+	anim_frame Frame_DK_HandSlap_10
 	anim_clear_flag
-	anim_frame Frame_SetPlayerAnimation_245
-	anim_frame Frame_SetPlayerAnimation_246
-	anim_frame Frame_SetPlayerAnimation_247
-	anim_frame Frame_SetPlayerAnimation_248
-	anim_frame Frame_SetPlayerAnimation_249
-	anim_frame Frame_SetPlayerAnimation_250
-	anim_frame Frame_SetPlayerAnimation_251
-	anim_frame Frame_SetPlayerAnimation_252
-	anim_frame Frame_SetPlayerAnimation_253
+	anim_frame Frame_DK_HandSlap_11
+	anim_frame Frame_DK_HandSlap_12
+	anim_frame Frame_DK_HandSlap_13
+	anim_frame Frame_DK_HandSlap_14
+	anim_frame Frame_DK_HandSlap_15
+	anim_frame Frame_DK_HandSlap_16
+	anim_frame Frame_DK_HandSlap_17
+	anim_frame Frame_DK_HandSlap_18
+	anim_frame Frame_DK_HandSlap_19
 	anim_clear_flag
-	anim_jump Anim_SetPlayerAnimation_40
+	anim_jump Anim_Anim_DK_HandSlap
 
 Anim_Player_ExitAfterJingle_1::
 	anim_speed 7
@@ -515,434 +515,434 @@ Anim_Player_ExitAfterJingle_4::
 	anim_frame Frame_Player_ExitAfterJingle_10
 	anim_jump Anim_Player_ExitAfterJingle_4
 
-Anim_SetPlayerAnimation_52::
+Anim_Diddy_Idle::
 	anim_hitbox $1d
 	anim_speed 120
-	anim_frame Frame_SetPlayerAnimation_156
+	anim_frame Frame_Diddy_Idle_2
 	anim_speed 5
-	anim_frame Frame_SetPlayerAnimation_225
-	anim_frame Frame_SetPlayerAnimation_226
-	anim_frame Frame_SetPlayerAnimation_227
-	anim_frame Frame_SetPlayerAnimation_228
-	anim_frame Frame_SetPlayerAnimation_229
-	anim_frame Frame_SetPlayerAnimation_230
-	anim_frame Frame_SetPlayerAnimation_231
-	anim_frame Frame_SetPlayerAnimation_232
-	anim_frame Frame_SetPlayerAnimation_233
-	anim_frame Frame_SetPlayerAnimation_234
-	anim_frame Frame_SetPlayerAnimation_233
-	anim_frame Frame_SetPlayerAnimation_234
-	anim_frame Frame_SetPlayerAnimation_233
-	anim_frame Frame_SetPlayerAnimation_234
-	anim_frame Frame_SetPlayerAnimation_233
-	anim_frame Frame_SetPlayerAnimation_234
-	anim_frame Frame_SetPlayerAnimation_232
-	anim_frame Frame_SetPlayerAnimation_231
-	anim_frame Frame_SetPlayerAnimation_230
-	anim_frame Frame_SetPlayerAnimation_229
-	anim_frame Frame_SetPlayerAnimation_228
-	anim_frame Frame_SetPlayerAnimation_227
-	anim_frame Frame_SetPlayerAnimation_226
-	anim_frame Frame_SetPlayerAnimation_225
+	anim_frame Frame_Diddy_Idle_3
+	anim_frame Frame_Diddy_Idle_4
+	anim_frame Frame_Diddy_Idle_5
+	anim_frame Frame_Diddy_Idle_6
+	anim_frame Frame_Diddy_Idle_7
+	anim_frame Frame_Diddy_Idle_8
+	anim_frame Frame_Diddy_Idle_9
+	anim_frame Frame_Diddy_Idle_10
+	anim_frame Frame_Diddy_Idle_11
+	anim_frame Frame_Diddy_Idle_12
+	anim_frame Frame_Diddy_Idle_11
+	anim_frame Frame_Diddy_Idle_12
+	anim_frame Frame_Diddy_Idle_11
+	anim_frame Frame_Diddy_Idle_12
+	anim_frame Frame_Diddy_Idle_11
+	anim_frame Frame_Diddy_Idle_12
+	anim_frame Frame_Diddy_Idle_10
+	anim_frame Frame_Diddy_Idle_9
+	anim_frame Frame_Diddy_Idle_8
+	anim_frame Frame_Diddy_Idle_7
+	anim_frame Frame_Diddy_Idle_6
+	anim_frame Frame_Diddy_Idle_5
+	anim_frame Frame_Diddy_Idle_4
+	anim_frame Frame_Diddy_Idle_3
 	anim_speed 120
-	anim_frame Frame_SetPlayerAnimation_155
+	anim_frame Frame_Diddy_Idle_1
 	anim_speed 5
-	anim_frame Frame_SetPlayerAnimation_225
-	anim_frame Frame_SetPlayerAnimation_226
-	anim_frame Frame_SetPlayerAnimation_227
-	anim_frame Frame_SetPlayerAnimation_228
-	anim_frame Frame_SetPlayerAnimation_229
-	anim_frame Frame_SetPlayerAnimation_230
-	anim_frame Frame_SetPlayerAnimation_231
-	anim_frame Frame_SetPlayerAnimation_232
+	anim_frame Frame_Diddy_Idle_3
+	anim_frame Frame_Diddy_Idle_4
+	anim_frame Frame_Diddy_Idle_5
+	anim_frame Frame_Diddy_Idle_6
+	anim_frame Frame_Diddy_Idle_7
+	anim_frame Frame_Diddy_Idle_8
+	anim_frame Frame_Diddy_Idle_9
+	anim_frame Frame_Diddy_Idle_10
 	anim_speed 8
-	anim_frame Frame_SetPlayerAnimation_233
-	anim_frame Frame_SetPlayerAnimation_234
-	anim_frame Frame_SetPlayerAnimation_233
-	anim_frame Frame_SetPlayerAnimation_234
-	anim_frame Frame_SetPlayerAnimation_233
-	anim_frame Frame_SetPlayerAnimation_234
-	anim_frame Frame_SetPlayerAnimation_233
-	anim_frame Frame_SetPlayerAnimation_234
+	anim_frame Frame_Diddy_Idle_11
+	anim_frame Frame_Diddy_Idle_12
+	anim_frame Frame_Diddy_Idle_11
+	anim_frame Frame_Diddy_Idle_12
+	anim_frame Frame_Diddy_Idle_11
+	anim_frame Frame_Diddy_Idle_12
+	anim_frame Frame_Diddy_Idle_11
+	anim_frame Frame_Diddy_Idle_12
 	anim_speed 5
-	anim_frame Frame_SetPlayerAnimation_232
-	anim_frame Frame_SetPlayerAnimation_231
-	anim_frame Frame_SetPlayerAnimation_230
-	anim_frame Frame_SetPlayerAnimation_229
-	anim_frame Frame_SetPlayerAnimation_228
-	anim_frame Frame_SetPlayerAnimation_227
-	anim_frame Frame_SetPlayerAnimation_226
-	anim_frame Frame_SetPlayerAnimation_225
+	anim_frame Frame_Diddy_Idle_10
+	anim_frame Frame_Diddy_Idle_9
+	anim_frame Frame_Diddy_Idle_8
+	anim_frame Frame_Diddy_Idle_7
+	anim_frame Frame_Diddy_Idle_6
+	anim_frame Frame_Diddy_Idle_5
+	anim_frame Frame_Diddy_Idle_4
+	anim_frame Frame_Diddy_Idle_3
 	anim_speed 120
 
-Anim_SetPlayerAnimation_53::
-	anim_frame Frame_SetPlayerAnimation_155
-	anim_jump Anim_SetPlayerAnimation_53
+Anim_Diddy_Idle_Loop::
+	anim_frame Frame_Diddy_Idle_1
+	anim_jump Anim_Diddy_Idle_Loop
 
-Anim_SetPlayerAnimation_54::
+Anim_Diddy_Walk::
 	anim_hitbox $1d
 	anim_speed 5
 
-Anim_SetPlayerAnimation_55::
-	anim_frame Frame_SetPlayerAnimation_155
-	anim_frame Frame_SetPlayerAnimation_156
-	anim_frame Frame_SetPlayerAnimation_157
-	anim_frame Frame_SetPlayerAnimation_158
-	anim_frame Frame_SetPlayerAnimation_159
+Anim_Diddy_Walk_Loop::
+	anim_frame Frame_Diddy_Idle_1
+	anim_frame Frame_Diddy_Idle_2
+	anim_frame Frame_Diddy_Walk_1
+	anim_frame Frame_Diddy_Walk_2
+	anim_frame Frame_Diddy_Walk_3
 	anim_clear_flag
-	anim_frame Frame_SetPlayerAnimation_160
-	anim_frame Frame_SetPlayerAnimation_161
-	anim_frame Frame_SetPlayerAnimation_162
-	anim_jump Anim_SetPlayerAnimation_55
+	anim_frame Frame_Diddy_Walk_4
+	anim_frame Frame_Diddy_Walk_5
+	anim_frame Frame_Diddy_Walk_6
+	anim_jump Anim_Diddy_Walk_Loop
 
-Anim_SetPlayerAnimation_56::
+Anim_Diddy_Run::
 	anim_hitbox $1c
 	anim_speed 4
 
-Anim_SetPlayerAnimation_57::
-	anim_frame Frame_SetPlayerAnimation_126
-	anim_frame Frame_SetPlayerAnimation_127
-	anim_frame Frame_SetPlayerAnimation_128
-	anim_frame Frame_SetPlayerAnimation_129
+Anim_Diddy_Run_Loop::
+	anim_frame Frame_Diddy_Run_1
+	anim_frame Frame_Diddy_Run_2
+	anim_frame Frame_Diddy_Run_3
+	anim_frame Frame_Diddy_Run_4
 	anim_clear_flag
-	anim_frame Frame_SetPlayerAnimation_130
-	anim_frame Frame_SetPlayerAnimation_131
-	anim_frame Frame_SetPlayerAnimation_132
-	anim_jump Anim_SetPlayerAnimation_57
+	anim_frame Frame_Diddy_Run_5
+	anim_frame Frame_Diddy_Run_6
+	anim_frame Frame_Diddy_Run_7
+	anim_jump Anim_Diddy_Run_Loop
 
-Anim_SetPlayerAnimation_58::
+Anim_Diddy_Roll::
 	anim_hitbox $1e
 	anim_speed 4
-	anim_frame Frame_SetPlayerAnimation_163
-	anim_frame Frame_SetPlayerAnimation_164
-	anim_frame Frame_SetPlayerAnimation_165
-	anim_frame Frame_SetPlayerAnimation_166
-	anim_frame Frame_SetPlayerAnimation_167
-	anim_frame Frame_SetPlayerAnimation_168
-	anim_frame Frame_SetPlayerAnimation_169
-	anim_frame Frame_SetPlayerAnimation_170
-	anim_frame Frame_SetPlayerAnimation_171
+	anim_frame Frame_Diddy_Roll_1
+	anim_frame Frame_Diddy_Roll_2
+	anim_frame Frame_Diddy_Roll_3
+	anim_frame Frame_Diddy_Roll_4
+	anim_frame Frame_Diddy_Roll_5
+	anim_frame Frame_Diddy_Roll_6
+	anim_frame Frame_Diddy_Roll_7
+	anim_frame Frame_Diddy_Roll_8
+	anim_frame Frame_Diddy_Roll_9
 	anim_clear_flag
-	anim_frame Frame_SetPlayerAnimation_172
-	anim_jump Anim_SetPlayerAnimation_54
+	anim_frame Frame_Diddy_Roll_10
+	anim_jump Anim_Diddy_Walk
 
-Anim_SetPlayerAnimation_59::
+Anim_Diddy_RollOn::
 	anim_hitbox $1e
 	anim_speed 6
 
-Anim_SetPlayerAnimation_60::
-	anim_frame Frame_SetPlayerAnimation_166
-	anim_frame Frame_SetPlayerAnimation_167
-	anim_frame Frame_SetPlayerAnimation_168
-	anim_frame Frame_SetPlayerAnimation_169
-	anim_frame Frame_SetPlayerAnimation_170
-	anim_frame Frame_SetPlayerAnimation_171
+Anim_Diddy_RollOn_Loop::
+	anim_frame Frame_Diddy_Roll_4
+	anim_frame Frame_Diddy_Roll_5
+	anim_frame Frame_Diddy_Roll_6
+	anim_frame Frame_Diddy_Roll_7
+	anim_frame Frame_Diddy_Roll_8
+	anim_frame Frame_Diddy_Roll_9
 	anim_clear_flag
-	anim_jump Anim_SetPlayerAnimation_60
+	anim_jump Anim_Diddy_RollOn_Loop
 
-Anim_SetPlayerAnimation_61::
+Anim_Diddy_ArmsOut::
 	anim_speed 2
 
-Anim_SetPlayerAnimation_62::
-	anim_frame Frame_SetPlayerAnimation_114
-	anim_jump Anim_SetPlayerAnimation_62
+Anim_Diddy_ArmsOut_Loop::
+	anim_frame Frame_Diddy_ArmsOut
+	anim_jump Anim_Diddy_ArmsOut_Loop
 
-Anim_SetPlayerAnimation_63::
+Anim_Diddy_Jump::
 	anim_hitbox $1b
 	anim_speed 2
-	anim_frame Frame_SetPlayerAnimation_116
+	anim_frame Frame_Diddy_Jump_2
 
-Anim_SetPlayerAnimation_64::
-	anim_frame Frame_SetPlayerAnimation_115
-	anim_jump Anim_SetPlayerAnimation_64
+Anim_Diddy_Jump_Loop::
+	anim_frame Frame_Diddy_Jump_1
+	anim_jump Anim_Diddy_Jump_Loop
 
-Anim_SetPlayerAnimation_65::
+Anim_Diddy_Fall::
 	anim_hitbox $1b
 	anim_speed 10
-	anim_frame Frame_SetPlayerAnimation_115
+	anim_frame Frame_Diddy_Jump_1
 
-Anim_SetPlayerAnimation_66::
-	anim_frame Frame_SetPlayerAnimation_116
-	anim_jump Anim_SetPlayerAnimation_66
+Anim_Diddy_Fall_Loop::
+	anim_frame Frame_Diddy_Jump_2
+	anim_jump Anim_Diddy_Fall_Loop
 
-Anim_SetPlayerAnimation_67::
+Anim_Diddy_Turn::
 	anim_speed 4
-	anim_frame Frame_SetPlayerAnimation_147
-	anim_frame Frame_SetPlayerAnimation_148
+	anim_frame Frame_Diddy_Turn_1
+	anim_frame Frame_Diddy_Turn_2
 	anim_xor_attr $20
-	anim_frame Frame_SetPlayerAnimation_148
-	anim_frame Frame_SetPlayerAnimation_147
+	anim_frame Frame_Diddy_Turn_2
+	anim_frame Frame_Diddy_Turn_1
 	anim_clear_flag
-	anim_jump Anim_SetPlayerAnimation_52
+	anim_jump Anim_Diddy_Idle
 
-Anim_SetPlayerAnimation_68::
+Anim_Diddy_Hurt::
 	anim_speed 2
-	anim_frame Frame_SetPlayerAnimation_114
+	anim_frame Frame_Diddy_ArmsOut
 	anim_speed 4
-	anim_frame Frame_SetPlayerAnimation_104
-	anim_frame Frame_SetPlayerAnimation_105
-	anim_frame Frame_SetPlayerAnimation_106
+	anim_frame Frame_Diddy_Hurt_1
+	anim_frame Frame_Diddy_Hurt_2
+	anim_frame Frame_Diddy_Hurt_3
 	anim_speed 8
-	anim_frame Frame_SetPlayerAnimation_107
-	anim_frame Frame_SetPlayerAnimation_108
-	anim_frame Frame_SetPlayerAnimation_109
-	anim_frame Frame_SetPlayerAnimation_110
-	anim_frame Frame_SetPlayerAnimation_111
+	anim_frame Frame_Diddy_Hurt_4
+	anim_frame Frame_Diddy_Hurt_5
+	anim_frame Frame_Diddy_Hurt_6
+	anim_frame Frame_Diddy_Hurt_7
+	anim_frame Frame_Diddy_Hurt_8
 	anim_sfx 2, $56
 
-Anim_SetPlayerAnimation_69::
-	anim_frame Frame_SetPlayerAnimation_112
-	anim_frame Frame_SetPlayerAnimation_113
-	anim_jump Anim_SetPlayerAnimation_69
+Anim_Diddy_Hurt_Loop::
+	anim_frame Frame_Diddy_Hurt_9
+	anim_frame Frame_Diddy_Hurt_10
+	anim_jump Anim_Diddy_Hurt_Loop
 
-Anim_SetPlayerAnimation_70::
+Anim_Diddy_Recoil::
 	anim_speed 4
 
-Anim_SetPlayerAnimation_71::
-	anim_frame Frame_SetPlayerAnimation_115
-	anim_jump Anim_SetPlayerAnimation_71
+Anim_Diddy_Recoil_Loop::
+	anim_frame Frame_Diddy_Jump_1
+	anim_jump Anim_Diddy_Recoil_Loop
 
-Anim_SetPlayerAnimation_72::
+Anim_Diddy_Bounce::
 	anim_hitbox $14
 	anim_speed 4
 
-Anim_SetPlayerAnimation_73::
-	anim_frame Frame_SetPlayerAnimation_76
-	anim_frame Frame_SetPlayerAnimation_77
-	anim_frame Frame_SetPlayerAnimation_78
-	anim_frame Frame_SetPlayerAnimation_79
-	anim_frame Frame_SetPlayerAnimation_80
-	anim_jump Anim_SetPlayerAnimation_73
+Anim_Diddy_Bounce_Loop::
+	anim_frame Frame_Diddy_Bounce_1
+	anim_frame Frame_Diddy_Bounce_2
+	anim_frame Frame_Diddy_Bounce_3
+	anim_frame Frame_Diddy_Bounce_4
+	anim_frame Frame_Diddy_Bounce_5
+	anim_jump Anim_Diddy_Bounce_Loop
 
-Anim_SetPlayerAnimation_74::
+Anim_Diddy_PickUp::
 	anim_hitbox $16
 	anim_speed 4
 	anim_var38 $0009
-	anim_frame Frame_SetPlayerAnimation_117
-	anim_frame Frame_SetPlayerAnimation_118
+	anim_frame Frame_Diddy_PickUp_1
+	anim_frame Frame_Diddy_PickUp_2
 	anim_var38 $fe09
-	anim_frame Frame_SetPlayerAnimation_119
+	anim_frame Frame_Diddy_PickUp_3
 	anim_var38 $fe09
-	anim_frame Frame_SetPlayerAnimation_120
+	anim_frame Frame_Diddy_PickUp_4
 	anim_var38 $f909
-	anim_frame Frame_SetPlayerAnimation_121
+	anim_frame Frame_Diddy_PickUp_5
 	anim_var38 $f909
 	anim_clear_flag
 
-Anim_SetPlayerAnimation_75::
-	anim_frame Frame_SetPlayerAnimation_122
-	anim_jump Anim_SetPlayerAnimation_75
+Anim_Diddy_PickUp_Loop::
+	anim_frame Frame_Diddy_PickUp_6
+	anim_jump Anim_Diddy_PickUp_Loop
 
-Anim_SetPlayerAnimation_76::
+Anim_Diddy_PutDown::
 	anim_hitbox $16
 	anim_speed 4
 	anim_var38 $f909
-	anim_frame Frame_SetPlayerAnimation_122
+	anim_frame Frame_Diddy_PickUp_6
 	anim_var38 $f909
-	anim_frame Frame_SetPlayerAnimation_121
+	anim_frame Frame_Diddy_PickUp_5
 	anim_var38 $fe09
-	anim_frame Frame_SetPlayerAnimation_120
+	anim_frame Frame_Diddy_PickUp_4
 	anim_var38 $fe09
-	anim_frame Frame_SetPlayerAnimation_119
+	anim_frame Frame_Diddy_PickUp_3
 	anim_var38 $0009
-	anim_frame Frame_SetPlayerAnimation_118
+	anim_frame Frame_Diddy_PickUp_2
 	anim_clear_flag
 
-Anim_SetPlayerAnimation_77::
-	anim_frame Frame_SetPlayerAnimation_117
-	anim_jump Anim_SetPlayerAnimation_77
+Anim_Diddy_PutDown_Loop::
+	anim_frame Frame_Diddy_PickUp_1
+	anim_jump Anim_Diddy_PutDown_Loop
 
-Anim_SetPlayerAnimation_78::
+Anim_Diddy_Throw::
 	anim_hitbox $13
 	anim_speed 4
 	anim_var38 $f707
-	anim_frame Frame_SetPlayerAnimation_141
+	anim_frame Frame_Diddy_Throw_1
 	anim_var38 $fb06
-	anim_frame Frame_SetPlayerAnimation_142
+	anim_frame Frame_Diddy_Throw_2
 	anim_var38 $f803
-	anim_frame Frame_SetPlayerAnimation_143
+	anim_frame Frame_Diddy_Throw_3
 	anim_var38 $fb00
-	anim_frame Frame_SetPlayerAnimation_144
+	anim_frame Frame_Diddy_Throw_4
 	anim_clear_flag
-	anim_frame Frame_SetPlayerAnimation_145
-	anim_frame Frame_SetPlayerAnimation_146
+	anim_frame Frame_Diddy_Throw_5
+	anim_frame Frame_Diddy_Throw_6
 	anim_clear_flag
-	anim_jump Anim_SetPlayerAnimation_52
+	anim_jump Anim_Diddy_Idle
 
-Anim_SetPlayerAnimation_79::
+Anim_Diddy_CarryWalk::
 	anim_hitbox $15
 	anim_speed 4
 	anim_var38 $f909
 
-Anim_SetPlayerAnimation_80::
-	anim_frame Frame_SetPlayerAnimation_81
-	anim_frame Frame_SetPlayerAnimation_82
-	anim_frame Frame_SetPlayerAnimation_83
-	anim_frame Frame_SetPlayerAnimation_84
+Anim_Diddy_CarryWalk_Loop::
+	anim_frame Frame_Diddy_CarryWalk_1
+	anim_frame Frame_Diddy_CarryWalk_2
+	anim_frame Frame_Diddy_CarryWalk_3
+	anim_frame Frame_Diddy_CarryWalk_4
 	anim_clear_flag
-	anim_frame Frame_SetPlayerAnimation_85
-	anim_frame Frame_SetPlayerAnimation_86
-	anim_frame Frame_SetPlayerAnimation_87
-	anim_frame Frame_SetPlayerAnimation_88
-	anim_jump Anim_SetPlayerAnimation_80
+	anim_frame Frame_Diddy_CarryWalk_5
+	anim_frame Frame_Diddy_CarryWalk_6
+	anim_frame Frame_Diddy_CarryWalk_7
+	anim_frame Frame_Diddy_CarryWalk_8
+	anim_jump Anim_Diddy_CarryWalk_Loop
 
-Anim_SetPlayerAnimation_81::
+Anim_Diddy_Carry::
 	anim_hitbox $15
 	anim_speed 4
 	anim_var38 $f906
 
-Anim_SetPlayerAnimation_82::
-	anim_frame Frame_SetPlayerAnimation_122
-	anim_jump Anim_SetPlayerAnimation_82
+Anim_Diddy_Carry_Loop::
+	anim_frame Frame_Diddy_PickUp_6
+	anim_jump Anim_Diddy_Carry_Loop
 
-Anim_SetPlayerAnimation_83::
+Anim_Diddy_CarryJump::
 	anim_hitbox $15
 	anim_speed 4
 
-Anim_SetPlayerAnimation_84::
-	anim_frame Frame_SetPlayerAnimation_81
-	anim_jump Anim_SetPlayerAnimation_84
+Anim_Diddy_CarryJump_Loop::
+	anim_frame Frame_Diddy_CarryWalk_1
+	anim_jump Anim_Diddy_CarryJump_Loop
 
-Anim_SetPlayerAnimation_85::
+Anim_Diddy_RopeHang::
 	anim_hitbox $17
 	anim_speed 4
 
-Anim_SetPlayerAnimation_86::
-	anim_frame Frame_SetPlayerAnimation_123
-	anim_jump Anim_SetPlayerAnimation_86
+Anim_Diddy_RopeHang_Loop::
+	anim_frame Frame_Diddy_RopeHang
+	anim_jump Anim_Diddy_RopeHang_Loop
 
-Anim_SetPlayerAnimation_87::
+Anim_Diddy_RopeTurn::
 	anim_speed 4
-	anim_frame Frame_SetPlayerAnimation_123
-	anim_frame Frame_SetPlayerAnimation_124
-	anim_frame Frame_SetPlayerAnimation_125
+	anim_frame Frame_Diddy_RopeHang
+	anim_frame Frame_Diddy_RopeTurn_1
+	anim_frame Frame_Diddy_RopeTurn_2
 	anim_xor_attr $20
-	anim_frame Frame_SetPlayerAnimation_125
-	anim_frame Frame_SetPlayerAnimation_124
-	anim_frame Frame_SetPlayerAnimation_123
+	anim_frame Frame_Diddy_RopeTurn_2
+	anim_frame Frame_Diddy_RopeTurn_1
+	anim_frame Frame_Diddy_RopeHang
 	anim_clear_flag
-	anim_jump Anim_SetPlayerAnimation_85
+	anim_jump Anim_Diddy_RopeHang
 
-Anim_SetPlayerAnimation_88::
+Anim_Diddy_RopeClimbUp::
 	anim_hitbox $17
 	anim_speed 4
 
-Anim_SetPlayerAnimation_89::
-	anim_frame Frame_SetPlayerAnimation_152
-	anim_frame Frame_SetPlayerAnimation_153
-	anim_frame Frame_SetPlayerAnimation_154
-	anim_frame Frame_SetPlayerAnimation_149
-	anim_frame Frame_SetPlayerAnimation_150
-	anim_frame Frame_SetPlayerAnimation_151
-	anim_jump Anim_SetPlayerAnimation_89
+Anim_Diddy_RopeClimbUp_Loop::
+	anim_frame Frame_Diddy_RopeClimbUp_4
+	anim_frame Frame_Diddy_RopeClimbUp_5
+	anim_frame Frame_Diddy_RopeClimbUp_6
+	anim_frame Frame_Diddy_RopeClimbUp_1
+	anim_frame Frame_Diddy_RopeClimbUp_2
+	anim_frame Frame_Diddy_RopeClimbUp_3
+	anim_jump Anim_Diddy_RopeClimbUp_Loop
 
-Anim_SetPlayerAnimation_90::
+Anim_Diddy_RopeSlideDown::
 	anim_hitbox $17
 	anim_speed 4
 
-Anim_SetPlayerAnimation_91::
-	anim_frame Frame_SetPlayerAnimation_152
-	anim_frame Frame_SetPlayerAnimation_151
-	anim_frame Frame_SetPlayerAnimation_150
-	anim_frame Frame_SetPlayerAnimation_149
-	anim_frame Frame_SetPlayerAnimation_154
-	anim_frame Frame_SetPlayerAnimation_153
-	anim_jump Anim_SetPlayerAnimation_91
+Anim_Diddy_RopeSlideDown_Loop::
+	anim_frame Frame_Diddy_RopeClimbUp_4
+	anim_frame Frame_Diddy_RopeClimbUp_3
+	anim_frame Frame_Diddy_RopeClimbUp_2
+	anim_frame Frame_Diddy_RopeClimbUp_1
+	anim_frame Frame_Diddy_RopeClimbUp_6
+	anim_frame Frame_Diddy_RopeClimbUp_5
+	anim_jump Anim_Diddy_RopeSlideDown_Loop
 
-Anim_SetPlayerAnimation_92::
+Anim_Diddy_Crouch::
 	anim_hitbox $1a
 	anim_speed 4
-	anim_frame Frame_SetPlayerAnimation_96
-	anim_frame Frame_SetPlayerAnimation_97
-	anim_frame Frame_SetPlayerAnimation_98
-	anim_frame Frame_SetPlayerAnimation_99
+	anim_frame Frame_Diddy_Crouch_1
+	anim_frame Frame_Diddy_Crouch_2
+	anim_frame Frame_Diddy_Crouch_3
+	anim_frame Frame_Diddy_Crouch_4
 	anim_clear_flag
 
-Anim_SetPlayerAnimation_93::
+Anim_Diddy_Crouch_Loop::
 	anim_speed 50
-	anim_frame Frame_SetPlayerAnimation_100
+	anim_frame Frame_Diddy_Crouch_5
 	anim_speed 8
-	anim_frame Frame_SetPlayerAnimation_101
-	anim_frame Frame_SetPlayerAnimation_102
-	anim_frame Frame_SetPlayerAnimation_103
-	anim_frame Frame_SetPlayerAnimation_102
-	anim_frame Frame_SetPlayerAnimation_101
-	anim_jump Anim_SetPlayerAnimation_93
+	anim_frame Frame_Diddy_Crouch_6
+	anim_frame Frame_Diddy_Crouch_7
+	anim_frame Frame_Diddy_Crouch_8
+	anim_frame Frame_Diddy_Crouch_7
+	anim_frame Frame_Diddy_Crouch_6
+	anim_jump Anim_Diddy_Crouch_Loop
 
-Anim_SetPlayerAnimation_94::
+Anim_Diddy_StandUp::
 	anim_hitbox $1a
 	anim_speed 4
-	anim_frame Frame_SetPlayerAnimation_99
-	anim_frame Frame_SetPlayerAnimation_98
-	anim_frame Frame_SetPlayerAnimation_97
-	anim_frame Frame_SetPlayerAnimation_96
+	anim_frame Frame_Diddy_Crouch_4
+	anim_frame Frame_Diddy_Crouch_3
+	anim_frame Frame_Diddy_Crouch_2
+	anim_frame Frame_Diddy_Crouch_1
 	anim_clear_flag
-	anim_jump Anim_SetPlayerAnimation_52
+	anim_jump Anim_Diddy_Idle
 
-Anim_SetPlayerAnimation_95::
+Anim_Diddy_Swim::
 	anim_hitbox $18
 	anim_speed 4
 
-Anim_SetPlayerAnimation_96::
-	anim_frame Frame_SetPlayerAnimation_133
-	anim_frame Frame_SetPlayerAnimation_134
-	anim_frame Frame_SetPlayerAnimation_135
-	anim_frame Frame_SetPlayerAnimation_136
-	anim_frame Frame_SetPlayerAnimation_137
-	anim_frame Frame_SetPlayerAnimation_138
-	anim_frame Frame_SetPlayerAnimation_139
-	anim_frame Frame_SetPlayerAnimation_140
-	anim_jump Anim_SetPlayerAnimation_96
+Anim_Diddy_Swim_Loop::
+	anim_frame Frame_Diddy_Swim_1
+	anim_frame Frame_Diddy_Swim_2
+	anim_frame Frame_Diddy_Swim_3
+	anim_frame Frame_Diddy_Swim_4
+	anim_frame Frame_Diddy_Swim_5
+	anim_frame Frame_Diddy_Swim_6
+	anim_frame Frame_Diddy_Swim_7
+	anim_frame Frame_Diddy_Swim_8
+	anim_jump Anim_Diddy_Swim_Loop
 
-Anim_SetPlayerAnimation_97::
+Anim_Diddy_SwimStroke::
 	anim_hitbox $18
 	anim_speed 2
-	anim_frame Frame_SetPlayerAnimation_133
-	anim_frame Frame_SetPlayerAnimation_134
-	anim_frame Frame_SetPlayerAnimation_135
-	anim_frame Frame_SetPlayerAnimation_136
-	anim_frame Frame_SetPlayerAnimation_137
-	anim_frame Frame_SetPlayerAnimation_138
-	anim_frame Frame_SetPlayerAnimation_139
-	anim_frame Frame_SetPlayerAnimation_140
+	anim_frame Frame_Diddy_Swim_1
+	anim_frame Frame_Diddy_Swim_2
+	anim_frame Frame_Diddy_Swim_3
+	anim_frame Frame_Diddy_Swim_4
+	anim_frame Frame_Diddy_Swim_5
+	anim_frame Frame_Diddy_Swim_6
+	anim_frame Frame_Diddy_Swim_7
+	anim_frame Frame_Diddy_Swim_8
 	anim_clear_flag
-	anim_jump Anim_SetPlayerAnimation_95
+	anim_jump Anim_Diddy_Swim
 
-Anim_SetPlayerAnimation_98::
+Anim_Diddy_Crawl::
 	anim_hitbox $19
 	anim_speed 6
 
-Anim_SetPlayerAnimation_99::
-	anim_frame Frame_SetPlayerAnimation_89
-	anim_frame Frame_SetPlayerAnimation_90
-	anim_frame Frame_SetPlayerAnimation_91
-	anim_frame Frame_SetPlayerAnimation_92
-	anim_frame Frame_SetPlayerAnimation_93
-	anim_frame Frame_SetPlayerAnimation_94
-	anim_frame Frame_SetPlayerAnimation_95
+Anim_Diddy_Crawl_Loop::
+	anim_frame Frame_Diddy_Crawl_1
+	anim_frame Frame_Diddy_Crawl_2
+	anim_frame Frame_Diddy_Crawl_3
+	anim_frame Frame_Diddy_Crawl_4
+	anim_frame Frame_Diddy_Crawl_5
+	anim_frame Frame_Diddy_Crawl_6
+	anim_frame Frame_Diddy_Crawl_7
 	anim_clear_flag
-	anim_jump Anim_SetPlayerAnimation_99
+	anim_jump Anim_Diddy_Crawl_Loop
 
-Anim_SetPlayerAnimation_100::
+Anim_Diddy_CrawlStop::
 	anim_hitbox $19
 	anim_speed 6
 
-Anim_SetPlayerAnimation_101::
-	anim_frame Frame_SetPlayerAnimation_89
-	anim_jump Anim_SetPlayerAnimation_101
+Anim_Diddy_CrawlStop_Loop::
+	anim_frame Frame_Diddy_Crawl_1
+	anim_jump Anim_Diddy_CrawlStop_Loop
 
-Anim_SetPlayerAnimation_102::
+Anim_Diddy_BarrelRide::
 	anim_hitbox $1f
 	anim_speed 3
 
-Anim_SetPlayerAnimation_103::
-	anim_frame Frame_SetPlayerAnimation_194
-	anim_frame Frame_SetPlayerAnimation_195
-	anim_frame Frame_SetPlayerAnimation_196
-	anim_frame Frame_SetPlayerAnimation_197
-	anim_frame Frame_SetPlayerAnimation_198
-	anim_frame Frame_SetPlayerAnimation_199
-	anim_jump Anim_SetPlayerAnimation_103
+Anim_Diddy_BarrelRide_Loop::
+	anim_frame Frame_Diddy_BarrelRide_1
+	anim_frame Frame_Diddy_BarrelRide_2
+	anim_frame Frame_Diddy_BarrelRide_3
+	anim_frame Frame_Diddy_BarrelRide_4
+	anim_frame Frame_Diddy_BarrelRide_5
+	anim_frame Frame_Diddy_BarrelRide_6
+	anim_jump Anim_Diddy_BarrelRide_Loop
 
 Anim_Player_ExitAfterJingle_5::
 	anim_speed 7
@@ -3416,63 +3416,63 @@ Anim_Shop_SpawnKong_1::
 	anim_speed 5
 
 Anim_Shop_SpawnKong_2::
-	anim_frame Frame_SetPlayerAnimation_69
+	anim_frame Frame_DK_Idle_1
 	anim_jump Anim_Shop_SpawnKong_2
 
 Anim_Shop_KongReactTimer_1::
 	anim_speed 5
-	anim_frame Frame_SetPlayerAnimation_206
-	anim_frame Frame_SetPlayerAnimation_207
-	anim_frame Frame_SetPlayerAnimation_208
-	anim_frame Frame_SetPlayerAnimation_209
-	anim_frame Frame_SetPlayerAnimation_210
-	anim_frame Frame_SetPlayerAnimation_211
-	anim_frame Frame_SetPlayerAnimation_212
+	anim_frame Frame_DK_Idle_2
+	anim_frame Frame_DK_Idle_3
+	anim_frame Frame_DK_Idle_4
+	anim_frame Frame_DK_Idle_5
+	anim_frame Frame_DK_Idle_6
+	anim_frame Frame_DK_Idle_7
+	anim_frame Frame_DK_Idle_8
 	anim_sfx 4, $60
-	anim_frame Frame_SetPlayerAnimation_213
-	anim_frame Frame_SetPlayerAnimation_214
-	anim_frame Frame_SetPlayerAnimation_215
-	anim_frame Frame_SetPlayerAnimation_214
+	anim_frame Frame_DK_Idle_9
+	anim_frame Frame_DK_Idle_10
+	anim_frame Frame_DK_Idle_11
+	anim_frame Frame_DK_Idle_10
 	anim_sfx 4, $60
-	anim_frame Frame_SetPlayerAnimation_213
-	anim_frame Frame_SetPlayerAnimation_214
-	anim_frame Frame_SetPlayerAnimation_215
-	anim_frame Frame_SetPlayerAnimation_216
-	anim_frame Frame_SetPlayerAnimation_217
-	anim_frame Frame_SetPlayerAnimation_218
-	anim_frame Frame_SetPlayerAnimation_219
-	anim_frame Frame_SetPlayerAnimation_220
-	anim_frame Frame_SetPlayerAnimation_221
-	anim_frame Frame_SetPlayerAnimation_222
-	anim_frame Frame_SetPlayerAnimation_223
-	anim_frame Frame_SetPlayerAnimation_224
+	anim_frame Frame_DK_Idle_9
+	anim_frame Frame_DK_Idle_10
+	anim_frame Frame_DK_Idle_11
+	anim_frame Frame_DK_Idle_12
+	anim_frame Frame_DK_Idle_13
+	anim_frame Frame_DK_Idle_14
+	anim_frame Frame_DK_Idle_15
+	anim_frame Frame_DK_Idle_16
+	anim_frame Frame_DK_Idle_17
+	anim_frame Frame_DK_Idle_18
+	anim_frame Frame_DK_Idle_19
+	anim_frame Frame_DK_Idle_20
 	anim_jump Anim_Shop_SpawnKong_1
 
 Anim_Shop_KongCelebrate_3::
 	anim_speed 4
-	anim_frame Frame_SetPlayerAnimation_173
-	anim_frame Frame_SetPlayerAnimation_174
-	anim_frame Frame_SetPlayerAnimation_175
+	anim_frame Frame_DK_Crouch_1
+	anim_frame Frame_DK_Crouch_2
+	anim_frame Frame_DK_Crouch_3
 	anim_speed 50
-	anim_frame Frame_SetPlayerAnimation_176
+	anim_frame Frame_Anim_DK_HandSlap_1
 	anim_speed 8
-	anim_frame Frame_SetPlayerAnimation_177
-	anim_frame Frame_SetPlayerAnimation_178
-	anim_frame Frame_SetPlayerAnimation_181
-	anim_frame Frame_SetPlayerAnimation_182
-	anim_frame Frame_SetPlayerAnimation_181
-	anim_frame Frame_SetPlayerAnimation_180
-	anim_frame Frame_SetPlayerAnimation_179
-	anim_frame Frame_SetPlayerAnimation_180
-	anim_frame Frame_SetPlayerAnimation_181
-	anim_frame Frame_SetPlayerAnimation_182
-	anim_frame Frame_SetPlayerAnimation_181
-	anim_frame Frame_SetPlayerAnimation_178
-	anim_frame Frame_SetPlayerAnimation_177
-	anim_frame Frame_SetPlayerAnimation_176
-	anim_frame Frame_SetPlayerAnimation_175
-	anim_frame Frame_SetPlayerAnimation_174
-	anim_frame Frame_SetPlayerAnimation_173
+	anim_frame Frame_Anim_DK_HandSlap_2
+	anim_frame Frame_Anim_DK_HandSlap_3
+	anim_frame Frame_Anim_DK_HandSlap_6
+	anim_frame Frame_Anim_DK_HandSlap_7
+	anim_frame Frame_Anim_DK_HandSlap_6
+	anim_frame Frame_Anim_DK_HandSlap_5
+	anim_frame Frame_Anim_DK_HandSlap_4
+	anim_frame Frame_Anim_DK_HandSlap_5
+	anim_frame Frame_Anim_DK_HandSlap_6
+	anim_frame Frame_Anim_DK_HandSlap_7
+	anim_frame Frame_Anim_DK_HandSlap_6
+	anim_frame Frame_Anim_DK_HandSlap_3
+	anim_frame Frame_Anim_DK_HandSlap_2
+	anim_frame Frame_Anim_DK_HandSlap_1
+	anim_frame Frame_DK_Crouch_3
+	anim_frame Frame_DK_Crouch_2
+	anim_frame Frame_DK_Crouch_1
 	anim_jump Anim_Shop_SpawnKong_1
 
 Anim_Shop_KongReactTimer_2::

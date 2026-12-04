@@ -57,37 +57,37 @@ FrameTiles_Kritter_JumpStart_4::
 FrameTiles_Unused_74::
 	INCBIN "gfx/frames/31/51e0.2bpp"
 
-FrameTiles_SetPlayerAnimation_183::
+FrameTiles_DK_Crawl_1::
 	INCBIN "gfx/frames/31/52c0.2bpp"
 
-FrameTiles_SetPlayerAnimation_184::
+FrameTiles_DK_Crawl_2::
 	INCBIN "gfx/frames/31/53a0.2bpp"
 
-FrameTiles_SetPlayerAnimation_185::
+FrameTiles_DK_Crawl_3::
 	INCBIN "gfx/frames/31/5480.2bpp"
 
-FrameTiles_SetPlayerAnimation_186::
+FrameTiles_DK_Crawl_4::
 	INCBIN "gfx/frames/31/5580.2bpp"
 
-FrameTiles_SetPlayerAnimation_187::
+FrameTiles_DK_Crawl_5::
 	INCBIN "gfx/frames/31/5680.2bpp"
 
-FrameTiles_SetPlayerAnimation_188::
+FrameTiles_DK_Crawl_6::
 	INCBIN "gfx/frames/31/5780.2bpp"
 
-FrameTiles_SetPlayerAnimation_189::
+FrameTiles_DK_Crawl_7::
 	INCBIN "gfx/frames/31/5880.2bpp"
 
-FrameTiles_SetPlayerAnimation_190::
+FrameTiles_DK_Crawl_8::
 	INCBIN "gfx/frames/31/5940.2bpp"
 
-FrameTiles_SetPlayerAnimation_191::
+FrameTiles_DK_Crawl_9::
 	INCBIN "gfx/frames/31/5a40.2bpp"
 
-FrameTiles_SetPlayerAnimation_192::
+FrameTiles_DK_Crawl_10::
 	INCBIN "gfx/frames/31/5b00.2bpp"
 
-FrameTiles_SetPlayerAnimation_193::
+FrameTiles_DK_Crawl_11::
 	INCBIN "gfx/frames/31/5be0.2bpp"
 
 BGTiles_SparkleSpriteTiles::
@@ -322,7 +322,7 @@ FrameSprites_Unused_74::
 	db 8, -20
 	db 8, 5
 
-FrameSprites_SetPlayerAnimation_183::
+FrameSprites_DK_Crawl_1::
 	db -11, -13
 	db 8, -2
 	db 0, 16
@@ -331,7 +331,7 @@ FrameSprites_SetPlayerAnimation_183::
 	db 8, -16
 	db 8, 11
 
-FrameSprites_SetPlayerAnimation_184::
+FrameSprites_DK_Crawl_2::
 	db -17, -13
 	db 8, -1
 	db 8, 0
@@ -340,7 +340,7 @@ FrameSprites_SetPlayerAnimation_184::
 	db 0, 16
 	db 8, -7
 
-FrameSprites_SetPlayerAnimation_185::
+FrameSprites_DK_Crawl_3::
 	db -14, -14
 	db 8, 0
 	db 0, 16
@@ -350,7 +350,7 @@ FrameSprites_SetPlayerAnimation_185::
 	db 0, 16
 	db 8, 1
 
-FrameSprites_SetPlayerAnimation_186::
+FrameSprites_DK_Crawl_4::
 	db -12, -14
 	db 0, 16
 	db 8, -16
@@ -360,7 +360,7 @@ FrameSprites_SetPlayerAnimation_186::
 	db 8, -16
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_187::
+FrameSprites_DK_Crawl_5::
 	db -13, -14
 	db 0, 16
 	db 8, -16
@@ -370,7 +370,7 @@ FrameSprites_SetPlayerAnimation_187::
 	db 8, -16
 	db 8, 7
 
-FrameSprites_SetPlayerAnimation_188::
+FrameSprites_DK_Crawl_6::
 	db -17, -14
 	db 8, 0
 	db 0, 16
@@ -380,7 +380,7 @@ FrameSprites_SetPlayerAnimation_188::
 	db 0, 16
 	db 8, -9
 
-FrameSprites_SetPlayerAnimation_189::
+FrameSprites_DK_Crawl_7::
 	db -15, -14
 	db 8, 0
 	db 0, 16
@@ -388,7 +388,7 @@ FrameSprites_SetPlayerAnimation_189::
 	db 8, 0
 	db 8, 10
 
-FrameSprites_SetPlayerAnimation_190::
+FrameSprites_DK_Crawl_8::
 	db -12, -14
 	db 0, 16
 	db 8, -16
@@ -398,7 +398,7 @@ FrameSprites_SetPlayerAnimation_190::
 	db 8, -15
 	db 8, 12
 
-FrameSprites_SetPlayerAnimation_191::
+FrameSprites_DK_Crawl_9::
 	db -14, -14
 	db 8, 0
 	db 0, 16
@@ -406,7 +406,7 @@ FrameSprites_SetPlayerAnimation_191::
 	db 8, 0
 	db 8, 12
 
-FrameSprites_SetPlayerAnimation_192::
+FrameSprites_DK_Crawl_10::
 	db -17, -13
 	db 8, -1
 	db 0, 16
@@ -415,7 +415,7 @@ FrameSprites_SetPlayerAnimation_192::
 	db 8, -15
 	db 8, 9
 
-FrameSprites_SetPlayerAnimation_193::
+FrameSprites_DK_Crawl_11::
 	db -20, -11
 	db 8, -3
 	db 8, 0
@@ -423,7 +423,7 @@ FrameSprites_SetPlayerAnimation_193::
 	db 8, -15
 	db 8, 0
 
-FrameSpritesTail_SetPlayerAnimation_193::
+FrameSpritesTail_DK_Crawl_11::
 	db -8, -12, 0, 16, 8, -15, 0, 18, -7, -12, 0, 19, 8, -20, 0, 22 ; never read; dx, dy pairs like the list above
 	db -8, -13, 0, 21, 8, -21, 0, 20, -9, -14, 0, 16, 8, -15, 0, 20
 	db 8, 0, -9, -14, 0, 16, 8, -14, 0, 19, 8, -1, -9, -14, 0, 16

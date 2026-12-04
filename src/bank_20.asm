@@ -384,230 +384,230 @@ Frame_SpawnCollectedBanana_15::
 Frame_SpawnCollectedBanana_16::
 	frame FrameTiles_SpawnCollectedBanana_16, FrameSprites_SpawnCollectedBanana_16, 12
 
-Frame_SetPlayerAnimation_1::
-	frame FrameTiles_SetPlayerAnimation_1, FrameSprites_SetPlayerAnimation_1, 12
+Frame_DK_Bounce_1::
+	frame FrameTiles_DK_Bounce_1, FrameSprites_DK_Bounce_1, 12
 
-Frame_SetPlayerAnimation_2::
-	frame FrameTiles_SetPlayerAnimation_2, FrameSprites_SetPlayerAnimation_2, 12
+Frame_DK_Bounce_2::
+	frame FrameTiles_DK_Bounce_2, FrameSprites_DK_Bounce_2, 12
 
-Frame_SetPlayerAnimation_3::
-	frame FrameTiles_SetPlayerAnimation_3, FrameSprites_SetPlayerAnimation_3, 14
+Frame_DK_Bounce_3::
+	frame FrameTiles_DK_Bounce_3, FrameSprites_DK_Bounce_3, 14
 
-Frame_SetPlayerAnimation_4::
-	frame FrameTiles_SetPlayerAnimation_4, FrameSprites_SetPlayerAnimation_4, 12
+Frame_DK_Bounce_4::
+	frame FrameTiles_DK_Bounce_4, FrameSprites_DK_Bounce_4, 12
 
-Frame_SetPlayerAnimation_5::
-	frame FrameTiles_SetPlayerAnimation_5, FrameSprites_SetPlayerAnimation_5, 12
+Frame_DK_Bounce_5::
+	frame FrameTiles_DK_Bounce_5, FrameSprites_DK_Bounce_5, 12
 
-Frame_SetPlayerAnimation_6::
-	frame FrameTiles_SetPlayerAnimation_6, FrameSprites_SetPlayerAnimation_6, 20
+Frame_DK_CarryWalk_1::
+	frame FrameTiles_DK_CarryWalk_1, FrameSprites_DK_CarryWalk_1, 20
 
-Frame_SetPlayerAnimation_7::
-	frame FrameTiles_SetPlayerAnimation_7, FrameSprites_SetPlayerAnimation_7, 12
+Frame_DK_CarryWalk_2::
+	frame FrameTiles_DK_CarryWalk_2, FrameSprites_DK_CarryWalk_2, 12
 
-Frame_SetPlayerAnimation_8::
-	frame FrameTiles_SetPlayerAnimation_8, FrameSprites_SetPlayerAnimation_8, 16
+Frame_DK_CarryWalk_3::
+	frame FrameTiles_DK_CarryWalk_3, FrameSprites_DK_CarryWalk_3, 16
 
-Frame_SetPlayerAnimation_9::
-	frame FrameTiles_SetPlayerAnimation_9, FrameSprites_SetPlayerAnimation_9, 18
+Frame_DK_CarryWalk_4::
+	frame FrameTiles_DK_CarryWalk_4, FrameSprites_DK_CarryWalk_4, 18
 
-Frame_SetPlayerAnimation_10::
-	frame FrameTiles_SetPlayerAnimation_10, FrameSprites_SetPlayerAnimation_10, 16
+Frame_DK_CarryWalk_5::
+	frame FrameTiles_DK_CarryWalk_5, FrameSprites_DK_CarryWalk_5, 16
 
-Frame_SetPlayerAnimation_11::
-	frame FrameTiles_SetPlayerAnimation_11, FrameSprites_SetPlayerAnimation_11, 16
+Frame_DK_CarryWalk_6::
+	frame FrameTiles_DK_CarryWalk_6, FrameSprites_DK_CarryWalk_6, 16
 
-Frame_SetPlayerAnimation_12::
-	frame FrameTiles_SetPlayerAnimation_12, FrameSprites_SetPlayerAnimation_12, 16
+Frame_DK_CarryWalk_7::
+	frame FrameTiles_DK_CarryWalk_7, FrameSprites_DK_CarryWalk_7, 16
 
-Frame_SetPlayerAnimation_13::
-	frame FrameTiles_SetPlayerAnimation_13, FrameSprites_SetPlayerAnimation_13, 20
+Frame_DK_Hurt_1::
+	frame FrameTiles_DK_Hurt_1, FrameSprites_DK_Hurt_1, 20
 
-Frame_SetPlayerAnimation_14::
-	frame FrameTiles_SetPlayerAnimation_14, FrameSprites_SetPlayerAnimation_14, 18
+Frame_DK_Hurt_2::
+	frame FrameTiles_DK_Hurt_2, FrameSprites_DK_Hurt_2, 18
 
-Frame_SetPlayerAnimation_15::
-	frame FrameTiles_SetPlayerAnimation_15, FrameSprites_SetPlayerAnimation_15, 16
+Frame_DK_Hurt_3::
+	frame FrameTiles_DK_Hurt_3, FrameSprites_DK_Hurt_3, 16
 
-Frame_SetPlayerAnimation_16::
-	frame FrameTiles_SetPlayerAnimation_16, FrameSprites_SetPlayerAnimation_16, 16
+Frame_DK_Hurt_4::
+	frame FrameTiles_DK_Hurt_4, FrameSprites_DK_Hurt_4, 16
 
-Frame_SetPlayerAnimation_17::
-	frame FrameTiles_SetPlayerAnimation_17, FrameSprites_SetPlayerAnimation_17, 14
+Frame_DK_Hurt_5::
+	frame FrameTiles_DK_Hurt_5, FrameSprites_DK_Hurt_5, 14
 
-Frame_SetPlayerAnimation_18::
-	frame FrameTiles_SetPlayerAnimation_18, FrameSprites_SetPlayerAnimation_18, 20
+Frame_DK_Hurt_6::
+	frame FrameTiles_DK_Hurt_6, FrameSprites_DK_Hurt_6, 20
 
-Frame_SetPlayerAnimation_19::
-	frame FrameTiles_SetPlayerAnimation_19, FrameSprites_SetPlayerAnimation_19, 14
+Frame_DK_Hurt_7::
+	frame FrameTiles_DK_Hurt_7, FrameSprites_DK_Hurt_7, 14
 
-Frame_SetPlayerAnimation_20::
-	frame FrameTiles_SetPlayerAnimation_20, FrameSprites_SetPlayerAnimation_20, 12
+Frame_DK_Hurt_8::
+	frame FrameTiles_DK_Hurt_8, FrameSprites_DK_Hurt_8, 12
 
-Frame_SetPlayerAnimation_21::
-	frame FrameTiles_SetPlayerAnimation_21, FrameSprites_SetPlayerAnimation_21, 16
+Frame_DK_Hurt_9::
+	frame FrameTiles_DK_Hurt_9, FrameSprites_DK_Hurt_9, 16
 
-Frame_SetPlayerAnimation_22::
-	frame FrameTiles_SetPlayerAnimation_22, FrameSprites_SetPlayerAnimation_22, 14
+Frame_DK_Hurt_10::
+	frame FrameTiles_DK_Hurt_10, FrameSprites_DK_Hurt_10, 14
 
-Frame_SetPlayerAnimation_23::
-	frame FrameTiles_SetPlayerAnimation_23, FrameSprites_SetPlayerAnimation_23, 14
+Frame_DK_Hurt_11::
+	frame FrameTiles_DK_Hurt_11, FrameSprites_DK_Hurt_11, 14
 
-Frame_SetPlayerAnimation_24::
-	frame FrameTiles_SetPlayerAnimation_24, FrameSprites_SetPlayerAnimation_24, 18
+Frame_DK_ArmsOut::
+	frame FrameTiles_DK_ArmsOut, FrameSprites_DK_ArmsOut, 18
 
-Frame_SetPlayerAnimation_25::
-	frame FrameTiles_SetPlayerAnimation_25, FrameSprites_SetPlayerAnimation_25, 14
+Frame_DK_Jump_1::
+	frame FrameTiles_DK_Jump_1, FrameSprites_DK_Jump_1, 14
 
-Frame_SetPlayerAnimation_26::
-	frame FrameTiles_SetPlayerAnimation_26, FrameSprites_SetPlayerAnimation_26, 18
+Frame_DK_Jump_2::
+	frame FrameTiles_DK_Jump_2, FrameSprites_DK_Jump_2, 18
 
-Frame_SetPlayerAnimation_27::
-	frame FrameTiles_SetPlayerAnimation_27, FrameSprites_SetPlayerAnimation_27, 12
+Frame_DK_PickUp_1::
+	frame FrameTiles_DK_PickUp_1, FrameSprites_DK_PickUp_1, 12
 
-Frame_SetPlayerAnimation_28::
-	frame FrameTiles_SetPlayerAnimation_28, FrameSprites_SetPlayerAnimation_28, 12
+Frame_DK_PickUp_2::
+	frame FrameTiles_DK_PickUp_2, FrameSprites_DK_PickUp_2, 12
 
-Frame_SetPlayerAnimation_29::
-	frame FrameTiles_SetPlayerAnimation_29, FrameSprites_SetPlayerAnimation_29, 14
+Frame_DK_PickUp_3::
+	frame FrameTiles_DK_PickUp_3, FrameSprites_DK_PickUp_3, 14
 
-Frame_SetPlayerAnimation_30::
-	frame FrameTiles_SetPlayerAnimation_30, FrameSprites_SetPlayerAnimation_30, 16
+Frame_DK_PickUp_4::
+	frame FrameTiles_DK_PickUp_4, FrameSprites_DK_PickUp_4, 16
 
-Frame_SetPlayerAnimation_31::
-	frame FrameTiles_SetPlayerAnimation_31, FrameSprites_SetPlayerAnimation_31, 16
+Frame_DK_PickUp_5::
+	frame FrameTiles_DK_PickUp_5, FrameSprites_DK_PickUp_5, 16
 
-Frame_SetPlayerAnimation_32::
-	frame FrameTiles_SetPlayerAnimation_32, FrameSprites_SetPlayerAnimation_32, 18
+Frame_DK_PickUp_6::
+	frame FrameTiles_DK_PickUp_6, FrameSprites_DK_PickUp_6, 18
 
-Frame_SetPlayerAnimation_33::
-	frame FrameTiles_SetPlayerAnimation_33, FrameSprites_SetPlayerAnimation_33, 14
+Frame_DK_Roll_1::
+	frame FrameTiles_DK_Roll_1, FrameSprites_DK_Roll_1, 14
 
-Frame_SetPlayerAnimation_34::
-	frame FrameTiles_SetPlayerAnimation_34, FrameSprites_SetPlayerAnimation_34, 14
+Frame_DK_Roll_2::
+	frame FrameTiles_DK_Roll_2, FrameSprites_DK_Roll_2, 14
 
-Frame_SetPlayerAnimation_35::
-	frame FrameTiles_SetPlayerAnimation_35, FrameSprites_SetPlayerAnimation_35, 14
+Frame_DK_Roll_3::
+	frame FrameTiles_DK_Roll_3, FrameSprites_DK_Roll_3, 14
 
-Frame_SetPlayerAnimation_36::
-	frame FrameTiles_SetPlayerAnimation_36, FrameSprites_SetPlayerAnimation_36, 14
+Frame_DK_Roll_4::
+	frame FrameTiles_DK_Roll_4, FrameSprites_DK_Roll_4, 14
 
-Frame_SetPlayerAnimation_37::
-	frame FrameTiles_SetPlayerAnimation_37, FrameSprites_SetPlayerAnimation_37, 14
+Frame_DK_Roll_5::
+	frame FrameTiles_DK_Roll_5, FrameSprites_DK_Roll_5, 14
 
-Frame_SetPlayerAnimation_38::
-	frame FrameTiles_SetPlayerAnimation_38, FrameSprites_SetPlayerAnimation_38, 14
+Frame_DK_Roll_6::
+	frame FrameTiles_DK_Roll_6, FrameSprites_DK_Roll_6, 14
 
-Frame_SetPlayerAnimation_39::
-	frame FrameTiles_SetPlayerAnimation_39, FrameSprites_SetPlayerAnimation_39, 14
+Frame_DK_Roll_7::
+	frame FrameTiles_DK_Roll_7, FrameSprites_DK_Roll_7, 14
 
-Frame_SetPlayerAnimation_40::
-	frame FrameTiles_SetPlayerAnimation_40, FrameSprites_SetPlayerAnimation_40, 14
+Frame_DK_Roll_8::
+	frame FrameTiles_DK_Roll_8, FrameSprites_DK_Roll_8, 14
 
-Frame_SetPlayerAnimation_41::
-	frame FrameTiles_SetPlayerAnimation_41, FrameSprites_SetPlayerAnimation_41, 14
+Frame_DK_Roll_9::
+	frame FrameTiles_DK_Roll_9, FrameSprites_DK_Roll_9, 14
 
-Frame_SetPlayerAnimation_42::
-	frame FrameTiles_SetPlayerAnimation_42, FrameSprites_SetPlayerAnimation_42, 16
+Frame_DK_Roll_10::
+	frame FrameTiles_DK_Roll_10, FrameSprites_DK_Roll_10, 16
 
-Frame_SetPlayerAnimation_43::
-	frame FrameTiles_SetPlayerAnimation_43, FrameSprites_SetPlayerAnimation_43, 14
+Frame_DK_RopeTurn_1::
+	frame FrameTiles_DK_RopeTurn_1, FrameSprites_DK_RopeTurn_1, 14
 
-Frame_SetPlayerAnimation_44::
-	frame FrameTiles_SetPlayerAnimation_44, FrameSprites_SetPlayerAnimation_44, 16
+Frame_DK_RopeTurn_2::
+	frame FrameTiles_DK_RopeTurn_2, FrameSprites_DK_RopeTurn_2, 16
 
-Frame_SetPlayerAnimation_45::
-	frame FrameTiles_SetPlayerAnimation_45, FrameSprites_SetPlayerAnimation_45, 14
+Frame_DK_Run_1::
+	frame FrameTiles_DK_Run_1, FrameSprites_DK_Run_1, 14
 
-Frame_SetPlayerAnimation_46::
-	frame FrameTiles_SetPlayerAnimation_46, FrameSprites_SetPlayerAnimation_46, 20
+Frame_DK_Run_2::
+	frame FrameTiles_DK_Run_2, FrameSprites_DK_Run_2, 20
 
-Frame_SetPlayerAnimation_47::
-	frame FrameTiles_SetPlayerAnimation_47, FrameSprites_SetPlayerAnimation_47, 18
+Frame_DK_Run_3::
+	frame FrameTiles_DK_Run_3, FrameSprites_DK_Run_3, 18
 
-Frame_SetPlayerAnimation_48::
-	frame FrameTiles_SetPlayerAnimation_48, FrameSprites_SetPlayerAnimation_48, 16
+Frame_DK_Run_4::
+	frame FrameTiles_DK_Run_4, FrameSprites_DK_Run_4, 16
 
-Frame_SetPlayerAnimation_49::
-	frame FrameTiles_SetPlayerAnimation_49, FrameSprites_SetPlayerAnimation_49, 16
+Frame_DK_Run_5::
+	frame FrameTiles_DK_Run_5, FrameSprites_DK_Run_5, 16
 
-Frame_SetPlayerAnimation_50::
-	frame FrameTiles_SetPlayerAnimation_50, FrameSprites_SetPlayerAnimation_50, 14
+Frame_DK_Run_6::
+	frame FrameTiles_DK_Run_6, FrameSprites_DK_Run_6, 14
 
-Frame_SetPlayerAnimation_51::
-	frame FrameTiles_SetPlayerAnimation_51, FrameSprites_SetPlayerAnimation_51, 16
+Frame_DK_Swim_1::
+	frame FrameTiles_DK_Swim_1, FrameSprites_DK_Swim_1, 16
 
-Frame_SetPlayerAnimation_52::
-	frame FrameTiles_SetPlayerAnimation_52, FrameSprites_SetPlayerAnimation_52, 16
+Frame_DK_Swim_2::
+	frame FrameTiles_DK_Swim_2, FrameSprites_DK_Swim_2, 16
 
-Frame_SetPlayerAnimation_53::
-	frame FrameTiles_SetPlayerAnimation_53, FrameSprites_SetPlayerAnimation_53, 14
+Frame_DK_Swim_3::
+	frame FrameTiles_DK_Swim_3, FrameSprites_DK_Swim_3, 14
 
-Frame_SetPlayerAnimation_54::
-	frame FrameTiles_SetPlayerAnimation_54, FrameSprites_SetPlayerAnimation_54, 16
+Frame_DK_Swim_4::
+	frame FrameTiles_DK_Swim_4, FrameSprites_DK_Swim_4, 16
 
-Frame_SetPlayerAnimation_55::
-	frame FrameTiles_SetPlayerAnimation_55, FrameSprites_SetPlayerAnimation_55, 18
+Frame_DK_Swim_5::
+	frame FrameTiles_DK_Swim_5, FrameSprites_DK_Swim_5, 18
 
-Frame_SetPlayerAnimation_56::
-	frame FrameTiles_SetPlayerAnimation_56, FrameSprites_SetPlayerAnimation_56, 14
+Frame_DK_Swim_6::
+	frame FrameTiles_DK_Swim_6, FrameSprites_DK_Swim_6, 14
 
-Frame_SetPlayerAnimation_57::
-	frame FrameTiles_SetPlayerAnimation_57, FrameSprites_SetPlayerAnimation_57, 18
+Frame_DK_Swim_7::
+	frame FrameTiles_DK_Swim_7, FrameSprites_DK_Swim_7, 18
 
-Frame_SetPlayerAnimation_58::
-	frame FrameTiles_SetPlayerAnimation_58, FrameSprites_SetPlayerAnimation_58, 16
+Frame_DK_Swim_8::
+	frame FrameTiles_DK_Swim_8, FrameSprites_DK_Swim_8, 16
 
-Frame_SetPlayerAnimation_59::
-	frame FrameTiles_SetPlayerAnimation_59, FrameSprites_SetPlayerAnimation_59, 18
+Frame_DK_Throw_1::
+	frame FrameTiles_DK_Throw_1, FrameSprites_DK_Throw_1, 18
 
-Frame_SetPlayerAnimation_60::
-	frame FrameTiles_SetPlayerAnimation_60, FrameSprites_SetPlayerAnimation_60, 20
+Frame_DK_Throw_2::
+	frame FrameTiles_DK_Throw_2, FrameSprites_DK_Throw_2, 20
 
-Frame_SetPlayerAnimation_61::
-	frame FrameTiles_SetPlayerAnimation_61, FrameSprites_SetPlayerAnimation_61, 18
+Frame_DK_Throw_3::
+	frame FrameTiles_DK_Throw_3, FrameSprites_DK_Throw_3, 18
 
-Frame_SetPlayerAnimation_62::
-	frame FrameTiles_SetPlayerAnimation_62, FrameSprites_SetPlayerAnimation_62, 16
+Frame_DK_Throw_4::
+	frame FrameTiles_DK_Throw_4, FrameSprites_DK_Throw_4, 16
 
-Frame_SetPlayerAnimation_63::
-	frame FrameTiles_SetPlayerAnimation_63, FrameSprites_SetPlayerAnimation_63, 16
+Frame_DK_Turn_1::
+	frame FrameTiles_DK_Turn_1, FrameSprites_DK_Turn_1, 16
 
-Frame_SetPlayerAnimation_64::
-	frame FrameTiles_SetPlayerAnimation_64, FrameSprites_SetPlayerAnimation_64, 12
+Frame_DK_Turn_2::
+	frame FrameTiles_DK_Turn_2, FrameSprites_DK_Turn_2, 12
 
-Frame_SetPlayerAnimation_65::
-	frame FrameTiles_SetPlayerAnimation_65, FrameSprites_SetPlayerAnimation_65, 14
+Frame_DK_RopeHang::
+	frame FrameTiles_DK_RopeHang, FrameSprites_DK_RopeHang, 14
 
-Frame_SetPlayerAnimation_66::
-	frame FrameTiles_SetPlayerAnimation_66, FrameSprites_SetPlayerAnimation_66, 12
+Frame_DK_RopeClimbUp_1::
+	frame FrameTiles_DK_RopeClimbUp_1, FrameSprites_DK_RopeClimbUp_1, 12
 
-Frame_SetPlayerAnimation_67::
-	frame FrameTiles_SetPlayerAnimation_67, FrameSprites_SetPlayerAnimation_67, 16
+Frame_DK_RopeClimbUp_2::
+	frame FrameTiles_DK_RopeClimbUp_2, FrameSprites_DK_RopeClimbUp_2, 16
 
-Frame_SetPlayerAnimation_68::
-	frame FrameTiles_SetPlayerAnimation_68, FrameSprites_SetPlayerAnimation_68, 18
+Frame_DK_RopeClimbUp_3::
+	frame FrameTiles_DK_RopeClimbUp_3, FrameSprites_DK_RopeClimbUp_3, 18
 
-Frame_SetPlayerAnimation_69::
-	frame FrameTiles_SetPlayerAnimation_69, FrameSprites_SetPlayerAnimation_69, 14
+Frame_DK_Idle_1::
+	frame FrameTiles_DK_Idle_1, FrameSprites_DK_Idle_1, 14
 
-Frame_SetPlayerAnimation_70::
-	frame FrameTiles_SetPlayerAnimation_70, FrameSprites_SetPlayerAnimation_70, 16
+Frame_DK_Walk_1::
+	frame FrameTiles_DK_Walk_1, FrameSprites_DK_Walk_1, 16
 
-Frame_SetPlayerAnimation_71::
-	frame FrameTiles_SetPlayerAnimation_71, FrameSprites_SetPlayerAnimation_71, 14
+Frame_DK_Walk_2::
+	frame FrameTiles_DK_Walk_2, FrameSprites_DK_Walk_2, 14
 
-Frame_SetPlayerAnimation_72::
-	frame FrameTiles_SetPlayerAnimation_72, FrameSprites_SetPlayerAnimation_72, 14
+Frame_DK_Walk_3::
+	frame FrameTiles_DK_Walk_3, FrameSprites_DK_Walk_3, 14
 
-Frame_SetPlayerAnimation_73::
-	frame FrameTiles_SetPlayerAnimation_73, FrameSprites_SetPlayerAnimation_73, 16
+Frame_DK_Walk_4::
+	frame FrameTiles_DK_Walk_4, FrameSprites_DK_Walk_4, 16
 
-Frame_SetPlayerAnimation_74::
-	frame FrameTiles_SetPlayerAnimation_74, FrameSprites_SetPlayerAnimation_74, 16
+Frame_DK_Walk_5::
+	frame FrameTiles_DK_Walk_5, FrameSprites_DK_Walk_5, 16
 
-Frame_SetPlayerAnimation_75::
-	frame FrameTiles_SetPlayerAnimation_75, FrameSprites_SetPlayerAnimation_75, 14
+Frame_DK_Walk_6::
+	frame FrameTiles_DK_Walk_6, FrameSprites_DK_Walk_6, 14
 
 Frame_AnimalToken_1::
 	frame FrameTiles_AnimalToken_1, FrameSprites_AnimalToken_1, 4
@@ -753,128 +753,128 @@ Frame_TireHalf_Touch_6::
 Frame_TireHalf_Touch_7::
 	frame FrameTiles_TireHalf_Touch_7, FrameSprites_TireHalf_Touch_7, 12
 
-Frame_SetPlayerAnimation_76::
-	frame FrameTiles_SetPlayerAnimation_76, FrameSprites_SetPlayerAnimation_76, 8
+Frame_Diddy_Bounce_1::
+	frame FrameTiles_Diddy_Bounce_1, FrameSprites_Diddy_Bounce_1, 8
 
-Frame_SetPlayerAnimation_77::
-	frame FrameTiles_SetPlayerAnimation_77, FrameSprites_SetPlayerAnimation_77, 8
+Frame_Diddy_Bounce_2::
+	frame FrameTiles_Diddy_Bounce_2, FrameSprites_Diddy_Bounce_2, 8
 
-Frame_SetPlayerAnimation_78::
-	frame FrameTiles_SetPlayerAnimation_78, FrameSprites_SetPlayerAnimation_78, 8
+Frame_Diddy_Bounce_3::
+	frame FrameTiles_Diddy_Bounce_3, FrameSprites_Diddy_Bounce_3, 8
 
-Frame_SetPlayerAnimation_79::
-	frame FrameTiles_SetPlayerAnimation_79, FrameSprites_SetPlayerAnimation_79, 10
+Frame_Diddy_Bounce_4::
+	frame FrameTiles_Diddy_Bounce_4, FrameSprites_Diddy_Bounce_4, 10
 
-Frame_SetPlayerAnimation_80::
-	frame FrameTiles_SetPlayerAnimation_80, FrameSprites_SetPlayerAnimation_80, 10
+Frame_Diddy_Bounce_5::
+	frame FrameTiles_Diddy_Bounce_5, FrameSprites_Diddy_Bounce_5, 10
 
-Frame_SetPlayerAnimation_81::
-	frame FrameTiles_SetPlayerAnimation_81, FrameSprites_SetPlayerAnimation_81, 12
+Frame_Diddy_CarryWalk_1::
+	frame FrameTiles_Diddy_CarryWalk_1, FrameSprites_Diddy_CarryWalk_1, 12
 
-Frame_SetPlayerAnimation_82::
-	frame FrameTiles_SetPlayerAnimation_82, FrameSprites_SetPlayerAnimation_82, 12
+Frame_Diddy_CarryWalk_2::
+	frame FrameTiles_Diddy_CarryWalk_2, FrameSprites_Diddy_CarryWalk_2, 12
 
-Frame_SetPlayerAnimation_83::
-	frame FrameTiles_SetPlayerAnimation_83, FrameSprites_SetPlayerAnimation_83, 12
+Frame_Diddy_CarryWalk_3::
+	frame FrameTiles_Diddy_CarryWalk_3, FrameSprites_Diddy_CarryWalk_3, 12
 
-Frame_SetPlayerAnimation_84::
-	frame FrameTiles_SetPlayerAnimation_84, FrameSprites_SetPlayerAnimation_84, 14
+Frame_Diddy_CarryWalk_4::
+	frame FrameTiles_Diddy_CarryWalk_4, FrameSprites_Diddy_CarryWalk_4, 14
 
-Frame_SetPlayerAnimation_85::
-	frame FrameTiles_SetPlayerAnimation_85, FrameSprites_SetPlayerAnimation_85, 14
+Frame_Diddy_CarryWalk_5::
+	frame FrameTiles_Diddy_CarryWalk_5, FrameSprites_Diddy_CarryWalk_5, 14
 
-Frame_SetPlayerAnimation_86::
-	frame FrameTiles_SetPlayerAnimation_86, FrameSprites_SetPlayerAnimation_86, 16
+Frame_Diddy_CarryWalk_6::
+	frame FrameTiles_Diddy_CarryWalk_6, FrameSprites_Diddy_CarryWalk_6, 16
 
-Frame_SetPlayerAnimation_87::
-	frame FrameTiles_SetPlayerAnimation_87, FrameSprites_SetPlayerAnimation_87, 12
+Frame_Diddy_CarryWalk_7::
+	frame FrameTiles_Diddy_CarryWalk_7, FrameSprites_Diddy_CarryWalk_7, 12
 
-Frame_SetPlayerAnimation_88::
-	frame FrameTiles_SetPlayerAnimation_88, FrameSprites_SetPlayerAnimation_88, 12
+Frame_Diddy_CarryWalk_8::
+	frame FrameTiles_Diddy_CarryWalk_8, FrameSprites_Diddy_CarryWalk_8, 12
 
-Frame_SetPlayerAnimation_89::
-	frame FrameTiles_SetPlayerAnimation_89, FrameSprites_SetPlayerAnimation_89, 10
+Frame_Diddy_Crawl_1::
+	frame FrameTiles_Diddy_Crawl_1, FrameSprites_Diddy_Crawl_1, 10
 
-Frame_SetPlayerAnimation_90::
-	frame FrameTiles_SetPlayerAnimation_90, FrameSprites_SetPlayerAnimation_90, 12
+Frame_Diddy_Crawl_2::
+	frame FrameTiles_Diddy_Crawl_2, FrameSprites_Diddy_Crawl_2, 12
 
-Frame_SetPlayerAnimation_91::
-	frame FrameTiles_SetPlayerAnimation_91, FrameSprites_SetPlayerAnimation_91, 12
+Frame_Diddy_Crawl_3::
+	frame FrameTiles_Diddy_Crawl_3, FrameSprites_Diddy_Crawl_3, 12
 
-Frame_SetPlayerAnimation_92::
-	frame FrameTiles_SetPlayerAnimation_92, FrameSprites_SetPlayerAnimation_92, 10
+Frame_Diddy_Crawl_4::
+	frame FrameTiles_Diddy_Crawl_4, FrameSprites_Diddy_Crawl_4, 10
 
-Frame_SetPlayerAnimation_93::
-	frame FrameTiles_SetPlayerAnimation_93, FrameSprites_SetPlayerAnimation_93, 14
+Frame_Diddy_Crawl_5::
+	frame FrameTiles_Diddy_Crawl_5, FrameSprites_Diddy_Crawl_5, 14
 
-Frame_SetPlayerAnimation_94::
-	frame FrameTiles_SetPlayerAnimation_94, FrameSprites_SetPlayerAnimation_94, 8
+Frame_Diddy_Crawl_6::
+	frame FrameTiles_Diddy_Crawl_6, FrameSprites_Diddy_Crawl_6, 8
 
-Frame_SetPlayerAnimation_95::
-	frame FrameTiles_SetPlayerAnimation_95, FrameSprites_SetPlayerAnimation_95, 8
+Frame_Diddy_Crawl_7::
+	frame FrameTiles_Diddy_Crawl_7, FrameSprites_Diddy_Crawl_7, 8
 
-Frame_SetPlayerAnimation_96::
-	frame FrameTiles_SetPlayerAnimation_96, FrameSprites_SetPlayerAnimation_96, 14
+Frame_Diddy_Crouch_1::
+	frame FrameTiles_Diddy_Crouch_1, FrameSprites_Diddy_Crouch_1, 14
 
-Frame_SetPlayerAnimation_97::
-	frame FrameTiles_SetPlayerAnimation_97, FrameSprites_SetPlayerAnimation_97, 14
+Frame_Diddy_Crouch_2::
+	frame FrameTiles_Diddy_Crouch_2, FrameSprites_Diddy_Crouch_2, 14
 
-Frame_SetPlayerAnimation_98::
-	frame FrameTiles_SetPlayerAnimation_98, FrameSprites_SetPlayerAnimation_98, 14
+Frame_Diddy_Crouch_3::
+	frame FrameTiles_Diddy_Crouch_3, FrameSprites_Diddy_Crouch_3, 14
 
-Frame_SetPlayerAnimation_99::
-	frame FrameTiles_SetPlayerAnimation_99, FrameSprites_SetPlayerAnimation_99, 10
+Frame_Diddy_Crouch_4::
+	frame FrameTiles_Diddy_Crouch_4, FrameSprites_Diddy_Crouch_4, 10
 
-Frame_SetPlayerAnimation_100::
-	frame FrameTiles_SetPlayerAnimation_100, FrameSprites_SetPlayerAnimation_100, 12
+Frame_Diddy_Crouch_5::
+	frame FrameTiles_Diddy_Crouch_5, FrameSprites_Diddy_Crouch_5, 12
 
-Frame_SetPlayerAnimation_101::
-	frame FrameTiles_SetPlayerAnimation_101, FrameSprites_SetPlayerAnimation_101, 12
+Frame_Diddy_Crouch_6::
+	frame FrameTiles_Diddy_Crouch_6, FrameSprites_Diddy_Crouch_6, 12
 
-Frame_SetPlayerAnimation_102::
-	frame FrameTiles_SetPlayerAnimation_102, FrameSprites_SetPlayerAnimation_102, 12
+Frame_Diddy_Crouch_7::
+	frame FrameTiles_Diddy_Crouch_7, FrameSprites_Diddy_Crouch_7, 12
 
-Frame_SetPlayerAnimation_103::
-	frame FrameTiles_SetPlayerAnimation_103, FrameSprites_SetPlayerAnimation_103, 12
+Frame_Diddy_Crouch_8::
+	frame FrameTiles_Diddy_Crouch_8, FrameSprites_Diddy_Crouch_8, 12
 
-Frame_SetPlayerAnimation_104::
-	frame FrameTiles_SetPlayerAnimation_104, FrameSprites_SetPlayerAnimation_104, 10
+Frame_Diddy_Hurt_1::
+	frame FrameTiles_Diddy_Hurt_1, FrameSprites_Diddy_Hurt_1, 10
 
-Frame_SetPlayerAnimation_105::
-	frame FrameTiles_SetPlayerAnimation_105, FrameSprites_SetPlayerAnimation_105, 12
+Frame_Diddy_Hurt_2::
+	frame FrameTiles_Diddy_Hurt_2, FrameSprites_Diddy_Hurt_2, 12
 
-Frame_SetPlayerAnimation_106::
-	frame FrameTiles_SetPlayerAnimation_106, FrameSprites_SetPlayerAnimation_106, 12
+Frame_Diddy_Hurt_3::
+	frame FrameTiles_Diddy_Hurt_3, FrameSprites_Diddy_Hurt_3, 12
 
-Frame_SetPlayerAnimation_107::
-	frame FrameTiles_SetPlayerAnimation_107, FrameSprites_SetPlayerAnimation_107, 10
+Frame_Diddy_Hurt_4::
+	frame FrameTiles_Diddy_Hurt_4, FrameSprites_Diddy_Hurt_4, 10
 
-Frame_SetPlayerAnimation_108::
-	frame FrameTiles_SetPlayerAnimation_108, FrameSprites_SetPlayerAnimation_108, 10
+Frame_Diddy_Hurt_5::
+	frame FrameTiles_Diddy_Hurt_5, FrameSprites_Diddy_Hurt_5, 10
 
-Frame_SetPlayerAnimation_109::
-	frame FrameTiles_SetPlayerAnimation_109, FrameSprites_SetPlayerAnimation_109, 10
+Frame_Diddy_Hurt_6::
+	frame FrameTiles_Diddy_Hurt_6, FrameSprites_Diddy_Hurt_6, 10
 
-Frame_SetPlayerAnimation_110::
-	frame FrameTiles_SetPlayerAnimation_110, FrameSprites_SetPlayerAnimation_110, 12
+Frame_Diddy_Hurt_7::
+	frame FrameTiles_Diddy_Hurt_7, FrameSprites_Diddy_Hurt_7, 12
 
-Frame_SetPlayerAnimation_111::
-	frame FrameTiles_SetPlayerAnimation_111, FrameSprites_SetPlayerAnimation_111, 12
+Frame_Diddy_Hurt_8::
+	frame FrameTiles_Diddy_Hurt_8, FrameSprites_Diddy_Hurt_8, 12
 
-Frame_SetPlayerAnimation_112::
-	frame FrameTiles_SetPlayerAnimation_112, FrameSprites_SetPlayerAnimation_112, 12
+Frame_Diddy_Hurt_9::
+	frame FrameTiles_Diddy_Hurt_9, FrameSprites_Diddy_Hurt_9, 12
 
-Frame_SetPlayerAnimation_113::
-	frame FrameTiles_SetPlayerAnimation_113, FrameSprites_SetPlayerAnimation_113, 12
+Frame_Diddy_Hurt_10::
+	frame FrameTiles_Diddy_Hurt_10, FrameSprites_Diddy_Hurt_10, 12
 
-Frame_SetPlayerAnimation_114::
-	frame FrameTiles_SetPlayerAnimation_114, FrameSprites_SetPlayerAnimation_114, 14
+Frame_Diddy_ArmsOut::
+	frame FrameTiles_Diddy_ArmsOut, FrameSprites_Diddy_ArmsOut, 14
 
-Frame_SetPlayerAnimation_115::
-	frame FrameTiles_SetPlayerAnimation_115, FrameSprites_SetPlayerAnimation_115, 18
+Frame_Diddy_Jump_1::
+	frame FrameTiles_Diddy_Jump_1, FrameSprites_Diddy_Jump_1, 18
 
-Frame_SetPlayerAnimation_116::
-	frame FrameTiles_SetPlayerAnimation_116, FrameSprites_SetPlayerAnimation_116, 12
+Frame_Diddy_Jump_2::
+	frame FrameTiles_Diddy_Jump_2, FrameSprites_Diddy_Jump_2, 12
 
 Frame_SwingingRope_SetFrame_1::
 	frame FrameTiles_SwingingRope_SetFrame_1, FrameSprites_SwingingRope_SetFrame_1, 12
@@ -927,203 +927,203 @@ Frame_SwingingRope_SetFrame_16::
 Frame_SwingingRope_SetFrame_17::
 	frame FrameTiles_SwingingRope_SetFrame_17, FrameSprites_SwingingRope_SetFrame_17, 16
 
-Frame_SetPlayerAnimation_117::
-	frame FrameTiles_SetPlayerAnimation_117, FrameSprites_SetPlayerAnimation_117, 14
+Frame_Diddy_PickUp_1::
+	frame FrameTiles_Diddy_PickUp_1, FrameSprites_Diddy_PickUp_1, 14
 
-Frame_SetPlayerAnimation_118::
-	frame FrameTiles_SetPlayerAnimation_118, FrameSprites_SetPlayerAnimation_118, 14
+Frame_Diddy_PickUp_2::
+	frame FrameTiles_Diddy_PickUp_2, FrameSprites_Diddy_PickUp_2, 14
 
-Frame_SetPlayerAnimation_119::
-	frame FrameTiles_SetPlayerAnimation_119, FrameSprites_SetPlayerAnimation_119, 12
+Frame_Diddy_PickUp_3::
+	frame FrameTiles_Diddy_PickUp_3, FrameSprites_Diddy_PickUp_3, 12
 
-Frame_SetPlayerAnimation_120::
-	frame FrameTiles_SetPlayerAnimation_120, FrameSprites_SetPlayerAnimation_120, 12
+Frame_Diddy_PickUp_4::
+	frame FrameTiles_Diddy_PickUp_4, FrameSprites_Diddy_PickUp_4, 12
 
-Frame_SetPlayerAnimation_121::
-	frame FrameTiles_SetPlayerAnimation_121, FrameSprites_SetPlayerAnimation_121, 12
+Frame_Diddy_PickUp_5::
+	frame FrameTiles_Diddy_PickUp_5, FrameSprites_Diddy_PickUp_5, 12
 
-Frame_SetPlayerAnimation_122::
-	frame FrameTiles_SetPlayerAnimation_122, FrameSprites_SetPlayerAnimation_122, 12
+Frame_Diddy_PickUp_6::
+	frame FrameTiles_Diddy_PickUp_6, FrameSprites_Diddy_PickUp_6, 12
 
-Frame_SetPlayerAnimation_123::
-	frame FrameTiles_SetPlayerAnimation_123, FrameSprites_SetPlayerAnimation_123, 12
+Frame_Diddy_RopeHang::
+	frame FrameTiles_Diddy_RopeHang, FrameSprites_Diddy_RopeHang, 12
 
-Frame_SetPlayerAnimation_124::
-	frame FrameTiles_SetPlayerAnimation_124, FrameSprites_SetPlayerAnimation_124, 8
+Frame_Diddy_RopeTurn_1::
+	frame FrameTiles_Diddy_RopeTurn_1, FrameSprites_Diddy_RopeTurn_1, 8
 
-Frame_SetPlayerAnimation_125::
-	frame FrameTiles_SetPlayerAnimation_125, FrameSprites_SetPlayerAnimation_125, 10
+Frame_Diddy_RopeTurn_2::
+	frame FrameTiles_Diddy_RopeTurn_2, FrameSprites_Diddy_RopeTurn_2, 10
 
-Frame_SetPlayerAnimation_126::
-	frame FrameTiles_SetPlayerAnimation_126, FrameSprites_SetPlayerAnimation_126, 10
+Frame_Diddy_Run_1::
+	frame FrameTiles_Diddy_Run_1, FrameSprites_Diddy_Run_1, 10
 
-Frame_SetPlayerAnimation_127::
-	frame FrameTiles_SetPlayerAnimation_127, FrameSprites_SetPlayerAnimation_127, 12
+Frame_Diddy_Run_2::
+	frame FrameTiles_Diddy_Run_2, FrameSprites_Diddy_Run_2, 12
 
-Frame_SetPlayerAnimation_128::
-	frame FrameTiles_SetPlayerAnimation_128, FrameSprites_SetPlayerAnimation_128, 12
+Frame_Diddy_Run_3::
+	frame FrameTiles_Diddy_Run_3, FrameSprites_Diddy_Run_3, 12
 
-Frame_SetPlayerAnimation_129::
-	frame FrameTiles_SetPlayerAnimation_129, FrameSprites_SetPlayerAnimation_129, 12
+Frame_Diddy_Run_4::
+	frame FrameTiles_Diddy_Run_4, FrameSprites_Diddy_Run_4, 12
 
-Frame_SetPlayerAnimation_130::
-	frame FrameTiles_SetPlayerAnimation_130, FrameSprites_SetPlayerAnimation_130, 12
+Frame_Diddy_Run_5::
+	frame FrameTiles_Diddy_Run_5, FrameSprites_Diddy_Run_5, 12
 
-Frame_SetPlayerAnimation_131::
-	frame FrameTiles_SetPlayerAnimation_131, FrameSprites_SetPlayerAnimation_131, 14
+Frame_Diddy_Run_6::
+	frame FrameTiles_Diddy_Run_6, FrameSprites_Diddy_Run_6, 14
 
-Frame_SetPlayerAnimation_132::
-	frame FrameTiles_SetPlayerAnimation_132, FrameSprites_SetPlayerAnimation_132, 10
+Frame_Diddy_Run_7::
+	frame FrameTiles_Diddy_Run_7, FrameSprites_Diddy_Run_7, 10
 
-Frame_SetPlayerAnimation_133::
-	frame FrameTiles_SetPlayerAnimation_133, FrameSprites_SetPlayerAnimation_133, 12
+Frame_Diddy_Swim_1::
+	frame FrameTiles_Diddy_Swim_1, FrameSprites_Diddy_Swim_1, 12
 
-Frame_SetPlayerAnimation_134::
-	frame FrameTiles_SetPlayerAnimation_134, FrameSprites_SetPlayerAnimation_134, 16
+Frame_Diddy_Swim_2::
+	frame FrameTiles_Diddy_Swim_2, FrameSprites_Diddy_Swim_2, 16
 
-Frame_SetPlayerAnimation_135::
-	frame FrameTiles_SetPlayerAnimation_135, FrameSprites_SetPlayerAnimation_135, 14
+Frame_Diddy_Swim_3::
+	frame FrameTiles_Diddy_Swim_3, FrameSprites_Diddy_Swim_3, 14
 
-Frame_SetPlayerAnimation_136::
-	frame FrameTiles_SetPlayerAnimation_136, FrameSprites_SetPlayerAnimation_136, 16
+Frame_Diddy_Swim_4::
+	frame FrameTiles_Diddy_Swim_4, FrameSprites_Diddy_Swim_4, 16
 
-Frame_SetPlayerAnimation_137::
-	frame FrameTiles_SetPlayerAnimation_137, FrameSprites_SetPlayerAnimation_137, 14
+Frame_Diddy_Swim_5::
+	frame FrameTiles_Diddy_Swim_5, FrameSprites_Diddy_Swim_5, 14
 
-Frame_SetPlayerAnimation_138::
-	frame FrameTiles_SetPlayerAnimation_138, FrameSprites_SetPlayerAnimation_138, 14
+Frame_Diddy_Swim_6::
+	frame FrameTiles_Diddy_Swim_6, FrameSprites_Diddy_Swim_6, 14
 
-Frame_SetPlayerAnimation_139::
-	frame FrameTiles_SetPlayerAnimation_139, FrameSprites_SetPlayerAnimation_139, 18
+Frame_Diddy_Swim_7::
+	frame FrameTiles_Diddy_Swim_7, FrameSprites_Diddy_Swim_7, 18
 
-Frame_SetPlayerAnimation_140::
-	frame FrameTiles_SetPlayerAnimation_140, FrameSprites_SetPlayerAnimation_140, 14
+Frame_Diddy_Swim_8::
+	frame FrameTiles_Diddy_Swim_8, FrameSprites_Diddy_Swim_8, 14
 
-Frame_SetPlayerAnimation_141::
-	frame FrameTiles_SetPlayerAnimation_141, FrameSprites_SetPlayerAnimation_141, 16
+Frame_Diddy_Throw_1::
+	frame FrameTiles_Diddy_Throw_1, FrameSprites_Diddy_Throw_1, 16
 
-Frame_SetPlayerAnimation_142::
-	frame FrameTiles_SetPlayerAnimation_142, FrameSprites_SetPlayerAnimation_142, 14
+Frame_Diddy_Throw_2::
+	frame FrameTiles_Diddy_Throw_2, FrameSprites_Diddy_Throw_2, 14
 
-Frame_SetPlayerAnimation_143::
-	frame FrameTiles_SetPlayerAnimation_143, FrameSprites_SetPlayerAnimation_143, 12
+Frame_Diddy_Throw_3::
+	frame FrameTiles_Diddy_Throw_3, FrameSprites_Diddy_Throw_3, 12
 
-Frame_SetPlayerAnimation_144::
-	frame FrameTiles_SetPlayerAnimation_144, FrameSprites_SetPlayerAnimation_144, 12
+Frame_Diddy_Throw_4::
+	frame FrameTiles_Diddy_Throw_4, FrameSprites_Diddy_Throw_4, 12
 
-Frame_SetPlayerAnimation_145::
-	frame FrameTiles_SetPlayerAnimation_145, FrameSprites_SetPlayerAnimation_145, 16
+Frame_Diddy_Throw_5::
+	frame FrameTiles_Diddy_Throw_5, FrameSprites_Diddy_Throw_5, 16
 
-Frame_SetPlayerAnimation_146::
-	frame FrameTiles_SetPlayerAnimation_146, FrameSprites_SetPlayerAnimation_146, 12
+Frame_Diddy_Throw_6::
+	frame FrameTiles_Diddy_Throw_6, FrameSprites_Diddy_Throw_6, 12
 
-Frame_SetPlayerAnimation_147::
-	frame FrameTiles_SetPlayerAnimation_147, FrameSprites_SetPlayerAnimation_147, 10
+Frame_Diddy_Turn_1::
+	frame FrameTiles_Diddy_Turn_1, FrameSprites_Diddy_Turn_1, 10
 
-Frame_SetPlayerAnimation_148::
-	frame FrameTiles_SetPlayerAnimation_148, FrameSprites_SetPlayerAnimation_148, 10
+Frame_Diddy_Turn_2::
+	frame FrameTiles_Diddy_Turn_2, FrameSprites_Diddy_Turn_2, 10
 
-Frame_SetPlayerAnimation_149::
-	frame FrameTiles_SetPlayerAnimation_149, FrameSprites_SetPlayerAnimation_149, 12
+Frame_Diddy_RopeClimbUp_1::
+	frame FrameTiles_Diddy_RopeClimbUp_1, FrameSprites_Diddy_RopeClimbUp_1, 12
 
-Frame_SetPlayerAnimation_150::
-	frame FrameTiles_SetPlayerAnimation_150, FrameSprites_SetPlayerAnimation_150, 14
+Frame_Diddy_RopeClimbUp_2::
+	frame FrameTiles_Diddy_RopeClimbUp_2, FrameSprites_Diddy_RopeClimbUp_2, 14
 
-Frame_SetPlayerAnimation_151::
-	frame FrameTiles_SetPlayerAnimation_151, FrameSprites_SetPlayerAnimation_151, 14
+Frame_Diddy_RopeClimbUp_3::
+	frame FrameTiles_Diddy_RopeClimbUp_3, FrameSprites_Diddy_RopeClimbUp_3, 14
 
-Frame_SetPlayerAnimation_152::
-	frame FrameTiles_SetPlayerAnimation_152, FrameSprites_SetPlayerAnimation_152, 12
+Frame_Diddy_RopeClimbUp_4::
+	frame FrameTiles_Diddy_RopeClimbUp_4, FrameSprites_Diddy_RopeClimbUp_4, 12
 
-Frame_SetPlayerAnimation_153::
-	frame FrameTiles_SetPlayerAnimation_153, FrameSprites_SetPlayerAnimation_153, 12
+Frame_Diddy_RopeClimbUp_5::
+	frame FrameTiles_Diddy_RopeClimbUp_5, FrameSprites_Diddy_RopeClimbUp_5, 12
 
-Frame_SetPlayerAnimation_154::
-	frame FrameTiles_SetPlayerAnimation_154, FrameSprites_SetPlayerAnimation_154, 14
+Frame_Diddy_RopeClimbUp_6::
+	frame FrameTiles_Diddy_RopeClimbUp_6, FrameSprites_Diddy_RopeClimbUp_6, 14
 
-Frame_SetPlayerAnimation_155::
-	frame FrameTiles_SetPlayerAnimation_155, FrameSprites_SetPlayerAnimation_155, 12
+Frame_Diddy_Idle_1::
+	frame FrameTiles_Diddy_Idle_1, FrameSprites_Diddy_Idle_1, 12
 
-Frame_SetPlayerAnimation_156::
-	frame FrameTiles_SetPlayerAnimation_156, FrameSprites_SetPlayerAnimation_156, 12
+Frame_Diddy_Idle_2::
+	frame FrameTiles_Diddy_Idle_2, FrameSprites_Diddy_Idle_2, 12
 
-Frame_SetPlayerAnimation_157::
-	frame FrameTiles_SetPlayerAnimation_157, FrameSprites_SetPlayerAnimation_157, 14
+Frame_Diddy_Walk_1::
+	frame FrameTiles_Diddy_Walk_1, FrameSprites_Diddy_Walk_1, 14
 
-Frame_SetPlayerAnimation_158::
-	frame FrameTiles_SetPlayerAnimation_158, FrameSprites_SetPlayerAnimation_158, 14
+Frame_Diddy_Walk_2::
+	frame FrameTiles_Diddy_Walk_2, FrameSprites_Diddy_Walk_2, 14
 
-Frame_SetPlayerAnimation_159::
-	frame FrameTiles_SetPlayerAnimation_159, FrameSprites_SetPlayerAnimation_159, 14
+Frame_Diddy_Walk_3::
+	frame FrameTiles_Diddy_Walk_3, FrameSprites_Diddy_Walk_3, 14
 
-Frame_SetPlayerAnimation_160::
-	frame FrameTiles_SetPlayerAnimation_160, FrameSprites_SetPlayerAnimation_160, 14
+Frame_Diddy_Walk_4::
+	frame FrameTiles_Diddy_Walk_4, FrameSprites_Diddy_Walk_4, 14
 
-Frame_SetPlayerAnimation_161::
-	frame FrameTiles_SetPlayerAnimation_161, FrameSprites_SetPlayerAnimation_161, 14
+Frame_Diddy_Walk_5::
+	frame FrameTiles_Diddy_Walk_5, FrameSprites_Diddy_Walk_5, 14
 
-Frame_SetPlayerAnimation_162::
-	frame FrameTiles_SetPlayerAnimation_162, FrameSprites_SetPlayerAnimation_162, 10
+Frame_Diddy_Walk_6::
+	frame FrameTiles_Diddy_Walk_6, FrameSprites_Diddy_Walk_6, 10
 
-Frame_SetPlayerAnimation_163::
-	frame FrameTiles_SetPlayerAnimation_163, FrameSprites_SetPlayerAnimation_163, 14
+Frame_Diddy_Roll_1::
+	frame FrameTiles_Diddy_Roll_1, FrameSprites_Diddy_Roll_1, 14
 
-Frame_SetPlayerAnimation_164::
-	frame FrameTiles_SetPlayerAnimation_164, FrameSprites_SetPlayerAnimation_164, 14
+Frame_Diddy_Roll_2::
+	frame FrameTiles_Diddy_Roll_2, FrameSprites_Diddy_Roll_2, 14
 
-Frame_SetPlayerAnimation_165::
-	frame FrameTiles_SetPlayerAnimation_165, FrameSprites_SetPlayerAnimation_165, 14
+Frame_Diddy_Roll_3::
+	frame FrameTiles_Diddy_Roll_3, FrameSprites_Diddy_Roll_3, 14
 
-Frame_SetPlayerAnimation_166::
-	frame FrameTiles_SetPlayerAnimation_166, FrameSprites_SetPlayerAnimation_166, 14
+Frame_Diddy_Roll_4::
+	frame FrameTiles_Diddy_Roll_4, FrameSprites_Diddy_Roll_4, 14
 
-Frame_SetPlayerAnimation_167::
-	frame FrameTiles_SetPlayerAnimation_167, FrameSprites_SetPlayerAnimation_167, 14
+Frame_Diddy_Roll_5::
+	frame FrameTiles_Diddy_Roll_5, FrameSprites_Diddy_Roll_5, 14
 
-Frame_SetPlayerAnimation_168::
-	frame FrameTiles_SetPlayerAnimation_168, FrameSprites_SetPlayerAnimation_168, 12
+Frame_Diddy_Roll_6::
+	frame FrameTiles_Diddy_Roll_6, FrameSprites_Diddy_Roll_6, 12
 
-Frame_SetPlayerAnimation_169::
-	frame FrameTiles_SetPlayerAnimation_169, FrameSprites_SetPlayerAnimation_169, 14
+Frame_Diddy_Roll_7::
+	frame FrameTiles_Diddy_Roll_7, FrameSprites_Diddy_Roll_7, 14
 
-Frame_SetPlayerAnimation_170::
-	frame FrameTiles_SetPlayerAnimation_170, FrameSprites_SetPlayerAnimation_170, 16
+Frame_Diddy_Roll_8::
+	frame FrameTiles_Diddy_Roll_8, FrameSprites_Diddy_Roll_8, 16
 
-Frame_SetPlayerAnimation_171::
-	frame FrameTiles_SetPlayerAnimation_171, FrameSprites_SetPlayerAnimation_171, 16
+Frame_Diddy_Roll_9::
+	frame FrameTiles_Diddy_Roll_9, FrameSprites_Diddy_Roll_9, 16
 
-Frame_SetPlayerAnimation_172::
-	frame FrameTiles_SetPlayerAnimation_172, FrameSprites_SetPlayerAnimation_172, 14
+Frame_Diddy_Roll_10::
+	frame FrameTiles_Diddy_Roll_10, FrameSprites_Diddy_Roll_10, 14
 
-Frame_SetPlayerAnimation_173::
-	frame FrameTiles_SetPlayerAnimation_173, FrameSprites_SetPlayerAnimation_173, 18
+Frame_DK_Crouch_1::
+	frame FrameTiles_DK_Crouch_1, FrameSprites_DK_Crouch_1, 18
 
-Frame_SetPlayerAnimation_174::
-	frame FrameTiles_SetPlayerAnimation_174, FrameSprites_SetPlayerAnimation_174, 14
+Frame_DK_Crouch_2::
+	frame FrameTiles_DK_Crouch_2, FrameSprites_DK_Crouch_2, 14
 
-Frame_SetPlayerAnimation_175::
-	frame FrameTiles_SetPlayerAnimation_175, FrameSprites_SetPlayerAnimation_175, 14
+Frame_DK_Crouch_3::
+	frame FrameTiles_DK_Crouch_3, FrameSprites_DK_Crouch_3, 14
 
-Frame_SetPlayerAnimation_176::
-	frame FrameTiles_SetPlayerAnimation_176, FrameSprites_SetPlayerAnimation_176, 12
+Frame_Anim_DK_HandSlap_1::
+	frame FrameTiles_Anim_DK_HandSlap_1, FrameSprites_Anim_DK_HandSlap_1, 12
 
-Frame_SetPlayerAnimation_177::
-	frame FrameTiles_SetPlayerAnimation_177, FrameSprites_SetPlayerAnimation_177, 12
+Frame_Anim_DK_HandSlap_2::
+	frame FrameTiles_Anim_DK_HandSlap_2, FrameSprites_Anim_DK_HandSlap_2, 12
 
-Frame_SetPlayerAnimation_178::
-	frame FrameTiles_SetPlayerAnimation_178, FrameSprites_SetPlayerAnimation_178, 14
+Frame_Anim_DK_HandSlap_3::
+	frame FrameTiles_Anim_DK_HandSlap_3, FrameSprites_Anim_DK_HandSlap_3, 14
 
-Frame_SetPlayerAnimation_179::
-	frame FrameTiles_SetPlayerAnimation_179, FrameSprites_SetPlayerAnimation_179, 14
+Frame_Anim_DK_HandSlap_4::
+	frame FrameTiles_Anim_DK_HandSlap_4, FrameSprites_Anim_DK_HandSlap_4, 14
 
-Frame_SetPlayerAnimation_180::
-	frame FrameTiles_SetPlayerAnimation_180, FrameSprites_SetPlayerAnimation_180, 14
+Frame_Anim_DK_HandSlap_5::
+	frame FrameTiles_Anim_DK_HandSlap_5, FrameSprites_Anim_DK_HandSlap_5, 14
 
-Frame_SetPlayerAnimation_181::
-	frame FrameTiles_SetPlayerAnimation_181, FrameSprites_SetPlayerAnimation_181, 14
+Frame_Anim_DK_HandSlap_6::
+	frame FrameTiles_Anim_DK_HandSlap_6, FrameSprites_Anim_DK_HandSlap_6, 14
 
-Frame_SetPlayerAnimation_182::
-	frame FrameTiles_SetPlayerAnimation_182, FrameSprites_SetPlayerAnimation_182, 14
+Frame_Anim_DK_HandSlap_7::
+	frame FrameTiles_Anim_DK_HandSlap_7, FrameSprites_Anim_DK_HandSlap_7, 14
 
 Frame_SpawnCollectedBanana_17::
 	frame FrameTiles_SpawnCollectedBanana_17, FrameSprites_SpawnCollectedBanana_17, 12
@@ -2673,38 +2673,38 @@ Frame_Kritter_JumpStart_4::
 Frame_Unused_74::
 	frame FrameTiles_Unused_74, FrameSprites_Unused_74, 14
 
-Frame_SetPlayerAnimation_183::
-	frame FrameTiles_SetPlayerAnimation_183, FrameSprites_SetPlayerAnimation_183, 14
+Frame_DK_Crawl_1::
+	frame FrameTiles_DK_Crawl_1, FrameSprites_DK_Crawl_1, 14
 
-Frame_SetPlayerAnimation_184::
-	frame FrameTiles_SetPlayerAnimation_184, FrameSprites_SetPlayerAnimation_184, 14
+Frame_DK_Crawl_2::
+	frame FrameTiles_DK_Crawl_2, FrameSprites_DK_Crawl_2, 14
 
-Frame_SetPlayerAnimation_185::
-	frame FrameTiles_SetPlayerAnimation_185, FrameSprites_SetPlayerAnimation_185, 16
+Frame_DK_Crawl_3::
+	frame FrameTiles_DK_Crawl_3, FrameSprites_DK_Crawl_3, 16
 
-Frame_SetPlayerAnimation_186::
-	frame FrameTiles_SetPlayerAnimation_186, FrameSprites_SetPlayerAnimation_186, 16
+Frame_DK_Crawl_4::
+	frame FrameTiles_DK_Crawl_4, FrameSprites_DK_Crawl_4, 16
 
-Frame_SetPlayerAnimation_187::
-	frame FrameTiles_SetPlayerAnimation_187, FrameSprites_SetPlayerAnimation_187, 16
+Frame_DK_Crawl_5::
+	frame FrameTiles_DK_Crawl_5, FrameSprites_DK_Crawl_5, 16
 
-Frame_SetPlayerAnimation_188::
-	frame FrameTiles_SetPlayerAnimation_188, FrameSprites_SetPlayerAnimation_188, 16
+Frame_DK_Crawl_6::
+	frame FrameTiles_DK_Crawl_6, FrameSprites_DK_Crawl_6, 16
 
-Frame_SetPlayerAnimation_189::
-	frame FrameTiles_SetPlayerAnimation_189, FrameSprites_SetPlayerAnimation_189, 12
+Frame_DK_Crawl_7::
+	frame FrameTiles_DK_Crawl_7, FrameSprites_DK_Crawl_7, 12
 
-Frame_SetPlayerAnimation_190::
-	frame FrameTiles_SetPlayerAnimation_190, FrameSprites_SetPlayerAnimation_190, 16
+Frame_DK_Crawl_8::
+	frame FrameTiles_DK_Crawl_8, FrameSprites_DK_Crawl_8, 16
 
-Frame_SetPlayerAnimation_191::
-	frame FrameTiles_SetPlayerAnimation_191, FrameSprites_SetPlayerAnimation_191, 12
+Frame_DK_Crawl_9::
+	frame FrameTiles_DK_Crawl_9, FrameSprites_DK_Crawl_9, 12
 
-Frame_SetPlayerAnimation_192::
-	frame FrameTiles_SetPlayerAnimation_192, FrameSprites_SetPlayerAnimation_192, 14
+Frame_DK_Crawl_10::
+	frame FrameTiles_DK_Crawl_10, FrameSprites_DK_Crawl_10, 14
 
-Frame_SetPlayerAnimation_193::
-	frame FrameTiles_SetPlayerAnimation_193, FrameSprites_SetPlayerAnimation_193, 12
+Frame_DK_Crawl_11::
+	frame FrameTiles_DK_Crawl_11, FrameSprites_DK_Crawl_11, 12
 
 Frame_Squidge_1::
 	frame FrameTiles_Squidge_1, FrameSprites_Squidge_1, 6
@@ -3042,41 +3042,41 @@ Frame_Unused_82::
 Frame_Unused_83::
 	frame FrameTiles_Unused_83, FrameSprites_Unused_83, 8
 
-Frame_SetPlayerAnimation_194::
-	frame FrameTiles_SetPlayerAnimation_194, FrameSprites_SetPlayerAnimation_194, 12
+Frame_Diddy_BarrelRide_1::
+	frame FrameTiles_Diddy_BarrelRide_1, FrameSprites_Diddy_BarrelRide_1, 12
 
-Frame_SetPlayerAnimation_195::
-	frame FrameTiles_SetPlayerAnimation_195, FrameSprites_SetPlayerAnimation_195, 14
+Frame_Diddy_BarrelRide_2::
+	frame FrameTiles_Diddy_BarrelRide_2, FrameSprites_Diddy_BarrelRide_2, 14
 
-Frame_SetPlayerAnimation_196::
-	frame FrameTiles_SetPlayerAnimation_196, FrameSprites_SetPlayerAnimation_196, 14
+Frame_Diddy_BarrelRide_3::
+	frame FrameTiles_Diddy_BarrelRide_3, FrameSprites_Diddy_BarrelRide_3, 14
 
-Frame_SetPlayerAnimation_197::
-	frame FrameTiles_SetPlayerAnimation_197, FrameSprites_SetPlayerAnimation_197, 14
+Frame_Diddy_BarrelRide_4::
+	frame FrameTiles_Diddy_BarrelRide_4, FrameSprites_Diddy_BarrelRide_4, 14
 
-Frame_SetPlayerAnimation_198::
-	frame FrameTiles_SetPlayerAnimation_198, FrameSprites_SetPlayerAnimation_198, 12
+Frame_Diddy_BarrelRide_5::
+	frame FrameTiles_Diddy_BarrelRide_5, FrameSprites_Diddy_BarrelRide_5, 12
 
-Frame_SetPlayerAnimation_199::
-	frame FrameTiles_SetPlayerAnimation_199, FrameSprites_SetPlayerAnimation_199, 12
+Frame_Diddy_BarrelRide_6::
+	frame FrameTiles_Diddy_BarrelRide_6, FrameSprites_Diddy_BarrelRide_6, 12
 
-Frame_SetPlayerAnimation_200::
-	frame FrameTiles_SetPlayerAnimation_200, FrameSprites_SetPlayerAnimation_200, 16
+Frame_DK_BarrelRide_1::
+	frame FrameTiles_DK_BarrelRide_1, FrameSprites_DK_BarrelRide_1, 16
 
-Frame_SetPlayerAnimation_201::
-	frame FrameTiles_SetPlayerAnimation_201, FrameSprites_SetPlayerAnimation_201, 18
+Frame_DK_BarrelRide_2::
+	frame FrameTiles_DK_BarrelRide_2, FrameSprites_DK_BarrelRide_2, 18
 
-Frame_SetPlayerAnimation_202::
-	frame FrameTiles_SetPlayerAnimation_202, FrameSprites_SetPlayerAnimation_202, 20
+Frame_DK_BarrelRide_3::
+	frame FrameTiles_DK_BarrelRide_3, FrameSprites_DK_BarrelRide_3, 20
 
-Frame_SetPlayerAnimation_203::
-	frame FrameTiles_SetPlayerAnimation_203, FrameSprites_SetPlayerAnimation_203, 18
+Frame_DK_BarrelRide_4::
+	frame FrameTiles_DK_BarrelRide_4, FrameSprites_DK_BarrelRide_4, 18
 
-Frame_SetPlayerAnimation_204::
-	frame FrameTiles_SetPlayerAnimation_204, FrameSprites_SetPlayerAnimation_204, 20
+Frame_DK_BarrelRide_5::
+	frame FrameTiles_DK_BarrelRide_5, FrameSprites_DK_BarrelRide_5, 20
 
-Frame_SetPlayerAnimation_205::
-	frame FrameTiles_SetPlayerAnimation_205, FrameSprites_SetPlayerAnimation_205, 20
+Frame_DK_BarrelRide_6::
+	frame FrameTiles_DK_BarrelRide_6, FrameSprites_DK_BarrelRide_6, 20
 
 Frame_Touch_Hurt_5::
 	frame FrameTiles_Touch_Hurt_5, FrameSprites_Touch_Hurt_5, 16
@@ -3132,92 +3132,92 @@ Frame_OilDrum_Wait_6::
 Frame_OilDrum_Wait_7::
 	frame FrameTiles_OilDrum_Wait_7, FrameSprites_OilDrum_Wait_7, 6
 
-Frame_SetPlayerAnimation_206::
-	frame FrameTiles_SetPlayerAnimation_206, FrameSprites_SetPlayerAnimation_206, 14
+Frame_DK_Idle_2::
+	frame FrameTiles_DK_Idle_2, FrameSprites_DK_Idle_2, 14
 
-Frame_SetPlayerAnimation_207::
-	frame FrameTiles_SetPlayerAnimation_207, FrameSprites_SetPlayerAnimation_207, 18
+Frame_DK_Idle_3::
+	frame FrameTiles_DK_Idle_3, FrameSprites_DK_Idle_3, 18
 
-Frame_SetPlayerAnimation_208::
-	frame FrameTiles_SetPlayerAnimation_208, FrameSprites_SetPlayerAnimation_208, 16
+Frame_DK_Idle_4::
+	frame FrameTiles_DK_Idle_4, FrameSprites_DK_Idle_4, 16
 
-Frame_SetPlayerAnimation_209::
-	frame FrameTiles_SetPlayerAnimation_209, FrameSprites_SetPlayerAnimation_209, 14
+Frame_DK_Idle_5::
+	frame FrameTiles_DK_Idle_5, FrameSprites_DK_Idle_5, 14
 
-Frame_SetPlayerAnimation_210::
-	frame FrameTiles_SetPlayerAnimation_210, FrameSprites_SetPlayerAnimation_210, 14
+Frame_DK_Idle_6::
+	frame FrameTiles_DK_Idle_6, FrameSprites_DK_Idle_6, 14
 
-Frame_SetPlayerAnimation_211::
-	frame FrameTiles_SetPlayerAnimation_211, FrameSprites_SetPlayerAnimation_211, 14
+Frame_DK_Idle_7::
+	frame FrameTiles_DK_Idle_7, FrameSprites_DK_Idle_7, 14
 
-Frame_SetPlayerAnimation_212::
-	frame FrameTiles_SetPlayerAnimation_212, FrameSprites_SetPlayerAnimation_212, 14
+Frame_DK_Idle_8::
+	frame FrameTiles_DK_Idle_8, FrameSprites_DK_Idle_8, 14
 
-Frame_SetPlayerAnimation_213::
-	frame FrameTiles_SetPlayerAnimation_213, FrameSprites_SetPlayerAnimation_213, 16
+Frame_DK_Idle_9::
+	frame FrameTiles_DK_Idle_9, FrameSprites_DK_Idle_9, 16
 
-Frame_SetPlayerAnimation_214::
-	frame FrameTiles_SetPlayerAnimation_214, FrameSprites_SetPlayerAnimation_214, 16
+Frame_DK_Idle_10::
+	frame FrameTiles_DK_Idle_10, FrameSprites_DK_Idle_10, 16
 
-Frame_SetPlayerAnimation_215::
-	frame FrameTiles_SetPlayerAnimation_215, FrameSprites_SetPlayerAnimation_215, 14
+Frame_DK_Idle_11::
+	frame FrameTiles_DK_Idle_11, FrameSprites_DK_Idle_11, 14
 
-Frame_SetPlayerAnimation_216::
-	frame FrameTiles_SetPlayerAnimation_216, FrameSprites_SetPlayerAnimation_216, 16
+Frame_DK_Idle_12::
+	frame FrameTiles_DK_Idle_12, FrameSprites_DK_Idle_12, 16
 
-Frame_SetPlayerAnimation_217::
-	frame FrameTiles_SetPlayerAnimation_217, FrameSprites_SetPlayerAnimation_217, 14
+Frame_DK_Idle_13::
+	frame FrameTiles_DK_Idle_13, FrameSprites_DK_Idle_13, 14
 
-Frame_SetPlayerAnimation_218::
-	frame FrameTiles_SetPlayerAnimation_218, FrameSprites_SetPlayerAnimation_218, 12
+Frame_DK_Idle_14::
+	frame FrameTiles_DK_Idle_14, FrameSprites_DK_Idle_14, 12
 
-Frame_SetPlayerAnimation_219::
-	frame FrameTiles_SetPlayerAnimation_219, FrameSprites_SetPlayerAnimation_219, 12
+Frame_DK_Idle_15::
+	frame FrameTiles_DK_Idle_15, FrameSprites_DK_Idle_15, 12
 
-Frame_SetPlayerAnimation_220::
-	frame FrameTiles_SetPlayerAnimation_220, FrameSprites_SetPlayerAnimation_220, 12
+Frame_DK_Idle_16::
+	frame FrameTiles_DK_Idle_16, FrameSprites_DK_Idle_16, 12
 
-Frame_SetPlayerAnimation_221::
-	frame FrameTiles_SetPlayerAnimation_221, FrameSprites_SetPlayerAnimation_221, 12
+Frame_DK_Idle_17::
+	frame FrameTiles_DK_Idle_17, FrameSprites_DK_Idle_17, 12
 
-Frame_SetPlayerAnimation_222::
-	frame FrameTiles_SetPlayerAnimation_222, FrameSprites_SetPlayerAnimation_222, 12
+Frame_DK_Idle_18::
+	frame FrameTiles_DK_Idle_18, FrameSprites_DK_Idle_18, 12
 
-Frame_SetPlayerAnimation_223::
-	frame FrameTiles_SetPlayerAnimation_223, FrameSprites_SetPlayerAnimation_223, 12
+Frame_DK_Idle_19::
+	frame FrameTiles_DK_Idle_19, FrameSprites_DK_Idle_19, 12
 
-Frame_SetPlayerAnimation_224::
-	frame FrameTiles_SetPlayerAnimation_224, FrameSprites_SetPlayerAnimation_224, 14
+Frame_DK_Idle_20::
+	frame FrameTiles_DK_Idle_20, FrameSprites_DK_Idle_20, 14
 
-Frame_SetPlayerAnimation_225::
-	frame FrameTiles_SetPlayerAnimation_225, FrameSprites_SetPlayerAnimation_225, 12
+Frame_Diddy_Idle_3::
+	frame FrameTiles_Diddy_Idle_3, FrameSprites_Diddy_Idle_3, 12
 
-Frame_SetPlayerAnimation_226::
-	frame FrameTiles_SetPlayerAnimation_226, FrameSprites_SetPlayerAnimation_226, 12
+Frame_Diddy_Idle_4::
+	frame FrameTiles_Diddy_Idle_4, FrameSprites_Diddy_Idle_4, 12
 
-Frame_SetPlayerAnimation_227::
-	frame FrameTiles_SetPlayerAnimation_227, FrameSprites_SetPlayerAnimation_227, 12
+Frame_Diddy_Idle_5::
+	frame FrameTiles_Diddy_Idle_5, FrameSprites_Diddy_Idle_5, 12
 
-Frame_SetPlayerAnimation_228::
-	frame FrameTiles_SetPlayerAnimation_228, FrameSprites_SetPlayerAnimation_228, 12
+Frame_Diddy_Idle_6::
+	frame FrameTiles_Diddy_Idle_6, FrameSprites_Diddy_Idle_6, 12
 
-Frame_SetPlayerAnimation_229::
-	frame FrameTiles_SetPlayerAnimation_229, FrameSprites_SetPlayerAnimation_229, 10
+Frame_Diddy_Idle_7::
+	frame FrameTiles_Diddy_Idle_7, FrameSprites_Diddy_Idle_7, 10
 
-Frame_SetPlayerAnimation_230::
-	frame FrameTiles_SetPlayerAnimation_230, FrameSprites_SetPlayerAnimation_230, 10
+Frame_Diddy_Idle_8::
+	frame FrameTiles_Diddy_Idle_8, FrameSprites_Diddy_Idle_8, 10
 
-Frame_SetPlayerAnimation_231::
-	frame FrameTiles_SetPlayerAnimation_231, FrameSprites_SetPlayerAnimation_231, 10
+Frame_Diddy_Idle_9::
+	frame FrameTiles_Diddy_Idle_9, FrameSprites_Diddy_Idle_9, 10
 
-Frame_SetPlayerAnimation_232::
-	frame FrameTiles_SetPlayerAnimation_232, FrameSprites_SetPlayerAnimation_232, 12
+Frame_Diddy_Idle_10::
+	frame FrameTiles_Diddy_Idle_10, FrameSprites_Diddy_Idle_10, 12
 
-Frame_SetPlayerAnimation_233::
-	frame FrameTiles_SetPlayerAnimation_233, FrameSprites_SetPlayerAnimation_233, 12
+Frame_Diddy_Idle_11::
+	frame FrameTiles_Diddy_Idle_11, FrameSprites_Diddy_Idle_11, 12
 
-Frame_SetPlayerAnimation_234::
-	frame FrameTiles_SetPlayerAnimation_234, FrameSprites_SetPlayerAnimation_234, 12
+Frame_Diddy_Idle_12::
+	frame FrameTiles_Diddy_Idle_12, FrameSprites_Diddy_Idle_12, 12
 
 Frame_LoopElevator::
 	frame FrameTiles_LoopElevator, FrameSprites_LoopElevator, 8
@@ -3285,62 +3285,62 @@ Frame_FuelBarrel_3::
 Frame_FuelBarrel_4::
 	frame FrameTiles_FuelBarrel_4, FrameSprites_FuelBarrel_4, 12
 
-Frame_SetPlayerAnimation_235::
-	frame FrameTiles_SetPlayerAnimation_235, FrameSprites_SetPlayerAnimation_235, 12
+Frame_DK_HandSlap_1::
+	frame FrameTiles_DK_HandSlap_1, FrameSprites_DK_HandSlap_1, 12
 
-Frame_SetPlayerAnimation_236::
-	frame FrameTiles_SetPlayerAnimation_236, FrameSprites_SetPlayerAnimation_236, 14
+Frame_DK_HandSlap_2::
+	frame FrameTiles_DK_HandSlap_2, FrameSprites_DK_HandSlap_2, 14
 
-Frame_SetPlayerAnimation_237::
-	frame FrameTiles_SetPlayerAnimation_237, FrameSprites_SetPlayerAnimation_237, 14
+Frame_DK_HandSlap_3::
+	frame FrameTiles_DK_HandSlap_3, FrameSprites_DK_HandSlap_3, 14
 
-Frame_SetPlayerAnimation_238::
-	frame FrameTiles_SetPlayerAnimation_238, FrameSprites_SetPlayerAnimation_238, 16
+Frame_DK_HandSlap_4::
+	frame FrameTiles_DK_HandSlap_4, FrameSprites_DK_HandSlap_4, 16
 
-Frame_SetPlayerAnimation_239::
-	frame FrameTiles_SetPlayerAnimation_239, FrameSprites_SetPlayerAnimation_239, 16
+Frame_DK_HandSlap_5::
+	frame FrameTiles_DK_HandSlap_5, FrameSprites_DK_HandSlap_5, 16
 
-Frame_SetPlayerAnimation_240::
-	frame FrameTiles_SetPlayerAnimation_240, FrameSprites_SetPlayerAnimation_240, 12
+Frame_DK_HandSlap_6::
+	frame FrameTiles_DK_HandSlap_6, FrameSprites_DK_HandSlap_6, 12
 
-Frame_SetPlayerAnimation_241::
-	frame FrameTiles_SetPlayerAnimation_241, FrameSprites_SetPlayerAnimation_241, 14
+Frame_DK_HandSlap_7::
+	frame FrameTiles_DK_HandSlap_7, FrameSprites_DK_HandSlap_7, 14
 
-Frame_SetPlayerAnimation_242::
-	frame FrameTiles_SetPlayerAnimation_242, FrameSprites_SetPlayerAnimation_242, 18
+Frame_DK_HandSlap_8::
+	frame FrameTiles_DK_HandSlap_8, FrameSprites_DK_HandSlap_8, 18
 
-Frame_SetPlayerAnimation_243::
-	frame FrameTiles_SetPlayerAnimation_243, FrameSprites_SetPlayerAnimation_243, 20
+Frame_DK_HandSlap_9::
+	frame FrameTiles_DK_HandSlap_9, FrameSprites_DK_HandSlap_9, 20
 
-Frame_SetPlayerAnimation_244::
-	frame FrameTiles_SetPlayerAnimation_244, FrameSprites_SetPlayerAnimation_244, 16
+Frame_DK_HandSlap_10::
+	frame FrameTiles_DK_HandSlap_10, FrameSprites_DK_HandSlap_10, 16
 
-Frame_SetPlayerAnimation_245::
-	frame FrameTiles_SetPlayerAnimation_245, FrameSprites_SetPlayerAnimation_245, 18
+Frame_DK_HandSlap_11::
+	frame FrameTiles_DK_HandSlap_11, FrameSprites_DK_HandSlap_11, 18
 
-Frame_SetPlayerAnimation_246::
-	frame FrameTiles_SetPlayerAnimation_246, FrameSprites_SetPlayerAnimation_246, 18
+Frame_DK_HandSlap_12::
+	frame FrameTiles_DK_HandSlap_12, FrameSprites_DK_HandSlap_12, 18
 
-Frame_SetPlayerAnimation_247::
-	frame FrameTiles_SetPlayerAnimation_247, FrameSprites_SetPlayerAnimation_247, 18
+Frame_DK_HandSlap_13::
+	frame FrameTiles_DK_HandSlap_13, FrameSprites_DK_HandSlap_13, 18
 
-Frame_SetPlayerAnimation_248::
-	frame FrameTiles_SetPlayerAnimation_248, FrameSprites_SetPlayerAnimation_248, 14
+Frame_DK_HandSlap_14::
+	frame FrameTiles_DK_HandSlap_14, FrameSprites_DK_HandSlap_14, 14
 
-Frame_SetPlayerAnimation_249::
-	frame FrameTiles_SetPlayerAnimation_249, FrameSprites_SetPlayerAnimation_249, 16
+Frame_DK_HandSlap_15::
+	frame FrameTiles_DK_HandSlap_15, FrameSprites_DK_HandSlap_15, 16
 
-Frame_SetPlayerAnimation_250::
-	frame FrameTiles_SetPlayerAnimation_250, FrameSprites_SetPlayerAnimation_250, 16
+Frame_DK_HandSlap_16::
+	frame FrameTiles_DK_HandSlap_16, FrameSprites_DK_HandSlap_16, 16
 
-Frame_SetPlayerAnimation_251::
-	frame FrameTiles_SetPlayerAnimation_251, FrameSprites_SetPlayerAnimation_251, 16
+Frame_DK_HandSlap_17::
+	frame FrameTiles_DK_HandSlap_17, FrameSprites_DK_HandSlap_17, 16
 
-Frame_SetPlayerAnimation_252::
-	frame FrameTiles_SetPlayerAnimation_252, FrameSprites_SetPlayerAnimation_252, 14
+Frame_DK_HandSlap_18::
+	frame FrameTiles_DK_HandSlap_18, FrameSprites_DK_HandSlap_18, 14
 
-Frame_SetPlayerAnimation_253::
-	frame FrameTiles_SetPlayerAnimation_253, FrameSprites_SetPlayerAnimation_253, 14
+Frame_DK_HandSlap_19::
+	frame FrameTiles_DK_HandSlap_19, FrameSprites_DK_HandSlap_19, 14
 
 Frame_VeryGnawty_Recoil_1::
 	frame FrameTiles_VeryGnawty_Recoil_1, FrameSprites_VeryGnawty_Recoil_1, 22

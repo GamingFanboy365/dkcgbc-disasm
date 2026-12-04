@@ -287,7 +287,7 @@ ObjInit_Shop_SpawnKong_1::
 ObjInit_Shop_SpawnKong_2::
 	obj_byte OBJ_FLAGS, $19
 	obj_byte OBJ_PALETTE, $02
-	obj_word OBJ_ANIM, Anim_SetPlayerAnimation_52
+	obj_word OBJ_ANIM, Anim_Diddy_Idle
 	obj_byte OBJ_ANIM_FLAGS, $01
 	obj_byte OBJ_LAYER, $01
 	obj_end

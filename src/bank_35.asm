@@ -57,61 +57,61 @@ FrameTiles_FuelBarrel_3::
 FrameTiles_FuelBarrel_4::
 	INCBIN "gfx/frames/35/58a0.2bpp"
 
-FrameTiles_SetPlayerAnimation_235::
+FrameTiles_DK_HandSlap_1::
 	INCBIN "gfx/frames/35/5960.2bpp"
 
-FrameTiles_SetPlayerAnimation_236::
+FrameTiles_DK_HandSlap_2::
 	INCBIN "gfx/frames/35/5a20.2bpp"
 
-FrameTiles_SetPlayerAnimation_237::
+FrameTiles_DK_HandSlap_3::
 	INCBIN "gfx/frames/35/5b00.2bpp"
 
-FrameTiles_SetPlayerAnimation_238::
+FrameTiles_DK_HandSlap_4::
 	INCBIN "gfx/frames/35/5be0.2bpp"
 
-FrameTiles_SetPlayerAnimation_239::
+FrameTiles_DK_HandSlap_5::
 	INCBIN "gfx/frames/35/5ce0.2bpp"
 
-FrameTiles_SetPlayerAnimation_240::
+FrameTiles_DK_HandSlap_6::
 	INCBIN "gfx/frames/35/5de0.2bpp"
 
-FrameTiles_SetPlayerAnimation_241::
+FrameTiles_DK_HandSlap_7::
 	INCBIN "gfx/frames/35/5ea0.2bpp"
 
-FrameTiles_SetPlayerAnimation_242::
+FrameTiles_DK_HandSlap_8::
 	INCBIN "gfx/frames/35/5f80.2bpp"
 
-FrameTiles_SetPlayerAnimation_243::
+FrameTiles_DK_HandSlap_9::
 	INCBIN "gfx/frames/35/60a0.2bpp"
 
-FrameTiles_SetPlayerAnimation_244::
+FrameTiles_DK_HandSlap_10::
 	INCBIN "gfx/frames/35/61e0.2bpp"
 
-FrameTiles_SetPlayerAnimation_245::
+FrameTiles_DK_HandSlap_11::
 	INCBIN "gfx/frames/35/62e0.2bpp"
 
-FrameTiles_SetPlayerAnimation_246::
+FrameTiles_DK_HandSlap_12::
 	INCBIN "gfx/frames/35/6400.2bpp"
 
-FrameTiles_SetPlayerAnimation_247::
+FrameTiles_DK_HandSlap_13::
 	INCBIN "gfx/frames/35/6520.2bpp"
 
-FrameTiles_SetPlayerAnimation_248::
+FrameTiles_DK_HandSlap_14::
 	INCBIN "gfx/frames/35/6640.2bpp"
 
-FrameTiles_SetPlayerAnimation_249::
+FrameTiles_DK_HandSlap_15::
 	INCBIN "gfx/frames/35/6720.2bpp"
 
-FrameTiles_SetPlayerAnimation_250::
+FrameTiles_DK_HandSlap_16::
 	INCBIN "gfx/frames/35/6820.2bpp"
 
-FrameTiles_SetPlayerAnimation_251::
+FrameTiles_DK_HandSlap_17::
 	INCBIN "gfx/frames/35/6920.2bpp"
 
-FrameTiles_SetPlayerAnimation_252::
+FrameTiles_DK_HandSlap_18::
 	INCBIN "gfx/frames/35/6a20.2bpp"
 
-FrameTiles_SetPlayerAnimation_253::
+FrameTiles_DK_HandSlap_19::
 	INCBIN "gfx/frames/35/6b00.2bpp"
 
 FrameSprites_DrawPauseScreen_1::
@@ -353,7 +353,7 @@ FrameSprites_FuelBarrel_4::
 	db 8, -16
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_235::
+FrameSprites_DK_HandSlap_1::
 	db -8, -26
 	db 0, 16
 	db 8, -20
@@ -361,7 +361,7 @@ FrameSprites_SetPlayerAnimation_235::
 	db 8, -16
 	db 0, 18
 
-FrameSprites_SetPlayerAnimation_236::
+FrameSprites_DK_HandSlap_2::
 	db -6, -27
 	db 0, 16
 	db 8, -21
@@ -370,7 +370,7 @@ FrameSprites_SetPlayerAnimation_236::
 	db 8, -31
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_237::
+FrameSprites_DK_HandSlap_3::
 	db -6, -27
 	db 0, 16
 	db 8, -24
@@ -379,7 +379,7 @@ FrameSprites_SetPlayerAnimation_237::
 	db 8, -32
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_238::
+FrameSprites_DK_HandSlap_4::
 	db -5, -35
 	db 0, 16
 	db 0, 16
@@ -389,7 +389,7 @@ FrameSprites_SetPlayerAnimation_238::
 	db 8, -29
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_239::
+FrameSprites_DK_HandSlap_5::
 	db -4, -43
 	db 0, 16
 	db 0, 16
@@ -399,7 +399,7 @@ FrameSprites_SetPlayerAnimation_239::
 	db 8, -26
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_240::
+FrameSprites_DK_HandSlap_6::
 	db -4, -41
 	db 0, 16
 	db 0, 16
@@ -407,7 +407,7 @@ FrameSprites_SetPlayerAnimation_240::
 	db 0, 16
 	db 8, -12
 
-FrameSprites_SetPlayerAnimation_241::
+FrameSprites_DK_HandSlap_7::
 	db -5, -23
 	db 0, 16
 	db 8, -28
@@ -416,7 +416,7 @@ FrameSprites_SetPlayerAnimation_241::
 	db 0, 16
 	db 8, 0
 
-FrameSprites_SetPlayerAnimation_242::
+FrameSprites_DK_HandSlap_8::
 	db -5, -16
 	db 8, -17
 	db 0, 16
@@ -427,7 +427,7 @@ FrameSprites_SetPlayerAnimation_242::
 	db 8, -16
 	db 0, 21
 
-FrameSprites_SetPlayerAnimation_243::
+FrameSprites_DK_HandSlap_9::
 	db -4, -16
 	db 0, 16
 	db 8, -18
@@ -439,7 +439,7 @@ FrameSprites_SetPlayerAnimation_243::
 	db 0, 16
 	db 0, 19
 
-FrameSprites_SetPlayerAnimation_244::
+FrameSprites_DK_HandSlap_10::
 	db -4, -14
 	db 8, -1
 	db 0, 16
@@ -449,7 +449,7 @@ FrameSprites_SetPlayerAnimation_244::
 	db 0, 16
 	db 8, -8
 
-FrameSprites_SetPlayerAnimation_245::
+FrameSprites_DK_HandSlap_11::
 	db -4, -17
 	db 0, 16
 	db 8, -19
@@ -460,7 +460,7 @@ FrameSprites_SetPlayerAnimation_245::
 	db 0, 16
 	db 8, -1
 
-FrameSprites_SetPlayerAnimation_246::
+FrameSprites_DK_HandSlap_12::
 	db -4, -19
 	db 0, 16
 	db 8, -19
@@ -471,7 +471,7 @@ FrameSprites_SetPlayerAnimation_246::
 	db 0, 16
 	db 8, 2
 
-FrameSprites_SetPlayerAnimation_247::
+FrameSprites_DK_HandSlap_13::
 	db -4, -23
 	db 0, 16
 	db 8, -18
@@ -482,7 +482,7 @@ FrameSprites_SetPlayerAnimation_247::
 	db 0, 16
 	db 8, 3
 
-FrameSprites_SetPlayerAnimation_248::
+FrameSprites_DK_HandSlap_14::
 	db -4, -33
 	db 0, 16
 	db 8, -24
@@ -491,7 +491,7 @@ FrameSprites_SetPlayerAnimation_248::
 	db 0, 16
 	db 8, 0
 
-FrameSprites_SetPlayerAnimation_249::
+FrameSprites_DK_HandSlap_15::
 	db -4, -42
 	db 0, 16
 	db 0, 16
@@ -501,7 +501,7 @@ FrameSprites_SetPlayerAnimation_249::
 	db 8, -21
 	db 8, 8
 
-FrameSprites_SetPlayerAnimation_250::
+FrameSprites_DK_HandSlap_16::
 	db -9, -35
 	db 0, 16
 	db 0, 16
@@ -511,7 +511,7 @@ FrameSprites_SetPlayerAnimation_250::
 	db 8, -28
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_251::
+FrameSprites_DK_HandSlap_17::
 	db -5, -34
 	db 0, 16
 	db 0, 16
@@ -521,7 +521,7 @@ FrameSprites_SetPlayerAnimation_251::
 	db 8, -29
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_252::
+FrameSprites_DK_HandSlap_18::
 	db -6, -27
 	db 0, 16
 	db 8, -24
@@ -530,7 +530,7 @@ FrameSprites_SetPlayerAnimation_252::
 	db 8, -32
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_253::
+FrameSprites_DK_HandSlap_19::
 	db -6, -27
 	db 0, 16
 	db 8, -21

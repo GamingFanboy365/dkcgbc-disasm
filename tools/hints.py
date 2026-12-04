@@ -217,6 +217,46 @@ LEVELS = {
     "descriptors": (0x5FC4, 0x65C4),  # 128 descriptors, all reached by some record
 }
 
+
+# The player's animations: SetPlayerAnimation takes a number (bit 7 is a flag
+# kept in OBJ_ANIM_FLAGS) and reads PlayerAnimations ($09:690B), two scripts
+# per number: Donkey Kong's, then Diddy's. Named from the routines that set
+# each one and from the frames; tools/autodatanames.py names the scripts and
+# their frames after them (Anim_DK_Walk, Frame_Diddy_Swim_2).
+PLAYER_ANIM_TABLES = [(0x09, 0x690B), (0x09, 0x6979), (0x09, 0x697B)]   # the table, cut in three by its one empty entry
+PLAYER_ANIMATIONS = [
+    "Idle",           # $00 Player_OnGround, Player_SetKongOnLand
+    "Walk",           # $01
+    "Run",            # $02
+    "Roll",           # $03 a roll that ends on its feet (Player_OnGround, the bounce off an enemy)
+    "RollOn",         # $04 Player_Roll: the roll continuing
+    "ArmsOut",        # $05 one frame, arms spread; no code sets it by number
+    "Jump",           # $06 Player_Jump
+    "Fall",           # $07 Player_InAir
+    "Turn",           # $08 Player_OnGround, when the facing changes
+    "Hurt",           # $09 HurtPlayer
+    "Bounce",         # $0a BouncePlayer, Player_ResetAnim
+    "PickUp",         # $0b Player_PickUp
+    "PutDown",        # $0c Player_HoldBarrel
+    "Throw",          # $0d Player_BeginThrow
+    "CarryWalk",      # $0e Player_HoldBarrel
+    "Carry",          # $0f Player_LiftBarrel
+    "CarryJump",      # $10 Player_Jump, with a barrel
+    "RopeHang",       # $11 Player_GrabRope
+    "RopeTurn",       # $12 Player_OnRope, when the facing changes
+    "RopeClimbUp",    # $13 Player_OnRope, moving up
+    "RopeSlideDown",  # $14 Player_OnRope, moving down
+    "Swim",           # $15 Player_SetKongSwimming
+    "SwimStroke",     # $16 Player_Swim
+    "Crouch",         # $17 Player_OnGround, entering Player_Crouch
+    "StandUp",        # $18 Player_Crouch, when down is released
+    "Recoil",         # $19 Player_Recoil
+    "BarrelRide",     # $1a Player_StartBarrelRide
+    "HandSlap",       # $1b Player_HandSlap (Donkey Kong only: Diddy's entry is empty)
+    "Crawl",          # $1c Player_OnGround, under a low ceiling
+    "CrawlStop",      # $1d Player_Crawl
+]
+
 # Banks searched for tables of frame header pointers (tracer.scan_frame_tables)
 FRAME_TABLE_SCAN_BANKS = list(range(0x00, 0x10))
 

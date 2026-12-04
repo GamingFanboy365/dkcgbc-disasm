@@ -186,40 +186,40 @@ FrameTiles_SpawnCollectedBanana_15::
 FrameTiles_SpawnCollectedBanana_16::
 	INCBIN "gfx/frames/22/6ba0.2bpp"
 
-FrameTiles_SetPlayerAnimation_1::
+FrameTiles_DK_Bounce_1::
 	INCBIN "gfx/frames/22/6c60.2bpp"
 
-FrameTiles_SetPlayerAnimation_2::
+FrameTiles_DK_Bounce_2::
 	INCBIN "gfx/frames/22/6d20.2bpp"
 
-FrameTiles_SetPlayerAnimation_3::
+FrameTiles_DK_Bounce_3::
 	INCBIN "gfx/frames/22/6de0.2bpp"
 
-FrameTiles_SetPlayerAnimation_4::
+FrameTiles_DK_Bounce_4::
 	INCBIN "gfx/frames/22/6ec0.2bpp"
 
-FrameTiles_SetPlayerAnimation_5::
+FrameTiles_DK_Bounce_5::
 	INCBIN "gfx/frames/22/6f80.2bpp"
 
-FrameTiles_SetPlayerAnimation_6::
+FrameTiles_DK_CarryWalk_1::
 	INCBIN "gfx/frames/22/7040.2bpp"
 
-FrameTiles_SetPlayerAnimation_7::
+FrameTiles_DK_CarryWalk_2::
 	INCBIN "gfx/frames/22/7180.2bpp"
 
-FrameTiles_SetPlayerAnimation_8::
+FrameTiles_DK_CarryWalk_3::
 	INCBIN "gfx/frames/22/7240.2bpp"
 
-FrameTiles_SetPlayerAnimation_9::
+FrameTiles_DK_CarryWalk_4::
 	INCBIN "gfx/frames/22/7340.2bpp"
 
-FrameTiles_SetPlayerAnimation_10::
+FrameTiles_DK_CarryWalk_5::
 	INCBIN "gfx/frames/22/7460.2bpp"
 
-FrameTiles_SetPlayerAnimation_11::
+FrameTiles_DK_CarryWalk_6::
 	INCBIN "gfx/frames/22/7560.2bpp"
 
-FrameTiles_SetPlayerAnimation_12::
+FrameTiles_DK_CarryWalk_7::
 	INCBIN "gfx/frames/22/7660.2bpp"
 
 FrameSprites_BarrelCannon_SetFrame_17::
@@ -699,7 +699,7 @@ FrameSprites_SpawnCollectedBanana_16::
 	db 8, -13
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_1::
+FrameSprites_DK_Bounce_1::
 	db -13, -11
 	db 8, -1
 	db 0, 16
@@ -707,7 +707,7 @@ FrameSprites_SetPlayerAnimation_1::
 	db 0, 16
 	db 8, -12
 
-FrameSprites_SetPlayerAnimation_2::
+FrameSprites_DK_Bounce_2::
 	db -11, -15
 	db 0, 16
 	db 8, -16
@@ -715,7 +715,7 @@ FrameSprites_SetPlayerAnimation_2::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_3::
+FrameSprites_DK_Bounce_3::
 	db -12, -9
 	db 0, 16
 	db 8, -23
@@ -724,7 +724,7 @@ FrameSprites_SetPlayerAnimation_3::
 	db 0, 16
 	db 8, -5
 
-FrameSprites_SetPlayerAnimation_4::
+FrameSprites_DK_Bounce_4::
 	db -11, -15
 	db 0, 16
 	db 8, -15
@@ -732,7 +732,7 @@ FrameSprites_SetPlayerAnimation_4::
 	db 8, -8
 	db 8, 1
 
-FrameSprites_SetPlayerAnimation_5::
+FrameSprites_DK_Bounce_5::
 	db -11, -11
 	db 0, 16
 	db 8, -21
@@ -740,7 +740,7 @@ FrameSprites_SetPlayerAnimation_5::
 	db 8, -16
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_6::
+FrameSprites_DK_CarryWalk_1::
 	db -8, -22
 	db 0, 16
 	db 8, -28
@@ -752,7 +752,7 @@ FrameSprites_SetPlayerAnimation_6::
 	db 8, -31
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_7::
+FrameSprites_DK_CarryWalk_2::
 	db -5, -26
 	db 0, 16
 	db 8, -25
@@ -760,7 +760,7 @@ FrameSprites_SetPlayerAnimation_7::
 	db 8, -13
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_8::
+FrameSprites_DK_CarryWalk_3::
 	db -10, -18
 	db 0, 16
 	db 8, -24
@@ -770,7 +770,7 @@ FrameSprites_SetPlayerAnimation_8::
 	db 8, -13
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_9::
+FrameSprites_DK_CarryWalk_4::
 	db -8, -22
 	db 0, 16
 	db 8, -28
@@ -781,7 +781,7 @@ FrameSprites_SetPlayerAnimation_9::
 	db 8, -14
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_10::
+FrameSprites_DK_CarryWalk_5::
 	db -7, -24
 	db 0, 16
 	db 8, -27
@@ -791,7 +791,7 @@ FrameSprites_SetPlayerAnimation_10::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_11::
+FrameSprites_DK_CarryWalk_6::
 	db -12, -12
 	db 8, -14
 	db 0, 16
@@ -801,7 +801,7 @@ FrameSprites_SetPlayerAnimation_11::
 	db 8, -28
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_12::
+FrameSprites_DK_CarryWalk_7::
 	db -11, -12
 	db 8, -13
 	db 0, 16

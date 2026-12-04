@@ -258,6 +258,43 @@ def main():
     for n, g in group.items():
         members[g].append(n)
 
+    # the player's animations, by their number in PlayerAnimations (hints.PLAYER_ANIMATIONS)
+    by_addr = {v: k for k, v in syms.items()}
+    player_entry, slot = {}, 0
+    for ta in hints.PLAYER_ANIM_TABLES:
+        for ln in bodies.get(by_addr.get(ta), []):
+            if not ln.strip().startswith("dw"):
+                continue
+            for w in ln.split(None, 1)[1].split(","):
+                w = w.strip()
+                if slot // 2 < len(hints.PLAYER_ANIMATIONS):
+                    player_entry.setdefault(w, ("DK_", "Diddy_")[slot % 2] + hints.PLAYER_ANIMATIONS[slot // 2])
+                slot += 1
+
+    def player_anim(n, seen=None):
+        """n is one of the player's scripts or a label one of them runs on into"""
+        if n in player_entry:
+            return player_entry[n]
+        mates = members.get(group.get(n, n), [n])
+        owner = None
+        for m in mates:
+            if m in player_entry:
+                owner = player_entry[m]
+            if m == n:
+                if owner:
+                    return owner + "_Loop"
+                break
+        # a label only the player's scripts jump to is the loop of that script
+        if seen is None:
+            owners = set()
+            for u, ln in users[n]:
+                if "anim_jump" in ln:
+                    o = player_anim(u, ()) if kind(u) else (u[5:] if u.startswith(("Anim_DK_", "Anim_Diddy_")) else None)
+                    owners.add(re.sub(r"(_Loop)?(_\d+)?$", "", o) if o else None)
+            if len(owners) == 1 and None not in owners:
+                return owners.pop() + "_Loop"
+        return None
+
     def resolve(n, depth=0):
         """base name for placeholder label n, or None"""
         if n in base:
@@ -303,6 +340,8 @@ def main():
                     b = Counter(found).most_common(1)[0][0] + "_Common"
             if b is None and not users[n] and [x.strip() for x in body if x.strip()][:1] == ["obj_end"]:
                 b = "Empty"
+        elif k == "Anim" and player_anim(n):
+            b = player_anim(n)
         elif k == "Anim":
             mates = members.get(group.get(n, n), [n])
             cands, lists, anims = [], [], []
@@ -330,7 +369,7 @@ def main():
             anims = [u for u, _ in users[n] if kind(u) == "Anim"]
             lists = [u for u, _ in users[n] if kind(u) == "ObjInit"]
             found = [resolve(a, depth + 1) for a in anims]
-            found = [f for f in found if f]
+            found = [re.sub(r"_Loop$", "", f) for f in found if f]
             if b is None and found:
                 b = next((f for f in found if f != "Unused"), found[0])
             if b is None or b == "Unused":

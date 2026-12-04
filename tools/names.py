@@ -1733,6 +1733,9 @@ NAMES = {
     (0x05, 0x47CA): "WorldMapMarkers_5",
     (0x05, 0x4846): "WorldMapMarkers_6",
     (0x05, 0x48D2): "WorldMapMarkers_7",  # Crosshair Cranky's island
+    (0x09, 0x690B): "PlayerAnimations",  # by animation number: Donkey Kong's script, Diddy's (hints.PLAYER_ANIMATIONS)
+    (0x09, 0x6979): "PlayerAnimations_NoDiddyHandSlap",  # the one empty entry: Diddy has no hand slap
+    (0x09, 0x697B): "PlayerAnimations_Crawl",  # numbers $1c and $1d
     (0x05, 0x4001): "WorldMap_DrawMetasprite",  # from WorldMapMetasprites
     (0x05, 0x416E): "WorldMap_DrawKong",  # Donkey Kong, Diddy or both, by $c30f and $c310
     (0x05, 0x41A6): "WorldMap_DrawLevelMarkers",

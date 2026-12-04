@@ -6039,7 +6039,7 @@ SetPlayerAnimation::
 	xor a
 	ld [wPlayer + OBJ_ANIM_TIMER], a
 	ld d, a
-	ld hl, AnimTable_SetPlayerAnimation_1
+	ld hl, PlayerAnimations
 	add hl, de
 	ld a, [hli]
 	ld [wPlayer + OBJ_ANIM], a
@@ -6049,27 +6049,27 @@ SetPlayerAnimation::
 	ret
 
 
-AnimTable_SetPlayerAnimation_1::
-	dw Anim_SetPlayerAnimation_1, Anim_SetPlayerAnimation_52, Anim_SetPlayerAnimation_3, Anim_SetPlayerAnimation_54
-	dw Anim_SetPlayerAnimation_5, Anim_SetPlayerAnimation_56, Anim_SetPlayerAnimation_7, Anim_SetPlayerAnimation_58
-	dw Anim_SetPlayerAnimation_8, Anim_SetPlayerAnimation_59, Anim_SetPlayerAnimation_10, Anim_SetPlayerAnimation_61
-	dw Anim_SetPlayerAnimation_12, Anim_SetPlayerAnimation_63, Anim_SetPlayerAnimation_14, Anim_SetPlayerAnimation_65
-	dw Anim_SetPlayerAnimation_16, Anim_SetPlayerAnimation_67, Anim_SetPlayerAnimation_17, Anim_SetPlayerAnimation_68
-	dw Anim_SetPlayerAnimation_21, Anim_SetPlayerAnimation_72, Anim_SetPlayerAnimation_23, Anim_SetPlayerAnimation_74
-	dw Anim_SetPlayerAnimation_25, Anim_SetPlayerAnimation_76, Anim_SetPlayerAnimation_27, Anim_SetPlayerAnimation_78
-	dw Anim_SetPlayerAnimation_28, Anim_SetPlayerAnimation_79, Anim_SetPlayerAnimation_30, Anim_SetPlayerAnimation_81
-	dw Anim_SetPlayerAnimation_32, Anim_SetPlayerAnimation_83, Anim_SetPlayerAnimation_34, Anim_SetPlayerAnimation_85
-	dw Anim_SetPlayerAnimation_36, Anim_SetPlayerAnimation_87, Anim_SetPlayerAnimation_37, Anim_SetPlayerAnimation_88
-	dw Anim_SetPlayerAnimation_37, Anim_SetPlayerAnimation_90, Anim_SetPlayerAnimation_42, Anim_SetPlayerAnimation_95
-	dw Anim_SetPlayerAnimation_44, Anim_SetPlayerAnimation_97, Anim_SetPlayerAnimation_39, Anim_SetPlayerAnimation_92
-	dw Anim_SetPlayerAnimation_41, Anim_SetPlayerAnimation_94, Anim_SetPlayerAnimation_19, Anim_SetPlayerAnimation_70
-	dw Anim_SetPlayerAnimation_49, Anim_SetPlayerAnimation_102, Anim_SetPlayerAnimation_51
+PlayerAnimations::
+	dw Anim_DK_Idle, Anim_Diddy_Idle, Anim_DK_Walk, Anim_Diddy_Walk
+	dw Anim_DK_Run, Anim_Diddy_Run, Anim_DK_Roll, Anim_Diddy_Roll
+	dw Anim_DK_RollOn, Anim_Diddy_RollOn, Anim_DK_ArmsOut, Anim_Diddy_ArmsOut
+	dw Anim_DK_Jump, Anim_Diddy_Jump, Anim_DK_Fall, Anim_Diddy_Fall
+	dw Anim_DK_Turn, Anim_Diddy_Turn, Anim_DK_Hurt, Anim_Diddy_Hurt
+	dw Anim_DK_Bounce, Anim_Diddy_Bounce, Anim_DK_PickUp, Anim_Diddy_PickUp
+	dw Anim_DK_PutDown, Anim_Diddy_PutDown, Anim_DK_Throw, Anim_Diddy_Throw
+	dw Anim_DK_CarryWalk, Anim_Diddy_CarryWalk, Anim_DK_Carry, Anim_Diddy_Carry
+	dw Anim_DK_CarryJump, Anim_Diddy_CarryJump, Anim_DK_RopeHang, Anim_Diddy_RopeHang
+	dw Anim_DK_RopeTurn, Anim_Diddy_RopeTurn, Anim_DK_RopeClimbUp, Anim_Diddy_RopeClimbUp
+	dw Anim_DK_RopeClimbUp, Anim_Diddy_RopeSlideDown, Anim_DK_Swim, Anim_Diddy_Swim
+	dw Anim_DK_SwimStroke, Anim_Diddy_SwimStroke, Anim_DK_Crouch, Anim_Diddy_Crouch
+	dw Anim_DK_StandUp, Anim_Diddy_StandUp, Anim_DK_Recoil, Anim_Diddy_Recoil
+	dw Anim_DK_BarrelRide, Anim_Diddy_BarrelRide, Anim_DK_HandSlap
 
-AnimTableNull_SetPlayerAnimation::
+PlayerAnimations_NoDiddyHandSlap::
 	dw $0000 ; empty animation table entry
 
-AnimTable_SetPlayerAnimation_2::
-	dw Anim_SetPlayerAnimation_45, Anim_SetPlayerAnimation_98, Anim_SetPlayerAnimation_47, Anim_SetPlayerAnimation_100
+PlayerAnimations_Crawl::
+	dw Anim_DK_Crawl, Anim_Diddy_Crawl, Anim_DK_CrawlStop, Anim_Diddy_CrawlStop
 
 Player_ApplySlope_Entry::
 	call Player_ApplySlope

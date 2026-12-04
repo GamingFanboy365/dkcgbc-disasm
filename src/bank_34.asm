@@ -54,40 +54,40 @@ FrameTiles_Unused_82::
 FrameTiles_Unused_83::
 	INCBIN "gfx/frames/34/4c20.2bpp"
 
-FrameTiles_SetPlayerAnimation_194::
+FrameTiles_Diddy_BarrelRide_1::
 	INCBIN "gfx/frames/34/4ca0.2bpp"
 
-FrameTiles_SetPlayerAnimation_195::
+FrameTiles_Diddy_BarrelRide_2::
 	INCBIN "gfx/frames/34/4d60.2bpp"
 
-FrameTiles_SetPlayerAnimation_196::
+FrameTiles_Diddy_BarrelRide_3::
 	INCBIN "gfx/frames/34/4e40.2bpp"
 
-FrameTiles_SetPlayerAnimation_197::
+FrameTiles_Diddy_BarrelRide_4::
 	INCBIN "gfx/frames/34/4f20.2bpp"
 
-FrameTiles_SetPlayerAnimation_198::
+FrameTiles_Diddy_BarrelRide_5::
 	INCBIN "gfx/frames/34/5000.2bpp"
 
-FrameTiles_SetPlayerAnimation_199::
+FrameTiles_Diddy_BarrelRide_6::
 	INCBIN "gfx/frames/34/50c0.2bpp"
 
-FrameTiles_SetPlayerAnimation_200::
+FrameTiles_DK_BarrelRide_1::
 	INCBIN "gfx/frames/34/5180.2bpp"
 
-FrameTiles_SetPlayerAnimation_201::
+FrameTiles_DK_BarrelRide_2::
 	INCBIN "gfx/frames/34/5280.2bpp"
 
-FrameTiles_SetPlayerAnimation_202::
+FrameTiles_DK_BarrelRide_3::
 	INCBIN "gfx/frames/34/53a0.2bpp"
 
-FrameTiles_SetPlayerAnimation_203::
+FrameTiles_DK_BarrelRide_4::
 	INCBIN "gfx/frames/34/54e0.2bpp"
 
-FrameTiles_SetPlayerAnimation_204::
+FrameTiles_DK_BarrelRide_5::
 	INCBIN "gfx/frames/34/5600.2bpp"
 
-FrameTiles_SetPlayerAnimation_205::
+FrameTiles_DK_BarrelRide_6::
 	INCBIN "gfx/frames/34/5740.2bpp"
 
 FrameTiles_Touch_Hurt_5::
@@ -144,91 +144,91 @@ FrameTiles_OilDrum_Wait_6::
 FrameTiles_OilDrum_Wait_7::
 	INCBIN "gfx/frames/34/6060.2bpp"
 
-FrameTiles_SetPlayerAnimation_206::
+FrameTiles_DK_Idle_2::
 	INCBIN "gfx/frames/34/60c0.2bpp"
 
-FrameTiles_SetPlayerAnimation_207::
+FrameTiles_DK_Idle_3::
 	INCBIN "gfx/frames/34/61a0.2bpp"
 
-FrameTiles_SetPlayerAnimation_208::
+FrameTiles_DK_Idle_4::
 	INCBIN "gfx/frames/34/62c0.2bpp"
 
-FrameTiles_SetPlayerAnimation_209::
+FrameTiles_DK_Idle_5::
 	INCBIN "gfx/frames/34/63c0.2bpp"
 
-FrameTiles_SetPlayerAnimation_210::
+FrameTiles_DK_Idle_6::
 	INCBIN "gfx/frames/34/64a0.2bpp"
 
-FrameTiles_SetPlayerAnimation_211::
+FrameTiles_DK_Idle_7::
 	INCBIN "gfx/frames/34/6580.2bpp"
 
-FrameTiles_SetPlayerAnimation_212::
+FrameTiles_DK_Idle_8::
 	INCBIN "gfx/frames/34/6660.2bpp"
 
-FrameTiles_SetPlayerAnimation_213::
+FrameTiles_DK_Idle_9::
 	INCBIN "gfx/frames/34/6740.2bpp"
 
-FrameTiles_SetPlayerAnimation_214::
+FrameTiles_DK_Idle_10::
 	INCBIN "gfx/frames/34/6840.2bpp"
 
-FrameTiles_SetPlayerAnimation_215::
+FrameTiles_DK_Idle_11::
 	INCBIN "gfx/frames/34/6940.2bpp"
 
-FrameTiles_SetPlayerAnimation_216::
+FrameTiles_DK_Idle_12::
 	INCBIN "gfx/frames/34/6a20.2bpp"
 
-FrameTiles_SetPlayerAnimation_217::
+FrameTiles_DK_Idle_13::
 	INCBIN "gfx/frames/34/6b20.2bpp"
 
-FrameTiles_SetPlayerAnimation_218::
+FrameTiles_DK_Idle_14::
 	INCBIN "gfx/frames/34/6c00.2bpp"
 
-FrameTiles_SetPlayerAnimation_219::
+FrameTiles_DK_Idle_15::
 	INCBIN "gfx/frames/34/6cc0.2bpp"
 
-FrameTiles_SetPlayerAnimation_220::
+FrameTiles_DK_Idle_16::
 	INCBIN "gfx/frames/34/6d80.2bpp"
 
-FrameTiles_SetPlayerAnimation_221::
+FrameTiles_DK_Idle_17::
 	INCBIN "gfx/frames/34/6e40.2bpp"
 
-FrameTiles_SetPlayerAnimation_222::
+FrameTiles_DK_Idle_18::
 	INCBIN "gfx/frames/34/6f00.2bpp"
 
-FrameTiles_SetPlayerAnimation_223::
+FrameTiles_DK_Idle_19::
 	INCBIN "gfx/frames/34/6fc0.2bpp"
 
-FrameTiles_SetPlayerAnimation_224::
+FrameTiles_DK_Idle_20::
 	INCBIN "gfx/frames/34/7080.2bpp"
 
-FrameTiles_SetPlayerAnimation_225::
+FrameTiles_Diddy_Idle_3::
 	INCBIN "gfx/frames/34/7160.2bpp"
 
-FrameTiles_SetPlayerAnimation_226::
+FrameTiles_Diddy_Idle_4::
 	INCBIN "gfx/frames/34/7220.2bpp"
 
-FrameTiles_SetPlayerAnimation_227::
+FrameTiles_Diddy_Idle_5::
 	INCBIN "gfx/frames/34/72e0.2bpp"
 
-FrameTiles_SetPlayerAnimation_228::
+FrameTiles_Diddy_Idle_6::
 	INCBIN "gfx/frames/34/73a0.2bpp"
 
-FrameTiles_SetPlayerAnimation_229::
+FrameTiles_Diddy_Idle_7::
 	INCBIN "gfx/frames/34/7460.2bpp"
 
-FrameTiles_SetPlayerAnimation_230::
+FrameTiles_Diddy_Idle_8::
 	INCBIN "gfx/frames/34/7500.2bpp"
 
-FrameTiles_SetPlayerAnimation_231::
+FrameTiles_Diddy_Idle_9::
 	INCBIN "gfx/frames/34/75a0.2bpp"
 
-FrameTiles_SetPlayerAnimation_232::
+FrameTiles_Diddy_Idle_10::
 	INCBIN "gfx/frames/34/7640.2bpp"
 
-FrameTiles_SetPlayerAnimation_233::
+FrameTiles_Diddy_Idle_11::
 	INCBIN "gfx/frames/34/7700.2bpp"
 
-FrameTiles_SetPlayerAnimation_234::
+FrameTiles_Diddy_Idle_12::
 	INCBIN "gfx/frames/34/77c0.2bpp"
 
 FrameTiles_LoopElevator::
@@ -378,7 +378,7 @@ FrameSprites_Unused_83::
 	db 8, 0
 	db 8, 3
 
-FrameSprites_SetPlayerAnimation_194::
+FrameSprites_Diddy_BarrelRide_1::
 	db -19, -44
 	db 3, 16
 	db 5, -16
@@ -386,7 +386,7 @@ FrameSprites_SetPlayerAnimation_194::
 	db 5, -16
 	db 3, 16
 
-FrameSprites_SetPlayerAnimation_195::
+FrameSprites_Diddy_BarrelRide_2::
 	db -16, -35
 	db 0, 16
 	db 8, -21
@@ -395,7 +395,7 @@ FrameSprites_SetPlayerAnimation_195::
 	db 0, 16
 	db 8, 10
 
-FrameSprites_SetPlayerAnimation_196::
+FrameSprites_Diddy_BarrelRide_3::
 	db -16, -36
 	db 0, 16
 	db 8, -20
@@ -404,7 +404,7 @@ FrameSprites_SetPlayerAnimation_196::
 	db 0, 16
 	db 8, 4
 
-FrameSprites_SetPlayerAnimation_197::
+FrameSprites_Diddy_BarrelRide_4::
 	db -16, -36
 	db 0, 16
 	db 8, -19
@@ -413,7 +413,7 @@ FrameSprites_SetPlayerAnimation_197::
 	db 0, 16
 	db 8, 3
 
-FrameSprites_SetPlayerAnimation_198::
+FrameSprites_Diddy_BarrelRide_5::
 	db -16, -35
 	db 0, 16
 	db 8, -20
@@ -421,7 +421,7 @@ FrameSprites_SetPlayerAnimation_198::
 	db 8, -19
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_199::
+FrameSprites_Diddy_BarrelRide_6::
 	db -16, -35
 	db 0, 16
 	db 8, -22
@@ -429,7 +429,7 @@ FrameSprites_SetPlayerAnimation_199::
 	db 8, -18
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_200::
+FrameSprites_DK_BarrelRide_1::
 	db -28, -40
 	db 8, -1
 	db 8, -10
@@ -439,7 +439,7 @@ FrameSprites_SetPlayerAnimation_200::
 	db 8, -9
 	db 0, 21
 
-FrameSprites_SetPlayerAnimation_201::
+FrameSprites_DK_BarrelRide_2::
 	db -26, -43
 	db 8, 1
 	db 8, -9
@@ -450,7 +450,7 @@ FrameSprites_SetPlayerAnimation_201::
 	db 8, -3
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_202::
+FrameSprites_DK_BarrelRide_3::
 	db -25, -43
 	db 8, 0
 	db 0, 17
@@ -462,7 +462,7 @@ FrameSprites_SetPlayerAnimation_202::
 	db 0, 16
 	db 8, -18
 
-FrameSprites_SetPlayerAnimation_203::
+FrameSprites_DK_BarrelRide_4::
 	db -26, -40
 	db 8, -2
 	db 8, -9
@@ -473,7 +473,7 @@ FrameSprites_SetPlayerAnimation_203::
 	db 0, 16
 	db 8, -21
 
-FrameSprites_SetPlayerAnimation_204::
+FrameSprites_DK_BarrelRide_5::
 	db -27, -37
 	db 8, -4
 	db 8, -10
@@ -485,7 +485,7 @@ FrameSprites_SetPlayerAnimation_204::
 	db 8, -22
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_205::
+FrameSprites_DK_BarrelRide_6::
 	db -27, -38
 	db 8, -8
 	db 0, 16
@@ -599,7 +599,7 @@ FrameSprites_OilDrum_Wait_7::
 	db 8, 0
 	db 8, 0
 
-FrameSprites_SetPlayerAnimation_206::
+FrameSprites_DK_Idle_2::
 	db -6, -28
 	db 0, 16
 	db 8, -20
@@ -608,7 +608,7 @@ FrameSprites_SetPlayerAnimation_206::
 	db 8, -32
 	db 0, 22
 
-FrameSprites_SetPlayerAnimation_207::
+FrameSprites_DK_Idle_3::
 	db -13, -26
 	db 0, 16
 	db 8, -22
@@ -619,7 +619,7 @@ FrameSprites_SetPlayerAnimation_207::
 	db 0, 16
 	db 8, -15
 
-FrameSprites_SetPlayerAnimation_208::
+FrameSprites_DK_Idle_4::
 	db -13, -24
 	db 0, 16
 	db 8, -24
@@ -629,7 +629,7 @@ FrameSprites_SetPlayerAnimation_208::
 	db 0, 16
 	db 8, -7
 
-FrameSprites_SetPlayerAnimation_209::
+FrameSprites_DK_Idle_5::
 	db -13, -23
 	db 0, 16
 	db 8, -24
@@ -638,7 +638,7 @@ FrameSprites_SetPlayerAnimation_209::
 	db 0, 16
 	db 8, -3
 
-FrameSprites_SetPlayerAnimation_210::
+FrameSprites_DK_Idle_6::
 	db -12, -23
 	db 0, 16
 	db 8, -23
@@ -647,7 +647,7 @@ FrameSprites_SetPlayerAnimation_210::
 	db 0, 16
 	db 8, -4
 
-FrameSprites_SetPlayerAnimation_211::
+FrameSprites_DK_Idle_7::
 	db -12, -23
 	db 0, 16
 	db 8, -24
@@ -656,7 +656,7 @@ FrameSprites_SetPlayerAnimation_211::
 	db 0, 16
 	db 8, -5
 
-FrameSprites_SetPlayerAnimation_212::
+FrameSprites_DK_Idle_8::
 	db -12, -25
 	db 0, 16
 	db 8, -23
@@ -665,7 +665,7 @@ FrameSprites_SetPlayerAnimation_212::
 	db 8, -32
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_213::
+FrameSprites_DK_Idle_9::
 	db -11, -24
 	db 0, 16
 	db 8, -24
@@ -675,7 +675,7 @@ FrameSprites_SetPlayerAnimation_213::
 	db 0, 16
 	db 8, -6
 
-FrameSprites_SetPlayerAnimation_214::
+FrameSprites_DK_Idle_10::
 	db -12, -24
 	db 0, 16
 	db 8, -24
@@ -685,7 +685,7 @@ FrameSprites_SetPlayerAnimation_214::
 	db 0, 16
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_215::
+FrameSprites_DK_Idle_11::
 	db -10, -27
 	db 0, 16
 	db 8, -22
@@ -694,7 +694,7 @@ FrameSprites_SetPlayerAnimation_215::
 	db 8, -28
 	db 8, 7
 
-FrameSprites_SetPlayerAnimation_216::
+FrameSprites_DK_Idle_12::
 	db -12, -25
 	db 0, 16
 	db 8, -24
@@ -704,7 +704,7 @@ FrameSprites_SetPlayerAnimation_216::
 	db 0, 16
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_217::
+FrameSprites_DK_Idle_13::
 	db -11, -25
 	db 0, 16
 	db 8, -23
@@ -713,7 +713,7 @@ FrameSprites_SetPlayerAnimation_217::
 	db 8, -32
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_218::
+FrameSprites_DK_Idle_14::
 	db -11, -24
 	db 0, 16
 	db 8, -23
@@ -721,7 +721,7 @@ FrameSprites_SetPlayerAnimation_218::
 	db 8, -16
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_219::
+FrameSprites_DK_Idle_15::
 	db -11, -24
 	db 0, 16
 	db 8, -22
@@ -729,7 +729,7 @@ FrameSprites_SetPlayerAnimation_219::
 	db 8, -13
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_220::
+FrameSprites_DK_Idle_16::
 	db -12, -24
 	db 0, 16
 	db 8, -22
@@ -737,7 +737,7 @@ FrameSprites_SetPlayerAnimation_220::
 	db 8, -14
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_221::
+FrameSprites_DK_Idle_17::
 	db -13, -24
 	db 0, 16
 	db 8, -22
@@ -745,7 +745,7 @@ FrameSprites_SetPlayerAnimation_221::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_222::
+FrameSprites_DK_Idle_18::
 	db -12, -24
 	db 0, 16
 	db 8, -22
@@ -753,7 +753,7 @@ FrameSprites_SetPlayerAnimation_222::
 	db 8, -14
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_223::
+FrameSprites_DK_Idle_19::
 	db -11, -25
 	db 0, 16
 	db 8, -22
@@ -761,7 +761,7 @@ FrameSprites_SetPlayerAnimation_223::
 	db 8, -16
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_224::
+FrameSprites_DK_Idle_20::
 	db -8, -26
 	db 0, 16
 	db 8, -22
@@ -770,7 +770,7 @@ FrameSprites_SetPlayerAnimation_224::
 	db 8, -32
 	db 0, 18
 
-FrameSprites_SetPlayerAnimation_225::
+FrameSprites_Diddy_Idle_3::
 	db -10, -24
 	db 0, 16
 	db 8, -15
@@ -778,7 +778,7 @@ FrameSprites_SetPlayerAnimation_225::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_226::
+FrameSprites_Diddy_Idle_4::
 	db -9, -24
 	db 0, 16
 	db 8, -15
@@ -786,7 +786,7 @@ FrameSprites_SetPlayerAnimation_226::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_227::
+FrameSprites_Diddy_Idle_5::
 	db -9, -24
 	db 0, 16
 	db 8, -15
@@ -794,7 +794,7 @@ FrameSprites_SetPlayerAnimation_227::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_228::
+FrameSprites_Diddy_Idle_6::
 	db -8, -23
 	db 0, 16
 	db 8, -18
@@ -802,28 +802,28 @@ FrameSprites_SetPlayerAnimation_228::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_229::
+FrameSprites_Diddy_Idle_7::
 	db -8, -21
 	db 0, 16
 	db 8, -16
 	db 0, 16
 	db 8, -9
 
-FrameSprites_SetPlayerAnimation_230::
+FrameSprites_Diddy_Idle_8::
 	db -9, -20
 	db 0, 16
 	db 8, -17
 	db 0, 16
 	db 8, -4
 
-FrameSprites_SetPlayerAnimation_231::
+FrameSprites_Diddy_Idle_9::
 	db -10, -20
 	db 0, 16
 	db 8, -17
 	db 0, 16
 	db 8, -9
 
-FrameSprites_SetPlayerAnimation_232::
+FrameSprites_Diddy_Idle_10::
 	db -9, -21
 	db 0, 16
 	db 8, -17
@@ -831,7 +831,7 @@ FrameSprites_SetPlayerAnimation_232::
 	db 8, -13
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_233::
+FrameSprites_Diddy_Idle_11::
 	db -9, -23
 	db 0, 16
 	db 8, -16
@@ -839,7 +839,7 @@ FrameSprites_SetPlayerAnimation_233::
 	db 8, -13
 	db 0, 16
 
-FrameSprites_SetPlayerAnimation_234::
+FrameSprites_Diddy_Idle_12::
 	db -9, -23
 	db 0, 16
 	db 8, -16

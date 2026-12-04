@@ -113,7 +113,7 @@ Fishing_LinkGame::
 	ldh [rIE], a
 	xor a
 	ldh [rIF], a
-	ld hl, wFishing_StackTop
+	ld hl, wSerialHandlerAddr
 	ld a, $00
 	ld [hli], a
 	ld a, $cb
@@ -328,7 +328,7 @@ Fishing_OnePlayerGame::
 	ldh [rIE], a
 	xor a
 	ldh [rIF], a
-	ld hl, wFishing_StackTop
+	ld hl, wSerialHandlerAddr
 	ld a, $00
 	ld [hli], a
 	ld a, $cb

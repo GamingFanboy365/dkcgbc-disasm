@@ -359,7 +359,7 @@ DEF wFishing_PartnerPaused EQU $c8a9 ; the other player has paused
 DEF wFishing_SamplePlaying EQU $c8aa ; set after Fishing_PlaySample starts a speech sample, cleared when it ends
 DEF wFishing_BGRGB         EQU $c9a0 ; (96 bytes) BG palettes as R, G, B bytes, for fades (Fishing_UnpackPalettes)
 DEF wFishing_LinkBuffer    EQU $ca00 ; (256 bytes) bytes received from the other Game Boy, stored by frame number (wFishing_LinkFrameOut)
-DEF wFishing_StackTop      EQU $cffb
+DEF wSerialHandlerAddr     EQU $cffb ; address part of wSerialTrampoline: Funky's Fishing writes $CB00 (Fishing_SerialHandler) here; nothing found writes the jp opcode before it
 DEF wFishing_BGPalettes    EQU $d800 ; (128 bytes) palettes a fade goes to: BG, then OBJ at $d880
 DEF wFishing_OBJPalettes   EQU $d880 ; (128 bytes) 
 DEF wFishing_OBJRGB        EQU $d900 ; (96 bytes) OBJ palettes as R, G, B bytes, for fades

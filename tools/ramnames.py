@@ -639,7 +639,8 @@ FISHING = [
     (0xC8AA, 1, "wFishing_SamplePlaying", "set after Fishing_PlaySample starts a speech sample, cleared when it ends"),
     (0xC9A0, 0x60, "wFishing_BGRGB", "BG palettes as R, G, B bytes, for fades (Fishing_UnpackPalettes)"),
     (0xCA00, 0x100, "wFishing_LinkBuffer", "bytes received from the other Game Boy, stored by frame number (wFishing_LinkFrameOut)"),
-    (0xCFFB, 0, "wFishing_StackTop", ""),
+    (0xCFFB, 0, "wSerialHandlerAddr", "address part of wSerialTrampoline: Funky's Fishing writes $CB00 "
+                                      "(Fishing_SerialHandler) here; nothing found writes the jp opcode before it"),
     (0xD800, 0x80, "wFishing_BGPalettes", "palettes a fade goes to: BG, then OBJ at $d880"),
     (0xD880, 0x80, "wFishing_OBJPalettes", ""),
     (0xD900, 0x60, "wFishing_OBJRGB", "OBJ palettes as R, G, B bytes, for fades"),

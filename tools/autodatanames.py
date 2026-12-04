@@ -286,13 +286,13 @@ def main():
                 break
         # a label only the player's scripts jump to is the loop of that script
         if seen is None:
-            owners = set()
+            owners = []
             for u, ln in users[n]:
                 if "anim_jump" in ln:
                     o = player_anim(u, ()) if kind(u) else (u[5:] if u.startswith(("Anim_DK_", "Anim_Diddy_")) else None)
-                    owners.add(re.sub(r"(_Loop)?(_\d+)?$", "", o) if o else None)
-            if len(owners) == 1 and None not in owners:
-                return owners.pop() + "_Loop"
+                    owners.append((syms.get(u, (0, 0)), re.sub(r"(_Loop)?(_\d+)?$", "", o) if o else None))
+            if owners and all(o for _, o in owners):
+                return min(owners)[1] + "_Loop"     # shared by several: the first one's
         return None
 
     def resolve(n, depth=0):

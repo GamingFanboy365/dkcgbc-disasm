@@ -84,25 +84,25 @@ FrameTiles_DK_Crouch_2::
 FrameTiles_DK_Crouch_3::
 	INCBIN "gfx/frames/26/5640.2bpp"
 
-FrameTiles_Anim_DK_HandSlap_1::
+FrameTiles_DK_Crouch_1_2::
 	INCBIN "gfx/frames/26/5720.2bpp"
 
-FrameTiles_Anim_DK_HandSlap_2::
+FrameTiles_DK_Crouch_2_2::
 	INCBIN "gfx/frames/26/57e0.2bpp"
 
-FrameTiles_Anim_DK_HandSlap_3::
+FrameTiles_DK_Crouch_3_2::
 	INCBIN "gfx/frames/26/58a0.2bpp"
 
-FrameTiles_Anim_DK_HandSlap_4::
+FrameTiles_DK_Crouch_4::
 	INCBIN "gfx/frames/26/5980.2bpp"
 
-FrameTiles_Anim_DK_HandSlap_5::
+FrameTiles_DK_Crouch_5::
 	INCBIN "gfx/frames/26/5a60.2bpp"
 
-FrameTiles_Anim_DK_HandSlap_6::
+FrameTiles_DK_Crouch_6::
 	INCBIN "gfx/frames/26/5b40.2bpp"
 
-FrameTiles_Anim_DK_HandSlap_7::
+FrameTiles_DK_Crouch_7::
 	INCBIN "gfx/frames/26/5c20.2bpp"
 
 FrameTiles_SpawnCollectedBanana_17::
@@ -428,7 +428,7 @@ FrameSprites_DK_Crouch_3::
 	db 0, 16
 	db 8, -15
 
-FrameSprites_Anim_DK_HandSlap_1::
+FrameSprites_DK_Crouch_1_2::
 	db -14, -15
 	db 8, -3
 	db 0, 16
@@ -436,7 +436,7 @@ FrameSprites_Anim_DK_HandSlap_1::
 	db 0, 16
 	db 8, -14
 
-FrameSprites_Anim_DK_HandSlap_2::
+FrameSprites_DK_Crouch_2_2::
 	db -14, -15
 	db 8, -7
 	db 0, 16
@@ -444,7 +444,7 @@ FrameSprites_Anim_DK_HandSlap_2::
 	db 0, 16
 	db 8, -15
 
-FrameSprites_Anim_DK_HandSlap_3::
+FrameSprites_DK_Crouch_3_2::
 	db -14, -15
 	db 8, -9
 	db 0, 16
@@ -453,7 +453,7 @@ FrameSprites_Anim_DK_HandSlap_3::
 	db 8, -19
 	db 0, 16
 
-FrameSprites_Anim_DK_HandSlap_4::
+FrameSprites_DK_Crouch_4::
 	db -14, -15
 	db 8, -9
 	db 0, 16
@@ -462,7 +462,7 @@ FrameSprites_Anim_DK_HandSlap_4::
 	db 8, -19
 	db 0, 16
 
-FrameSprites_Anim_DK_HandSlap_5::
+FrameSprites_DK_Crouch_5::
 	db -14, -15
 	db 8, -9
 	db 0, 16
@@ -471,7 +471,7 @@ FrameSprites_Anim_DK_HandSlap_5::
 	db 8, -19
 	db 0, 16
 
-FrameSprites_Anim_DK_HandSlap_6::
+FrameSprites_DK_Crouch_6::
 	db -14, -15
 	db 8, -9
 	db 0, 16
@@ -480,7 +480,7 @@ FrameSprites_Anim_DK_HandSlap_6::
 	db 8, -19
 	db 0, 16
 
-FrameSprites_Anim_DK_HandSlap_7::
+FrameSprites_DK_Crouch_7::
 	db -14, -15
 	db 8, -9
 	db 0, 16

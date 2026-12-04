@@ -333,31 +333,31 @@ Anim_DK_Crouch::
 	anim_frame Frame_DK_Crouch_2
 	anim_frame Frame_DK_Crouch_3
 	anim_clear_flag
-	anim_jump Anim_Anim_DK_HandSlap
+	anim_jump Anim_DK_Crouch_Loop
 
-Anim_Anim_DK_HandSlap::
+Anim_DK_Crouch_Loop::
 	anim_speed 50
-	anim_frame Frame_Anim_DK_HandSlap_1
+	anim_frame Frame_DK_Crouch_1_2
 	anim_speed 8
-	anim_frame Frame_Anim_DK_HandSlap_2
-	anim_frame Frame_Anim_DK_HandSlap_3
-	anim_frame Frame_Anim_DK_HandSlap_6
-	anim_frame Frame_Anim_DK_HandSlap_7
-	anim_frame Frame_Anim_DK_HandSlap_6
-	anim_frame Frame_Anim_DK_HandSlap_5
-	anim_frame Frame_Anim_DK_HandSlap_4
-	anim_frame Frame_Anim_DK_HandSlap_5
-	anim_frame Frame_Anim_DK_HandSlap_6
-	anim_frame Frame_Anim_DK_HandSlap_7
-	anim_frame Frame_Anim_DK_HandSlap_6
-	anim_frame Frame_Anim_DK_HandSlap_3
-	anim_frame Frame_Anim_DK_HandSlap_2
-	anim_jump Anim_Anim_DK_HandSlap
+	anim_frame Frame_DK_Crouch_2_2
+	anim_frame Frame_DK_Crouch_3_2
+	anim_frame Frame_DK_Crouch_6
+	anim_frame Frame_DK_Crouch_7
+	anim_frame Frame_DK_Crouch_6
+	anim_frame Frame_DK_Crouch_5
+	anim_frame Frame_DK_Crouch_4
+	anim_frame Frame_DK_Crouch_5
+	anim_frame Frame_DK_Crouch_6
+	anim_frame Frame_DK_Crouch_7
+	anim_frame Frame_DK_Crouch_6
+	anim_frame Frame_DK_Crouch_3_2
+	anim_frame Frame_DK_Crouch_2_2
+	anim_jump Anim_DK_Crouch_Loop
 
 Anim_DK_StandUp::
 	anim_hitbox $27
 	anim_speed 4
-	anim_frame Frame_Anim_DK_HandSlap_1
+	anim_frame Frame_DK_Crouch_1_2
 	anim_frame Frame_DK_Crouch_3
 	anim_frame Frame_DK_Crouch_2
 	anim_frame Frame_DK_Crouch_1
@@ -457,7 +457,7 @@ Anim_DK_HandSlap::
 	anim_frame Frame_DK_HandSlap_18
 	anim_frame Frame_DK_HandSlap_19
 	anim_clear_flag
-	anim_jump Anim_Anim_DK_HandSlap
+	anim_jump Anim_DK_Crouch_Loop
 
 Anim_Player_ExitAfterJingle_1::
 	anim_speed 7
@@ -3454,22 +3454,22 @@ Anim_Shop_KongCelebrate_3::
 	anim_frame Frame_DK_Crouch_2
 	anim_frame Frame_DK_Crouch_3
 	anim_speed 50
-	anim_frame Frame_Anim_DK_HandSlap_1
+	anim_frame Frame_DK_Crouch_1_2
 	anim_speed 8
-	anim_frame Frame_Anim_DK_HandSlap_2
-	anim_frame Frame_Anim_DK_HandSlap_3
-	anim_frame Frame_Anim_DK_HandSlap_6
-	anim_frame Frame_Anim_DK_HandSlap_7
-	anim_frame Frame_Anim_DK_HandSlap_6
-	anim_frame Frame_Anim_DK_HandSlap_5
-	anim_frame Frame_Anim_DK_HandSlap_4
-	anim_frame Frame_Anim_DK_HandSlap_5
-	anim_frame Frame_Anim_DK_HandSlap_6
-	anim_frame Frame_Anim_DK_HandSlap_7
-	anim_frame Frame_Anim_DK_HandSlap_6
-	anim_frame Frame_Anim_DK_HandSlap_3
-	anim_frame Frame_Anim_DK_HandSlap_2
-	anim_frame Frame_Anim_DK_HandSlap_1
+	anim_frame Frame_DK_Crouch_2_2
+	anim_frame Frame_DK_Crouch_3_2
+	anim_frame Frame_DK_Crouch_6
+	anim_frame Frame_DK_Crouch_7
+	anim_frame Frame_DK_Crouch_6
+	anim_frame Frame_DK_Crouch_5
+	anim_frame Frame_DK_Crouch_4
+	anim_frame Frame_DK_Crouch_5
+	anim_frame Frame_DK_Crouch_6
+	anim_frame Frame_DK_Crouch_7
+	anim_frame Frame_DK_Crouch_6
+	anim_frame Frame_DK_Crouch_3_2
+	anim_frame Frame_DK_Crouch_2_2
+	anim_frame Frame_DK_Crouch_1_2
 	anim_frame Frame_DK_Crouch_3
 	anim_frame Frame_DK_Crouch_2
 	anim_frame Frame_DK_Crouch_1

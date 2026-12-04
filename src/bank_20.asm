@@ -1104,26 +1104,26 @@ Frame_DK_Crouch_2::
 Frame_DK_Crouch_3::
 	frame FrameTiles_DK_Crouch_3, FrameSprites_DK_Crouch_3, 14
 
-Frame_Anim_DK_HandSlap_1::
-	frame FrameTiles_Anim_DK_HandSlap_1, FrameSprites_Anim_DK_HandSlap_1, 12
+Frame_DK_Crouch_1_2::
+	frame FrameTiles_DK_Crouch_1_2, FrameSprites_DK_Crouch_1_2, 12
 
-Frame_Anim_DK_HandSlap_2::
-	frame FrameTiles_Anim_DK_HandSlap_2, FrameSprites_Anim_DK_HandSlap_2, 12
+Frame_DK_Crouch_2_2::
+	frame FrameTiles_DK_Crouch_2_2, FrameSprites_DK_Crouch_2_2, 12
 
-Frame_Anim_DK_HandSlap_3::
-	frame FrameTiles_Anim_DK_HandSlap_3, FrameSprites_Anim_DK_HandSlap_3, 14
+Frame_DK_Crouch_3_2::
+	frame FrameTiles_DK_Crouch_3_2, FrameSprites_DK_Crouch_3_2, 14
 
-Frame_Anim_DK_HandSlap_4::
-	frame FrameTiles_Anim_DK_HandSlap_4, FrameSprites_Anim_DK_HandSlap_4, 14
+Frame_DK_Crouch_4::
+	frame FrameTiles_DK_Crouch_4, FrameSprites_DK_Crouch_4, 14
 
-Frame_Anim_DK_HandSlap_5::
-	frame FrameTiles_Anim_DK_HandSlap_5, FrameSprites_Anim_DK_HandSlap_5, 14
+Frame_DK_Crouch_5::
+	frame FrameTiles_DK_Crouch_5, FrameSprites_DK_Crouch_5, 14
 
-Frame_Anim_DK_HandSlap_6::
-	frame FrameTiles_Anim_DK_HandSlap_6, FrameSprites_Anim_DK_HandSlap_6, 14
+Frame_DK_Crouch_6::
+	frame FrameTiles_DK_Crouch_6, FrameSprites_DK_Crouch_6, 14
 
-Frame_Anim_DK_HandSlap_7::
-	frame FrameTiles_Anim_DK_HandSlap_7, FrameSprites_Anim_DK_HandSlap_7, 14
+Frame_DK_Crouch_7::
+	frame FrameTiles_DK_Crouch_7, FrameSprites_DK_Crouch_7, 14
 
 Frame_SpawnCollectedBanana_17::
 	frame FrameTiles_SpawnCollectedBanana_17, FrameSprites_SpawnCollectedBanana_17, 12

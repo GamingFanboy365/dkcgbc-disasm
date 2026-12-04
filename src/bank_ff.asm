@@ -229,7 +229,7 @@ FEText_FunkysFishingUseThe::
 	db "   attack with the", $86
 	db "      B Button.", $87
 
-FEWords_WinnerLoserPausedcontinuequitQui::
+FEWords_English::
 	db "  Winner!", $86
 	db "   Loser.", $86
 	db "PAUSEDCONTINUEQUIT?QUITY"
@@ -431,7 +431,7 @@ FEText_GameOver_2::
 	db $08, $00, $00, $00 ; header: position and box, tentative
 	db "      Game over", $87
 
-FEWords_GagnPerdu::
+FEWords_French_WinLose::
 	db "Gagn", $e9, "!", $86
 	db "Perdu!", $86
 
@@ -499,7 +499,7 @@ FEText_FunkyPCheUtilisez::
 	db " combos ou attaquez", $86
 	db "  avec le Bouton B.", $87
 
-FEWords_MeilleurScorepausecontiNuequitte::
+FEWords_French::
 	db "Meilleur scorePAUSECONTI"
 	db "NUEQUITTER ?QUITTEROUINO"
 	db "N Merci d'avoir jou", $e9, $86
@@ -781,7 +781,7 @@ FEText_FunkyFischerSetzeDas::
 	db "   f", $fc, "hrst du eine", $86
 	db " Kombi-Attacke aus!", $87
 
-FEWords_HighscorepauseweiterabbrEchenAbb::
+FEWords_German::
 	db "HighscorePAUSEWEITERABBR"
 	db "ECHEN?ABBRECHENJANEIN Wo"
 	db "w! Du bist der", $86
@@ -993,7 +993,7 @@ FEText_Fin::
 	db $08, $00, $00, $00 ; header: position and box, tentative
 	db "         Fin", $87
 
-FEWords_GanadorPerdedor::
+FEWords_Spanish_WinLose::
 	db " ", $a1, "Ganador!", $86
 	db " Perdedor.", $86
 
@@ -1062,7 +1062,7 @@ FEText_PescaDeFunkyUsa::
 	db "    combo con el", $86
 	db "      Bot", $f3, "n B.", $87
 
-FEWords_RecordspausacontinuarSaLirSalirs::
+FEWords_Spanish::
 	db "RecordsPAUSACONTINUAR", $bf, "SA"
 	db "LIR?SALIRS", $cd, "NO Gracias po"
 	db "r jugar", $86
@@ -1272,7 +1272,7 @@ FEText_FineGioco::
 	db $08, $00, $00, $00 ; header: position and box, tentative
 	db "     Fine gioco", $87
 
-FEWords_HaiVintoHaiPerso::
+FEWords_Italian_WinLose::
 	db "Hai vinto!", $86
 	db "Hai perso.", $86
 
@@ -1343,7 +1343,7 @@ FEText_LaPescaDiFunky::
 	db "   bomba premi il", $86
 	db "     pulsante B.", $87
 
-FEWords_RecordpausacontinuaesciEscisNogr::
+FEWords_Italian::
 	db "RecordPAUSACONTINUAESCI?"
 	db "ESCIS", $cc, "NOGrazie per aver", $86
 	db "giocato a Donkey", $86

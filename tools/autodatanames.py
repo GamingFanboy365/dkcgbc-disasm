@@ -16,6 +16,15 @@ what uses it:
   FrameTiles_<frame>,      a frame's graphics and sprite layout, after the
   FrameSprites_<frame>     frame
 
+  Anim_DK_<move>,          the player's scripts, by their number in
+  Anim_Diddy_<move>        PlayerAnimations (hints.PLAYER_ANIMATIONS); a
+                           label such a script loops back to is ..._Loop
+  BananaString_NNN         the banana strings of bank $03, by position
+  SpellWord_<word>         a letter-block word, after the word it spells
+
+Data with no user to go by is named after the label before it, which can
+mislead; tools/names.py names such data by hand.
+
 Where several items get the same name they are numbered in address order
 (Frame_Zinger_Patrol_1, _2, ...). Names in tools/names.py and tools/hints.py
 take precedence. The result is written to tools/datanames.py, which
@@ -191,7 +200,7 @@ def main():
         idx = "%0*d" % (width, entries.index(n))
         if k.startswith(tb):
             return ("FULL", "%s_%s" % (k, idx))
-        if first_word(tb) == first_word(k):
+        if first_word(tb) == first_word(k) and not tb.startswith("SpriteAnim"):
             tb = tb[len(first_word(tb)):]
         sep = "_" if tb[-1:].isdigit() else ""
         return ("FULL", "%s_%s%s%s" % (k, tb, sep, idx) if tb else "%s_%s" % (k, idx))
@@ -316,6 +325,11 @@ def main():
             # levels: numbered by their position in the bank
             base[n] = ("FULL", "%s_%03d" % ("BananaString" if k == "LevelObjBlock" else "BananaStringUnused", banana_index[n]))
             return base[n]
+        if k == "SpellWord":
+            m = re.search(r"spells (\w+)", raw_comment.get(n, ""))
+            if m:
+                base[n] = m.group(1).capitalize() + ("" if users[n] else "_Unused")
+                return base[n]
         if k == "ObjScript" and "no object list points here" in raw_comment.get(n, ""):
             m = re.search(r"-- Run(\w+?)Script", raw_comment[n])
             base[n] = (m.group(1) if m else "Object") + "_Unused"

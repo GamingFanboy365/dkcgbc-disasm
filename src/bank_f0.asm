@@ -3495,16 +3495,16 @@ SpriteAttrs_SpriteAnim13::
 	db $00, $00, $01, $01
 
 SpriteAnim14::
-	db 10, BANK(FESprites_SpriteAnim14_0), HIGH(FESprites_SpriteAnim14_0), LOW(FESprites_SpriteAnim14_0), HIGH(SpriteLayout_Anim14_0), LOW(SpriteLayout_Anim14_0) ; sprites, tiles, layout; variant 0
-	db 6, BANK(FESprites_SpriteAnim14_1), HIGH(FESprites_SpriteAnim14_1), LOW(FESprites_SpriteAnim14_1), HIGH(SpriteLayout_Anim14_1), LOW(SpriteLayout_Anim14_1) ; variant 1
-	db 4, BANK(FESprites_SpriteAnim14_2), HIGH(FESprites_SpriteAnim14_2), LOW(FESprites_SpriteAnim14_2), HIGH(SpriteLayout_Anim14_2), LOW(SpriteLayout_Anim14_2) ; variant 2
-	db 2, BANK(FESprites_SpriteAnim14_3), HIGH(FESprites_SpriteAnim14_3), LOW(FESprites_SpriteAnim14_3), HIGH(SpriteLayout_Anim14_3), LOW(SpriteLayout_Anim14_3) ; variant 3
-	db 10, BANK(FESprites_SpriteAnim14_4), HIGH(FESprites_SpriteAnim14_4), LOW(FESprites_SpriteAnim14_4), HIGH(SpriteLayout_Anim14_4), LOW(SpriteLayout_Anim14_4) ; variant 4
-	db 6, BANK(FESprites_SpriteAnim14_5), HIGH(FESprites_SpriteAnim14_5), LOW(FESprites_SpriteAnim14_5), HIGH(SpriteLayout_Anim14_5), LOW(SpriteLayout_Anim14_5) ; variant 5
-	db 4, BANK(FESprites_SpriteAnim14_6), HIGH(FESprites_SpriteAnim14_6), LOW(FESprites_SpriteAnim14_6), HIGH(SpriteLayout_Anim14_6), LOW(SpriteLayout_Anim14_6) ; variant 6
-	db 2, BANK(FESprites_SpriteAnim14_7), HIGH(FESprites_SpriteAnim14_7), LOW(FESprites_SpriteAnim14_7), HIGH(SpriteLayout_Anim14_7), LOW(SpriteLayout_Anim14_7) ; variant 7
+	db 10, BANK(FESprites_SpriteAnim14_0), HIGH(FESprites_SpriteAnim14_0), LOW(FESprites_SpriteAnim14_0), HIGH(SpriteLayout_SpriteAnim14_0), LOW(SpriteLayout_SpriteAnim14_0) ; sprites, tiles, layout; variant 0
+	db 6, BANK(FESprites_SpriteAnim14_1), HIGH(FESprites_SpriteAnim14_1), LOW(FESprites_SpriteAnim14_1), HIGH(SpriteLayout_SpriteAnim14_1), LOW(SpriteLayout_SpriteAnim14_1) ; variant 1
+	db 4, BANK(FESprites_SpriteAnim14_2), HIGH(FESprites_SpriteAnim14_2), LOW(FESprites_SpriteAnim14_2), HIGH(SpriteLayout_SpriteAnim14_2), LOW(SpriteLayout_SpriteAnim14_2) ; variant 2
+	db 2, BANK(FESprites_SpriteAnim14_3), HIGH(FESprites_SpriteAnim14_3), LOW(FESprites_SpriteAnim14_3), HIGH(SpriteLayout_SpriteAnim14_3), LOW(SpriteLayout_SpriteAnim14_3) ; variant 3
+	db 10, BANK(FESprites_SpriteAnim14_4), HIGH(FESprites_SpriteAnim14_4), LOW(FESprites_SpriteAnim14_4), HIGH(SpriteLayout_SpriteAnim14_4), LOW(SpriteLayout_SpriteAnim14_4) ; variant 4
+	db 6, BANK(FESprites_SpriteAnim14_5), HIGH(FESprites_SpriteAnim14_5), LOW(FESprites_SpriteAnim14_5), HIGH(SpriteLayout_SpriteAnim14_5), LOW(SpriteLayout_SpriteAnim14_5) ; variant 5
+	db 4, BANK(FESprites_SpriteAnim14_6), HIGH(FESprites_SpriteAnim14_6), LOW(FESprites_SpriteAnim14_6), HIGH(SpriteLayout_SpriteAnim14_6), LOW(SpriteLayout_SpriteAnim14_6) ; variant 6
+	db 2, BANK(FESprites_SpriteAnim14_7), HIGH(FESprites_SpriteAnim14_7), LOW(FESprites_SpriteAnim14_7), HIGH(SpriteLayout_SpriteAnim14_7), LOW(SpriteLayout_SpriteAnim14_7) ; variant 7
 
-SpriteLayout_Anim14_0::
+SpriteLayout_SpriteAnim14_0::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 	db -8, 16
@@ -3516,7 +3516,7 @@ SpriteLayout_Anim14_0::
 	db -8, 16
 	db 8, 0
 
-SpriteLayout_Anim14_1::
+SpriteLayout_SpriteAnim14_1::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 	db -8, 16
@@ -3524,43 +3524,43 @@ SpriteLayout_Anim14_1::
 	db -8, 16
 	db 8, 0
 
-SpriteLayout_Anim14_2::
+SpriteLayout_SpriteAnim14_2::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 	db -8, 16
 	db 8, 0
 
-SpriteLayout_Anim14_3::
+SpriteLayout_SpriteAnim14_3::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim14_4::
-	db 0, 0 ; dx, dy from the previous sprite
-	db 8, 0
-	db 8, 0
-	db 8, 0
-	db 8, 0
-	db 8, 0
-	db 8, 0
-	db 8, 0
-	db 8, 0
-	db 8, 0
-
-SpriteLayout_Anim14_5::
+SpriteLayout_SpriteAnim14_4::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 	db 8, 0
 	db 8, 0
 	db 8, 0
 	db 8, 0
+	db 8, 0
+	db 8, 0
+	db 8, 0
+	db 8, 0
 
-SpriteLayout_Anim14_6::
+SpriteLayout_SpriteAnim14_5::
+	db 0, 0 ; dx, dy from the previous sprite
+	db 8, 0
+	db 8, 0
+	db 8, 0
+	db 8, 0
+	db 8, 0
+
+SpriteLayout_SpriteAnim14_6::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 	db 8, 0
 	db 8, 0
 
-SpriteLayout_Anim14_7::
+SpriteLayout_SpriteAnim14_7::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 
@@ -3604,12 +3604,12 @@ SpriteLayout_SpriteAnim15_3::
 	db 0, 16
 
 SpriteAnim16::
-	db 13, BANK(FESprites_SpriteAnim16_0), HIGH(FESprites_SpriteAnim16_0), LOW(FESprites_SpriteAnim16_0), HIGH(SpriteLayout_Anim16_0), LOW(SpriteLayout_Anim16_0) ; sprites, tiles, layout; variant 0
-	db 13, BANK(FESprites_SpriteAnim16_1), HIGH(FESprites_SpriteAnim16_1), LOW(FESprites_SpriteAnim16_1), HIGH(SpriteLayout_Anim16_1), LOW(SpriteLayout_Anim16_1) ; variant 1
-	db 10, BANK(FESprites_SpriteAnim16_2), HIGH(FESprites_SpriteAnim16_2), LOW(FESprites_SpriteAnim16_2), HIGH(SpriteLayout_Anim16_2), LOW(SpriteLayout_Anim16_2) ; variant 2
-	db 11, BANK(FESprites_SpriteAnim16_3), HIGH(FESprites_SpriteAnim16_3), LOW(FESprites_SpriteAnim16_3), HIGH(SpriteLayout_Anim16_3), LOW(SpriteLayout_Anim16_3) ; variant 3
+	db 13, BANK(FESprites_SpriteAnim16_0), HIGH(FESprites_SpriteAnim16_0), LOW(FESprites_SpriteAnim16_0), HIGH(SpriteLayout_SpriteAnim16_0), LOW(SpriteLayout_SpriteAnim16_0) ; sprites, tiles, layout; variant 0
+	db 13, BANK(FESprites_SpriteAnim16_1), HIGH(FESprites_SpriteAnim16_1), LOW(FESprites_SpriteAnim16_1), HIGH(SpriteLayout_SpriteAnim16_1), LOW(SpriteLayout_SpriteAnim16_1) ; variant 1
+	db 10, BANK(FESprites_SpriteAnim16_2), HIGH(FESprites_SpriteAnim16_2), LOW(FESprites_SpriteAnim16_2), HIGH(SpriteLayout_SpriteAnim16_2), LOW(SpriteLayout_SpriteAnim16_2) ; variant 2
+	db 11, BANK(FESprites_SpriteAnim16_3), HIGH(FESprites_SpriteAnim16_3), LOW(FESprites_SpriteAnim16_3), HIGH(SpriteLayout_SpriteAnim16_3), LOW(SpriteLayout_SpriteAnim16_3) ; variant 3
 
-SpriteLayout_Anim16_0::
+SpriteLayout_SpriteAnim16_0::
 	db -14, -80 ; dx, dy from the previous sprite
 	db 3, 16
 	db -1, 20
@@ -3624,7 +3624,7 @@ SpriteLayout_Anim16_0::
 	db -2, 19
 	db 8, -54
 
-SpriteLayout_Anim16_1::
+SpriteLayout_SpriteAnim16_1::
 	db -13, -80 ; dx, dy from the previous sprite
 	db 3, 16
 	db -2, 16
@@ -3639,7 +3639,7 @@ SpriteLayout_Anim16_1::
 	db -3, 18
 	db 10, -50
 
-SpriteLayout_Anim16_2::
+SpriteLayout_SpriteAnim16_2::
 	db -14, -76 ; dx, dy from the previous sprite
 	db 3, 16
 	db 5, -17
@@ -3651,7 +3651,7 @@ SpriteLayout_Anim16_2::
 	db -4, 18
 	db 9, -32
 
-SpriteLayout_Anim16_3::
+SpriteLayout_SpriteAnim16_3::
 	db -14, -80 ; dx, dy from the previous sprite
 	db 0, 22
 	db 8, -22
@@ -3665,67 +3665,67 @@ SpriteLayout_Anim16_3::
 	db 0, 22
 
 SpriteAnim17::
-	db 2, BANK(FESprites_SpriteAnim17_0), HIGH(FESprites_SpriteAnim17_0), LOW(FESprites_SpriteAnim17_0), HIGH(SpriteLayout_Anim17_0), LOW(SpriteLayout_Anim17_0) ; sprites, tiles, layout; variant 0
-	db 3, BANK(FESprites_SpriteAnim17_1), HIGH(FESprites_SpriteAnim17_1), LOW(FESprites_SpriteAnim17_1), HIGH(SpriteLayout_Anim17_1), LOW(SpriteLayout_Anim17_1) ; variant 1
-	db 3, BANK(FESprites_SpriteAnim17_2), HIGH(FESprites_SpriteAnim17_2), LOW(FESprites_SpriteAnim17_2), HIGH(SpriteLayout_Anim17_2), LOW(SpriteLayout_Anim17_2) ; variant 2
-	db 3, BANK(FESprites_SpriteAnim17_3), HIGH(FESprites_SpriteAnim17_3), LOW(FESprites_SpriteAnim17_3), HIGH(SpriteLayout_Anim17_3), LOW(SpriteLayout_Anim17_3) ; variant 3
-	db 2, BANK(FESprites_SpriteAnim17_4), HIGH(FESprites_SpriteAnim17_4), LOW(FESprites_SpriteAnim17_4), HIGH(SpriteLayout_Anim17_4), LOW(SpriteLayout_Anim17_4) ; variant 4
-	db 2, BANK(FESprites_SpriteAnim17_5), HIGH(FESprites_SpriteAnim17_5), LOW(FESprites_SpriteAnim17_5), HIGH(SpriteLayout_Anim17_5), LOW(SpriteLayout_Anim17_5) ; variant 5
-	db 2, BANK(FESprites_SpriteAnim17_6), HIGH(FESprites_SpriteAnim17_6), LOW(FESprites_SpriteAnim17_6), HIGH(SpriteLayout_Anim17_6), LOW(SpriteLayout_Anim17_6) ; variant 6
+	db 2, BANK(FESprites_SpriteAnim17_0), HIGH(FESprites_SpriteAnim17_0), LOW(FESprites_SpriteAnim17_0), HIGH(SpriteLayout_SpriteAnim17_0), LOW(SpriteLayout_SpriteAnim17_0) ; sprites, tiles, layout; variant 0
+	db 3, BANK(FESprites_SpriteAnim17_1), HIGH(FESprites_SpriteAnim17_1), LOW(FESprites_SpriteAnim17_1), HIGH(SpriteLayout_SpriteAnim17_1), LOW(SpriteLayout_SpriteAnim17_1) ; variant 1
+	db 3, BANK(FESprites_SpriteAnim17_2), HIGH(FESprites_SpriteAnim17_2), LOW(FESprites_SpriteAnim17_2), HIGH(SpriteLayout_SpriteAnim17_2), LOW(SpriteLayout_SpriteAnim17_2) ; variant 2
+	db 3, BANK(FESprites_SpriteAnim17_3), HIGH(FESprites_SpriteAnim17_3), LOW(FESprites_SpriteAnim17_3), HIGH(SpriteLayout_SpriteAnim17_3), LOW(SpriteLayout_SpriteAnim17_3) ; variant 3
+	db 2, BANK(FESprites_SpriteAnim17_4), HIGH(FESprites_SpriteAnim17_4), LOW(FESprites_SpriteAnim17_4), HIGH(SpriteLayout_SpriteAnim17_4), LOW(SpriteLayout_SpriteAnim17_4) ; variant 4
+	db 2, BANK(FESprites_SpriteAnim17_5), HIGH(FESprites_SpriteAnim17_5), LOW(FESprites_SpriteAnim17_5), HIGH(SpriteLayout_SpriteAnim17_5), LOW(SpriteLayout_SpriteAnim17_5) ; variant 5
+	db 2, BANK(FESprites_SpriteAnim17_6), HIGH(FESprites_SpriteAnim17_6), LOW(FESprites_SpriteAnim17_6), HIGH(SpriteLayout_SpriteAnim17_6), LOW(SpriteLayout_SpriteAnim17_6) ; variant 6
 
-SpriteLayout_Anim17_0::
+SpriteLayout_SpriteAnim17_0::
 	db -7, -9 ; dx, dy from the previous sprite
 	db 8, -1
 
-SpriteLayout_Anim17_1::
+SpriteLayout_SpriteAnim17_1::
 	db -6, -15 ; dx, dy from the previous sprite
 	db 8, 1
 	db -6, 15
 
-SpriteLayout_Anim17_2::
+SpriteLayout_SpriteAnim17_2::
 	db -7, -15 ; dx, dy from the previous sprite
 	db 4, 16
 	db 4, -16
 
-SpriteLayout_Anim17_3::
+SpriteLayout_SpriteAnim17_3::
 	db -6, -14 ; dx, dy from the previous sprite
 	db 3, 16
 	db 5, -16
 
-SpriteLayout_Anim17_4::
+SpriteLayout_SpriteAnim17_4::
 	db -7, -9 ; dx, dy from the previous sprite
 	db 8, -1
 
-SpriteLayout_Anim17_5::
+SpriteLayout_SpriteAnim17_5::
 	db -7, -6 ; dx, dy from the previous sprite
 	db 8, -1
 
-SpriteLayout_Anim17_6::
+SpriteLayout_SpriteAnim17_6::
 	db -6, -3 ; dx, dy from the previous sprite
 	db 8, 0
 
 SpriteAnim18::
-	db 2, BANK(FESprites_SpriteAnim18_0), HIGH(FESprites_SpriteAnim18_0), LOW(FESprites_SpriteAnim18_0), HIGH(SpriteLayout_Anim18_0), LOW(SpriteLayout_Anim18_0) ; sprites, tiles, layout; variant 0
-	db 2, BANK(FESprites_SpriteAnim18_1), HIGH(FESprites_SpriteAnim18_1), LOW(FESprites_SpriteAnim18_1), HIGH(SpriteLayout_Anim18_1), LOW(SpriteLayout_Anim18_1) ; variant 1
-	db 2, BANK(FESprites_SpriteAnim18_2), HIGH(FESprites_SpriteAnim18_2), LOW(FESprites_SpriteAnim18_2), HIGH(SpriteLayout_Anim18_2), LOW(SpriteLayout_Anim18_2) ; variant 2
-	db 2, BANK(FESprites_SpriteAnim18_1), HIGH(FESprites_SpriteAnim18_1), LOW(FESprites_SpriteAnim18_1), HIGH(SpriteLayout_Anim18_1), LOW(SpriteLayout_Anim18_1) ; variant 3
-	db 2, BANK(FESprites_SpriteAnim18_0), HIGH(FESprites_SpriteAnim18_0), LOW(FESprites_SpriteAnim18_0), HIGH(SpriteLayout_Anim18_0), LOW(SpriteLayout_Anim18_0) ; variant 4
-	db 2, BANK(FESprites_SpriteAnim18_3), HIGH(FESprites_SpriteAnim18_3), LOW(FESprites_SpriteAnim18_3), HIGH(SpriteLayout_Anim18_3), LOW(SpriteLayout_Anim18_3) ; variant 5
-	db 2, BANK(FESprites_SpriteAnim18_0), HIGH(FESprites_SpriteAnim18_0), LOW(FESprites_SpriteAnim18_0), HIGH(SpriteLayout_Anim18_0), LOW(SpriteLayout_Anim18_0) ; variant 6
+	db 2, BANK(FESprites_SpriteAnim18_0), HIGH(FESprites_SpriteAnim18_0), LOW(FESprites_SpriteAnim18_0), HIGH(SpriteLayout_SpriteAnim18_0), LOW(SpriteLayout_SpriteAnim18_0) ; sprites, tiles, layout; variant 0
+	db 2, BANK(FESprites_SpriteAnim18_1), HIGH(FESprites_SpriteAnim18_1), LOW(FESprites_SpriteAnim18_1), HIGH(SpriteLayout_SpriteAnim18_1), LOW(SpriteLayout_SpriteAnim18_1) ; variant 1
+	db 2, BANK(FESprites_SpriteAnim18_2), HIGH(FESprites_SpriteAnim18_2), LOW(FESprites_SpriteAnim18_2), HIGH(SpriteLayout_SpriteAnim18_2), LOW(SpriteLayout_SpriteAnim18_2) ; variant 2
+	db 2, BANK(FESprites_SpriteAnim18_1), HIGH(FESprites_SpriteAnim18_1), LOW(FESprites_SpriteAnim18_1), HIGH(SpriteLayout_SpriteAnim18_1), LOW(SpriteLayout_SpriteAnim18_1) ; variant 3
+	db 2, BANK(FESprites_SpriteAnim18_0), HIGH(FESprites_SpriteAnim18_0), LOW(FESprites_SpriteAnim18_0), HIGH(SpriteLayout_SpriteAnim18_0), LOW(SpriteLayout_SpriteAnim18_0) ; variant 4
+	db 2, BANK(FESprites_SpriteAnim18_3), HIGH(FESprites_SpriteAnim18_3), LOW(FESprites_SpriteAnim18_3), HIGH(SpriteLayout_SpriteAnim18_3), LOW(SpriteLayout_SpriteAnim18_3) ; variant 5
+	db 2, BANK(FESprites_SpriteAnim18_0), HIGH(FESprites_SpriteAnim18_0), LOW(FESprites_SpriteAnim18_0), HIGH(SpriteLayout_SpriteAnim18_0), LOW(SpriteLayout_SpriteAnim18_0) ; variant 6
 
-SpriteLayout_Anim18_0::
+SpriteLayout_SpriteAnim18_0::
 	db -8, -9 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim18_2::
+SpriteLayout_SpriteAnim18_2::
 	db -8, -5 ; dx, dy from the previous sprite
 	db 8, -2
 
-SpriteLayout_Anim18_1::
+SpriteLayout_SpriteAnim18_1::
 	db -8, -7 ; dx, dy from the previous sprite
 	db 8, -1
 
-SpriteLayout_Anim18_3::
+SpriteLayout_SpriteAnim18_3::
 	db -8, -12 ; dx, dy from the previous sprite
 	db 8, 0
 
@@ -3770,25 +3770,25 @@ SpriteLayout_SpriteAnim20_3::
 	db -8, 21
 
 SpriteAnim21::
-	db 1, BANK(FESprites_SpriteAnim21_0), HIGH(FESprites_SpriteAnim21_0), LOW(FESprites_SpriteAnim21_0), HIGH(SpriteLayout_Anim21_0), LOW(SpriteLayout_Anim21_0) ; sprites, tiles, layout; variant 0
-	db 2, BANK(FESprites_SpriteAnim21_1), HIGH(FESprites_SpriteAnim21_1), LOW(FESprites_SpriteAnim21_1), HIGH(SpriteLayout_Anim21_1), LOW(SpriteLayout_Anim21_1) ; variant 1
-	db 4, BANK(FESprites_SpriteAnim21_2), HIGH(FESprites_SpriteAnim21_2), LOW(FESprites_SpriteAnim21_2), HIGH(SpriteLayout_Anim21_2), LOW(SpriteLayout_Anim21_2) ; variant 2
-	db 5, BANK(FESprites_SpriteAnim21_3), HIGH(FESprites_SpriteAnim21_3), LOW(FESprites_SpriteAnim21_3), HIGH(SpriteLayout_Anim21_3), LOW(SpriteLayout_Anim21_3) ; variant 3
+	db 1, BANK(FESprites_SpriteAnim21_0), HIGH(FESprites_SpriteAnim21_0), LOW(FESprites_SpriteAnim21_0), HIGH(SpriteLayout_SpriteAnim21_0), LOW(SpriteLayout_SpriteAnim21_0) ; sprites, tiles, layout; variant 0
+	db 2, BANK(FESprites_SpriteAnim21_1), HIGH(FESprites_SpriteAnim21_1), LOW(FESprites_SpriteAnim21_1), HIGH(SpriteLayout_SpriteAnim21_1), LOW(SpriteLayout_SpriteAnim21_1) ; variant 1
+	db 4, BANK(FESprites_SpriteAnim21_2), HIGH(FESprites_SpriteAnim21_2), LOW(FESprites_SpriteAnim21_2), HIGH(SpriteLayout_SpriteAnim21_2), LOW(SpriteLayout_SpriteAnim21_2) ; variant 2
+	db 5, BANK(FESprites_SpriteAnim21_3), HIGH(FESprites_SpriteAnim21_3), LOW(FESprites_SpriteAnim21_3), HIGH(SpriteLayout_SpriteAnim21_3), LOW(SpriteLayout_SpriteAnim21_3) ; variant 3
 
-SpriteLayout_Anim21_0::
+SpriteLayout_SpriteAnim21_0::
 	db -3, -7 ; dx, dy from the previous sprite
 
-SpriteLayout_Anim21_1::
+SpriteLayout_SpriteAnim21_1::
 	db -7, -7 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim21_2::
+SpriteLayout_SpriteAnim21_2::
 	db -12, -6 ; dx, dy from the previous sprite
 	db 8, -9
 	db 0, 16
 	db 8, -8
 
-SpriteLayout_Anim21_3::
+SpriteLayout_SpriteAnim21_3::
 	db -11, -14 ; dx, dy from the previous sprite
 	db 0, 16
 	db 8, -16
@@ -3796,176 +3796,176 @@ SpriteLayout_Anim21_3::
 	db 8, -9
 
 SpriteAnim22::
-	db 4, BANK(FESprites_SpriteAnim22_0), HIGH(FESprites_SpriteAnim22_0), LOW(FESprites_SpriteAnim22_0), HIGH(SpriteLayout_Anim22_0), LOW(SpriteLayout_Anim22_0) ; sprites, tiles, layout; variant 0
-	db 5, BANK(FESprites_SpriteAnim22_1), HIGH(FESprites_SpriteAnim22_1), LOW(FESprites_SpriteAnim22_1), HIGH(SpriteLayout_Anim22_1), LOW(SpriteLayout_Anim22_1) ; variant 1
-	db 4, BANK(FESprites_SpriteAnim22_2), HIGH(FESprites_SpriteAnim22_2), LOW(FESprites_SpriteAnim22_2), HIGH(SpriteLayout_Anim22_2), LOW(SpriteLayout_Anim22_2) ; variant 2
-	db 4, BANK(FESprites_SpriteAnim22_3), HIGH(FESprites_SpriteAnim22_3), LOW(FESprites_SpriteAnim22_3), HIGH(SpriteLayout_Anim22_3), LOW(SpriteLayout_Anim22_3) ; variant 3
-	db 4, BANK(FESprites_SpriteAnim22_4), HIGH(FESprites_SpriteAnim22_4), LOW(FESprites_SpriteAnim22_4), HIGH(SpriteLayout_Anim22_4), LOW(SpriteLayout_Anim22_4) ; variant 4
-	db 4, BANK(FESprites_SpriteAnim22_5), HIGH(FESprites_SpriteAnim22_5), LOW(FESprites_SpriteAnim22_5), HIGH(SpriteLayout_Anim22_5), LOW(SpriteLayout_Anim22_5) ; variant 5
+	db 4, BANK(FESprites_SpriteAnim22_0), HIGH(FESprites_SpriteAnim22_0), LOW(FESprites_SpriteAnim22_0), HIGH(SpriteLayout_SpriteAnim22_0), LOW(SpriteLayout_SpriteAnim22_0) ; sprites, tiles, layout; variant 0
+	db 5, BANK(FESprites_SpriteAnim22_1), HIGH(FESprites_SpriteAnim22_1), LOW(FESprites_SpriteAnim22_1), HIGH(SpriteLayout_SpriteAnim22_1), LOW(SpriteLayout_SpriteAnim22_1) ; variant 1
+	db 4, BANK(FESprites_SpriteAnim22_2), HIGH(FESprites_SpriteAnim22_2), LOW(FESprites_SpriteAnim22_2), HIGH(SpriteLayout_SpriteAnim22_2), LOW(SpriteLayout_SpriteAnim22_2) ; variant 2
+	db 4, BANK(FESprites_SpriteAnim22_3), HIGH(FESprites_SpriteAnim22_3), LOW(FESprites_SpriteAnim22_3), HIGH(SpriteLayout_SpriteAnim22_3), LOW(SpriteLayout_SpriteAnim22_3) ; variant 3
+	db 4, BANK(FESprites_SpriteAnim22_4), HIGH(FESprites_SpriteAnim22_4), LOW(FESprites_SpriteAnim22_4), HIGH(SpriteLayout_SpriteAnim22_4), LOW(SpriteLayout_SpriteAnim22_4) ; variant 4
+	db 4, BANK(FESprites_SpriteAnim22_5), HIGH(FESprites_SpriteAnim22_5), LOW(FESprites_SpriteAnim22_5), HIGH(SpriteLayout_SpriteAnim22_5), LOW(SpriteLayout_SpriteAnim22_5) ; variant 5
 
-SpriteLayout_Anim22_0::
+SpriteLayout_SpriteAnim22_0::
 	db -10, -14 ; dx, dy from the previous sprite
 	db 8, -1
 	db 8, -2
 	db 8, -1
 
-SpriteLayout_Anim22_1::
+SpriteLayout_SpriteAnim22_1::
 	db -10, -13 ; dx, dy from the previous sprite
 	db 8, -4
 	db 0, 2
 	db 8, -2
 	db 8, -1
 
-SpriteLayout_Anim22_2::
+SpriteLayout_SpriteAnim22_2::
 	db -9, -13 ; dx, dy from the previous sprite
 	db 8, -2
 	db 8, 0
 	db 8, 0
 
-SpriteLayout_Anim22_3::
+SpriteLayout_SpriteAnim22_3::
 	db -9, -14 ; dx, dy from the previous sprite
 	db 8, 0
 	db 8, 0
 	db 8, 0
 
-SpriteLayout_Anim22_4::
+SpriteLayout_SpriteAnim22_4::
 	db -10, -14 ; dx, dy from the previous sprite
 	db 8, 0
 	db 8, 0
 	db 8, 0
 
-SpriteLayout_Anim22_5::
+SpriteLayout_SpriteAnim22_5::
 	db -10, -13 ; dx, dy from the previous sprite
 	db 8, -2
 	db 8, -1
 	db 8, -1
 
 SpriteAnim23::
-	db 2, BANK(FESprites_SpriteAnim23_0), HIGH(FESprites_SpriteAnim23_0), LOW(FESprites_SpriteAnim23_0), HIGH(SpriteLayout_Anim23_0), LOW(SpriteLayout_Anim23_0) ; sprites, tiles, layout; variant 0
-	db 4, BANK(FESprites_SpriteAnim23_1), HIGH(FESprites_SpriteAnim23_1), LOW(FESprites_SpriteAnim23_1), HIGH(SpriteLayout_Anim23_1), LOW(SpriteLayout_Anim23_1) ; variant 1
-	db 4, BANK(FESprites_SpriteAnim23_2), HIGH(FESprites_SpriteAnim23_2), LOW(FESprites_SpriteAnim23_2), HIGH(SpriteLayout_Anim23_2), LOW(SpriteLayout_Anim23_2) ; variant 2
-	db 4, BANK(FESprites_SpriteAnim23_3), HIGH(FESprites_SpriteAnim23_3), LOW(FESprites_SpriteAnim23_3), HIGH(SpriteLayout_Anim23_3), LOW(SpriteLayout_Anim23_3) ; variant 3
-	db 3, BANK(FESprites_SpriteAnim23_4), HIGH(FESprites_SpriteAnim23_4), LOW(FESprites_SpriteAnim23_4), HIGH(SpriteLayout_Anim23_4), LOW(SpriteLayout_Anim23_4) ; variant 4
-	db 4, BANK(FESprites_SpriteAnim23_5), HIGH(FESprites_SpriteAnim23_5), LOW(FESprites_SpriteAnim23_5), HIGH(SpriteLayout_Anim23_5), LOW(SpriteLayout_Anim23_5) ; variant 5
-	db 3, BANK(FESprites_SpriteAnim23_6), HIGH(FESprites_SpriteAnim23_6), LOW(FESprites_SpriteAnim23_6), HIGH(SpriteLayout_Anim23_6), LOW(SpriteLayout_Anim23_6) ; variant 6
-	db 4, BANK(FESprites_SpriteAnim23_7), HIGH(FESprites_SpriteAnim23_7), LOW(FESprites_SpriteAnim23_7), HIGH(SpriteLayout_Anim23_7), LOW(SpriteLayout_Anim23_7) ; variant 7
-	db 4, BANK(FESprites_SpriteAnim23_8), HIGH(FESprites_SpriteAnim23_8), LOW(FESprites_SpriteAnim23_8), HIGH(SpriteLayout_Anim23_8), LOW(SpriteLayout_Anim23_8) ; variant 8
-	db 2, BANK(FESprites_SpriteAnim23_9), HIGH(FESprites_SpriteAnim23_9), LOW(FESprites_SpriteAnim23_9), HIGH(SpriteLayout_Anim23_9), LOW(SpriteLayout_Anim23_9) ; variant 9
+	db 2, BANK(FESprites_SpriteAnim23_0), HIGH(FESprites_SpriteAnim23_0), LOW(FESprites_SpriteAnim23_0), HIGH(SpriteLayout_SpriteAnim23_0), LOW(SpriteLayout_SpriteAnim23_0) ; sprites, tiles, layout; variant 0
+	db 4, BANK(FESprites_SpriteAnim23_1), HIGH(FESprites_SpriteAnim23_1), LOW(FESprites_SpriteAnim23_1), HIGH(SpriteLayout_SpriteAnim23_1), LOW(SpriteLayout_SpriteAnim23_1) ; variant 1
+	db 4, BANK(FESprites_SpriteAnim23_2), HIGH(FESprites_SpriteAnim23_2), LOW(FESprites_SpriteAnim23_2), HIGH(SpriteLayout_SpriteAnim23_2), LOW(SpriteLayout_SpriteAnim23_2) ; variant 2
+	db 4, BANK(FESprites_SpriteAnim23_3), HIGH(FESprites_SpriteAnim23_3), LOW(FESprites_SpriteAnim23_3), HIGH(SpriteLayout_SpriteAnim23_3), LOW(SpriteLayout_SpriteAnim23_3) ; variant 3
+	db 3, BANK(FESprites_SpriteAnim23_4), HIGH(FESprites_SpriteAnim23_4), LOW(FESprites_SpriteAnim23_4), HIGH(SpriteLayout_SpriteAnim23_4), LOW(SpriteLayout_SpriteAnim23_4) ; variant 4
+	db 4, BANK(FESprites_SpriteAnim23_5), HIGH(FESprites_SpriteAnim23_5), LOW(FESprites_SpriteAnim23_5), HIGH(SpriteLayout_SpriteAnim23_5), LOW(SpriteLayout_SpriteAnim23_5) ; variant 5
+	db 3, BANK(FESprites_SpriteAnim23_6), HIGH(FESprites_SpriteAnim23_6), LOW(FESprites_SpriteAnim23_6), HIGH(SpriteLayout_SpriteAnim23_6), LOW(SpriteLayout_SpriteAnim23_6) ; variant 6
+	db 4, BANK(FESprites_SpriteAnim23_7), HIGH(FESprites_SpriteAnim23_7), LOW(FESprites_SpriteAnim23_7), HIGH(SpriteLayout_SpriteAnim23_7), LOW(SpriteLayout_SpriteAnim23_7) ; variant 7
+	db 4, BANK(FESprites_SpriteAnim23_8), HIGH(FESprites_SpriteAnim23_8), LOW(FESprites_SpriteAnim23_8), HIGH(SpriteLayout_SpriteAnim23_8), LOW(SpriteLayout_SpriteAnim23_8) ; variant 8
+	db 2, BANK(FESprites_SpriteAnim23_9), HIGH(FESprites_SpriteAnim23_9), LOW(FESprites_SpriteAnim23_9), HIGH(SpriteLayout_SpriteAnim23_9), LOW(SpriteLayout_SpriteAnim23_9) ; variant 9
 
-SpriteLayout_Anim23_0::
+SpriteLayout_SpriteAnim23_0::
 	db -7, -11 ; dx, dy from the previous sprite
 	db 8, -1
 
-SpriteLayout_Anim23_1::
+SpriteLayout_SpriteAnim23_1::
 	db -7, -16 ; dx, dy from the previous sprite
 	db 0, 2
 	db 8, -4
 	db 0, 1
 
-SpriteLayout_Anim23_2::
+SpriteLayout_SpriteAnim23_2::
 	db -10, -15 ; dx, dy from the previous sprite
 	db 5, -2
 	db -2, -3
 	db 8, -4
 
-SpriteLayout_Anim23_3::
+SpriteLayout_SpriteAnim23_3::
 	db -13, -16 ; dx, dy from the previous sprite
 	db 6, -6
 	db 2, 4
 	db 6, -8
 
-SpriteLayout_Anim23_4::
+SpriteLayout_SpriteAnim23_4::
 	db -15, -17 ; dx, dy from the previous sprite
 	db 8, -10
 	db 8, -3
 
-SpriteLayout_Anim23_5::
+SpriteLayout_SpriteAnim23_5::
 	db -16, -21 ; dx, dy from the previous sprite
 	db -3, 0
 	db 11, -4
 	db 8, -4
 
-SpriteLayout_Anim23_6::
+SpriteLayout_SpriteAnim23_6::
 	db -13, -15 ; dx, dy from the previous sprite
 	db 8, -7
 	db 7, -2
 
-SpriteLayout_Anim23_7::
+SpriteLayout_SpriteAnim23_7::
 	db -10, -14 ; dx, dy from the previous sprite
 	db 8, -6
 	db -4, 3
 	db 9, -2
 
-SpriteLayout_Anim23_8::
+SpriteLayout_SpriteAnim23_8::
 	db -7, -14 ; dx, dy from the previous sprite
 	db 0, 2
 	db 8, -5
 	db 1, 1
 
-SpriteLayout_Anim23_9::
+SpriteLayout_SpriteAnim23_9::
 	db -5, -13 ; dx, dy from the previous sprite
 	db 8, 0
 
 SpriteAnim24::
-	db 4, BANK(FESprites_SpriteAnim24_0), HIGH(FESprites_SpriteAnim24_0), LOW(FESprites_SpriteAnim24_0), HIGH(SpriteLayout_Anim24_0), LOW(SpriteLayout_Anim24_0) ; sprites, tiles, layout; variant 0
-	db 4, BANK(FESprites_SpriteAnim24_1), HIGH(FESprites_SpriteAnim24_1), LOW(FESprites_SpriteAnim24_1), HIGH(SpriteLayout_Anim24_1), LOW(SpriteLayout_Anim24_1) ; variant 1
-	db 4, BANK(FESprites_SpriteAnim24_2), HIGH(FESprites_SpriteAnim24_2), LOW(FESprites_SpriteAnim24_2), HIGH(SpriteLayout_Anim24_2), LOW(SpriteLayout_Anim24_2) ; variant 2
-	db 4, BANK(FESprites_SpriteAnim24_3), HIGH(FESprites_SpriteAnim24_3), LOW(FESprites_SpriteAnim24_3), HIGH(SpriteLayout_Anim24_3), LOW(SpriteLayout_Anim24_3) ; variant 3
-	db 4, BANK(FESprites_SpriteAnim24_4), HIGH(FESprites_SpriteAnim24_4), LOW(FESprites_SpriteAnim24_4), HIGH(SpriteLayout_Anim24_4), LOW(SpriteLayout_Anim24_4) ; variant 4
-	db 4, BANK(FESprites_SpriteAnim24_5), HIGH(FESprites_SpriteAnim24_5), LOW(FESprites_SpriteAnim24_5), HIGH(SpriteLayout_Anim24_5), LOW(SpriteLayout_Anim24_5) ; variant 5
-	db 4, BANK(FESprites_SpriteAnim24_6), HIGH(FESprites_SpriteAnim24_6), LOW(FESprites_SpriteAnim24_6), HIGH(SpriteLayout_Anim24_6), LOW(SpriteLayout_Anim24_6) ; variant 6
-	db 4, BANK(FESprites_SpriteAnim24_7), HIGH(FESprites_SpriteAnim24_7), LOW(FESprites_SpriteAnim24_7), HIGH(SpriteLayout_Anim24_7), LOW(SpriteLayout_Anim24_7) ; variant 7
-	db 5, BANK(FESprites_SpriteAnim24_8), HIGH(FESprites_SpriteAnim24_8), LOW(FESprites_SpriteAnim24_8), HIGH(SpriteLayout_Anim24_8), LOW(SpriteLayout_Anim24_8) ; variant 8
+	db 4, BANK(FESprites_SpriteAnim24_0), HIGH(FESprites_SpriteAnim24_0), LOW(FESprites_SpriteAnim24_0), HIGH(SpriteLayout_SpriteAnim24_0), LOW(SpriteLayout_SpriteAnim24_0) ; sprites, tiles, layout; variant 0
+	db 4, BANK(FESprites_SpriteAnim24_1), HIGH(FESprites_SpriteAnim24_1), LOW(FESprites_SpriteAnim24_1), HIGH(SpriteLayout_SpriteAnim24_1), LOW(SpriteLayout_SpriteAnim24_1) ; variant 1
+	db 4, BANK(FESprites_SpriteAnim24_2), HIGH(FESprites_SpriteAnim24_2), LOW(FESprites_SpriteAnim24_2), HIGH(SpriteLayout_SpriteAnim24_2), LOW(SpriteLayout_SpriteAnim24_2) ; variant 2
+	db 4, BANK(FESprites_SpriteAnim24_3), HIGH(FESprites_SpriteAnim24_3), LOW(FESprites_SpriteAnim24_3), HIGH(SpriteLayout_SpriteAnim24_3), LOW(SpriteLayout_SpriteAnim24_3) ; variant 3
+	db 4, BANK(FESprites_SpriteAnim24_4), HIGH(FESprites_SpriteAnim24_4), LOW(FESprites_SpriteAnim24_4), HIGH(SpriteLayout_SpriteAnim24_4), LOW(SpriteLayout_SpriteAnim24_4) ; variant 4
+	db 4, BANK(FESprites_SpriteAnim24_5), HIGH(FESprites_SpriteAnim24_5), LOW(FESprites_SpriteAnim24_5), HIGH(SpriteLayout_SpriteAnim24_5), LOW(SpriteLayout_SpriteAnim24_5) ; variant 5
+	db 4, BANK(FESprites_SpriteAnim24_6), HIGH(FESprites_SpriteAnim24_6), LOW(FESprites_SpriteAnim24_6), HIGH(SpriteLayout_SpriteAnim24_6), LOW(SpriteLayout_SpriteAnim24_6) ; variant 6
+	db 4, BANK(FESprites_SpriteAnim24_7), HIGH(FESprites_SpriteAnim24_7), LOW(FESprites_SpriteAnim24_7), HIGH(SpriteLayout_SpriteAnim24_7), LOW(SpriteLayout_SpriteAnim24_7) ; variant 7
+	db 5, BANK(FESprites_SpriteAnim24_8), HIGH(FESprites_SpriteAnim24_8), LOW(FESprites_SpriteAnim24_8), HIGH(SpriteLayout_SpriteAnim24_8), LOW(SpriteLayout_SpriteAnim24_8) ; variant 8
 
-SpriteLayout_Anim24_0::
+SpriteLayout_SpriteAnim24_0::
 	db -8, -16 ; dx, dy from the previous sprite
 	db 8, -1
 	db 2, 1
 	db 4, -10
 
-SpriteLayout_Anim24_1::
+SpriteLayout_SpriteAnim24_1::
 	db -7, -16 ; dx, dy from the previous sprite
 	db 8, 0
 	db 2, 2
 	db 3, -12
 
-SpriteLayout_Anim24_2::
+SpriteLayout_SpriteAnim24_2::
 	db -7, -16 ; dx, dy from the previous sprite
 	db 8, 0
 	db 0, 4
 	db 3, -14
 
-SpriteLayout_Anim24_3::
+SpriteLayout_SpriteAnim24_3::
 	db -7, -16 ; dx, dy from the previous sprite
 	db 6, 3
 	db 2, -3
 	db 3, -10
 
-SpriteLayout_Anim24_4::
+SpriteLayout_SpriteAnim24_4::
 	db -8, -16 ; dx, dy from the previous sprite
 	db 3, 1
 	db 6, -2
 	db 2, -9
 
-SpriteLayout_Anim24_5::
+SpriteLayout_SpriteAnim24_5::
 	db -8, -15 ; dx, dy from the previous sprite
 	db 8, -1
 	db 2, 2
 	db 2, -12
 
-SpriteLayout_Anim24_6::
+SpriteLayout_SpriteAnim24_6::
 	db -7, -15 ; dx, dy from the previous sprite
 	db 8, -1
 	db 0, 4
 	db 4, -14
 
-SpriteLayout_Anim24_7::
+SpriteLayout_SpriteAnim24_7::
 	db -7, -16 ; dx, dy from the previous sprite
 	db 8, 0
 	db -3, 6
 	db 7, -16
 
-SpriteLayout_Anim24_8::
+SpriteLayout_SpriteAnim24_8::
 	db -8, -16 ; dx, dy from the previous sprite
 	db 3, 2
 	db 5, -2
@@ -3973,16 +3973,16 @@ SpriteLayout_Anim24_8::
 	db 5, -6
 
 SpriteAnim25::
-	db 8, BANK(FESprites_SpriteAnim25_0), HIGH(FESprites_SpriteAnim25_0), LOW(FESprites_SpriteAnim25_0), HIGH(SpriteLayout_Anim25_0), LOW(SpriteLayout_Anim25_0) ; sprites, tiles, layout; variant 0
-	db 8, BANK(FESprites_SpriteAnim25_1), HIGH(FESprites_SpriteAnim25_1), LOW(FESprites_SpriteAnim25_1), HIGH(SpriteLayout_Anim25_1), LOW(SpriteLayout_Anim25_1) ; variant 1
-	db 8, BANK(FESprites_SpriteAnim25_2), HIGH(FESprites_SpriteAnim25_2), LOW(FESprites_SpriteAnim25_2), HIGH(SpriteLayout_Anim25_2), LOW(SpriteLayout_Anim25_2) ; variant 2
-	db 8, BANK(FESprites_SpriteAnim25_3), HIGH(FESprites_SpriteAnim25_3), LOW(FESprites_SpriteAnim25_3), HIGH(SpriteLayout_Anim25_3), LOW(SpriteLayout_Anim25_3) ; variant 3
-	db 8, BANK(FESprites_SpriteAnim25_4), HIGH(FESprites_SpriteAnim25_4), LOW(FESprites_SpriteAnim25_4), HIGH(SpriteLayout_Anim25_4), LOW(SpriteLayout_Anim25_4) ; variant 4
-	db 8, BANK(FESprites_SpriteAnim25_5), HIGH(FESprites_SpriteAnim25_5), LOW(FESprites_SpriteAnim25_5), HIGH(SpriteLayout_Anim25_5), LOW(SpriteLayout_Anim25_5) ; variant 5
-	db 7, BANK(FESprites_SpriteAnim25_6), HIGH(FESprites_SpriteAnim25_6), LOW(FESprites_SpriteAnim25_6), HIGH(SpriteLayout_Anim25_6), LOW(SpriteLayout_Anim25_6) ; variant 6
-	db 8, BANK(FESprites_SpriteAnim25_7), HIGH(FESprites_SpriteAnim25_7), LOW(FESprites_SpriteAnim25_7), HIGH(SpriteLayout_Anim25_7), LOW(SpriteLayout_Anim25_7) ; variant 7
+	db 8, BANK(FESprites_SpriteAnim25_0), HIGH(FESprites_SpriteAnim25_0), LOW(FESprites_SpriteAnim25_0), HIGH(SpriteLayout_SpriteAnim25_0), LOW(SpriteLayout_SpriteAnim25_0) ; sprites, tiles, layout; variant 0
+	db 8, BANK(FESprites_SpriteAnim25_1), HIGH(FESprites_SpriteAnim25_1), LOW(FESprites_SpriteAnim25_1), HIGH(SpriteLayout_SpriteAnim25_1), LOW(SpriteLayout_SpriteAnim25_1) ; variant 1
+	db 8, BANK(FESprites_SpriteAnim25_2), HIGH(FESprites_SpriteAnim25_2), LOW(FESprites_SpriteAnim25_2), HIGH(SpriteLayout_SpriteAnim25_2), LOW(SpriteLayout_SpriteAnim25_2) ; variant 2
+	db 8, BANK(FESprites_SpriteAnim25_3), HIGH(FESprites_SpriteAnim25_3), LOW(FESprites_SpriteAnim25_3), HIGH(SpriteLayout_SpriteAnim25_3), LOW(SpriteLayout_SpriteAnim25_3) ; variant 3
+	db 8, BANK(FESprites_SpriteAnim25_4), HIGH(FESprites_SpriteAnim25_4), LOW(FESprites_SpriteAnim25_4), HIGH(SpriteLayout_SpriteAnim25_4), LOW(SpriteLayout_SpriteAnim25_4) ; variant 4
+	db 8, BANK(FESprites_SpriteAnim25_5), HIGH(FESprites_SpriteAnim25_5), LOW(FESprites_SpriteAnim25_5), HIGH(SpriteLayout_SpriteAnim25_5), LOW(SpriteLayout_SpriteAnim25_5) ; variant 5
+	db 7, BANK(FESprites_SpriteAnim25_6), HIGH(FESprites_SpriteAnim25_6), LOW(FESprites_SpriteAnim25_6), HIGH(SpriteLayout_SpriteAnim25_6), LOW(SpriteLayout_SpriteAnim25_6) ; variant 6
+	db 8, BANK(FESprites_SpriteAnim25_7), HIGH(FESprites_SpriteAnim25_7), LOW(FESprites_SpriteAnim25_7), HIGH(SpriteLayout_SpriteAnim25_7), LOW(SpriteLayout_SpriteAnim25_7) ; variant 7
 
-SpriteLayout_Anim25_0::
+SpriteLayout_SpriteAnim25_0::
 	db -16, -17 ; dx, dy from the previous sprite
 	db 4, -4
 	db 4, 4
@@ -3992,7 +3992,7 @@ SpriteLayout_Anim25_0::
 	db 4, 1
 	db -27, 8
 
-SpriteLayout_Anim25_1::
+SpriteLayout_SpriteAnim25_1::
 	db -19, -17 ; dx, dy from the previous sprite
 	db 8, -4
 	db 0, 5
@@ -4002,7 +4002,7 @@ SpriteLayout_Anim25_1::
 	db 0, 10
 	db 3, -8
 
-SpriteLayout_Anim25_2::
+SpriteLayout_SpriteAnim25_2::
 	db -15, -17 ; dx, dy from the previous sprite
 	db 4, -3
 	db 4, 8
@@ -4012,7 +4012,7 @@ SpriteLayout_Anim25_2::
 	db 2, 3
 	db -26, 5
 
-SpriteLayout_Anim25_3::
+SpriteLayout_SpriteAnim25_3::
 	db -19, -17 ; dx, dy from the previous sprite
 	db 8, -4
 	db 0, 8
@@ -4022,7 +4022,7 @@ SpriteLayout_Anim25_3::
 	db 0, 7
 	db 2, -5
 
-SpriteLayout_Anim25_4::
+SpriteLayout_SpriteAnim25_4::
 	db -19, -14 ; dx, dy from the previous sprite
 	db 8, -8
 	db 0, 9
@@ -4032,7 +4032,7 @@ SpriteLayout_Anim25_4::
 	db 0, 7
 	db 2, -6
 
-SpriteLayout_Anim25_5::
+SpriteLayout_SpriteAnim25_5::
 	db -19, -17 ; dx, dy from the previous sprite
 	db 8, -4
 	db 0, 7
@@ -4042,7 +4042,7 @@ SpriteLayout_Anim25_5::
 	db 0, 8
 	db 2, -8
 
-SpriteLayout_Anim25_6::
+SpriteLayout_SpriteAnim25_6::
 	db -18, -16 ; dx, dy from the previous sprite
 	db 8, -5
 	db 0, 7
@@ -4051,7 +4051,7 @@ SpriteLayout_Anim25_6::
 	db 8, -10
 	db 0, 10
 
-SpriteLayout_Anim25_7::
+SpriteLayout_SpriteAnim25_7::
 	db -19, -17 ; dx, dy from the previous sprite
 	db 8, -4
 	db 0, 6
@@ -4062,185 +4062,185 @@ SpriteLayout_Anim25_7::
 	db 2, -10
 
 SpriteAnim26::
-	db 2, BANK(FESprites_SpriteAnim26_0), HIGH(FESprites_SpriteAnim26_0), LOW(FESprites_SpriteAnim26_0), HIGH(SpriteLayout_Anim26_0), LOW(SpriteLayout_Anim26_0) ; sprites, tiles, layout; variant 0
-	db 2, BANK(FESprites_SpriteAnim26_1), HIGH(FESprites_SpriteAnim26_1), LOW(FESprites_SpriteAnim26_1), HIGH(SpriteLayout_Anim26_1), LOW(SpriteLayout_Anim26_1) ; variant 1
-	db 2, BANK(FESprites_SpriteAnim26_2), HIGH(FESprites_SpriteAnim26_2), LOW(FESprites_SpriteAnim26_2), HIGH(SpriteLayout_Anim26_2), LOW(SpriteLayout_Anim26_2) ; variant 2
-	db 2, BANK(FESprites_SpriteAnim26_3), HIGH(FESprites_SpriteAnim26_3), LOW(FESprites_SpriteAnim26_3), HIGH(SpriteLayout_Anim26_3), LOW(SpriteLayout_Anim26_3) ; variant 3
-	db 2, BANK(FESprites_SpriteAnim26_4), HIGH(FESprites_SpriteAnim26_4), LOW(FESprites_SpriteAnim26_4), HIGH(SpriteLayout_Anim26_4), LOW(SpriteLayout_Anim26_4) ; variant 4
-	db 2, BANK(FESprites_SpriteAnim26_5), HIGH(FESprites_SpriteAnim26_5), LOW(FESprites_SpriteAnim26_5), HIGH(SpriteLayout_Anim26_5), LOW(SpriteLayout_Anim26_5) ; variant 5
-	db 2, BANK(FESprites_SpriteAnim26_6), HIGH(FESprites_SpriteAnim26_6), LOW(FESprites_SpriteAnim26_6), HIGH(SpriteLayout_Anim26_6), LOW(SpriteLayout_Anim26_6) ; variant 6
-	db 2, BANK(FESprites_SpriteAnim26_7), HIGH(FESprites_SpriteAnim26_7), LOW(FESprites_SpriteAnim26_7), HIGH(SpriteLayout_Anim26_7), LOW(SpriteLayout_Anim26_7) ; variant 7
+	db 2, BANK(FESprites_SpriteAnim26_0), HIGH(FESprites_SpriteAnim26_0), LOW(FESprites_SpriteAnim26_0), HIGH(SpriteLayout_SpriteAnim26_0), LOW(SpriteLayout_SpriteAnim26_0) ; sprites, tiles, layout; variant 0
+	db 2, BANK(FESprites_SpriteAnim26_1), HIGH(FESprites_SpriteAnim26_1), LOW(FESprites_SpriteAnim26_1), HIGH(SpriteLayout_SpriteAnim26_1), LOW(SpriteLayout_SpriteAnim26_1) ; variant 1
+	db 2, BANK(FESprites_SpriteAnim26_2), HIGH(FESprites_SpriteAnim26_2), LOW(FESprites_SpriteAnim26_2), HIGH(SpriteLayout_SpriteAnim26_2), LOW(SpriteLayout_SpriteAnim26_2) ; variant 2
+	db 2, BANK(FESprites_SpriteAnim26_3), HIGH(FESprites_SpriteAnim26_3), LOW(FESprites_SpriteAnim26_3), HIGH(SpriteLayout_SpriteAnim26_3), LOW(SpriteLayout_SpriteAnim26_3) ; variant 3
+	db 2, BANK(FESprites_SpriteAnim26_4), HIGH(FESprites_SpriteAnim26_4), LOW(FESprites_SpriteAnim26_4), HIGH(SpriteLayout_SpriteAnim26_4), LOW(SpriteLayout_SpriteAnim26_4) ; variant 4
+	db 2, BANK(FESprites_SpriteAnim26_5), HIGH(FESprites_SpriteAnim26_5), LOW(FESprites_SpriteAnim26_5), HIGH(SpriteLayout_SpriteAnim26_5), LOW(SpriteLayout_SpriteAnim26_5) ; variant 5
+	db 2, BANK(FESprites_SpriteAnim26_6), HIGH(FESprites_SpriteAnim26_6), LOW(FESprites_SpriteAnim26_6), HIGH(SpriteLayout_SpriteAnim26_6), LOW(SpriteLayout_SpriteAnim26_6) ; variant 6
+	db 2, BANK(FESprites_SpriteAnim26_7), HIGH(FESprites_SpriteAnim26_7), LOW(FESprites_SpriteAnim26_7), HIGH(SpriteLayout_SpriteAnim26_7), LOW(SpriteLayout_SpriteAnim26_7) ; variant 7
 
-SpriteLayout_Anim26_0::
+SpriteLayout_SpriteAnim26_0::
 	db -6, -8 ; dx, dy from the previous sprite
 	db 8, 1
 
-SpriteLayout_Anim26_1::
+SpriteLayout_SpriteAnim26_1::
 	db -7, -6 ; dx, dy from the previous sprite
 	db 8, -1
 
-SpriteLayout_Anim26_2::
+SpriteLayout_SpriteAnim26_2::
 	db -7, -5 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim26_3::
+SpriteLayout_SpriteAnim26_3::
 	db -7, -6 ; dx, dy from the previous sprite
 	db 8, 1
 
-SpriteLayout_Anim26_4::
+SpriteLayout_SpriteAnim26_4::
 	db -6, -6 ; dx, dy from the previous sprite
 	db 8, 1
 
-SpriteLayout_Anim26_5::
+SpriteLayout_SpriteAnim26_5::
 	db -7, -6 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim26_6::
+SpriteLayout_SpriteAnim26_6::
 	db -9, -5 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim26_7::
+SpriteLayout_SpriteAnim26_7::
 	db -7, -6 ; dx, dy from the previous sprite
 	db 8, 1
 
 SpriteAnim27::
-	db 4, BANK(FESprites_SpriteAnim27_0), HIGH(FESprites_SpriteAnim27_0), LOW(FESprites_SpriteAnim27_0), HIGH(SpriteLayout_Anim27_0), LOW(SpriteLayout_Anim27_0) ; sprites, tiles, layout; variant 0
-	db 4, BANK(FESprites_SpriteAnim27_1), HIGH(FESprites_SpriteAnim27_1), LOW(FESprites_SpriteAnim27_1), HIGH(SpriteLayout_Anim27_1), LOW(SpriteLayout_Anim27_1) ; variant 1
-	db 4, BANK(FESprites_SpriteAnim27_2), HIGH(FESprites_SpriteAnim27_2), LOW(FESprites_SpriteAnim27_2), HIGH(SpriteLayout_Anim27_2), LOW(SpriteLayout_Anim27_2) ; variant 2
-	db 4, BANK(FESprites_SpriteAnim27_3), HIGH(FESprites_SpriteAnim27_3), LOW(FESprites_SpriteAnim27_3), HIGH(SpriteLayout_Anim27_3), LOW(SpriteLayout_Anim27_3) ; variant 3
-	db 3, BANK(FESprites_SpriteAnim27_4), HIGH(FESprites_SpriteAnim27_4), LOW(FESprites_SpriteAnim27_4), HIGH(SpriteLayout_Anim27_4), LOW(SpriteLayout_Anim27_4) ; variant 4
-	db 2, BANK(FESprites_SpriteAnim27_5), HIGH(FESprites_SpriteAnim27_5), LOW(FESprites_SpriteAnim27_5), HIGH(SpriteLayout_Anim27_5), LOW(SpriteLayout_Anim27_5) ; variant 5
-	db 2, BANK(FESprites_SpriteAnim27_6), HIGH(FESprites_SpriteAnim27_6), LOW(FESprites_SpriteAnim27_6), HIGH(SpriteLayout_Anim27_6), LOW(SpriteLayout_Anim27_6) ; variant 6
+	db 4, BANK(FESprites_SpriteAnim27_0), HIGH(FESprites_SpriteAnim27_0), LOW(FESprites_SpriteAnim27_0), HIGH(SpriteLayout_SpriteAnim27_0), LOW(SpriteLayout_SpriteAnim27_0) ; sprites, tiles, layout; variant 0
+	db 4, BANK(FESprites_SpriteAnim27_1), HIGH(FESprites_SpriteAnim27_1), LOW(FESprites_SpriteAnim27_1), HIGH(SpriteLayout_SpriteAnim27_1), LOW(SpriteLayout_SpriteAnim27_1) ; variant 1
+	db 4, BANK(FESprites_SpriteAnim27_2), HIGH(FESprites_SpriteAnim27_2), LOW(FESprites_SpriteAnim27_2), HIGH(SpriteLayout_SpriteAnim27_2), LOW(SpriteLayout_SpriteAnim27_2) ; variant 2
+	db 4, BANK(FESprites_SpriteAnim27_3), HIGH(FESprites_SpriteAnim27_3), LOW(FESprites_SpriteAnim27_3), HIGH(SpriteLayout_SpriteAnim27_3), LOW(SpriteLayout_SpriteAnim27_3) ; variant 3
+	db 3, BANK(FESprites_SpriteAnim27_4), HIGH(FESprites_SpriteAnim27_4), LOW(FESprites_SpriteAnim27_4), HIGH(SpriteLayout_SpriteAnim27_4), LOW(SpriteLayout_SpriteAnim27_4) ; variant 4
+	db 2, BANK(FESprites_SpriteAnim27_5), HIGH(FESprites_SpriteAnim27_5), LOW(FESprites_SpriteAnim27_5), HIGH(SpriteLayout_SpriteAnim27_5), LOW(SpriteLayout_SpriteAnim27_5) ; variant 5
+	db 2, BANK(FESprites_SpriteAnim27_6), HIGH(FESprites_SpriteAnim27_6), LOW(FESprites_SpriteAnim27_6), HIGH(SpriteLayout_SpriteAnim27_6), LOW(SpriteLayout_SpriteAnim27_6) ; variant 6
 
-SpriteLayout_Anim27_0::
+SpriteLayout_SpriteAnim27_0::
 	db -10, -30 ; dx, dy from the previous sprite
 	db 8, -9
 	db 0, 16
 	db 8, -11
 
-SpriteLayout_Anim27_1::
+SpriteLayout_SpriteAnim27_1::
 	db -10, -27 ; dx, dy from the previous sprite
 	db 8, -9
 	db 0, 16
 	db 8, -11
 
-SpriteLayout_Anim27_2::
+SpriteLayout_SpriteAnim27_2::
 	db -10, -24 ; dx, dy from the previous sprite
 	db 8, -9
 	db 0, 16
 	db 8, -11
 
-SpriteLayout_Anim27_3::
+SpriteLayout_SpriteAnim27_3::
 	db -10, -19 ; dx, dy from the previous sprite
 	db 8, -9
 	db 0, 16
 	db 8, -11
 
-SpriteLayout_Anim27_4::
+SpriteLayout_SpriteAnim27_4::
 	db -7, -14 ; dx, dy from the previous sprite
 	db 7, -5
 	db 1, 7
 
-SpriteLayout_Anim27_5::
+SpriteLayout_SpriteAnim27_5::
 	db -6, -9 ; dx, dy from the previous sprite
 	db 8, -2
 
-SpriteLayout_Anim27_6::
+SpriteLayout_SpriteAnim27_6::
 	db -5, -4 ; dx, dy from the previous sprite
 	db 8, 1
 
 SpriteAnim28::
-	db 3, BANK(FESprites_SpriteAnim28_0), HIGH(FESprites_SpriteAnim28_0), LOW(FESprites_SpriteAnim28_0), HIGH(SpriteLayout_Anim28_0), LOW(SpriteLayout_Anim28_0) ; sprites, tiles, layout; variant 0
-	db 3, BANK(FESprites_SpriteAnim28_1), HIGH(FESprites_SpriteAnim28_1), LOW(FESprites_SpriteAnim28_1), HIGH(SpriteLayout_Anim28_1), LOW(SpriteLayout_Anim28_1) ; variant 1
-	db 3, BANK(FESprites_SpriteAnim28_2), HIGH(FESprites_SpriteAnim28_2), LOW(FESprites_SpriteAnim28_2), HIGH(SpriteLayout_Anim28_2), LOW(SpriteLayout_Anim28_2) ; variant 2
-	db 3, BANK(FESprites_SpriteAnim28_3), HIGH(FESprites_SpriteAnim28_3), LOW(FESprites_SpriteAnim28_3), HIGH(SpriteLayout_Anim28_3), LOW(SpriteLayout_Anim28_3) ; variant 3
-	db 2, BANK(FESprites_SpriteAnim28_4), HIGH(FESprites_SpriteAnim28_4), LOW(FESprites_SpriteAnim28_4), HIGH(SpriteLayout_Anim28_4), LOW(SpriteLayout_Anim28_4) ; variant 4
-	db 2, BANK(FESprites_SpriteAnim28_5), HIGH(FESprites_SpriteAnim28_5), LOW(FESprites_SpriteAnim28_5), HIGH(SpriteLayout_Anim28_5), LOW(SpriteLayout_Anim28_5) ; variant 5
-	db 1, BANK(FESprites_SpriteAnim28_6), HIGH(FESprites_SpriteAnim28_6), LOW(FESprites_SpriteAnim28_6), HIGH(SpriteLayout_Anim28_6), LOW(SpriteLayout_Anim28_6) ; variant 6
+	db 3, BANK(FESprites_SpriteAnim28_0), HIGH(FESprites_SpriteAnim28_0), LOW(FESprites_SpriteAnim28_0), HIGH(SpriteLayout_SpriteAnim28_0), LOW(SpriteLayout_SpriteAnim28_0) ; sprites, tiles, layout; variant 0
+	db 3, BANK(FESprites_SpriteAnim28_1), HIGH(FESprites_SpriteAnim28_1), LOW(FESprites_SpriteAnim28_1), HIGH(SpriteLayout_SpriteAnim28_1), LOW(SpriteLayout_SpriteAnim28_1) ; variant 1
+	db 3, BANK(FESprites_SpriteAnim28_2), HIGH(FESprites_SpriteAnim28_2), LOW(FESprites_SpriteAnim28_2), HIGH(SpriteLayout_SpriteAnim28_2), LOW(SpriteLayout_SpriteAnim28_2) ; variant 2
+	db 3, BANK(FESprites_SpriteAnim28_3), HIGH(FESprites_SpriteAnim28_3), LOW(FESprites_SpriteAnim28_3), HIGH(SpriteLayout_SpriteAnim28_3), LOW(SpriteLayout_SpriteAnim28_3) ; variant 3
+	db 2, BANK(FESprites_SpriteAnim28_4), HIGH(FESprites_SpriteAnim28_4), LOW(FESprites_SpriteAnim28_4), HIGH(SpriteLayout_SpriteAnim28_4), LOW(SpriteLayout_SpriteAnim28_4) ; variant 4
+	db 2, BANK(FESprites_SpriteAnim28_5), HIGH(FESprites_SpriteAnim28_5), LOW(FESprites_SpriteAnim28_5), HIGH(SpriteLayout_SpriteAnim28_5), LOW(SpriteLayout_SpriteAnim28_5) ; variant 5
+	db 1, BANK(FESprites_SpriteAnim28_6), HIGH(FESprites_SpriteAnim28_6), LOW(FESprites_SpriteAnim28_6), HIGH(SpriteLayout_SpriteAnim28_6), LOW(SpriteLayout_SpriteAnim28_6) ; variant 6
 
-SpriteLayout_Anim28_0::
+SpriteLayout_SpriteAnim28_0::
 	db -9, -32 ; dx, dy from the previous sprite
 	db 8, -1
 	db 6, 11
 
-SpriteLayout_Anim28_1::
+SpriteLayout_SpriteAnim28_1::
 	db -9, -30 ; dx, dy from the previous sprite
 	db 8, -1
 	db 6, 11
 
-SpriteLayout_Anim28_2::
+SpriteLayout_SpriteAnim28_2::
 	db -9, -27 ; dx, dy from the previous sprite
 	db 8, -1
 	db 6, 11
 
-SpriteLayout_Anim28_3::
+SpriteLayout_SpriteAnim28_3::
 	db -9, -24 ; dx, dy from the previous sprite
 	db 8, -1
 	db 6, 11
 
-SpriteLayout_Anim28_4::
+SpriteLayout_SpriteAnim28_4::
 	db -7, -18 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim28_5::
+SpriteLayout_SpriteAnim28_5::
 	db -6, -11 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim28_6::
+SpriteLayout_SpriteAnim28_6::
 	db -4, -4 ; dx, dy from the previous sprite
 
 SpriteAnim29::
-	db 4, BANK(FESprites_SpriteAnim29_0), HIGH(FESprites_SpriteAnim29_0), LOW(FESprites_SpriteAnim29_0), HIGH(SpriteLayout_Anim29_0), LOW(SpriteLayout_Anim29_0) ; sprites, tiles, layout; variant 0
-	db 4, BANK(FESprites_SpriteAnim29_1), HIGH(FESprites_SpriteAnim29_1), LOW(FESprites_SpriteAnim29_1), HIGH(SpriteLayout_Anim29_1), LOW(SpriteLayout_Anim29_1) ; variant 1
-	db 4, BANK(FESprites_SpriteAnim29_2), HIGH(FESprites_SpriteAnim29_2), LOW(FESprites_SpriteAnim29_2), HIGH(SpriteLayout_Anim29_2), LOW(SpriteLayout_Anim29_2) ; variant 2
-	db 4, BANK(FESprites_SpriteAnim29_3), HIGH(FESprites_SpriteAnim29_3), LOW(FESprites_SpriteAnim29_3), HIGH(SpriteLayout_Anim29_3), LOW(SpriteLayout_Anim29_3) ; variant 3
-	db 3, BANK(FESprites_SpriteAnim29_4), HIGH(FESprites_SpriteAnim29_4), LOW(FESprites_SpriteAnim29_4), HIGH(SpriteLayout_Anim29_4), LOW(SpriteLayout_Anim29_4) ; variant 4
-	db 2, BANK(FESprites_SpriteAnim29_5), HIGH(FESprites_SpriteAnim29_5), LOW(FESprites_SpriteAnim29_5), HIGH(SpriteLayout_Anim29_5), LOW(SpriteLayout_Anim29_5) ; variant 5
-	db 1, BANK(FESprites_SpriteAnim29_6), HIGH(FESprites_SpriteAnim29_6), LOW(FESprites_SpriteAnim29_6), HIGH(SpriteLayout_Anim29_6), LOW(SpriteLayout_Anim29_6) ; variant 6
+	db 4, BANK(FESprites_SpriteAnim29_0), HIGH(FESprites_SpriteAnim29_0), LOW(FESprites_SpriteAnim29_0), HIGH(SpriteLayout_SpriteAnim29_0), LOW(SpriteLayout_SpriteAnim29_0) ; sprites, tiles, layout; variant 0
+	db 4, BANK(FESprites_SpriteAnim29_1), HIGH(FESprites_SpriteAnim29_1), LOW(FESprites_SpriteAnim29_1), HIGH(SpriteLayout_SpriteAnim29_1), LOW(SpriteLayout_SpriteAnim29_1) ; variant 1
+	db 4, BANK(FESprites_SpriteAnim29_2), HIGH(FESprites_SpriteAnim29_2), LOW(FESprites_SpriteAnim29_2), HIGH(SpriteLayout_SpriteAnim29_2), LOW(SpriteLayout_SpriteAnim29_2) ; variant 2
+	db 4, BANK(FESprites_SpriteAnim29_3), HIGH(FESprites_SpriteAnim29_3), LOW(FESprites_SpriteAnim29_3), HIGH(SpriteLayout_SpriteAnim29_3), LOW(SpriteLayout_SpriteAnim29_3) ; variant 3
+	db 3, BANK(FESprites_SpriteAnim29_4), HIGH(FESprites_SpriteAnim29_4), LOW(FESprites_SpriteAnim29_4), HIGH(SpriteLayout_SpriteAnim29_4), LOW(SpriteLayout_SpriteAnim29_4) ; variant 4
+	db 2, BANK(FESprites_SpriteAnim29_5), HIGH(FESprites_SpriteAnim29_5), LOW(FESprites_SpriteAnim29_5), HIGH(SpriteLayout_SpriteAnim29_5), LOW(SpriteLayout_SpriteAnim29_5) ; variant 5
+	db 1, BANK(FESprites_SpriteAnim29_6), HIGH(FESprites_SpriteAnim29_6), LOW(FESprites_SpriteAnim29_6), HIGH(SpriteLayout_SpriteAnim29_6), LOW(SpriteLayout_SpriteAnim29_6) ; variant 6
 
-SpriteLayout_Anim29_0::
+SpriteLayout_SpriteAnim29_0::
 	db -6, -38 ; dx, dy from the previous sprite
 	db 0, 16
 	db 8, -18
 	db 0, 16
 
-SpriteLayout_Anim29_1::
+SpriteLayout_SpriteAnim29_1::
 	db -6, -35 ; dx, dy from the previous sprite
 	db 0, 16
 	db 8, -18
 	db 0, 16
 
-SpriteLayout_Anim29_2::
+SpriteLayout_SpriteAnim29_2::
 	db -6, -32 ; dx, dy from the previous sprite
 	db 0, 16
 	db 8, -18
 	db 0, 16
 
-SpriteLayout_Anim29_3::
+SpriteLayout_SpriteAnim29_3::
 	db -6, -28 ; dx, dy from the previous sprite
 	db 0, 16
 	db 8, -18
 	db 0, 16
 
-SpriteLayout_Anim29_4::
+SpriteLayout_SpriteAnim29_4::
 	db -6, -19 ; dx, dy from the previous sprite
 	db 8, -1
 	db -5, 16
 
-SpriteLayout_Anim29_5::
+SpriteLayout_SpriteAnim29_5::
 	db -5, -12 ; dx, dy from the previous sprite
 	db 8, 1
 
-SpriteLayout_Anim29_6::
+SpriteLayout_SpriteAnim29_6::
 	db -4, -5 ; dx, dy from the previous sprite
 
 SpriteAnim30::
-	db 7, BANK(FESprites_SpriteAnim30_0), HIGH(FESprites_SpriteAnim30_0), LOW(FESprites_SpriteAnim30_0), HIGH(SpriteLayout_Anim30_0), LOW(SpriteLayout_Anim30_0) ; sprites, tiles, layout; variant 0
-	db 5, BANK(FESprites_SpriteAnim30_1), HIGH(FESprites_SpriteAnim30_1), LOW(FESprites_SpriteAnim30_1), HIGH(SpriteLayout_Anim30_1), LOW(SpriteLayout_Anim30_1) ; variant 1
-	db 5, BANK(FESprites_SpriteAnim30_2), HIGH(FESprites_SpriteAnim30_2), LOW(FESprites_SpriteAnim30_2), HIGH(SpriteLayout_Anim30_2), LOW(SpriteLayout_Anim30_2) ; variant 2
-	db 7, BANK(FESprites_SpriteAnim30_3), HIGH(FESprites_SpriteAnim30_3), LOW(FESprites_SpriteAnim30_3), HIGH(SpriteLayout_Anim30_3), LOW(SpriteLayout_Anim30_3) ; variant 3
+	db 7, BANK(FESprites_SpriteAnim30_0), HIGH(FESprites_SpriteAnim30_0), LOW(FESprites_SpriteAnim30_0), HIGH(SpriteLayout_SpriteAnim30_0), LOW(SpriteLayout_SpriteAnim30_0) ; sprites, tiles, layout; variant 0
+	db 5, BANK(FESprites_SpriteAnim30_1), HIGH(FESprites_SpriteAnim30_1), LOW(FESprites_SpriteAnim30_1), HIGH(SpriteLayout_SpriteAnim30_1), LOW(SpriteLayout_SpriteAnim30_1) ; variant 1
+	db 5, BANK(FESprites_SpriteAnim30_2), HIGH(FESprites_SpriteAnim30_2), LOW(FESprites_SpriteAnim30_2), HIGH(SpriteLayout_SpriteAnim30_2), LOW(SpriteLayout_SpriteAnim30_2) ; variant 2
+	db 7, BANK(FESprites_SpriteAnim30_3), HIGH(FESprites_SpriteAnim30_3), LOW(FESprites_SpriteAnim30_3), HIGH(SpriteLayout_SpriteAnim30_3), LOW(SpriteLayout_SpriteAnim30_3) ; variant 3
 
-SpriteLayout_Anim30_0::
+SpriteLayout_SpriteAnim30_0::
 	db -13, -15 ; dx, dy from the previous sprite
 	db 8, -11
 	db -1, 16
@@ -4249,21 +4249,21 @@ SpriteLayout_Anim30_0::
 	db 9, -15
 	db -1, 15
 
-SpriteLayout_Anim30_1::
+SpriteLayout_SpriteAnim30_1::
 	db -11, -16 ; dx, dy from the previous sprite
 	db 7, -9
 	db 1, 15
 	db 7, -16
 	db 8, 0
 
-SpriteLayout_Anim30_2::
+SpriteLayout_SpriteAnim30_2::
 	db -11, -19 ; dx, dy from the previous sprite
 	db 8, -9
 	db 0, 16
 	db 8, -16
 	db 8, 0
 
-SpriteLayout_Anim30_3::
+SpriteLayout_SpriteAnim30_3::
 	db -10, -27 ; dx, dy from the previous sprite
 	db 0, 16
 	db 8, -22
@@ -4358,130 +4358,130 @@ SpriteLayout_SpriteAnim33::
 	db 0, 0 ; dx, dy from the previous sprite
 
 SpriteAnim34::
-	db 2, BANK(FESprites_SpriteAnim34_0), HIGH(FESprites_SpriteAnim34_0), LOW(FESprites_SpriteAnim34_0), HIGH(SpriteLayout_Anim34_0), LOW(SpriteLayout_Anim34_0) ; sprites, tiles, layout; variant 0
-	db 2, BANK(FESprites_SpriteAnim34_1), HIGH(FESprites_SpriteAnim34_1), LOW(FESprites_SpriteAnim34_1), HIGH(SpriteLayout_Anim34_1), LOW(SpriteLayout_Anim34_1) ; variant 1
-	db 2, BANK(FESprites_SpriteAnim34_2), HIGH(FESprites_SpriteAnim34_2), LOW(FESprites_SpriteAnim34_2), HIGH(SpriteLayout_Anim34_2), LOW(SpriteLayout_Anim34_2) ; variant 2
-	db 2, BANK(FESprites_SpriteAnim34_3), HIGH(FESprites_SpriteAnim34_3), LOW(FESprites_SpriteAnim34_3), HIGH(SpriteLayout_Anim34_3), LOW(SpriteLayout_Anim34_3) ; variant 3
-	db 2, BANK(FESprites_SpriteAnim34_4), HIGH(FESprites_SpriteAnim34_4), LOW(FESprites_SpriteAnim34_4), HIGH(SpriteLayout_Anim34_4), LOW(SpriteLayout_Anim34_4) ; variant 4
-	db 2, BANK(FESprites_SpriteAnim34_5), HIGH(FESprites_SpriteAnim34_5), LOW(FESprites_SpriteAnim34_5), HIGH(SpriteLayout_Anim34_5), LOW(SpriteLayout_Anim34_5) ; variant 5
+	db 2, BANK(FESprites_SpriteAnim34_0), HIGH(FESprites_SpriteAnim34_0), LOW(FESprites_SpriteAnim34_0), HIGH(SpriteLayout_SpriteAnim34_0), LOW(SpriteLayout_SpriteAnim34_0) ; sprites, tiles, layout; variant 0
+	db 2, BANK(FESprites_SpriteAnim34_1), HIGH(FESprites_SpriteAnim34_1), LOW(FESprites_SpriteAnim34_1), HIGH(SpriteLayout_SpriteAnim34_1), LOW(SpriteLayout_SpriteAnim34_1) ; variant 1
+	db 2, BANK(FESprites_SpriteAnim34_2), HIGH(FESprites_SpriteAnim34_2), LOW(FESprites_SpriteAnim34_2), HIGH(SpriteLayout_SpriteAnim34_2), LOW(SpriteLayout_SpriteAnim34_2) ; variant 2
+	db 2, BANK(FESprites_SpriteAnim34_3), HIGH(FESprites_SpriteAnim34_3), LOW(FESprites_SpriteAnim34_3), HIGH(SpriteLayout_SpriteAnim34_3), LOW(SpriteLayout_SpriteAnim34_3) ; variant 3
+	db 2, BANK(FESprites_SpriteAnim34_4), HIGH(FESprites_SpriteAnim34_4), LOW(FESprites_SpriteAnim34_4), HIGH(SpriteLayout_SpriteAnim34_4), LOW(SpriteLayout_SpriteAnim34_4) ; variant 4
+	db 2, BANK(FESprites_SpriteAnim34_5), HIGH(FESprites_SpriteAnim34_5), LOW(FESprites_SpriteAnim34_5), HIGH(SpriteLayout_SpriteAnim34_5), LOW(SpriteLayout_SpriteAnim34_5) ; variant 5
 
-SpriteLayout_Anim34_0::
+SpriteLayout_SpriteAnim34_0::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim34_1::
+SpriteLayout_SpriteAnim34_1::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim34_2::
+SpriteLayout_SpriteAnim34_2::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim34_3::
+SpriteLayout_SpriteAnim34_3::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim34_4::
+SpriteLayout_SpriteAnim34_4::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim34_5::
+SpriteLayout_SpriteAnim34_5::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 
 SpriteAnim35::
-	db 2, BANK(FESprites_SpriteAnim35_0), HIGH(FESprites_SpriteAnim35_0), LOW(FESprites_SpriteAnim35_0), HIGH(SpriteLayout_Anim35_0), LOW(SpriteLayout_Anim35_0) ; sprites, tiles, layout; variant 0
-	db 2, BANK(FESprites_SpriteAnim35_1), HIGH(FESprites_SpriteAnim35_1), LOW(FESprites_SpriteAnim35_1), HIGH(SpriteLayout_Anim35_1), LOW(SpriteLayout_Anim35_1) ; variant 1
-	db 2, BANK(FESprites_SpriteAnim35_2), HIGH(FESprites_SpriteAnim35_2), LOW(FESprites_SpriteAnim35_2), HIGH(SpriteLayout_Anim35_2), LOW(SpriteLayout_Anim35_2) ; variant 2
-	db 2, BANK(FESprites_SpriteAnim35_3), HIGH(FESprites_SpriteAnim35_3), LOW(FESprites_SpriteAnim35_3), HIGH(SpriteLayout_Anim35_3), LOW(SpriteLayout_Anim35_3) ; variant 3
-	db 2, BANK(FESprites_SpriteAnim35_4), HIGH(FESprites_SpriteAnim35_4), LOW(FESprites_SpriteAnim35_4), HIGH(SpriteLayout_Anim35_4), LOW(SpriteLayout_Anim35_4) ; variant 4
-	db 2, BANK(FESprites_SpriteAnim35_5), HIGH(FESprites_SpriteAnim35_5), LOW(FESprites_SpriteAnim35_5), HIGH(SpriteLayout_Anim35_5), LOW(SpriteLayout_Anim35_5) ; variant 5
+	db 2, BANK(FESprites_SpriteAnim35_0), HIGH(FESprites_SpriteAnim35_0), LOW(FESprites_SpriteAnim35_0), HIGH(SpriteLayout_SpriteAnim35_0), LOW(SpriteLayout_SpriteAnim35_0) ; sprites, tiles, layout; variant 0
+	db 2, BANK(FESprites_SpriteAnim35_1), HIGH(FESprites_SpriteAnim35_1), LOW(FESprites_SpriteAnim35_1), HIGH(SpriteLayout_SpriteAnim35_1), LOW(SpriteLayout_SpriteAnim35_1) ; variant 1
+	db 2, BANK(FESprites_SpriteAnim35_2), HIGH(FESprites_SpriteAnim35_2), LOW(FESprites_SpriteAnim35_2), HIGH(SpriteLayout_SpriteAnim35_2), LOW(SpriteLayout_SpriteAnim35_2) ; variant 2
+	db 2, BANK(FESprites_SpriteAnim35_3), HIGH(FESprites_SpriteAnim35_3), LOW(FESprites_SpriteAnim35_3), HIGH(SpriteLayout_SpriteAnim35_3), LOW(SpriteLayout_SpriteAnim35_3) ; variant 3
+	db 2, BANK(FESprites_SpriteAnim35_4), HIGH(FESprites_SpriteAnim35_4), LOW(FESprites_SpriteAnim35_4), HIGH(SpriteLayout_SpriteAnim35_4), LOW(SpriteLayout_SpriteAnim35_4) ; variant 4
+	db 2, BANK(FESprites_SpriteAnim35_5), HIGH(FESprites_SpriteAnim35_5), LOW(FESprites_SpriteAnim35_5), HIGH(SpriteLayout_SpriteAnim35_5), LOW(SpriteLayout_SpriteAnim35_5) ; variant 5
 
-SpriteLayout_Anim35_0::
+SpriteLayout_SpriteAnim35_0::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim35_1::
+SpriteLayout_SpriteAnim35_1::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim35_2::
+SpriteLayout_SpriteAnim35_2::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim35_3::
+SpriteLayout_SpriteAnim35_3::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim35_4::
+SpriteLayout_SpriteAnim35_4::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim35_5::
+SpriteLayout_SpriteAnim35_5::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 
 SpriteAnim36::
-	db 2, BANK(FESprites_SpriteAnim36_0), HIGH(FESprites_SpriteAnim36_0), LOW(FESprites_SpriteAnim36_0), HIGH(SpriteLayout_Anim36_0), LOW(SpriteLayout_Anim36_0) ; sprites, tiles, layout; variant 0
-	db 2, BANK(FESprites_SpriteAnim36_1), HIGH(FESprites_SpriteAnim36_1), LOW(FESprites_SpriteAnim36_1), HIGH(SpriteLayout_Anim36_1), LOW(SpriteLayout_Anim36_1) ; variant 1
-	db 3, BANK(FESprites_SpriteAnim36_2), HIGH(FESprites_SpriteAnim36_2), LOW(FESprites_SpriteAnim36_2), HIGH(SpriteLayout_Anim36_2), LOW(SpriteLayout_Anim36_2) ; variant 2
-	db 3, BANK(FESprites_SpriteAnim36_3), HIGH(FESprites_SpriteAnim36_3), LOW(FESprites_SpriteAnim36_3), HIGH(SpriteLayout_Anim36_3), LOW(SpriteLayout_Anim36_3) ; variant 3
-	db 4, BANK(FESprites_SpriteAnim36_4), HIGH(FESprites_SpriteAnim36_4), LOW(FESprites_SpriteAnim36_4), HIGH(SpriteLayout_Anim36_4), LOW(SpriteLayout_Anim36_4) ; variant 4
-	db 4, BANK(FESprites_SpriteAnim36_5), HIGH(FESprites_SpriteAnim36_5), LOW(FESprites_SpriteAnim36_5), HIGH(SpriteLayout_Anim36_5), LOW(SpriteLayout_Anim36_5) ; variant 5
-	db 4, BANK(FESprites_SpriteAnim36_6), HIGH(FESprites_SpriteAnim36_6), LOW(FESprites_SpriteAnim36_6), HIGH(SpriteLayout_Anim36_6), LOW(SpriteLayout_Anim36_6) ; variant 6
-	db 4, BANK(FESprites_SpriteAnim36_7), HIGH(FESprites_SpriteAnim36_7), LOW(FESprites_SpriteAnim36_7), HIGH(SpriteLayout_Anim36_7), LOW(SpriteLayout_Anim36_7) ; variant 7
+	db 2, BANK(FESprites_SpriteAnim36_0), HIGH(FESprites_SpriteAnim36_0), LOW(FESprites_SpriteAnim36_0), HIGH(SpriteLayout_SpriteAnim36_0), LOW(SpriteLayout_SpriteAnim36_0) ; sprites, tiles, layout; variant 0
+	db 2, BANK(FESprites_SpriteAnim36_1), HIGH(FESprites_SpriteAnim36_1), LOW(FESprites_SpriteAnim36_1), HIGH(SpriteLayout_SpriteAnim36_1), LOW(SpriteLayout_SpriteAnim36_1) ; variant 1
+	db 3, BANK(FESprites_SpriteAnim36_2), HIGH(FESprites_SpriteAnim36_2), LOW(FESprites_SpriteAnim36_2), HIGH(SpriteLayout_SpriteAnim36_2), LOW(SpriteLayout_SpriteAnim36_2) ; variant 2
+	db 3, BANK(FESprites_SpriteAnim36_3), HIGH(FESprites_SpriteAnim36_3), LOW(FESprites_SpriteAnim36_3), HIGH(SpriteLayout_SpriteAnim36_3), LOW(SpriteLayout_SpriteAnim36_3) ; variant 3
+	db 4, BANK(FESprites_SpriteAnim36_4), HIGH(FESprites_SpriteAnim36_4), LOW(FESprites_SpriteAnim36_4), HIGH(SpriteLayout_SpriteAnim36_4), LOW(SpriteLayout_SpriteAnim36_4) ; variant 4
+	db 4, BANK(FESprites_SpriteAnim36_5), HIGH(FESprites_SpriteAnim36_5), LOW(FESprites_SpriteAnim36_5), HIGH(SpriteLayout_SpriteAnim36_5), LOW(SpriteLayout_SpriteAnim36_5) ; variant 5
+	db 4, BANK(FESprites_SpriteAnim36_6), HIGH(FESprites_SpriteAnim36_6), LOW(FESprites_SpriteAnim36_6), HIGH(SpriteLayout_SpriteAnim36_6), LOW(SpriteLayout_SpriteAnim36_6) ; variant 6
+	db 4, BANK(FESprites_SpriteAnim36_7), HIGH(FESprites_SpriteAnim36_7), LOW(FESprites_SpriteAnim36_7), HIGH(SpriteLayout_SpriteAnim36_7), LOW(SpriteLayout_SpriteAnim36_7) ; variant 7
 
-SpriteLayout_Anim36_0::
+SpriteLayout_SpriteAnim36_0::
 	db -2, -3 ; dx, dy from the previous sprite
 	db 8, -1
 
-SpriteLayout_Anim36_1::
+SpriteLayout_SpriteAnim36_1::
 	db -6, -6 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim36_2::
+SpriteLayout_SpriteAnim36_2::
 	db -8, -9 ; dx, dy from the previous sprite
 	db 8, -1
 	db 8, 3
 
-SpriteLayout_Anim36_3::
+SpriteLayout_SpriteAnim36_3::
 	db -8, -12 ; dx, dy from the previous sprite
 	db 8, -1
 	db 8, 3
 
-SpriteLayout_Anim36_4::
+SpriteLayout_SpriteAnim36_4::
 	db -8, -14 ; dx, dy from the previous sprite
 	db 8, -1
 	db -3, 16
 	db 11, -13
 
-SpriteLayout_Anim36_5::
+SpriteLayout_SpriteAnim36_5::
 	db -8, -16 ; dx, dy from the previous sprite
 	db 8, -1
 	db -2, 16
 	db 8, -3
 
-SpriteLayout_Anim36_6::
+SpriteLayout_SpriteAnim36_6::
 	db -8, -16 ; dx, dy from the previous sprite
 	db 8, -1
 	db -2, 16
 	db 8, -13
 
-SpriteLayout_Anim36_7::
+SpriteLayout_SpriteAnim36_7::
 	db -8, -16 ; dx, dy from the previous sprite
 	db 8, -1
 	db -3, 16
 	db 8, -13
 
 SpriteAnim38::
-	db 7, BANK(FESprites_SpriteAnim38_0), HIGH(FESprites_SpriteAnim38_0), LOW(FESprites_SpriteAnim38_0), HIGH(SpriteLayout_Anim38_0), LOW(SpriteLayout_Anim38_0) ; sprites, tiles, layout; variant 0
-	db 7, BANK(FESprites_SpriteAnim38_1), HIGH(FESprites_SpriteAnim38_1), LOW(FESprites_SpriteAnim38_1), HIGH(SpriteLayout_Anim38_1), LOW(SpriteLayout_Anim38_1) ; variant 1
-	db 7, BANK(FESprites_SpriteAnim38_2), HIGH(FESprites_SpriteAnim38_2), LOW(FESprites_SpriteAnim38_2), HIGH(SpriteLayout_Anim38_2), LOW(SpriteLayout_Anim38_2) ; variant 2
-	db 7, BANK(FESprites_SpriteAnim38_3), HIGH(FESprites_SpriteAnim38_3), LOW(FESprites_SpriteAnim38_3), HIGH(SpriteLayout_Anim38_3), LOW(SpriteLayout_Anim38_3) ; variant 3
-	db 7, BANK(FESprites_SpriteAnim38_4), HIGH(FESprites_SpriteAnim38_4), LOW(FESprites_SpriteAnim38_4), HIGH(SpriteLayout_Anim38_4), LOW(SpriteLayout_Anim38_4) ; variant 4
-	db 7, BANK(FESprites_SpriteAnim38_5), HIGH(FESprites_SpriteAnim38_5), LOW(FESprites_SpriteAnim38_5), HIGH(SpriteLayout_Anim38_5), LOW(SpriteLayout_Anim38_5) ; variant 5
+	db 7, BANK(FESprites_SpriteAnim38_0), HIGH(FESprites_SpriteAnim38_0), LOW(FESprites_SpriteAnim38_0), HIGH(SpriteLayout_SpriteAnim38_0), LOW(SpriteLayout_SpriteAnim38_0) ; sprites, tiles, layout; variant 0
+	db 7, BANK(FESprites_SpriteAnim38_1), HIGH(FESprites_SpriteAnim38_1), LOW(FESprites_SpriteAnim38_1), HIGH(SpriteLayout_SpriteAnim38_1), LOW(SpriteLayout_SpriteAnim38_1) ; variant 1
+	db 7, BANK(FESprites_SpriteAnim38_2), HIGH(FESprites_SpriteAnim38_2), LOW(FESprites_SpriteAnim38_2), HIGH(SpriteLayout_SpriteAnim38_2), LOW(SpriteLayout_SpriteAnim38_2) ; variant 2
+	db 7, BANK(FESprites_SpriteAnim38_3), HIGH(FESprites_SpriteAnim38_3), LOW(FESprites_SpriteAnim38_3), HIGH(SpriteLayout_SpriteAnim38_3), LOW(SpriteLayout_SpriteAnim38_3) ; variant 3
+	db 7, BANK(FESprites_SpriteAnim38_4), HIGH(FESprites_SpriteAnim38_4), LOW(FESprites_SpriteAnim38_4), HIGH(SpriteLayout_SpriteAnim38_4), LOW(SpriteLayout_SpriteAnim38_4) ; variant 4
+	db 7, BANK(FESprites_SpriteAnim38_5), HIGH(FESprites_SpriteAnim38_5), LOW(FESprites_SpriteAnim38_5), HIGH(SpriteLayout_SpriteAnim38_5), LOW(SpriteLayout_SpriteAnim38_5) ; variant 5
 
-SpriteLayout_Anim38_0::
+SpriteLayout_SpriteAnim38_0::
 	db -11, -21 ; dx, dy from the previous sprite
 	db 0, 16
 	db 8, -18
@@ -4490,7 +4490,7 @@ SpriteLayout_Anim38_0::
 	db 0, 16
 	db 8, -15
 
-SpriteLayout_Anim38_1::
+SpriteLayout_SpriteAnim38_1::
 	db -11, -21 ; dx, dy from the previous sprite
 	db 0, 16
 	db 8, -18
@@ -4499,7 +4499,7 @@ SpriteLayout_Anim38_1::
 	db 0, 16
 	db 8, -12
 
-SpriteLayout_Anim38_2::
+SpriteLayout_SpriteAnim38_2::
 	db -11, -21 ; dx, dy from the previous sprite
 	db 0, 16
 	db 8, -18
@@ -4508,7 +4508,7 @@ SpriteLayout_Anim38_2::
 	db 0, 16
 	db 8, -12
 
-SpriteLayout_Anim38_3::
+SpriteLayout_SpriteAnim38_3::
 	db -11, -21 ; dx, dy from the previous sprite
 	db 0, 16
 	db 8, -18
@@ -4517,7 +4517,7 @@ SpriteLayout_Anim38_3::
 	db 0, 16
 	db 8, -13
 
-SpriteLayout_Anim38_4::
+SpriteLayout_SpriteAnim38_4::
 	db -11, -21 ; dx, dy from the previous sprite
 	db 0, 16
 	db 8, -18
@@ -4526,7 +4526,7 @@ SpriteLayout_Anim38_4::
 	db 0, 16
 	db 8, -13
 
-SpriteLayout_Anim38_5::
+SpriteLayout_SpriteAnim38_5::
 	db -11, -21 ; dx, dy from the previous sprite
 	db 0, 16
 	db 8, -18
@@ -4559,65 +4559,65 @@ SpriteLayout_SpriteAnim37_2::
 	db 8, -14
 
 SpriteAnim40::
-	db 5, BANK(FESprites_SpriteAnim40_0), HIGH(FESprites_SpriteAnim40_0), LOW(FESprites_SpriteAnim40_0), HIGH(SpriteLayout_Anim40_0), LOW(SpriteLayout_Anim40_0) ; sprites, tiles, layout; variant 0
-	db 5, BANK(FESprites_SpriteAnim40_1), HIGH(FESprites_SpriteAnim40_1), LOW(FESprites_SpriteAnim40_1), HIGH(SpriteLayout_Anim40_1), LOW(SpriteLayout_Anim40_1) ; variant 1
-	db 5, BANK(FESprites_SpriteAnim40_2), HIGH(FESprites_SpriteAnim40_2), LOW(FESprites_SpriteAnim40_2), HIGH(SpriteLayout_Anim40_2), LOW(SpriteLayout_Anim40_2) ; variant 2
-	db 5, BANK(FESprites_SpriteAnim40_3), HIGH(FESprites_SpriteAnim40_3), LOW(FESprites_SpriteAnim40_3), HIGH(SpriteLayout_Anim40_3), LOW(SpriteLayout_Anim40_3) ; variant 3
-	db 5, BANK(FESprites_SpriteAnim40_4), HIGH(FESprites_SpriteAnim40_4), LOW(FESprites_SpriteAnim40_4), HIGH(SpriteLayout_Anim40_4), LOW(SpriteLayout_Anim40_4) ; variant 4
-	db 5, BANK(FESprites_SpriteAnim40_5), HIGH(FESprites_SpriteAnim40_5), LOW(FESprites_SpriteAnim40_5), HIGH(SpriteLayout_Anim40_5), LOW(SpriteLayout_Anim40_5) ; variant 5
-	db 5, BANK(FESprites_SpriteAnim40_6), HIGH(FESprites_SpriteAnim40_6), LOW(FESprites_SpriteAnim40_6), HIGH(SpriteLayout_Anim40_6), LOW(SpriteLayout_Anim40_6) ; variant 6
-	db 5, BANK(FESprites_SpriteAnim40_7), HIGH(FESprites_SpriteAnim40_7), LOW(FESprites_SpriteAnim40_7), HIGH(SpriteLayout_Anim40_7), LOW(SpriteLayout_Anim40_7) ; variant 7
+	db 5, BANK(FESprites_SpriteAnim40_0), HIGH(FESprites_SpriteAnim40_0), LOW(FESprites_SpriteAnim40_0), HIGH(SpriteLayout_SpriteAnim40_0), LOW(SpriteLayout_SpriteAnim40_0) ; sprites, tiles, layout; variant 0
+	db 5, BANK(FESprites_SpriteAnim40_1), HIGH(FESprites_SpriteAnim40_1), LOW(FESprites_SpriteAnim40_1), HIGH(SpriteLayout_SpriteAnim40_1), LOW(SpriteLayout_SpriteAnim40_1) ; variant 1
+	db 5, BANK(FESprites_SpriteAnim40_2), HIGH(FESprites_SpriteAnim40_2), LOW(FESprites_SpriteAnim40_2), HIGH(SpriteLayout_SpriteAnim40_2), LOW(SpriteLayout_SpriteAnim40_2) ; variant 2
+	db 5, BANK(FESprites_SpriteAnim40_3), HIGH(FESprites_SpriteAnim40_3), LOW(FESprites_SpriteAnim40_3), HIGH(SpriteLayout_SpriteAnim40_3), LOW(SpriteLayout_SpriteAnim40_3) ; variant 3
+	db 5, BANK(FESprites_SpriteAnim40_4), HIGH(FESprites_SpriteAnim40_4), LOW(FESprites_SpriteAnim40_4), HIGH(SpriteLayout_SpriteAnim40_4), LOW(SpriteLayout_SpriteAnim40_4) ; variant 4
+	db 5, BANK(FESprites_SpriteAnim40_5), HIGH(FESprites_SpriteAnim40_5), LOW(FESprites_SpriteAnim40_5), HIGH(SpriteLayout_SpriteAnim40_5), LOW(SpriteLayout_SpriteAnim40_5) ; variant 5
+	db 5, BANK(FESprites_SpriteAnim40_6), HIGH(FESprites_SpriteAnim40_6), LOW(FESprites_SpriteAnim40_6), HIGH(SpriteLayout_SpriteAnim40_6), LOW(SpriteLayout_SpriteAnim40_6) ; variant 6
+	db 5, BANK(FESprites_SpriteAnim40_7), HIGH(FESprites_SpriteAnim40_7), LOW(FESprites_SpriteAnim40_7), HIGH(SpriteLayout_SpriteAnim40_7), LOW(SpriteLayout_SpriteAnim40_7) ; variant 7
 
-SpriteLayout_Anim40_0::
+SpriteLayout_SpriteAnim40_0::
 	db -10, -24 ; dx, dy from the previous sprite
 	db 8, 1
 	db -4, 15
 	db 12, -14
 	db -4, 15
 
-SpriteLayout_Anim40_1::
+SpriteLayout_SpriteAnim40_1::
 	db -10, -24 ; dx, dy from the previous sprite
 	db 8, 1
 	db -4, 15
 	db 12, -14
 	db -4, 15
 
-SpriteLayout_Anim40_2::
+SpriteLayout_SpriteAnim40_2::
 	db -10, -24 ; dx, dy from the previous sprite
 	db 8, 1
 	db -4, 15
 	db 12, -14
 	db -4, 15
 
-SpriteLayout_Anim40_3::
+SpriteLayout_SpriteAnim40_3::
 	db -10, -24 ; dx, dy from the previous sprite
 	db 8, 1
 	db -4, 15
 	db 12, -14
 	db -4, 15
 
-SpriteLayout_Anim40_4::
+SpriteLayout_SpriteAnim40_4::
 	db -10, -24 ; dx, dy from the previous sprite
 	db 8, 1
 	db -5, 15
 	db 13, -14
 	db -5, 15
 
-SpriteLayout_Anim40_5::
+SpriteLayout_SpriteAnim40_5::
 	db -11, -24 ; dx, dy from the previous sprite
 	db 8, 1
 	db -3, 15
 	db 11, -15
 	db -3, 16
 
-SpriteLayout_Anim40_6::
+SpriteLayout_SpriteAnim40_6::
 	db -12, -24 ; dx, dy from the previous sprite
 	db 8, 1
 	db -2, 15
 	db 10, -15
 	db -2, 16
 
-SpriteLayout_Anim40_7::
+SpriteLayout_SpriteAnim40_7::
 	db -11, -24 ; dx, dy from the previous sprite
 	db 8, 1
 	db -3, 15
@@ -4645,34 +4645,34 @@ SpriteLayout_SpriteAnim39_2::
 	db 0, 16
 
 SpriteAnim41::
-	db 2, BANK(FESprites_SpriteAnim41_0), HIGH(FESprites_SpriteAnim41_0), LOW(FESprites_SpriteAnim41_0), HIGH(SpriteLayout_Anim41_0), LOW(SpriteLayout_Anim41_0) ; sprites, tiles, layout; variant 0
-	db 4, BANK(FESprites_SpriteAnim41_1), HIGH(FESprites_SpriteAnim41_1), LOW(FESprites_SpriteAnim41_1), HIGH(SpriteLayout_Anim41_1), LOW(SpriteLayout_Anim41_1) ; variant 1
-	db 5, BANK(FESprites_SpriteAnim41_2), HIGH(FESprites_SpriteAnim41_2), LOW(FESprites_SpriteAnim41_2), HIGH(SpriteLayout_Anim41_2), LOW(SpriteLayout_Anim41_2) ; variant 2
-	db 6, BANK(FESprites_SpriteAnim41_3), HIGH(FESprites_SpriteAnim41_3), LOW(FESprites_SpriteAnim41_3), HIGH(SpriteLayout_Anim41_3), LOW(SpriteLayout_Anim41_3) ; variant 3
-	db 5, BANK(FESprites_SpriteAnim41_4), HIGH(FESprites_SpriteAnim41_4), LOW(FESprites_SpriteAnim41_4), HIGH(SpriteLayout_Anim41_4), LOW(SpriteLayout_Anim41_4) ; variant 4
-	db 5, BANK(FESprites_SpriteAnim41_5), HIGH(FESprites_SpriteAnim41_5), LOW(FESprites_SpriteAnim41_5), HIGH(SpriteLayout_Anim41_5), LOW(SpriteLayout_Anim41_5) ; variant 5
-	db 5, BANK(FESprites_SpriteAnim41_6), HIGH(FESprites_SpriteAnim41_6), LOW(FESprites_SpriteAnim41_6), HIGH(SpriteLayout_Anim41_6), LOW(SpriteLayout_Anim41_6) ; variant 6
-	db 5, BANK(FESprites_SpriteAnim41_7), HIGH(FESprites_SpriteAnim41_7), LOW(FESprites_SpriteAnim41_7), HIGH(SpriteLayout_Anim41_7), LOW(SpriteLayout_Anim41_7) ; variant 7
-	db 3, BANK(FESprites_SpriteAnim41_8), HIGH(FESprites_SpriteAnim41_8), LOW(FESprites_SpriteAnim41_8), HIGH(SpriteLayout_Anim41_8), LOW(SpriteLayout_Anim41_8) ; variant 8
+	db 2, BANK(FESprites_SpriteAnim41_0), HIGH(FESprites_SpriteAnim41_0), LOW(FESprites_SpriteAnim41_0), HIGH(SpriteLayout_SpriteAnim41_0), LOW(SpriteLayout_SpriteAnim41_0) ; sprites, tiles, layout; variant 0
+	db 4, BANK(FESprites_SpriteAnim41_1), HIGH(FESprites_SpriteAnim41_1), LOW(FESprites_SpriteAnim41_1), HIGH(SpriteLayout_SpriteAnim41_1), LOW(SpriteLayout_SpriteAnim41_1) ; variant 1
+	db 5, BANK(FESprites_SpriteAnim41_2), HIGH(FESprites_SpriteAnim41_2), LOW(FESprites_SpriteAnim41_2), HIGH(SpriteLayout_SpriteAnim41_2), LOW(SpriteLayout_SpriteAnim41_2) ; variant 2
+	db 6, BANK(FESprites_SpriteAnim41_3), HIGH(FESprites_SpriteAnim41_3), LOW(FESprites_SpriteAnim41_3), HIGH(SpriteLayout_SpriteAnim41_3), LOW(SpriteLayout_SpriteAnim41_3) ; variant 3
+	db 5, BANK(FESprites_SpriteAnim41_4), HIGH(FESprites_SpriteAnim41_4), LOW(FESprites_SpriteAnim41_4), HIGH(SpriteLayout_SpriteAnim41_4), LOW(SpriteLayout_SpriteAnim41_4) ; variant 4
+	db 5, BANK(FESprites_SpriteAnim41_5), HIGH(FESprites_SpriteAnim41_5), LOW(FESprites_SpriteAnim41_5), HIGH(SpriteLayout_SpriteAnim41_5), LOW(SpriteLayout_SpriteAnim41_5) ; variant 5
+	db 5, BANK(FESprites_SpriteAnim41_6), HIGH(FESprites_SpriteAnim41_6), LOW(FESprites_SpriteAnim41_6), HIGH(SpriteLayout_SpriteAnim41_6), LOW(SpriteLayout_SpriteAnim41_6) ; variant 6
+	db 5, BANK(FESprites_SpriteAnim41_7), HIGH(FESprites_SpriteAnim41_7), LOW(FESprites_SpriteAnim41_7), HIGH(SpriteLayout_SpriteAnim41_7), LOW(SpriteLayout_SpriteAnim41_7) ; variant 7
+	db 3, BANK(FESprites_SpriteAnim41_8), HIGH(FESprites_SpriteAnim41_8), LOW(FESprites_SpriteAnim41_8), HIGH(SpriteLayout_SpriteAnim41_8), LOW(SpriteLayout_SpriteAnim41_8) ; variant 8
 
-SpriteLayout_Anim41_0::
+SpriteLayout_SpriteAnim41_0::
 	db -7, -7 ; dx, dy from the previous sprite
 	db 8, -1
 
-SpriteLayout_Anim41_1::
+SpriteLayout_SpriteAnim41_1::
 	db -9, -8 ; dx, dy from the previous sprite
 	db 8, -2
 	db -2, 5
 	db 6, -3
 
-SpriteLayout_Anim41_2::
+SpriteLayout_SpriteAnim41_2::
 	db -11, -11 ; dx, dy from the previous sprite
 	db 2, 7
 	db 6, -7
 	db 2, 7
 	db 5, -6
 
-SpriteLayout_Anim41_3::
+SpriteLayout_SpriteAnim41_3::
 	db -11, -11 ; dx, dy from the previous sprite
 	db 4, 5
 	db 4, -5
@@ -4680,49 +4680,49 @@ SpriteLayout_Anim41_3::
 	db 8, -7
 	db -4, 5
 
-SpriteLayout_Anim41_4::
+SpriteLayout_SpriteAnim41_4::
 	db -11, -11 ; dx, dy from the previous sprite
 	db 4, 6
 	db 4, -7
 	db 4, 8
 	db 3, -4
 
-SpriteLayout_Anim41_5::
+SpriteLayout_SpriteAnim41_5::
 	db -10, -12 ; dx, dy from the previous sprite
 	db 0, 6
 	db 8, -6
 	db 0, 5
 	db 5, -2
 
-SpriteLayout_Anim41_6::
+SpriteLayout_SpriteAnim41_6::
 	db -10, -10 ; dx, dy from the previous sprite
 	db 4, 6
 	db 0, -8
 	db 8, 8
 	db 0, -8
 
-SpriteLayout_Anim41_7::
+SpriteLayout_SpriteAnim41_7::
 	db -4, -12 ; dx, dy from the previous sprite
 	db -8, 3
 	db 11, 5
 	db 5, -9
 	db -13, 7
 
-SpriteLayout_Anim41_8::
+SpriteLayout_SpriteAnim41_8::
 	db -8, -10 ; dx, dy from the previous sprite
 	db 0, 3
 	db 11, -2
 
 SpriteAnim42::
-	db 9, BANK(FESprites_SpriteAnim42_0), HIGH(FESprites_SpriteAnim42_0), LOW(FESprites_SpriteAnim42_0), HIGH(SpriteLayout_Anim42_0), LOW(SpriteLayout_Anim42_0) ; sprites, tiles, layout; variant 0
-	db 9, BANK(FESprites_SpriteAnim42_1), HIGH(FESprites_SpriteAnim42_1), LOW(FESprites_SpriteAnim42_1), HIGH(SpriteLayout_Anim42_1), LOW(SpriteLayout_Anim42_1) ; variant 1
-	db 8, BANK(FESprites_SpriteAnim42_2), HIGH(FESprites_SpriteAnim42_2), LOW(FESprites_SpriteAnim42_2), HIGH(SpriteLayout_Anim42_2), LOW(SpriteLayout_Anim42_2) ; variant 2
-	db 8, BANK(FESprites_SpriteAnim42_3), HIGH(FESprites_SpriteAnim42_3), LOW(FESprites_SpriteAnim42_3), HIGH(SpriteLayout_Anim42_3), LOW(SpriteLayout_Anim42_3) ; variant 3
-	db 8, BANK(FESprites_SpriteAnim42_4), HIGH(FESprites_SpriteAnim42_4), LOW(FESprites_SpriteAnim42_4), HIGH(SpriteLayout_Anim42_4), LOW(SpriteLayout_Anim42_4) ; variant 4
-	db 8, BANK(FESprites_SpriteAnim42_5), HIGH(FESprites_SpriteAnim42_5), LOW(FESprites_SpriteAnim42_5), HIGH(SpriteLayout_Anim42_5), LOW(SpriteLayout_Anim42_5) ; variant 5
-	db 6, BANK(FESprites_SpriteAnim42_6), HIGH(FESprites_SpriteAnim42_6), LOW(FESprites_SpriteAnim42_6), HIGH(SpriteLayout_Anim42_6), LOW(SpriteLayout_Anim42_6) ; variant 6
+	db 9, BANK(FESprites_SpriteAnim42_0), HIGH(FESprites_SpriteAnim42_0), LOW(FESprites_SpriteAnim42_0), HIGH(SpriteLayout_SpriteAnim42_0), LOW(SpriteLayout_SpriteAnim42_0) ; sprites, tiles, layout; variant 0
+	db 9, BANK(FESprites_SpriteAnim42_1), HIGH(FESprites_SpriteAnim42_1), LOW(FESprites_SpriteAnim42_1), HIGH(SpriteLayout_SpriteAnim42_1), LOW(SpriteLayout_SpriteAnim42_1) ; variant 1
+	db 8, BANK(FESprites_SpriteAnim42_2), HIGH(FESprites_SpriteAnim42_2), LOW(FESprites_SpriteAnim42_2), HIGH(SpriteLayout_SpriteAnim42_2), LOW(SpriteLayout_SpriteAnim42_2) ; variant 2
+	db 8, BANK(FESprites_SpriteAnim42_3), HIGH(FESprites_SpriteAnim42_3), LOW(FESprites_SpriteAnim42_3), HIGH(SpriteLayout_SpriteAnim42_3), LOW(SpriteLayout_SpriteAnim42_3) ; variant 3
+	db 8, BANK(FESprites_SpriteAnim42_4), HIGH(FESprites_SpriteAnim42_4), LOW(FESprites_SpriteAnim42_4), HIGH(SpriteLayout_SpriteAnim42_4), LOW(SpriteLayout_SpriteAnim42_4) ; variant 4
+	db 8, BANK(FESprites_SpriteAnim42_5), HIGH(FESprites_SpriteAnim42_5), LOW(FESprites_SpriteAnim42_5), HIGH(SpriteLayout_SpriteAnim42_5), LOW(SpriteLayout_SpriteAnim42_5) ; variant 5
+	db 6, BANK(FESprites_SpriteAnim42_6), HIGH(FESprites_SpriteAnim42_6), LOW(FESprites_SpriteAnim42_6), HIGH(SpriteLayout_SpriteAnim42_6), LOW(SpriteLayout_SpriteAnim42_6) ; variant 6
 
-SpriteLayout_Anim42_0::
+SpriteLayout_SpriteAnim42_0::
 	db -17, -18 ; dx, dy from the previous sprite
 	db 8, 3
 	db 4, -19
@@ -4733,7 +4733,7 @@ SpriteLayout_Anim42_0::
 	db -8, 3
 	db 10, 1
 
-SpriteLayout_Anim42_1::
+SpriteLayout_SpriteAnim42_1::
 	db -17, -16 ; dx, dy from the previous sprite
 	db 8, 0
 	db 4, -18
@@ -4744,7 +4744,7 @@ SpriteLayout_Anim42_1::
 	db -22, -13
 	db 17, 14
 
-SpriteLayout_Anim42_2::
+SpriteLayout_SpriteAnim42_2::
 	db -16, -17 ; dx, dy from the previous sprite
 	db 10, -16
 	db -5, 4
@@ -4754,7 +4754,7 @@ SpriteLayout_Anim42_2::
 	db -5, 11
 	db 3, 4
 
-SpriteLayout_Anim42_3::
+SpriteLayout_SpriteAnim42_3::
 	db -16, -17 ; dx, dy from the previous sprite
 	db 19, -11
 	db -15, 4
@@ -4764,7 +4764,7 @@ SpriteLayout_Anim42_3::
 	db -10, 14
 	db 7, -1
 
-SpriteLayout_Anim42_4::
+SpriteLayout_SpriteAnim42_4::
 	db -17, -17 ; dx, dy from the previous sprite
 	db 7, -8
 	db 1, 16
@@ -4774,7 +4774,7 @@ SpriteLayout_Anim42_4::
 	db -1, 14
 	db 4, -3
 
-SpriteLayout_Anim42_5::
+SpriteLayout_SpriteAnim42_5::
 	db -15, -17 ; dx, dy from the previous sprite
 	db 8, 9
 	db 2, -24
@@ -4784,7 +4784,7 @@ SpriteLayout_Anim42_5::
 	db 6, 1
 	db 2, -13
 
-SpriteLayout_Anim42_6::
+SpriteLayout_SpriteAnim42_6::
 	db -14, -18 ; dx, dy from the previous sprite
 	db 8, -14
 	db 0, 16
@@ -4827,15 +4827,15 @@ SpriteLayout_SpriteAnim43_3::
 	db 5, -6
 
 SpriteAnim44::
-	db 8, BANK(FESprites_SpriteAnim44_0), HIGH(FESprites_SpriteAnim44_0), LOW(FESprites_SpriteAnim44_0), HIGH(SpriteLayout_Anim44_0), LOW(SpriteLayout_Anim44_0) ; sprites, tiles, layout; variant 0
-	db 8, BANK(FESprites_SpriteAnim44_1), HIGH(FESprites_SpriteAnim44_1), LOW(FESprites_SpriteAnim44_1), HIGH(SpriteLayout_Anim44_1), LOW(SpriteLayout_Anim44_1) ; variant 1
-	db 8, BANK(FESprites_SpriteAnim44_2), HIGH(FESprites_SpriteAnim44_2), LOW(FESprites_SpriteAnim44_2), HIGH(SpriteLayout_Anim44_2), LOW(SpriteLayout_Anim44_2) ; variant 2
-	db 9, BANK(FESprites_SpriteAnim44_3), HIGH(FESprites_SpriteAnim44_3), LOW(FESprites_SpriteAnim44_3), HIGH(SpriteLayout_Anim44_3), LOW(SpriteLayout_Anim44_3) ; variant 3
-	db 9, BANK(FESprites_SpriteAnim44_4), HIGH(FESprites_SpriteAnim44_4), LOW(FESprites_SpriteAnim44_4), HIGH(SpriteLayout_Anim44_4), LOW(SpriteLayout_Anim44_4) ; variant 4
-	db 8, BANK(FESprites_SpriteAnim44_5), HIGH(FESprites_SpriteAnim44_5), LOW(FESprites_SpriteAnim44_5), HIGH(SpriteLayout_Anim44_5), LOW(SpriteLayout_Anim44_5) ; variant 5
-	db 9, BANK(FESprites_SpriteAnim44_6), HIGH(FESprites_SpriteAnim44_6), LOW(FESprites_SpriteAnim44_6), HIGH(SpriteLayout_Anim44_6), LOW(SpriteLayout_Anim44_6) ; variant 6
+	db 8, BANK(FESprites_SpriteAnim44_0), HIGH(FESprites_SpriteAnim44_0), LOW(FESprites_SpriteAnim44_0), HIGH(SpriteLayout_SpriteAnim44_0), LOW(SpriteLayout_SpriteAnim44_0) ; sprites, tiles, layout; variant 0
+	db 8, BANK(FESprites_SpriteAnim44_1), HIGH(FESprites_SpriteAnim44_1), LOW(FESprites_SpriteAnim44_1), HIGH(SpriteLayout_SpriteAnim44_1), LOW(SpriteLayout_SpriteAnim44_1) ; variant 1
+	db 8, BANK(FESprites_SpriteAnim44_2), HIGH(FESprites_SpriteAnim44_2), LOW(FESprites_SpriteAnim44_2), HIGH(SpriteLayout_SpriteAnim44_2), LOW(SpriteLayout_SpriteAnim44_2) ; variant 2
+	db 9, BANK(FESprites_SpriteAnim44_3), HIGH(FESprites_SpriteAnim44_3), LOW(FESprites_SpriteAnim44_3), HIGH(SpriteLayout_SpriteAnim44_3), LOW(SpriteLayout_SpriteAnim44_3) ; variant 3
+	db 9, BANK(FESprites_SpriteAnim44_4), HIGH(FESprites_SpriteAnim44_4), LOW(FESprites_SpriteAnim44_4), HIGH(SpriteLayout_SpriteAnim44_4), LOW(SpriteLayout_SpriteAnim44_4) ; variant 4
+	db 8, BANK(FESprites_SpriteAnim44_5), HIGH(FESprites_SpriteAnim44_5), LOW(FESprites_SpriteAnim44_5), HIGH(SpriteLayout_SpriteAnim44_5), LOW(SpriteLayout_SpriteAnim44_5) ; variant 5
+	db 9, BANK(FESprites_SpriteAnim44_6), HIGH(FESprites_SpriteAnim44_6), LOW(FESprites_SpriteAnim44_6), HIGH(SpriteLayout_SpriteAnim44_6), LOW(SpriteLayout_SpriteAnim44_6) ; variant 6
 
-SpriteLayout_Anim44_0::
+SpriteLayout_SpriteAnim44_0::
 	db -14, -14 ; dx, dy from the previous sprite
 	db 2, -16
 	db 6, -7
@@ -4845,7 +4845,7 @@ SpriteLayout_Anim44_0::
 	db 12, -1
 	db -6, 6
 
-SpriteLayout_Anim44_1::
+SpriteLayout_SpriteAnim44_1::
 	db -13, -24 ; dx, dy from the previous sprite
 	db 0, 16
 	db 8, -28
@@ -4855,7 +4855,7 @@ SpriteLayout_Anim44_1::
 	db 11, -6
 	db -3, 2
 
-SpriteLayout_Anim44_2::
+SpriteLayout_SpriteAnim44_2::
 	db -13, -26 ; dx, dy from the previous sprite
 	db 0, 16
 	db 8, -24
@@ -4865,7 +4865,7 @@ SpriteLayout_Anim44_2::
 	db 11, -3
 	db -3, 2
 
-SpriteLayout_Anim44_3::
+SpriteLayout_SpriteAnim44_3::
 	db -11, -27 ; dx, dy from the previous sprite
 	db -2, 16
 	db 10, -23
@@ -4876,7 +4876,7 @@ SpriteLayout_Anim44_3::
 	db -8, 6
 	db -6, -3
 
-SpriteLayout_Anim44_4::
+SpriteLayout_SpriteAnim44_4::
 	db -10, -28 ; dx, dy from the previous sprite
 	db -3, 16
 	db 11, -2
@@ -4887,7 +4887,7 @@ SpriteLayout_Anim44_4::
 	db 0, 9
 	db 4, -8
 
-SpriteLayout_Anim44_5::
+SpriteLayout_SpriteAnim44_5::
 	db -14, -15 ; dx, dy from the previous sprite
 	db 8, -19
 	db -5, 16
@@ -4897,7 +4897,7 @@ SpriteLayout_Anim44_5::
 	db -8, 6
 	db -6, 7
 
-SpriteLayout_Anim44_6::
+SpriteLayout_SpriteAnim44_6::
 	db -15, -15 ; dx, dy from the previous sprite
 	db 6, -10
 	db 2, 16
@@ -4909,122 +4909,122 @@ SpriteLayout_Anim44_6::
 	db 4, -9
 
 SpriteAnim45::
-	db 2, BANK(FESprites_SpriteAnim45_00), HIGH(FESprites_SpriteAnim45_00), LOW(FESprites_SpriteAnim45_00), HIGH(SpriteLayout_Anim45_00), LOW(SpriteLayout_Anim45_00) ; sprites, tiles, layout; variant 0
-	db 2, BANK(FESprites_SpriteAnim45_01), HIGH(FESprites_SpriteAnim45_01), LOW(FESprites_SpriteAnim45_01), HIGH(SpriteLayout_Anim45_01), LOW(SpriteLayout_Anim45_01) ; variant 1
-	db 2, BANK(FESprites_SpriteAnim45_02), HIGH(FESprites_SpriteAnim45_02), LOW(FESprites_SpriteAnim45_02), HIGH(SpriteLayout_Anim45_02), LOW(SpriteLayout_Anim45_02) ; variant 2
-	db 1, BANK(FESprites_SpriteAnim45_03), HIGH(FESprites_SpriteAnim45_03), LOW(FESprites_SpriteAnim45_03), HIGH(SpriteLayout_Anim45_03), LOW(SpriteLayout_Anim45_03) ; variant 3
-	db 2, BANK(FESprites_SpriteAnim45_04), HIGH(FESprites_SpriteAnim45_04), LOW(FESprites_SpriteAnim45_04), HIGH(SpriteLayout_Anim45_04), LOW(SpriteLayout_Anim45_04) ; variant 4
-	db 2, BANK(FESprites_SpriteAnim45_05), HIGH(FESprites_SpriteAnim45_05), LOW(FESprites_SpriteAnim45_05), HIGH(SpriteLayout_Anim45_05), LOW(SpriteLayout_Anim45_05) ; variant 5
-	db 2, BANK(FESprites_SpriteAnim45_06), HIGH(FESprites_SpriteAnim45_06), LOW(FESprites_SpriteAnim45_06), HIGH(SpriteLayout_Anim45_06), LOW(SpriteLayout_Anim45_06) ; variant 6
-	db 2, BANK(FESprites_SpriteAnim45_07), HIGH(FESprites_SpriteAnim45_07), LOW(FESprites_SpriteAnim45_07), HIGH(SpriteLayout_Anim45_07), LOW(SpriteLayout_Anim45_07) ; variant 7
-	db 2, BANK(FESprites_SpriteAnim45_08), HIGH(FESprites_SpriteAnim45_08), LOW(FESprites_SpriteAnim45_08), HIGH(SpriteLayout_Anim45_08), LOW(SpriteLayout_Anim45_08) ; variant 8
-	db 1, BANK(FESprites_SpriteAnim45_09), HIGH(FESprites_SpriteAnim45_09), LOW(FESprites_SpriteAnim45_09), HIGH(SpriteLayout_Anim45_09), LOW(SpriteLayout_Anim45_09) ; variant 9
-	db 2, BANK(FESprites_SpriteAnim45_10), HIGH(FESprites_SpriteAnim45_10), LOW(FESprites_SpriteAnim45_10), HIGH(SpriteLayout_Anim45_10), LOW(SpriteLayout_Anim45_10) ; variant 10
-	db 2, BANK(FESprites_SpriteAnim45_11), HIGH(FESprites_SpriteAnim45_11), LOW(FESprites_SpriteAnim45_11), HIGH(SpriteLayout_Anim45_11), LOW(SpriteLayout_Anim45_11) ; variant 11
+	db 2, BANK(FESprites_SpriteAnim45_00), HIGH(FESprites_SpriteAnim45_00), LOW(FESprites_SpriteAnim45_00), HIGH(SpriteLayout_SpriteAnim45_00), LOW(SpriteLayout_SpriteAnim45_00) ; sprites, tiles, layout; variant 0
+	db 2, BANK(FESprites_SpriteAnim45_01), HIGH(FESprites_SpriteAnim45_01), LOW(FESprites_SpriteAnim45_01), HIGH(SpriteLayout_SpriteAnim45_01), LOW(SpriteLayout_SpriteAnim45_01) ; variant 1
+	db 2, BANK(FESprites_SpriteAnim45_02), HIGH(FESprites_SpriteAnim45_02), LOW(FESprites_SpriteAnim45_02), HIGH(SpriteLayout_SpriteAnim45_02), LOW(SpriteLayout_SpriteAnim45_02) ; variant 2
+	db 1, BANK(FESprites_SpriteAnim45_03), HIGH(FESprites_SpriteAnim45_03), LOW(FESprites_SpriteAnim45_03), HIGH(SpriteLayout_SpriteAnim45_03), LOW(SpriteLayout_SpriteAnim45_03) ; variant 3
+	db 2, BANK(FESprites_SpriteAnim45_04), HIGH(FESprites_SpriteAnim45_04), LOW(FESprites_SpriteAnim45_04), HIGH(SpriteLayout_SpriteAnim45_04), LOW(SpriteLayout_SpriteAnim45_04) ; variant 4
+	db 2, BANK(FESprites_SpriteAnim45_05), HIGH(FESprites_SpriteAnim45_05), LOW(FESprites_SpriteAnim45_05), HIGH(SpriteLayout_SpriteAnim45_05), LOW(SpriteLayout_SpriteAnim45_05) ; variant 5
+	db 2, BANK(FESprites_SpriteAnim45_06), HIGH(FESprites_SpriteAnim45_06), LOW(FESprites_SpriteAnim45_06), HIGH(SpriteLayout_SpriteAnim45_06), LOW(SpriteLayout_SpriteAnim45_06) ; variant 6
+	db 2, BANK(FESprites_SpriteAnim45_07), HIGH(FESprites_SpriteAnim45_07), LOW(FESprites_SpriteAnim45_07), HIGH(SpriteLayout_SpriteAnim45_07), LOW(SpriteLayout_SpriteAnim45_07) ; variant 7
+	db 2, BANK(FESprites_SpriteAnim45_08), HIGH(FESprites_SpriteAnim45_08), LOW(FESprites_SpriteAnim45_08), HIGH(SpriteLayout_SpriteAnim45_08), LOW(SpriteLayout_SpriteAnim45_08) ; variant 8
+	db 1, BANK(FESprites_SpriteAnim45_09), HIGH(FESprites_SpriteAnim45_09), LOW(FESprites_SpriteAnim45_09), HIGH(SpriteLayout_SpriteAnim45_09), LOW(SpriteLayout_SpriteAnim45_09) ; variant 9
+	db 2, BANK(FESprites_SpriteAnim45_10), HIGH(FESprites_SpriteAnim45_10), LOW(FESprites_SpriteAnim45_10), HIGH(SpriteLayout_SpriteAnim45_10), LOW(SpriteLayout_SpriteAnim45_10) ; variant 10
+	db 2, BANK(FESprites_SpriteAnim45_11), HIGH(FESprites_SpriteAnim45_11), LOW(FESprites_SpriteAnim45_11), HIGH(SpriteLayout_SpriteAnim45_11), LOW(SpriteLayout_SpriteAnim45_11) ; variant 11
 
-SpriteLayout_Anim45_00::
+SpriteLayout_SpriteAnim45_00::
 	db -7, -8 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim45_01::
+SpriteLayout_SpriteAnim45_01::
 	db -5, -8 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim45_02::
+SpriteLayout_SpriteAnim45_02::
 	db -4, -8 ; dx, dy from the previous sprite
 	db 8, 3
 
-SpriteLayout_Anim45_03::
+SpriteLayout_SpriteAnim45_03::
 	db 0, -8 ; dx, dy from the previous sprite
 
-SpriteLayout_Anim45_04::
+SpriteLayout_SpriteAnim45_04::
 	db -4, -8 ; dx, dy from the previous sprite
 	db 8, 3
 
-SpriteLayout_Anim45_05::
+SpriteLayout_SpriteAnim45_05::
 	db -6, -8 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim45_06::
+SpriteLayout_SpriteAnim45_06::
 	db -7, -8 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim45_07::
+SpriteLayout_SpriteAnim45_07::
 	db -5, -8 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim45_08::
+SpriteLayout_SpriteAnim45_08::
 	db -4, -8 ; dx, dy from the previous sprite
 	db 8, 3
 
-SpriteLayout_Anim45_09::
+SpriteLayout_SpriteAnim45_09::
 	db 0, -8 ; dx, dy from the previous sprite
 
-SpriteLayout_Anim45_10::
+SpriteLayout_SpriteAnim45_10::
 	db -4, -8 ; dx, dy from the previous sprite
 	db 8, 3
 
-SpriteLayout_Anim45_11::
+SpriteLayout_SpriteAnim45_11::
 	db -6, -8 ; dx, dy from the previous sprite
 	db 8, 0
 
 SpriteAnim46::
-	db 2, BANK(FESprites_SpriteAnim46_00), HIGH(FESprites_SpriteAnim46_00), LOW(FESprites_SpriteAnim46_00), HIGH(SpriteLayout_Anim46_00), LOW(SpriteLayout_Anim46_00) ; sprites, tiles, layout; variant 0
-	db 2, BANK(FESprites_SpriteAnim46_01), HIGH(FESprites_SpriteAnim46_01), LOW(FESprites_SpriteAnim46_01), HIGH(SpriteLayout_Anim46_01), LOW(SpriteLayout_Anim46_01) ; variant 1
-	db 2, BANK(FESprites_SpriteAnim46_02), HIGH(FESprites_SpriteAnim46_02), LOW(FESprites_SpriteAnim46_02), HIGH(SpriteLayout_Anim46_02), LOW(SpriteLayout_Anim46_02) ; variant 2
-	db 1, BANK(FESprites_SpriteAnim46_03), HIGH(FESprites_SpriteAnim46_03), LOW(FESprites_SpriteAnim46_03), HIGH(SpriteLayout_Anim46_03), LOW(SpriteLayout_Anim46_03) ; variant 3
-	db 2, BANK(FESprites_SpriteAnim46_04), HIGH(FESprites_SpriteAnim46_04), LOW(FESprites_SpriteAnim46_04), HIGH(SpriteLayout_Anim46_04), LOW(SpriteLayout_Anim46_04) ; variant 4
-	db 2, BANK(FESprites_SpriteAnim46_05), HIGH(FESprites_SpriteAnim46_05), LOW(FESprites_SpriteAnim46_05), HIGH(SpriteLayout_Anim46_05), LOW(SpriteLayout_Anim46_05) ; variant 5
-	db 2, BANK(FESprites_SpriteAnim46_06), HIGH(FESprites_SpriteAnim46_06), LOW(FESprites_SpriteAnim46_06), HIGH(SpriteLayout_Anim46_06), LOW(SpriteLayout_Anim46_06) ; variant 6
-	db 2, BANK(FESprites_SpriteAnim46_07), HIGH(FESprites_SpriteAnim46_07), LOW(FESprites_SpriteAnim46_07), HIGH(SpriteLayout_Anim46_07), LOW(SpriteLayout_Anim46_07) ; variant 7
-	db 2, BANK(FESprites_SpriteAnim46_08), HIGH(FESprites_SpriteAnim46_08), LOW(FESprites_SpriteAnim46_08), HIGH(SpriteLayout_Anim46_08), LOW(SpriteLayout_Anim46_08) ; variant 8
-	db 1, BANK(FESprites_SpriteAnim46_09), HIGH(FESprites_SpriteAnim46_09), LOW(FESprites_SpriteAnim46_09), HIGH(SpriteLayout_Anim46_09), LOW(SpriteLayout_Anim46_09) ; variant 9
-	db 2, BANK(FESprites_SpriteAnim46_10), HIGH(FESprites_SpriteAnim46_10), LOW(FESprites_SpriteAnim46_10), HIGH(SpriteLayout_Anim46_10), LOW(SpriteLayout_Anim46_10) ; variant 10
-	db 2, BANK(FESprites_SpriteAnim46_11), HIGH(FESprites_SpriteAnim46_11), LOW(FESprites_SpriteAnim46_11), HIGH(SpriteLayout_Anim46_11), LOW(SpriteLayout_Anim46_11) ; variant 11
+	db 2, BANK(FESprites_SpriteAnim46_00), HIGH(FESprites_SpriteAnim46_00), LOW(FESprites_SpriteAnim46_00), HIGH(SpriteLayout_SpriteAnim46_00), LOW(SpriteLayout_SpriteAnim46_00) ; sprites, tiles, layout; variant 0
+	db 2, BANK(FESprites_SpriteAnim46_01), HIGH(FESprites_SpriteAnim46_01), LOW(FESprites_SpriteAnim46_01), HIGH(SpriteLayout_SpriteAnim46_01), LOW(SpriteLayout_SpriteAnim46_01) ; variant 1
+	db 2, BANK(FESprites_SpriteAnim46_02), HIGH(FESprites_SpriteAnim46_02), LOW(FESprites_SpriteAnim46_02), HIGH(SpriteLayout_SpriteAnim46_02), LOW(SpriteLayout_SpriteAnim46_02) ; variant 2
+	db 1, BANK(FESprites_SpriteAnim46_03), HIGH(FESprites_SpriteAnim46_03), LOW(FESprites_SpriteAnim46_03), HIGH(SpriteLayout_SpriteAnim46_03), LOW(SpriteLayout_SpriteAnim46_03) ; variant 3
+	db 2, BANK(FESprites_SpriteAnim46_04), HIGH(FESprites_SpriteAnim46_04), LOW(FESprites_SpriteAnim46_04), HIGH(SpriteLayout_SpriteAnim46_04), LOW(SpriteLayout_SpriteAnim46_04) ; variant 4
+	db 2, BANK(FESprites_SpriteAnim46_05), HIGH(FESprites_SpriteAnim46_05), LOW(FESprites_SpriteAnim46_05), HIGH(SpriteLayout_SpriteAnim46_05), LOW(SpriteLayout_SpriteAnim46_05) ; variant 5
+	db 2, BANK(FESprites_SpriteAnim46_06), HIGH(FESprites_SpriteAnim46_06), LOW(FESprites_SpriteAnim46_06), HIGH(SpriteLayout_SpriteAnim46_06), LOW(SpriteLayout_SpriteAnim46_06) ; variant 6
+	db 2, BANK(FESprites_SpriteAnim46_07), HIGH(FESprites_SpriteAnim46_07), LOW(FESprites_SpriteAnim46_07), HIGH(SpriteLayout_SpriteAnim46_07), LOW(SpriteLayout_SpriteAnim46_07) ; variant 7
+	db 2, BANK(FESprites_SpriteAnim46_08), HIGH(FESprites_SpriteAnim46_08), LOW(FESprites_SpriteAnim46_08), HIGH(SpriteLayout_SpriteAnim46_08), LOW(SpriteLayout_SpriteAnim46_08) ; variant 8
+	db 1, BANK(FESprites_SpriteAnim46_09), HIGH(FESprites_SpriteAnim46_09), LOW(FESprites_SpriteAnim46_09), HIGH(SpriteLayout_SpriteAnim46_09), LOW(SpriteLayout_SpriteAnim46_09) ; variant 9
+	db 2, BANK(FESprites_SpriteAnim46_10), HIGH(FESprites_SpriteAnim46_10), LOW(FESprites_SpriteAnim46_10), HIGH(SpriteLayout_SpriteAnim46_10), LOW(SpriteLayout_SpriteAnim46_10) ; variant 10
+	db 2, BANK(FESprites_SpriteAnim46_11), HIGH(FESprites_SpriteAnim46_11), LOW(FESprites_SpriteAnim46_11), HIGH(SpriteLayout_SpriteAnim46_11), LOW(SpriteLayout_SpriteAnim46_11) ; variant 11
 
-SpriteLayout_Anim46_00::
+SpriteLayout_SpriteAnim46_00::
 	db -7, -8 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim46_01::
+SpriteLayout_SpriteAnim46_01::
 	db -5, -8 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim46_02::
+SpriteLayout_SpriteAnim46_02::
 	db -4, -8 ; dx, dy from the previous sprite
 	db 8, 3
 
-SpriteLayout_Anim46_03::
+SpriteLayout_SpriteAnim46_03::
 	db 0, -8 ; dx, dy from the previous sprite
 
-SpriteLayout_Anim46_04::
+SpriteLayout_SpriteAnim46_04::
 	db -4, -8 ; dx, dy from the previous sprite
 	db 8, 3
 
-SpriteLayout_Anim46_05::
+SpriteLayout_SpriteAnim46_05::
 	db -6, -8 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim46_06::
+SpriteLayout_SpriteAnim46_06::
 	db -7, -8 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim46_07::
+SpriteLayout_SpriteAnim46_07::
 	db -5, -8 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteLayout_Anim46_08::
+SpriteLayout_SpriteAnim46_08::
 	db -4, -8 ; dx, dy from the previous sprite
 	db 8, 3
 
-SpriteLayout_Anim46_09::
+SpriteLayout_SpriteAnim46_09::
 	db 0, -8 ; dx, dy from the previous sprite
 
-SpriteLayout_Anim46_10::
+SpriteLayout_SpriteAnim46_10::
 	db -4, -8 ; dx, dy from the previous sprite
 	db 8, 3
 
-SpriteLayout_Anim46_11::
+SpriteLayout_SpriteAnim46_11::
 	db -6, -8 ; dx, dy from the previous sprite
 	db 8, 0
 

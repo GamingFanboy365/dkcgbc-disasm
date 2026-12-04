@@ -1950,6 +1950,15 @@ NAMES = {
     (0xFE, 0x7CCA): "CrankyLevelList_Unused2_1",
     (0xFE, 0x7CD1): "CrankyLevelList_Unused2_2",
     (0xFE, 0x7CD8): "CrankyLevelList_Unused2_3",
+    (0xFF, 0x4669): "FEWords_English",  # Winner/Loser, the pause words, label lists and the closing message, per language
+    (0xFF, 0x4C06): "FEWords_French_WinLose",
+    (0xFF, 0x4EF3): "FEWords_French",
+    (0xFF, 0x586E): "FEWords_German",
+    (0xFF, 0x5E77): "FEWords_Spanish_WinLose",
+    (0xFF, 0x615B): "FEWords_Spanish",
+    (0xFF, 0x677C): "FEWords_Italian_WinLose",
+    (0xFF, 0x6A99): "FEWords_Italian",
+    (0x08, 0x5F73): "AnimalMask_Unused",
     # per world map (WorldMap_0-7): the list copied to $c500 and the level markers
     (0x05, 0x4502): "WorldMapList_0",
     (0x05, 0x4526): "WorldMapList_1",

@@ -85,7 +85,7 @@ The terrain layer is the collision map (what each 32×32 cell counts as for walk
 | Snow Barrel Blast | a barrel cannon and a KONG letter | |
 | Barrel Cannon Canyon, area 1 | a third column of banana strings | |
 | Platform Perils, Mine Cart Madness | a banana string each | |
-| the area `LevelDesc_LevelTable_1` | | a crate, a balloon, 8 banana strings and an item |
+| the area `LevelDesc_UnusedRoom1` (unreachable in retail, where it is empty) | | a crate, a balloon, 8 banana strings and an item |
 | Tanked Up Trouble, Blackout Basement area 1, Jungle Hijinxs | | an item and 2 banana strings; an item; an item |
 
 Two of the moves are larger. In Very Gnawty's Lair, Necky's Nuts and Gang-Plank Galleon the DK barrel (`DKBarrel2`) stands at x 92 in the kiosk build instead of 71, and Very Gnawty starts at x 160 instead of 240. Their kiosk handlers sit at other addresses (`$0A:5649` and `$0A:41E9`), but they are the same objects: their initialiser lists set the same values in every field that is not an address, their animations show the same tiles at the same speed (all 8 frames of the barrel, the one frame of Very Gnawty), and their code matches instruction for instruction once addresses are masked (36 and 38 of the first 40 instructions; the rest store the same next handler, moved).

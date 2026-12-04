@@ -12,7 +12,7 @@ ObjInit_SpellBonus_8::
 	obj_word OBJ_VAR_31, $0100
 	obj_byte OBJ_VAR_33, $06
 	obj_byte OBJ_VAR_34, $2a
-	obj_word OBJ_VAR_35, SpellWord_SpellBonus_8
+	obj_word OBJ_VAR_35, SpellWord_Donkey
 	obj_word OBJ_VAR_3B, ObjInit_SpellBonus_4
 	obj_end
 
@@ -25,7 +25,7 @@ ObjInit_SpellBonus_9::
 	obj_word OBJ_VAR_31, $0100
 	obj_byte OBJ_VAR_33, $08
 	obj_byte OBJ_VAR_34, $20
-	obj_word OBJ_VAR_35, SpellWord_SpellBonus_9
+	obj_word OBJ_VAR_35, SpellWord_Kong_2
 	obj_end
 
 ObjInit_SpellBonus_10::
@@ -37,7 +37,7 @@ ObjInit_SpellBonus_10::
 	obj_word OBJ_VAR_31, $0100
 	obj_byte OBJ_VAR_33, $08
 	obj_byte OBJ_VAR_34, $20
-	obj_word OBJ_VAR_35, SpellWord_SpellBonus_10
+	obj_word OBJ_VAR_35, SpellWord_Nintendo
 	obj_end
 
 ObjInit_SpellBonus_11::
@@ -49,7 +49,7 @@ ObjInit_SpellBonus_11::
 	obj_word OBJ_VAR_31, $0180
 	obj_byte OBJ_VAR_33, $07
 	obj_byte OBJ_VAR_34, $24
-	obj_word OBJ_VAR_35, SpellWord_SpellBonus_11
+	obj_word OBJ_VAR_35, SpellWord_Candy
 	obj_word OBJ_VAR_3B, ObjInit_SpellBonus_6
 	obj_end
 
@@ -94,7 +94,7 @@ ObjInit_SpellBonus_12::
 	obj_word OBJ_VAR_31, $0100
 	obj_byte OBJ_VAR_33, $08
 	obj_byte OBJ_VAR_34, $20
-	obj_word OBJ_VAR_35, SpellWord_SpellBonus_12
+	obj_word OBJ_VAR_35, SpellWord_Rare
 	obj_end
 
 ObjInit_MatchBonus_4::
@@ -156,7 +156,7 @@ ObjInit_SpellBonus_13::
 	obj_word OBJ_VAR_31, $0100
 	obj_byte OBJ_VAR_33, $05
 	obj_byte OBJ_VAR_34, $33
-	obj_word OBJ_VAR_35, SpellWord_SpellBonus_13
+	obj_word OBJ_VAR_35, SpellWord_Winky
 	obj_word OBJ_VAR_3B, ObjInit_SpellBonus_1
 	obj_end
 
@@ -270,7 +270,7 @@ ObjInit_SpellBonus_14::
 	obj_word OBJ_VAR_31, $0200
 	obj_byte OBJ_VAR_33, $0a
 	obj_byte OBJ_VAR_34, $19
-	obj_word OBJ_VAR_35, SpellWord_SpellBonus_14
+	obj_word OBJ_VAR_35, SpellWord_Diddy
 	obj_end
 
 ObjInit_StompBonus_2::

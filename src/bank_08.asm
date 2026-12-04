@@ -2342,7 +2342,7 @@ ObjInit_BonusCoin_2::
 	obj_word OBJ_ANIM, Anim_HUD_Items_Hidden_3
 	obj_end
 
-SpellWord_SpellBonus_8::
+SpellWord_Donkey::
 	db 0 ; spells DONKEY
 	dw Frame_Letter_D ; letter D
 	db 2 ; position
@@ -2356,7 +2356,7 @@ SpellWord_SpellBonus_8::
 	db 5 ; position
 	dw Frame_Letter_Y ; letter Y
 
-SpellWord_SpellBonus_4::
+SpellWord_Kong_1::
 	db 0 ; spells KONG
 	dw Frame_Letter_K ; letter K
 	db 2 ; position
@@ -2366,7 +2366,7 @@ SpellWord_SpellBonus_4::
 	db 3 ; position
 	dw Frame_Letter_G ; letter G
 
-SpellWord_SpellBonus_5::
+SpellWord_Country::
 	db 0 ; spells COUNTRY
 	dw Frame_Letter_C ; letter C
 	db 2 ; position
@@ -2382,7 +2382,7 @@ SpellWord_SpellBonus_5::
 	db 3 ; position
 	dw Frame_Letter_N ; letter N
 
-SpellWord_SpellBonus_9::
+SpellWord_Kong_2::
 	db 0 ; spells KONG
 	dw Frame_Letter_K ; letter K
 	db $80 ; ObjInit_08_441d
@@ -2396,7 +2396,7 @@ SpellWord_SpellBonus_9::
 	dw Frame_Letter_G ; letter G
 	db $80 ; ObjInit_08_441d
 
-SpellWord_CarrierObjectTable::
+SpellWord_Rareware_Unused::
 	db 0 ; spells RAREWARE (no object spawns this)
 	dw Frame_Letter_R ; letter R
 	db 1 ; position
@@ -2414,7 +2414,7 @@ SpellWord_CarrierObjectTable::
 	db 7 ; position
 	dw Frame_Letter_E ; letter E
 
-SpellWord_SpellBonus_10::
+SpellWord_Nintendo::
 	db 0 ; spells NINTENDO
 	dw Frame_Letter_N ; letter N
 	db 2 ; position
@@ -2432,7 +2432,7 @@ SpellWord_SpellBonus_10::
 	db 7 ; position
 	dw Frame_Letter_O ; letter O
 
-SpellWord_SpellBonus_12::
+SpellWord_Rare::
 	db 0 ; spells RARE
 	dw Frame_Letter_R ; letter R
 	db $81 ; ObjInit_08_442b
@@ -2446,7 +2446,7 @@ SpellWord_SpellBonus_12::
 	dw Frame_Letter_E ; letter E
 	db $81 ; ObjInit_08_442b
 
-SpellWord_SpellBonus_3::
+SpellWord_Expresso::
 	db 0 ; spells EXPRESSO
 	dw Frame_Letter_E ; letter E
 	db 2 ; position
@@ -2464,7 +2464,7 @@ SpellWord_SpellBonus_3::
 	db 7 ; position
 	dw Frame_Letter_O ; letter O
 
-SpellWord_SpellBonus_2::
+SpellWord_Enguarde::
 	db 0 ; spells ENGUARDE
 	dw Frame_Letter_E ; letter E
 	db 2 ; position
@@ -2482,7 +2482,7 @@ SpellWord_SpellBonus_2::
 	db 7 ; position
 	dw Frame_Letter_E ; letter E
 
-SpellWord_SpellBonus_1::
+SpellWord_Rambi::
 	db 0 ; spells RAMBI
 	dw Frame_Letter_R ; letter R
 	db 2 ; position
@@ -2494,7 +2494,7 @@ SpellWord_SpellBonus_1::
 	db 3 ; position
 	dw Frame_Letter_B ; letter B
 
-SpellWord_SpellBonus_13::
+SpellWord_Winky::
 	db 0 ; spells WINKY
 	dw Frame_Letter_W ; letter W
 	db 2 ; position
@@ -2506,7 +2506,7 @@ SpellWord_SpellBonus_13::
 	db 3 ; position
 	dw Frame_Letter_K ; letter K
 
-SpellWord_SpellBonus_14::
+SpellWord_Diddy::
 	db 2 ; spells DIDDY
 	dw Frame_Letter_D ; letter D
 	db $81 ; ObjInit_08_442b
@@ -2523,7 +2523,7 @@ SpellWord_SpellBonus_14::
 	dw Frame_Letter_I ; letter I
 	db $80 ; ObjInit_08_441d
 
-SpellWord_SpellBonus_11::
+SpellWord_Candy::
 	db 0 ; spells CANDY
 	dw Frame_Letter_C ; letter C
 	db $80 ; ObjInit_08_441d
@@ -2537,7 +2537,7 @@ SpellWord_SpellBonus_11::
 	db 3 ; position
 	dw Frame_Letter_D ; letter D
 
-SpellWord_SpellBonus_6::
+SpellWord_Funky::
 	db 0 ; spells FUNKY
 	dw Frame_Letter_F ; letter F
 	db $80 ; ObjInit_08_441d
@@ -2552,7 +2552,7 @@ SpellWord_SpellBonus_6::
 	dw Frame_Letter_K ; letter K
 	db $80 ; ObjInit_08_441d
 
-SpellWord_SpellBonus_7::
+SpellWord_Cranky::
 	db 0 ; spells CRANKY
 	dw Frame_Letter_C ; letter C
 	db $81 ; ObjInit_08_442b
@@ -2675,7 +2675,7 @@ ObjInit_SpellBonus_1::
 	obj_word OBJ_VAR_31, $0100
 	obj_byte OBJ_VAR_33, $05
 	obj_byte OBJ_VAR_34, $33
-	obj_word OBJ_VAR_35, SpellWord_SpellBonus_1
+	obj_word OBJ_VAR_35, SpellWord_Rambi
 	obj_word OBJ_VAR_3B, ObjInit_SpellBonus_2
 	obj_end
 
@@ -2688,7 +2688,7 @@ ObjInit_SpellBonus_2::
 	obj_word OBJ_VAR_31, $0100
 	obj_byte OBJ_VAR_33, $08
 	obj_byte OBJ_VAR_34, $20
-	obj_word OBJ_VAR_35, SpellWord_SpellBonus_2
+	obj_word OBJ_VAR_35, SpellWord_Enguarde
 	obj_word OBJ_VAR_3B, ObjInit_SpellBonus_3
 	obj_end
 
@@ -2701,7 +2701,7 @@ ObjInit_SpellBonus_3::
 	obj_word OBJ_VAR_31, $0100
 	obj_byte OBJ_VAR_33, $08
 	obj_byte OBJ_VAR_34, $20
-	obj_word OBJ_VAR_35, SpellWord_SpellBonus_3
+	obj_word OBJ_VAR_35, SpellWord_Expresso
 	obj_word OBJ_VAR_3B, $0000
 	obj_end
 
@@ -2714,7 +2714,7 @@ ObjInit_SpellBonus_4::
 	obj_word OBJ_VAR_31, $0100
 	obj_byte OBJ_VAR_33, $04
 	obj_byte OBJ_VAR_34, $40
-	obj_word OBJ_VAR_35, SpellWord_SpellBonus_4
+	obj_word OBJ_VAR_35, SpellWord_Kong_1
 	obj_word OBJ_VAR_3B, ObjInit_SpellBonus_5
 	obj_end
 
@@ -2727,7 +2727,7 @@ ObjInit_SpellBonus_5::
 	obj_word OBJ_VAR_31, $0100
 	obj_byte OBJ_VAR_33, $07
 	obj_byte OBJ_VAR_34, $24
-	obj_word OBJ_VAR_35, SpellWord_SpellBonus_5
+	obj_word OBJ_VAR_35, SpellWord_Country
 	obj_word OBJ_VAR_3B, $0000
 	obj_end
 
@@ -2740,7 +2740,7 @@ ObjInit_SpellBonus_6::
 	obj_word OBJ_VAR_31, $0200
 	obj_byte OBJ_VAR_33, $08
 	obj_byte OBJ_VAR_34, $20
-	obj_word OBJ_VAR_35, SpellWord_SpellBonus_6
+	obj_word OBJ_VAR_35, SpellWord_Funky
 	obj_word OBJ_VAR_3B, ObjInit_SpellBonus_7
 	obj_end
 
@@ -2753,7 +2753,7 @@ ObjInit_SpellBonus_7::
 	obj_word OBJ_VAR_31, $0280
 	obj_byte OBJ_VAR_33, $0c
 	obj_byte OBJ_VAR_34, $15
-	obj_word OBJ_VAR_35, SpellWord_SpellBonus_7
+	obj_word OBJ_VAR_35, SpellWord_Cranky
 	obj_word OBJ_VAR_3B, $0000
 	obj_end
 
@@ -4721,7 +4721,7 @@ AnimalMask_2::
 	db %00000000, %00000000, %00000000, %00000000, %00000000
 	db %00000000, %00000000, %00000000, %00000000, %00000000
 
-AnimalMask_Unused_AnimalMaskTable::
+AnimalMask_Unused::
 	db $00, $00, $00, $00, $00
 
 AnimalMask_3::

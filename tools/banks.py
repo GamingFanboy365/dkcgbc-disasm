@@ -165,8 +165,8 @@ def unreferenced_strings(rom, b, strings):
 # ---------------------------------------------------------------- samples
 def samples(rom):
     """Funky's Fishing's digitized sounds: a table of 4-byte entries (bank,
-    address, length) at $52:41C2, read by its timer interrupt, which writes
-    one byte per tick to NR50 (master volume; both nibbles hold the same
+    address, length) at $52:41C2, read by its LCD (HBlank) interrupt, which writes
+    one byte on every other scanline to NR50 (master volume; both nibbles hold the same
     3-bit level, 4 = silence)."""
     c = hints.SAMPLES
     b, a, n = c["bank"], c["table"], c["count"]

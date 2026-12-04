@@ -280,7 +280,7 @@ WorldMap_DrawGalleon::
 	or a
 	ret nz
 .skip:
-	ld a, [wMapLevelsCleared]
+	ld a, [wMapBossesBeaten]
 	or a
 	ret z
 	add a, $0d
@@ -381,7 +381,7 @@ WorldMap_LoadGalleonTiles::
 	or a
 	ret nz
 .skip:
-	ld a, [wMapLevelsCleared]
+	ld a, [wMapBossesBeaten]
 	add a, a
 	ret z
 	ld b, $1b
@@ -412,7 +412,7 @@ WorldMap_SetUpMarkers::
 	ld a, $04
 	ldh [rSVBK], a
 	xor a
-	ld [wMapLevelsCleared], a
+	ld [wMapBossesBeaten], a
 	ld a, [wMapNodes]
 	add a, $03
 	ld c, a
@@ -556,9 +556,9 @@ WorldMap_SetUpMarkers::
 	ld a, [wGameModeBit]
 	and [hl]
 	jp z, .done_42f2
-	ld a, [wMapLevelsCleared]
+	ld a, [wMapBossesBeaten]
 	inc a
-	ld [wMapLevelsCleared], a
+	ld [wMapBossesBeaten], a
 	jp .loop_42eb
 
 .else_4383:
@@ -619,7 +619,7 @@ WorldMap_SetUpMarkers::
 	jp .loop_42eb
 
 .else_43d9:
-	ld a, [wMapLevelsCleared]
+	ld a, [wMapBossesBeaten]
 	cp $06
 	jr z, .loop_43c8
 	ld a, $01
@@ -647,7 +647,7 @@ WorldMap_SetUpMarkers::
 	and $07
 	jr z, .loop_43c3
 	ld a, $06
-	ld [wMapLevelsCleared], a
+	ld [wMapBossesBeaten], a
 	jr .loop_43c3
 
 .else_440c:
@@ -820,39 +820,39 @@ WorldMap_7::
 	dw BGTiles_0
 	db BANK(BGTiles_0) ; tileset
 
-WorldMapList_WorldMapTileSources_1::
+WorldMapList_0::
 	db $14, $00, $c4, $20, $01, $a0, $60, $30, $01, $a8, $58, $38, $01, $a0, $20, $45
 	db $01, $88, $48, $47, $01, $a8, $68, $50, $01, $80, $40, $62, $01, $a0, $78, $77
 	db $01, $b8, $60, $ff
 
-WorldMapList_WorldMapTileSources_2::
+WorldMapList_1::
 	db $1e, $00, $c4, $20, $01, $a0, $60, $30, $01, $a8, $58, $38, $01, $a0, $20, $45
 	db $01, $88, $48, $47, $01, $a8, $68, $50, $01, $80, $40, $62, $01, $a0, $78, $77
 	db $01, $b8, $60, $ff
 
-WorldMapList_WorldMapTileSources_3::
+WorldMapList_2::
 	db $1c, $00, $c4, $34, $01, $80, $58, $6f, $01, $80, $50, $ff
 
-WorldMapList_WorldMapTileSources_4::
+WorldMapList_3::
 	db $14, $00, $c4, $26, $01, $80, $60, $30, $01, $88, $48, $42, $01, $a0, $40, $4b
 	db $01, $80, $00, $60, $01, $88, $58, $7d, $01, $a0, $20, $ff
 
-WorldMapList_WorldMapTileSources_5::
+WorldMapList_4::
 	db $1c, $00, $c4, $40, $01, $98, $58, $68, $01, $a0, $40, $6f, $01, $88, $48, $77
 	db $01, $b0, $50, $ff
 
-WorldMapList_WorldMapTileSources_6::
+WorldMapList_5::
 	db $08, $01, $b0, $40, $1c, $00, $c4, $48, $01, $b0, $30, $70, $01, $a0, $48, $80
 	db $01, $a0, $20, $ff
 
-WorldMapList_WorldMapTileSources_7::
+WorldMapList_6::
 	db $1c, $00, $c4, $30, $01, $98, $48, $50, $01, $98, $18, $60, $01, $90, $40, $7e
 	db $01, $b8, $40, $ff
 
-WorldMapList_WorldMapTileSources_8::
+WorldMapList_7::
 	db $14, $00, $c4, $ff
 
-WorldMapMarkers_WorldMapTileSources_1::
+WorldMapMarkers_0::
 	db $c3, $00, $8f, $2a ; x (word), y, location (0: path point)
 	db $d3, $00, $8f, $00
 	db $e3, $00, $8a, $00
@@ -861,10 +861,8 @@ WorldMapMarkers_WorldMapTileSources_1::
 	db $12, $01, $79, $00
 	db $15, $01, $6a, $00
 	db $10, $01, $59, $2c
-	db $ff, $00, $5a, $00 ; end
-
-WorldMapMarkersUnused_WorldMapTileSources_1::
-	db $fb, $00, $4b, $00 ; x (word), y, location
+	db $ff, $00, $5a, $00
+	db $fb, $00, $4b, $00
 	db $f5, $00, $3c, $00
 	db $f0, $00, $2e, $2d
 	db $e1, $00, $2d, $00
@@ -874,9 +872,9 @@ WorldMapMarkersUnused_WorldMapTileSources_1::
 	db $bf, $00, $55, $00
 	db $b4, $00, $5c, $00
 	db $a6, $00, $5d, $3c
-	db $ff, $ff, $ff, $ff
+	db $ff, $ff, $ff, $ff ; end
 
-WorldMapMarkers_WorldMapTileSources_2::
+WorldMapMarkers_1::
 	db $3c, $00, $3c, $30 ; x (word), y, location (0: path point)
 	db $4c, $00, $48, $00
 	db $45, $00, $57, $21
@@ -907,7 +905,7 @@ WorldMapMarkers_WorldMapTileSources_2::
 	db $24, $01, $49, $36
 	db $ff, $ff, $ff, $ff ; end
 
-WorldMapMarkers_WorldMapTileSources_3::
+WorldMapMarkers_2::
 	db $11, $00, $74, $31 ; x (word), y, location (0: path point)
 	db $1f, $00, $71, $00
 	db $30, $00, $74, $0c
@@ -939,7 +937,7 @@ WorldMapMarkers_WorldMapTileSources_3::
 	db $6c, $01, $65, $37
 	db $ff, $ff, $ff, $ff ; end
 
-WorldMapMarkers_WorldMapTileSources_4::
+WorldMapMarkers_3::
 	db $10, $00, $45, $32 ; x (word), y, location (0: path point)
 	db $24, $00, $49, $00
 	db $3e, $00, $4f, $1b
@@ -969,7 +967,7 @@ WorldMapMarkers_WorldMapTileSources_4::
 	db $d4, $00, $5c, $38
 	db $ff, $ff, $ff, $ff ; end
 
-WorldMapMarkers_WorldMapTileSources_5::
+WorldMapMarkers_4::
 	db $0d, $00, $77, $33 ; x (word), y, location (0: path point)
 	db $1e, $00, $78, $17
 	db $2b, $00, $75, $00
@@ -998,7 +996,7 @@ WorldMapMarkers_WorldMapTileSources_5::
 	db $29, $00, $3a, $39
 	db $ff, $ff, $ff, $ff ; end
 
-WorldMapMarkers_WorldMapTileSources_6::
+WorldMapMarkers_5::
 	db $1c, $00, $3c, $34 ; x (word), y, location (0: path point)
 	db $32, $00, $3c, $1f
 	db $3b, $00, $44, $00
@@ -1031,7 +1029,7 @@ WorldMapMarkers_WorldMapTileSources_6::
 	db $f9, $00, $3b, $3a
 	db $ff, $ff, $ff, $ff ; end
 
-WorldMapMarkers_WorldMapTileSources_7::
+WorldMapMarkers_6::
 	db $14, $00, $96, $35 ; x (word), y, location (0: path point)
 	db $28, $00, $92, $0a
 	db $3b, $00, $8f, $00
@@ -1064,13 +1062,11 @@ WorldMapMarkers_WorldMapTileSources_7::
 	db $c0, $00, $73, $4c
 	db $e3, $00, $85, $00
 	db $ee, $00, $93, $00
-	db $ff, $00, $95, $00 ; end
+	db $ff, $00, $95, $00
+	db $13, $01, $93, $3b
+	db $ff, $ff, $ff, $ff ; end
 
-WorldMapMarkersUnused_WorldMapTileSources_2::
-	db $13, $01, $93, $3b ; x (word), y, location
-	db $ff, $ff, $ff, $ff
-
-WorldMapMarkers_WorldMapTileSources_8::
+WorldMapMarkers_7::
 	db $c3, $00, $8f, $29 ; x (word), y, location (0: path point)
 	db $a6, $00, $8b, $00
 	db $8a, $00, $92, $22

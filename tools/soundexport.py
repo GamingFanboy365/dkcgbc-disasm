@@ -420,6 +420,7 @@ class MidiRecorder:
 CH_REGS = ((0x10, 0x11, 0x12, 0x13, 0x14), (0x16, 0x17, 0x18, 0x19),
            (0x1A, 0x1B, 0x1C, 0x1D, 0x1E), (0x20, 0x21, 0x22, 0x23))
 TRIGGER_REGS = (0x14, 0x19, 0x1E, 0x23)
+ENV_REGS = (0x12, 0x17, None, 0x21)
 
 
 def note_signature(writes):
@@ -431,6 +432,11 @@ def note_signature(writes):
     for k, regs in enumerate(CH_REGS):
         if any(r == TRIGGER_REGS[k] and v & 0x80 for r, v in writes):
             ws = dict((r, v) for r, v in writes if r in regs)
+            # a rest restarts the channel with its volume at 0 (the DAC
+            # off); whatever else it writes is not heard
+            if (k == 2 and ws.get(0x1C, 0x20) & 0x60 == 0) or (k != 2 and ws.get(ENV_REGS[k], 0xF0) & 0xF8 == 0):
+                out.append((k, "silent"))
+                continue
             if k < 3:
                 # the pitch to the nearest semitone: a note can start with
                 # some vibrato already applied
@@ -454,6 +460,10 @@ def same_notes(a, b):
             continue
         if x[0] != y[0]:
             return False
+        if x[1] == "silent" or y[1] == "silent":
+            if x[1] != y[1]:
+                return False
+            continue
         dx, dy = dict(x[1]), dict(y[1])
         nx, ny = dx.pop("note", None), dy.pop("note", None)
         if dx != dy or (nx is None) != (ny is None) or (nx is not None and abs(nx - ny) > 1):
@@ -478,9 +488,10 @@ def trace_song(rom, song, extra_loops=1.0, extra_s=0.0):
     up on a later pass, so the start moves back to the earliest tick from
     which the notes played (note_signature) repeat one loop later.
 
-    The ending's song never repeats the driver's state exactly (leftover
-    bytes, and channel 4 keeps the +12 transpose it picks up 27.6 s into the
-    first pass, so later passes start with different noise settings). For
+    The ending's song never repeats the driver's state exactly: its
+    vibrato runs on from pass to pass, and channel 4 keeps the +12 transpose
+    of the mus_octave_up before its first note, so the rests that open each
+    later pass write other (silent) register values than the first time. For
     such a song the loop length is channel 1's pass, from the start of its
     stream until it jumps back there, and the start is found from the notes
     as above."""

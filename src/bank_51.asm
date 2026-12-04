@@ -963,7 +963,7 @@ FishingRuntime::
 	pop af
 	reti
 
-; Fishing_SampleTimer:
+; Fishing_STATSample:
 	ld a, $ff
 	ld [$2000], a
 	ld a, [$4000]

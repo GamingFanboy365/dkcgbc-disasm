@@ -14,7 +14,7 @@ Something counts as unused when nothing the disassembly decodes refers to it. Th
 
 ## Sprite frames
 
-Frames here are given by address: `Frame_20_XXXX` is the frame header at `$20:XXXX`. In the sources, unused frames are labelled `Frame_Unused_…` and unused scripts `Anim_Unused_…` (see `tools/autodatanames.py`); `dkc.sym` maps each label to its address.
+Frames and animation scripts are given here by address: `Frame_20_XXXX` is the frame header at `$20:XXXX` and `Anim_04_XXXX` the script at `$04:XXXX`. Those are not label names. In the sources, unused frames are labelled `Frame_Unused_…` and unused scripts `Anim_Unused_…` (see `tools/autodatanames.py`), and `dkc.sym` maps each label to its address. Everything else on this page is called by its label in the sources.
 
 104 of the 1,414 sprite frames are never shown by any animation, object, table or script found so far. Now that every byte of the main game's banks is identified, none of them has even a loose match left (its address turning up in undecoded bytes), so these are firm finds as far as the disassembly can tell.
 
@@ -59,26 +59,26 @@ Levels are built from 32×32-pixel blocks. 1,005 blocks are fully defined in the
 
 | Block bank | Defined | Never placed | Used by maps |
 |---|---|---|---|
-| `LevelBlocks_90` | 629 | 24 | `MapHeader_04_65c4`, `MapHeader_04_65d3`, `MapHeader_04_65e8`, `MapHeader_04_65f7` … |
-| `LevelBlocks_93` | 655 | 147 | `MapHeader_04_6624`, `MapHeader_04_6633`, `MapHeader_04_6642`, `MapHeader_04_6651` … |
-| `LevelBlocks_96` | 974 | 103 | `MapHeader_04_666f`, `MapHeader_04_6684`, `MapHeader_04_6693`, `MapHeader_04_66a2` … |
-| `LevelBlocks_99` | 372 | 20 | `MapHeader_04_66c0` |
-| `LevelBlocks_9c` | 927 | 24 | `MapHeader_04_66d5`, `MapHeader_04_66e4`, `MapHeader_04_66f3`, `MapHeader_04_6702` … |
-| `LevelBlocks_9f` | 90 | 45 | `MapHeader_04_675c`, `MapHeader_04_676b` |
-| `LevelBlocks_a5` | 809 | 90 | `MapHeader_04_677a`, `MapHeader_04_6789`, `MapHeader_04_6798`, `MapHeader_04_67ad` … |
-| `LevelBlocks_ab` | 586 | 9 | `MapHeader_04_685e`, `MapHeader_04_686d`, `MapHeader_04_687c`, `MapHeader_04_688b` … |
-| `LevelBlocks_b1` | 979 | 27 | `MapHeader_04_68b8`, `MapHeader_04_68cd`, `MapHeader_04_68dc`, `MapHeader_04_68eb` … |
-| `LevelBlocks_b4` | 416 | 84 | `MapHeader_04_6909` |
-| `LevelBlocks_b7` | 1021 | 22 | `MapHeader_04_691e`, `MapHeader_04_692d`, `MapHeader_04_6942`, `MapHeader_04_6951` … |
-| `LevelBlocks_bd` | 691 | 87 | `MapHeader_04_6a4d`, `MapHeader_04_6a62`, `MapHeader_04_6a77`, `MapHeader_04_6a8c` … |
-| `LevelBlocks_c0` | 911 | 97 | `MapHeader_04_6af5`, `MapHeader_04_6b04`, `MapHeader_04_6b19`, `MapHeader_04_6b2e` … |
-| `LevelBlocks_c3` | 216 | 68 | `MapHeader_04_6c2d`, `MapHeader_04_6c3c`, `MapHeader_04_6c4b`, `MapHeader_04_6c5a` … |
-| `LevelBlocks_c6` | 233 | 65 | `MapHeader_04_6b88`, `MapHeader_04_6b97`, `MapHeader_04_6ba6` |
-| `LevelBlocks_c9` | 228 | 93 | `MapHeader_04_6bb5`, `MapHeader_04_6bc4`, `MapHeader_04_6bd3`, `MapHeader_04_6be2` … |
+| `LevelBlocks_90` | 629 | 24 | `MapHeader_MillstoneMayhem`, `MapHeader_TempleTempest`, `MapHeader_MillstoneMayhem_Area1`, `MapHeader_MillstoneMayhem_Area2` … |
+| `LevelBlocks_93` | 655 | 147 | `MapHeader_TreeTopTown`, `MapHeader_RopeBridgeRumble`, `MapHeader_RopeBridgeRumble_Area1`, `MapHeader_LevelTable_1` … |
+| `LevelBlocks_96` | 974 | 103 | `MapHeader_SlipslideRide`, `MapHeader_SlipslideRide_Area1`, `MapHeader_SlipslideRide_Area2`, `MapHeader_SlipslideRide_Area3` … |
+| `LevelBlocks_99` | 372 | 20 | `MapHeader_MineCartCarnage` |
+| `LevelBlocks_9c` | 927 | 24 | `MapHeader_JungleHijinxs`, `MapHeader_OrangUtanGang`, `MapHeader_RopeyRampage`, `MapHeader_BarrelCannonCanyon` … |
+| `LevelBlocks_9f` | 90 | 45 | `MapHeader_NeckysNuts`, `MapHeader_VeryGnawtysLair` |
+| `LevelBlocks_a5` | 809 | 90 | `MapHeader_CoralCapers`, `MapHeader_ClamCity`, `MapHeader_CroctopusChase`, `MapHeader_PoisonPond` … |
+| `LevelBlocks_ab` | 586 | 9 | `MapHeader_VultureCulture`, `MapHeader_ForestFrenzy`, `MapHeader_VultureCulture_Area1`, `MapHeader_ForestFrenzy_Area1` … |
+| `LevelBlocks_b1` | 979 | 27 | `MapHeader_SnowBarrelBlast`, `MapHeader_IceAgeAlley`, `MapHeader_SnowBarrelBlast_Area1`, `MapHeader_SnowBarrelBlast_Area2` … |
+| `LevelBlocks_b4` | 416 | 84 | `MapHeader_MineCartMadness` |
+| `LevelBlocks_b7` | 1021 | 22 | `MapHeader_ReptileRumble`, `MapHeader_BouncyBonanza`, `MapHeader_TorchlightTrouble`, `MapHeader_ManicMincers` … |
+| `LevelBlocks_bd` | 691 | 87 | `MapHeader_TrickTrackTrek`, `MapHeader_PlatformPerils`, `MapHeader_TankedUpTrouble`, `MapHeader_TrickTrackTrek_Area1` … |
+| `LevelBlocks_c0` | 911 | 97 | `MapHeader_StopAndGoStation`, `MapHeader_MistyMine`, `MapHeader_LoopyLights`, `MapHeader_MistyMine_Area1` … |
+| `LevelBlocks_c3` | 216 | 68 | `MapHeader_WinkyBonus`, `MapHeader_BreakableWall_21`, `MapHeader_BouncyBonanza_Area3`, `MapHeader_JungleHijinxs_Area2` … |
+| `LevelBlocks_c6` | 233 | 65 | `MapHeader_RambiBonus`, `MapHeader_SnowBarrelBlast_Area3`, `MapHeader_IceAgeAlley_Area2` |
+| `LevelBlocks_c9` | 228 | 93 | `MapHeader_ExpressoBonus`, `MapHeader_RopeyRampage_Area2`, `MapHeader_JungleHijinxs_Area4`, `MapHeader_BlackoutBasement_Area2` … |
 
 ## Level tiles
 
-Two level tilesets contain tiles that no block uses at all, placed or not: 8 in `BGTiles_84_59f0` and 8 in `BGTiles_89_5e10`.
+Two level tilesets contain tiles that no block uses at all, placed or not: 8 in `BGTiles_CoralCapers` (`$84:59F0`) and 8 in `BGTiles_WinkyBonus` (`$89:5E10`).
 
 ## World maps
 
@@ -90,11 +90,11 @@ The eight world maps take their BG palettes from 128-byte blocks in bank `$0F`, 
 | `$4A9C` | blank except a magenta palette and a pink ramp, typical placeholder colors |
 | `$4E9C` | first half blank; second half eight clean color ramps (magenta, yellow, brown, orange, gray, blue, green, red), which looks like a test palette |
 
-Only the first 64 bytes of each block (8 BG palettes) reach the screen, so the colors in `$4E9C`'s second half would never show even if the block were loaded. Three world tilesets have tiles no world map uses: 7 in `BGTiles_18_55c0`, 9 in `BGTiles_19_4000` and 3 in `BGTiles_1b_4000`. These could still appear through the map's own code, for example as level markers.
+Only the first 64 bytes of each block (8 BG palettes) reach the screen, so the colors in `$4E9C`'s second half would never show even if the block were loaded. Three world tilesets have tiles no world map uses: 7 in `BGTiles_1` (`$18:55C0`), 9 in `BGTiles_2` (`$19:4000`) and 3 in `BGTiles_6` (`$1B:4000`). These could still appear through the map's own code, for example as level markers.
 
-Bank `$05` also has two well-formed lists of level markers that no world map record points to (`WorldMapMarkersUnused`). One at `$45D6` has ten points ending at locations `$2D`, `$2E`, `$2F` and `$3C`; the other at `$48CA` has a single point (location `$3B`) and sits right after the end marker of the previous list. Map 0 (DK Isle) uses the eight points just before the first one, so it may once have continued with these.
+An earlier version of this page listed two unused lists of level markers in bank `$05`, at `$45D6` and `$48CA`. That was a mistake in the decoder, which ended a marker list at an entry whose first byte is `$FF`. The game ends a list at a *location* byte of `$FF` (`WorldMap_SetUpMarkers`); an entry starting `$FF` is just a point at x = 255. The two "lists" are the second halves of DK Isle's markers (worlds 4–6 and Gang-Plank Galleon) and of world 6's, and all of them are used.
 
-World map 7 is reached by no location in the location table, but `WorldMap_LoadGalleonTiles` checks for it by number, so code uses it directly. It shows the same island as map 0, with a different list of level markers.
+World map 7 is reached by no location in the location table, but it is not unused: it is the island map of single-player Crosshair Cranky (see below). It shows the same island as map 0 with its own markers, the seven locations of type 6, and `WorldMap_DrawGalleon` and `WorldMap_LoadGalleonTiles` check for it by number.
 
 ## Title screen
 
@@ -131,9 +131,9 @@ The two games also have large title words drawn as sprites, in the outlined styl
 | 3 (`SpriteAnim03_CandyKlashTitle`) | `CandyKlashTitle` (`$5620`), `_German` (`$59E0`), `_French` (`$5760`), `_Italian` (`$5B20`) | "CANDY KLASH" in English and Spanish, "CANDY'S CLASH" in German, "CLASH CANDY" in French, "SCONTRO DI CANDY" (two lines) in Italian |
 | 7 (`SpriteAnim07_ComingSoon`) | `ComingSoonQ3` (`$5D00`, 40 sprites) | "COMING / SOON" over a large "Q3", one version for all languages, laid out at fixed screen positions |
 
-Each language's entry gives the sprite count, the tiles and a layout in bank `$F0` (`SpriteLayout_f0_…`): steps of (dx, dy) from sprite to sprite for the words, and absolute positions for "COMING SOON Q3". Nothing starts these three animations. Every call of `FE_DrawSpriteAnim` with a constant number uses others, and the two that pass a number from a list (`$F1:5C89` for the Hi-Score screen, `$FE:6909` for Crosshair Cranky) don't use 2, 3 or 7. None of these tiles was read in any emulator session either. The animations get their palette from the caller (`[$ff82]`), so their colours are unknown: any coloured picture of them is a guess, and the gray tiles are the real data.
+Each language's entry gives the sprite count, the tiles and a layout in bank `$F0` (`SpriteLayout_…`): steps of (dx, dy) from sprite to sprite for the words, and absolute positions for "COMING SOON Q3". Nothing starts these three animations. Every call of `FE_DrawSpriteAnim` with a constant number uses others, and the two that pass a number from a list (`$F1:5C89` for the Hi-Score screen, `$FE:6909` for Crosshair Cranky) don't use 2, 3 or 7. None of these tiles was read in any emulator session either. The animations get their palette from the caller (`[$ff82]`), so their colours are unknown: any coloured picture of them is a guess, and the gray tiles are the real data.
 
-The rest of the table is all in use as far as the data goes, with one small leftover: the 2-sprite layout at `$F0:5C7E` is followed by four more layout steps (`SpriteLayoutUnused_f0_5c82`) that no record uses, as if it once described a 6-sprite picture.
+The rest of the table is all in use as far as the data goes, with one small leftover: the 2-sprite layout at `$F0:5C7E` is followed by four more layout steps (`SpriteLayoutUnused_SpriteAnim01`, `$F0:5C82`) that no record uses, as if it once described a 6-sprite picture.
 
 "Q3" reads like a release quarter. Next to the two cut games' titles, the screen looks like a placeholder for Bonus entries that weren't finished yet, perhaps for a preview or demo build. (The "coming soon" graphic was noted before on The Cutting Room Floor.)
 
@@ -161,7 +161,7 @@ Galleon Gunner, on the other hand, is a real mode, but a secret one. In single-p
 | Cranky's hut | Crosshair Cranky | always (the starting point) |
 | 1 | Kremlings and Kongs | always |
 | 2–5 | Barrel O'Kremlings, Kremling Krackdown, Buddies Beware, Wanted | one by one, as `[$B0C7]` rises (`FE_RaiseCrankyUnlock` raises it after a game) |
-| 6 | Galleon Gunner | a galleon appears by Cranky's hut once any save file has bits 0–2 set in its byte for level `$29`. That byte is at file offset `$29` (`$B029`, `$B069` or `$B0A9`), and level `$29` is Gang-Plank Galleon (its map is the ship's deck). The check is at `$05:43F2`. |
+| 6 | Galleon Gunner | a galleon appears by Cranky's hut once any save file has bits 0–2 set in its byte for level `$29`. That byte is at file offset `$29` (`$B029`, `$B069` or `$B0A9`), and level `$29` is Gang-Plank Galleon (its map is the ship's deck). The check is at `$05:43F2`, in the main game's world map code, which draws this map too: it sets `wMapBossesBeaten` to 6, and the map then draws King K. Rool's galleon at full size. |
 
 Choosing the galleon starts a shooting gallery on the side of a ship, with targets in the hull's portholes. It works and ends with the usual "You Win/You Lose" box. It is the only mode with no instruction screen: `CrankyShowInstructions` skips mode 5, and bank `$FF` has no text for it. The banner name comes from the level-name list in bank `$10` ("Galleon Gunner" is its last entry, after "Return to island map"). Link play doesn't offer it, so its menu label (id 35) is never drawn either. Galleon Gunner is a hidden reward for finishing the adventure, easy to miss and undocumented in the game, but not cut.
 
@@ -169,27 +169,27 @@ One more leftover sits in bank `$FE`. Each mode number is turned into an interna
 
 ## Text
 
-The English text bank has one line no pointer reaches: "I'm going for a nap." (`UnusedText_10_62f1`). It belongs to Cranky's line "All this game play / is too much for me." In French, Italian and Spanish the matching string has a third line saying the same thing ("Je vais me coucher.", "Farò un pisolino.", "Me voy a echar una siestecita."). In English the second line ends with a 0 instead of a new line, so the string stops early and the nap line becomes a separate string nobody points to. The German text has no nap line at all ("…Ich bin reif fürs Affenhaus!"). All other strings, in all five banks, are reached.
+The English text bank has one line no pointer reaches: "I'm going for a nap." (`UnusedText_TextGroups_10`, `$10:62F1`). It belongs to Cranky's line "All this game play / is too much for me." In French, Italian and Spanish the matching string has a third line saying the same thing ("Je vais me coucher.", "Farò un pisolino.", "Me voy a echar una siestecita."). In English the second line ends with a 0 instead of a new line, so the string stops early and the nap line becomes a separate string nobody points to. The German text has no nap line at all ("…Ich bin reif fürs Affenhaus!"). All other strings, in all five banks, are reached.
 
 ### A missing end marker in the Spanish front-end text
 
-The front end's text records in bank `$FF` each end with a `$87` byte. The Spanish instructions for Crosshair Cranky ("Mirilla Cranky", `FEText_ff_601a`) end with a new-line byte instead, so the text runs straight on into the next record, the Spanish Funky's Fishing instructions, including that record's four header bytes. The other four languages end the same text properly. `FE_DrawText` reads until it meets a `$87`, so in Spanish this screen would print the fishing instructions as well, with the header bytes drawn as stray characters. These general Crosshair Cranky instructions (text table 5, entry 5) are drawn when `FE_Main` runs with `[$c981]` = 3 (`$F1:425A`). No emulator session has reached that screen yet, so how it looks in play is unconfirmed.
+The front end's text records in bank `$FF` each end with a `$87` byte. The Spanish instructions for Crosshair Cranky ("Mirilla Cranky", `FEText_MirillaCrankyMueveEl` (`$FF:601A`)) end with a new-line byte instead, so the text runs straight on into the next record, the Spanish Funky's Fishing instructions, including that record's four header bytes. The other four languages end the same text properly. `FE_DrawText` reads until it meets a `$87`, so in Spanish this screen would print the fishing instructions as well, with the header bytes drawn as stray characters. These general Crosshair Cranky instructions (text table 5, entry 5) are drawn when `FE_Main` runs with `[$c981]` = 3 (`$F1:425A`). No emulator session has reached that screen yet, so how it looks in play is unconfirmed.
 
 ## Music
 
-`tools/music.py` follows every channel of every song through its jumps and calls and decodes whatever it reaches. That leaves 393 bytes no song reaches; in the sources they're labelled `MusUnused_BB_XXXX` or commented "never reached":
+`tools/music.py` follows every channel of every song through its jumps and calls and decodes whatever it reaches. That leaves 393 bytes no song reaches; in the sources they're labelled `MusUnused_…` or commented "never reached":
 
 | What | Where | Size |
 |---|---|---|
-| An alternate arrangement of a section of song `$18`, the ice levels' music (Snow Barrel Blast, Ice Age Alley). On channel 2 a subroutine (`MusUnused_01_4fa9`) plays section A, a passage nothing else uses (`MusUnused_01_50e2`, 30 notes of a D/A pattern), section A again and section B. The song itself only ever plays A then B. Channel 3 has a matching unused subroutine (`MusUnused_01_5560` and the two after it). | bank `$01`: `$4FA9`–`$515B` and `$5560`–`$55A8` | 169 bytes |
+| An alternate arrangement of a section of song `$18`, the ice levels' music (Snow Barrel Blast, Ice Age Alley). On channel 2 a subroutine (`MusUnused_01`, `$01:4FA9`) plays section A, a passage nothing else uses (`MusUnused_01_Sub` (`$01:50E2`), 30 notes of a D/A pattern), section A again and section B. The song itself only ever plays A then B. Channel 3 has a matching unused subroutine (`MusUnused_02_Sub` (`$01:5560`) and the two after it). | bank `$01`: `$4FA9`–`$515B` and `$5560`–`$55A8` | 169 bytes |
 | Short pieces that no jump or call reaches, up to 14 notes each (one only sets registers) | songs `$02`, `$0F`, `$10`, `$12`, `$14`, `$15`, `$16` | 181 bytes |
 | An end byte after a channel's final loop jump, never reached because the loop never ends | 43 streams | 43 bytes |
 
-The short phrases are probably leftovers of edits to those songs. The song `$18` passage is the only unused piece of real length. Rendering it as audio would need a player for this driver, which doesn't exist yet.
+The short phrases are probably leftovers of edits to those songs. The song `$18` passage is the only unused piece of real length. `tools/soundexport.py` can now play the driver's output, but it exports whole songs, so this passage has still not been heard: that would take pointing a channel of a song at it.
 
 ## Code
 
-`ResetSoundHardware` resets the sound hardware (NR52, NR51, NR50, the wave channel) and falls into `LoadWavePattern`, which loads wave pattern 1. Nothing in the ROM calls or jumps to `$36A7`; the game uses `LoadWavePattern` directly. It's a small leftover, probably an older entry point of the sound driver.
+`ResetSoundHardware` resets the sound hardware (NR52, NR51, NR50, the wave channel) and falls into `LoadWavePattern`, which loads wave pattern 1. Nothing in the ROM calls or jumps to `$36A7`; the game uses `LoadWavePattern` directly. It's a small leftover, probably an older entry point of the sound driver. Its bytes are read all the same, as data: the ending's noise channel plays a note past the end of `NoiseNotes`, which lands on two bytes of this routine (see `docs/versions.md`).
 
 The routines at `$F0:4707`–`$47A4` have no callers either. They step a point along a line: they take the absolute values of dx and dy and pick the direction. No call, jump, far call or table in the ROM reaches them.
 
@@ -197,7 +197,7 @@ A few more pieces of code in the main game's banks can't be reached:
 
 | Where | What |
 |---|---|
-| `KingKRool_Touch` | an object handler (it checks `[$ffb0]`, then spawns objects from `ObjInit_09_4918`, `$4934` or `ObjInit_09_4927`). No list, table or code points to it |
+| `KingKRool_Touch` | an object handler (it checks `[$ffb0]`, then spawns objects from `ObjInit_KingKRool_BeginRuns_1` (`$09:4918`), `$4934` or `ObjInit_KingKRool_FakeDefeat` (`$09:4927`)). No list, table or code points to it |
 | `Save_ComputeSummaries_Far` | `rst_farcall Save_ComputeSummaries` and `ret`, right after another `ret`, with no caller |
 | `Obj_DoNothing_0A` | a lone `jp NextObject` after an initialiser list, with no caller |
 | `$09:4DFC` | the same `jp NextObject`, sharing its first byte (`$C3`) with the end byte of the list before it |
@@ -207,18 +207,18 @@ A few more pieces of code in the main game's banks can't be reached:
 
 ## Front-end data
 
-Funky's Fishing's sprite animations 10 and 11 each have one more frame's data after their last frame: a 9-sprite layout and its tiles (`FishingLayout_52_54f0` with `FishingTiles_52_5528`, and `FishingLayout_52_58a8` with `FishingTiles_52_58e0`). The animation headers stop one frame short, and no pointer anywhere reaches them (the two byte matches in banks `$50` and `$55` are an instruction and unrelated data). Put together, each looks like the animation's regular 3-sprite figure stacked three times.
+Funky's Fishing's sprite animations 10 and 11 each have one more frame's data after their last frame: a 9-sprite layout and its tiles (`FishingLayout_FishingAnimTable_1` (`$52:54F0`) with `FishingTiles_FishingAnimTable_1` (`$52:5528`), and `FishingLayout_FishingAnimTable_2` (`$52:58A8`) with `FishingTiles_FishingAnimTable_2` (`$52:58E0`)). The animation headers stop one frame short, and no pointer anywhere reaches them (the two byte matches in banks `$50` and `$55` are an instruction and unrelated data). Put together, each looks like the animation's regular 3-sprite figure stacked three times.
 
 
-`Unused_f1_678a` (32 bytes at `$F1:678A`, between `RingCircle` and a table read by `FE_IsRingItemHidden`) wasn't read in any emulator session, and no pointer anywhere in the ROM leads to it. It holds 10 bytes, a two-entry pointer table and the two 9-byte records it points to, so it was probably a small table of the menu code that lost its user.
+`Unused_RingCircle` (32 bytes at `$F1:678A`, between `RingCircle` and a table read by `FE_IsRingItemHidden`) wasn't read in any emulator session, and no pointer anywhere in the ROM leads to it. It holds 10 bytes, a two-entry pointer table and the two 9-byte records it points to, so it was probably a small table of the menu code that lost its user.
 
 The two `LanguageWordTiles` pointers per language name two 8-tile words, but `LoadLanguageWordTiles` only copies the first of each pair. The second words (at `$F1:6AC0`, `$6BC0`, `$6CC0`, `$6DC0` and `$6EC0`) may be loaded somewhere not found yet.
 
 ## Object data
 
-Bank `$08` holds words spelled in letter blocks (`SpellWord_08_…`, used by `SpellBonus`): DONKEY, KONG, COUNTRY, NINTENDO, RARE, EXPRESSO, ENGUARDE, RAMBI, WINKY, DIDDY, CANDY, FUNKY and CRANKY. Right after KONG comes RAREWARE (`SpellWord_08_4eb2`), which no object spawns. The only object that uses the KONG list (`ObjInit_0e_4019`) stops after its 8 entries (four letters and four blocks), so the eight RAREWARE letters are never reached.
+Bank `$08` holds words spelled in letter blocks (`SpellWord_…`, used by `SpellBonus`): DONKEY, KONG, COUNTRY, NINTENDO, RARE, EXPRESSO, ENGUARDE, RAMBI, WINKY, DIDDY, CANDY, FUNKY and CRANKY. Right after KONG comes RAREWARE (`SpellWord_CarrierObjectTable`, `$08:4EB2`), which no object spawns. The only object that uses the KONG list (`ObjInit_SpellBonus_9`, `$0E:4019`) stops after its 8 entries (four letters and four blocks), so the eight RAREWARE letters are never reached.
 
-8 of the 92 map patches in bank `$04` have no pointer to them (`MapPatch_04_6dcd`, `6e02`, `6e16`, `6f8e`, `6f9e`, `6fae`, `6fbe`, `6ffd`). The four at `$6F8E`–`$6FBE` are the same 2×2 patch with different positions. Two movement scripts in bank `$0A` (`ObjScript_0a_7495` and `ObjScript_0a_74ac`) have no pointer either. All of these could still be picked by code arithmetic, but no such code has turned up.
+8 of the 92 map patches in bank `$04` have no pointer to them (`MapPatch_LevelTable_1`–`8`, at `$04:6DCD`, `$6E02`, `$6E16`, `$6F8E`, `$6F9E`, `$6FAE`, `$6FBE` and `$6FFD`). The four at `$6F8E`–`$6FBE` are the same 2×2 patch with different positions. Two movement scripts in bank `$0A` (`ObjScript_Kritter_Unused_1` (`$0A:7495`) and `ObjScript_Kritter_Unused_2` (`$0A:74AC`)) have no pointer either. All of these could still be picked by code arithmetic, but no such code has turned up.
 
 Bank `$31` ends with 31 sparkle sprite tiles (8×16, at `$31:5CA0`) after the last frame's tiles, which no frame points to.
 
@@ -244,6 +244,6 @@ These turned up nothing unused, which is worth knowing too:
 
 ## Open questions
 
-Every byte of the ROM is now identified, so this list holds things whose kind is known but whose use isn't yet. The 256 tiles at `$F2:5760` (after the letter piece records) and the four tiles at `$F7:7F60` (after the front-end sprites) have no known loader. They need more emulator runs (Link-up, Print, the credits) before they can be called unused. A few small front-end tables are decoded by size and reader but not by meaning: `Defaults_f1_5d0a` (copied to `$C9E6`, `$C9FE` and `$CA08`), `Pairs_f1_6fe0` (written relative to the RAM address `$C329` kept in ROM at `$00F6`), `Triples_fe_6958` and `ByteTable_fe_6cce`. The 11th Funky's Fishing sample, which fills bank `$56`, wasn't heard in any session, but it's in the sample table, so it isn't unused on that evidence.
+Every byte of the ROM is now identified, so this list holds things whose kind is known but whose use isn't yet. The 256 tiles at `$F2:5760` (after the letter piece records) and the four tiles at `$F7:7F60` (after the front-end sprites) have no known loader. They need more emulator runs (Link-up, Print, the credits) before they can be called unused. A few small front-end tables are decoded by size and reader but not by meaning: `Defaults_FE_Printer_InitPackets` (`$F1:5D0A`) (copied to `$C9E6`, `$C9FE` and `$CA08`), `Pairs_LanguageWordTiles` (`$F1:6FE0`) (written relative to the RAM address `$C329` kept in ROM at `$00F6`), `Triples_Cranky_Spawn_GalleonGunner` (`$FE:6958`) and `ByteTable_Cranky_Spawn_BarrelOKremlings_Body` (`$FE:6CCE`). The 11th Funky's Fishing sample, which fills bank `$56`, wasn't heard in any session, but it's in the sample table, so it isn't unused on that evidence.
 
 The names once marked tentative have all been checked against the code: `Entrance_BananaHoard` (the doorway at the start of Jungle Hijinxs, which leads to DK's banana hoard once Gang-Plank Galleon is cleared), `Player_Crawl` (formerly `Player_Carry`: low ceilings make the Kong crawl), `Player_RollPause` (formerly `Player_AfterThrow`: a second roll within the cooldown ends in a short stop) and `HUD_PartnerIcon`. Every sprite frame the game uses now has a palette; the 70 frames still drawn gray are all among the unused ones above.

@@ -303,9 +303,9 @@ def worldmap_tile_addr(rom, n, k):
     if 64 <= n < 64 + cnt:
         return b, a + 16 * (n - 64)
     if 32 <= n < 53 and 14 <= k <= 19:
-        # King K. Rool's galleon, drawn bigger as levels are cleared:
+        # King K. Rool's galleon, drawn bigger as the worlds' bosses are beaten:
         # WorldMap_DrawGalleon shows metasprite $0d + n for
-        # n levels cleared, and WorldMap_LoadGalleonTiles loads tiles 32-52
+        # n bosses beaten (wMapBossesBeaten), and WorldMap_LoadGalleonTiles loads tiles 32-52
         # from bank $1B, entry n of the table at $05:4298
         e = off(5, WORLDMAP_GALLEON_SOURCES + 2 * (k - 13))
         return 0x1B, (rom[e] | rom[e + 1] << 8) + 16 * (n - 32)

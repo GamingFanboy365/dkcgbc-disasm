@@ -125,7 +125,9 @@ WRAM += [
     (0xC603, 1, "wMapUnused_c603", "copied from the world map record, never read"),
     (0xC604, 2, "wMapNodes", "pointer to the world map's node table (4 bytes a node: x, y, ...)"),
     (0xC606, 1, "wMapColumnToDraw", "next BG column DrawWorldMapColumn draws"),
-    (0xC607, 1, "wMapLevelsCleared", "cleared levels counted by WorldMap_SetUpMarkers; picks the size of King K. Rool's galleon on the map"),
+    (0xC607, 1, "wMapBossesBeaten", "worlds whose boss is beaten (0-6), counted by WorldMap_SetUpMarkers on DK Isle; picks the size of King K. Rool's galleon "
+                                   "(metasprite $0d + n). On Crosshair Cranky's island (map 7) it is 6 once Gang-Plank Galleon is beaten on any file, "
+                                   "which shows the galleon there: the Galleon Gunner node"),
     (0xC608, 1, "wMapNode", "node the Kong stands at or walks to"),
     (0xC609, 2, "wMapKongXVel", "X step per frame while walking (AddSignedWordTo24 onto wMapKongX)"),
     (0xC60B, 3, "wMapKongX", "Kong's X: fraction, then pixels (word)"),

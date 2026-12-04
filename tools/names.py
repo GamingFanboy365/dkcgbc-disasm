@@ -1716,10 +1716,27 @@ NAMES = {
     (0x04, 0x5755): "Diddy_ThrowCap",  # anim_call from Diddy's exit animation: the cap object (handler Coconut)
     (0x04, 0x577E): "Diddy_ThrowCapHigh",
     (0x04, 0x57A7): "Diddy_RemoveCap",
+    # per world map (WorldMap_0-7): the list copied to $c500 and the level markers
+    (0x05, 0x4502): "WorldMapList_0",
+    (0x05, 0x4526): "WorldMapList_1",
+    (0x05, 0x454A): "WorldMapList_2",
+    (0x05, 0x4556): "WorldMapList_3",
+    (0x05, 0x4572): "WorldMapList_4",
+    (0x05, 0x4586): "WorldMapList_5",
+    (0x05, 0x459A): "WorldMapList_6",
+    (0x05, 0x45AE): "WorldMapList_7",
+    (0x05, 0x45B2): "WorldMapMarkers_0",  # x (word), y, location; ends at a location byte of $ff
+    (0x05, 0x4602): "WorldMapMarkers_1",
+    (0x05, 0x4676): "WorldMapMarkers_2",
+    (0x05, 0x46EE): "WorldMapMarkers_3",
+    (0x05, 0x475E): "WorldMapMarkers_4",
+    (0x05, 0x47CA): "WorldMapMarkers_5",
+    (0x05, 0x4846): "WorldMapMarkers_6",
+    (0x05, 0x48D2): "WorldMapMarkers_7",  # Crosshair Cranky's island
     (0x05, 0x4001): "WorldMap_DrawMetasprite",  # from WorldMapMetasprites
     (0x05, 0x416E): "WorldMap_DrawKong",  # Donkey Kong, Diddy or both, by $c30f and $c310
     (0x05, 0x41A6): "WorldMap_DrawLevelMarkers",
-    (0x05, 0x41E5): "WorldMap_DrawGalleon",  # worlds 0 and 7: King K. Rool's galleon, metasprite $0d + levels cleared (14-19)
+    (0x05, 0x41E5): "WorldMap_DrawGalleon",  # maps 0 and 7: King K. Rool's galleon, metasprite $0d + wMapBossesBeaten (14-19)
     (0x05, 0x4202): "WorldMap_DrawCursor",
     (0x05, 0x4274): "WorldMap_LoadGalleonTiles",
     (0x05, 0x42A6): "WorldMap_SetUpMarkers",
@@ -1836,7 +1853,7 @@ NAMES = {
     (0x00, 0x144E): "HUD_DrawItems",
     (0x00, 0x1604): "DrawIcon16",  # two 8x16 sprites, tiles $7c/$7e
     (0x00, 0x16AB): "BuildSpawnGrid",  # the level's objects ($a800 table) into a grid by position
-    (0x00, 0x1841): "SpawnBananaString",  # level object type $10
+    (0x00, 0x1841): "SpawnBananaString",  # level object type $00: a 16-byte block of banana bits (bank $03)
     (0x00, 0x185F): "SpawnObjectGroup",
     (0x00, 0x1D2F): "WorldMap_ReadNode",
     (0x00, 0x1FFE): "WorldMap_UpdateNodeSong",

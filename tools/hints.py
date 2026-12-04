@@ -289,14 +289,14 @@ SOUND = {
     "tempos": 0x3789,        # db per song -> $c322
     "song_table": 0x37AC,    # 4 channel stream pointers per song
     "note_periods": (0x3607, 63),   # dw frequency register values
-    "table_3685": (0x3685, 17),     # dw, purpose unknown (follows the periods)
+    "table_3685": (0x3685, 17),     # dw NoiseNotes: NotePeriods entries 63-79, the noise channel's notes (NR43 values)
     "wave_patterns": (0x36F8, 9),   # 16-byte wave RAM patterns (LoadWavePattern)
     "sfx_table": (0x02, 0x70E4),    # dw per effect, indexed by id & $fe (StartSFX)
 }
 
 CAMERA_BANK = 0x06   # camera regions, pointed to by map headers ($c45c)
 
-# Funky's Fishing digitized samples, played through NR50 by its timer interrupt
+# Funky's Fishing digitized samples, played through NR50 by its LCD (HBlank) interrupt
 SAMPLES = {"bank": 0x52, "table": 0x41C2, "count": 11}
 
 # Full screens loaded by code rather than the flow script (LoadScreen with
@@ -391,10 +391,10 @@ FISHING_RAM_NAMES = {
     0xCC91: "Fishing_PlaySong",
     0xCCA5: "Fishing_VBlank",            # updates the sound
     0xCCC0: "Fishing_STATScroll",        # scroll split at lines $2a and $3f
-    0xCCE2: "Fishing_SampleTimer",       # one sample byte to NR50 per tick
+    0xCCE2: "Fishing_STATSample",       # one sample byte to NR50; Fishing_STATPatch jumps here on every other scanline
     # operands the game rewrites inside that code
     0xCCDE: "Fishing_STATPatch",         # 2 bytes of Fishing_STATScroll, set to nop nop when samples stop
-    0xCCE3: "Fishing_SampleBank",        # operand of Fishing_SampleTimer's ld a, n (the sample's bank)
+    0xCCE3: "Fishing_SampleBank",        # operand of Fishing_STATSample's ld a, n (the sample's bank)
     0xCCE8: "Fishing_SamplePos",         # operand of its ld a, [nn] (next sample byte)
 }
 

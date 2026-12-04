@@ -268,7 +268,7 @@ def parse_banks(t, rom):
     a, cnt = c["table_3685"]
     t._claim(0, a, 2 * cnt, "rows", [("dw", ["$%04x" % rw for rw in struct.unpack("<%dH" % min(8, cnt - k),
                                        rom[a + 2 * k:a + 2 * min(k + 8, cnt)])], None) for k in range(0, cnt, 8)],
-             "SoundTable")
+             "=NoiseNotes")
     a, cnt = c["wave_patterns"]
     t._claim(0, a, 16 * cnt, "rows", hexrow("db", rom[a:a + 16 * cnt]), "=WavePatterns")
     import music
@@ -657,7 +657,8 @@ def parse_banks(t, rom):
     t._claim(5, 0x4254, 32, "rows", hexrow("db", rom[off(5, 0x4254):off(5, 0x4254) + 32], 4), "=WorldMapSpriteOffsets")
     t._claim(5, 0x429A, 12, "rows", [("dw", ["$%04x" % (rom[off(5, 0x429A + 2 * k)] | rom[off(5, 0x429A + 2 * k) + 1] << 8)], None)
                                      for k in range(6)], "=WorldMapTileSources")  # indexed by [$c607] (1-6) from $4298
-    # per world map: the list copied to $c500 ($ff ends) and the level markers (4 bytes: location, ...; $ff entry ends)
+    # per world map: the list copied to $c500 ($ff ends) and the level markers (4 bytes: x word, y,
+    # location). WorldMap_SetUpMarkers stops at a location byte of $ff; an x of $00ff is an ordinary point.
     for wm in bg.world_maps(rom):
         a = wm["list"]
         q = a
@@ -668,9 +669,9 @@ def parse_banks(t, rom):
         q, rows = m, []
         while True:
             bs = rom[off(5, q):off(5, q) + 4]
-            rows.append(("db", ["$%02x" % v for v in bs], "x (word), y, location (0: path point)" if q == m else ("end" if bs[0] == 0xFF else None)))
+            rows.append(("db", ["$%02x" % v for v in bs], "x (word), y, location (0: path point)" if q == m else ("end" if bs[3] == 0xFF else None)))
             q += 4
-            if bs[0] == 0xFF:
+            if bs[3] == 0xFF:
                 break
         t._claim(5, m, q - m, "rows", rows, "WorldMapMarkers")
     t._claim(5, 0x491E, 392, "rows", [("db", ["$%02x" % v for v in rom[off(5, 0x491E + 4 * k):off(5, 0x491E + 4 * k) + 4]],
@@ -689,9 +690,6 @@ def parse_banks(t, rom):
     for i, x in enumerate(pstarts):
         y = pstarts[i + 1] if i + 1 < len(pstarts) else rom.index(0xFF, off(5, x)) - 5 * 0x4000 + 0x4000 + 1
         t._claim(5, x, y - x, "rows", hexrow("db", rom[off(5, x):off(5, y)]), "WorldMapPath")
-    for a, n in ((0x45D6, 11), (0x48CA, 2)):  # well-formed marker lists no world map record points to
-        t._claim(5, a, 4 * n, "rows", [("db", ["$%02x" % v for v in rom[off(5, a + 4 * k):off(5, a + 4 * k) + 4]],
-                                        "x (word), y, location" if k == 0 else None) for k in range(n)], "WorldMapMarkersUnused")
     # title screen (bank $07): sprite animation (16 steps -> 7 frames of 10 OAM entries)
     fr = [rom[off(7, 0x427A + 2 * k)] | rom[off(7, 0x427A + 2 * k) + 1] << 8 for k in range(16)]
     t._claim(7, 0x427A, 32, "rows", [("dw", [ref(7, x) for x in fr[k:k + 4]], None) for k in range(0, 16, 4)], "=TitleSpriteFrames")

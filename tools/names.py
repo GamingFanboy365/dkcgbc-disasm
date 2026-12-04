@@ -1724,7 +1724,8 @@ NAMES = {
     (0x04, 0x5B04): "LevelEntrance_UnusedRoom3",
     (0x04, 0x5B0C): "LevelEntrance_UnusedRoom4",
     (0x04, 0x5EE4): "LevelEntrance_UnusedShuffleBonus",
-    (0x04, 0x5FF4): "LevelDesc_UnusedRoom1",  # an empty jungle room, bonus music
+    (0x04, 0x5FF4): "LevelDesc_UnusedRoom1",  # an empty one-screen jungle room, bonus music; its entrances are a level start and a Star Barrel
+                                          # restart, and the kiosk demo still lists objects for a much wider map here (docs/unused.md)
     (0x04, 0x6054): "LevelDesc_UnusedRoom2",  # an empty room: a rope bridge before a waterfall
     (0x04, 0x61E0): "LevelDesc_UnusedRoom3",  # an empty factory room
     (0x04, 0x61EC): "LevelDesc_UnusedRoom4",  # the same factory room in other colours

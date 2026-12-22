@@ -35,7 +35,7 @@ The English levels each have a name of their own. In Japanese, later visits get 
 
 ## The extra instructions
 
-In every version of the game, Crosshair Cranky has a secret last game on King K. Rool's ship. The other languages have no instructions for it at all. The Japanese cartridge holds a full set, titled ガリオンガンマン: K. Rool is firing his cannons, and when a gun port lights up you should plug it with a coconut. We found the text in the data and have not checked whether the game shows it.
+In every version of the game, Crosshair Cranky has a secret last game on King K. Rool's ship. The other languages have no instructions for it at all. The Japanese cartridge holds a full set, titled ガリオンガンマン: K. Rool is firing his cannons, and when a gun port lights up you should plug it with a coconut. It really is shown: choose the ship on the Japanese cartridge and the instructions come up before the game starts, where the other version goes straight into the shooting.
 
 ## What was left in English
 

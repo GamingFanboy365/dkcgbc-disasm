@@ -1,6 +1,6 @@
 # Army
 
-Army the armadillo rolls at the Kongs in a ball. While he is rolling, Donkey Kong can squash him, but Diddy's jump and either Kong's roll only knock him along. When he stops, uncurls and looks around, he is as soft as anybody, and any jump will do.
+Army the armadillo rolls at the Kongs in a ball. While he is rolling, Donkey Kong can squash him, but Diddy's jump and either Kong's roll only knock him along. When he stops, uncurls and looks around, he is as soft as anybody, and any jump or roll will do.
 
 He is also the last thing [Dumb Drum](../levels/boss-dumb-drum.md) drops.
 

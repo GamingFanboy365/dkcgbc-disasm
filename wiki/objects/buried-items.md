@@ -1,6 +1,6 @@
 # Buried items
 
-The ground is full of things. Ninety-nine spots give a bunch of bananas to a hand slap. Another thirty-five, most of them holding something better, pay no attention to slaps. They open only to a Kong who lands on them from high enough to be falling at full speed. *Disguised holes on the ground should be jumped on from high!*
+The ground is full of things. Ninety-nine spots give a bunch of bananas to a hand slap or a hard landing. Another thirty-five, most of them holding something better, pay no attention to slaps. They open only to a Kong who lands on them from high enough to be falling at full speed. *Disguised holes on the ground should be jumped on from high!*
 
 | Under the thirty-five special spots | How many |
 |---|---|

@@ -202,12 +202,12 @@ NAMES = {
     (0x09, 0x47EF): "QueenB_Touch",              # counts barrel hits
     (0x09, 0x487A): "KingKRool_Touch",
     # identified with a set of labelled DKC GBC sprites
-    (0x09, 0x400D): "Gnawty_Red",
-    (0x09, 0x4026): "Gnawty",
+    (0x09, 0x400D): "GroundEnemy",
+    (0x09, 0x4026): "DroppedEnemy",
     (0x09, 0x75F9): "Rockkroc",
-    (0x0A, 0x5E1D): "Krusha",
-    (0x0A, 0x6940): "Klump",
-    (0x0A, 0x6963): "Klump2",
+    (0x0A, 0x5E1D): "Klump_Recoil",
+    (0x0A, 0x6940): "Krusha",
+    (0x0A, 0x6963): "Krusha2",
     (0x0A, 0x658F): "Klaptrap",
     (0x0A, 0x6477): "Squidge",
     (0x0A, 0x69F5): "MiniNecky",
@@ -219,7 +219,7 @@ NAMES = {
     # object states
     (0x0A, 0x713C): "RunBlackDrumScript",
     (0x0A, 0x71C3): "BlackDrum_Wait",            # runs the spawn script once enemies are gone and the player is near
-    (0x09, 0x401A): "Gnawty_Red_Walk",
+    (0x09, 0x401A): "GroundEnemy_Walk",
     (0x0A, 0x4BCC): "KingKRool_Wait",
     (0x0A, 0x4BF4): "KingKRool_Throw",
     (0x0A, 0x4CC5): "KingKRool_WaitForCrown",
@@ -296,7 +296,7 @@ NAMES = {
     (0x0A, 0x5CAB): "Kritter_Jumping",
     (0x0A, 0x62F0): "Army_Idle",
     (0x0A, 0x6346): "Army_Roll",
-    (0x0A, 0x6956): "Klump_Walk",
+    (0x0A, 0x6956): "Krusha_Walk",
     (0x0A, 0x6A0A): "MiniNecky_Hover",
     (0x0A, 0x6A8B): "MiniNecky_Swoop",
     (0x0A, 0x6A2A): "MiniNecky_Spit",
@@ -445,7 +445,7 @@ NAMES = {
     (0x09, 0x6E97): "DKBarrel_Touch",
     (0x09, 0x6F16): "BreakBarrel",
     (0x09, 0x6FE2): "SpawnBarrelDebris",
-    (0x09, 0x70F5): "Gnawty_Touch",
+    (0x09, 0x70F5): "Klump_Touch",
     (0x09, 0x7150): "BouncingCoconut_Touch",
     (0x09, 0x71A8): "TireHalf_Touch",
     (0x09, 0x71E4): "Tire_PushDown_Touch",
@@ -462,7 +462,7 @@ NAMES = {
     (0x09, 0x75BD): "Klaptrap_Touch",
     (0x09, 0x769D): "Platform_Touch",
     (0x09, 0x76C6): "BlackDrum_Touch",
-    (0x09, 0x7808): "Klump_Touch",
+    (0x09, 0x7808): "Krusha_Touch",
     (0x09, 0x7882): "Nut_Touch",
     (0x09, 0x78A3): "Nut",
     (0x09, 0x78AF): "MankyKong_Touch",
@@ -537,7 +537,7 @@ NAMES = {
     (0x08, 0x4001): "Obj_ReleaseSpawnGroup",
     (0x08, 0x40D4): "Obj_SetIdle",
     (0x08, 0x54F3): "BarrelCannon_SnapAngle",
-    (0x08, 0x57E3): "InitKongLetter",  # the collected version if this level's flag for the letter is set
+    (0x08, 0x57E3): "InitBuriedItem",  # what a BuriedItem or bonus prize gives, by number: K, O, N, G, bananas, barrels, tire, tokens, coin; bananas for a letter already taken
     (0x08, 0x5FE6): "TileAnimator",  # copies the next frame of a tile animation into VRAM
     (0x08, 0x6163): "AnimalBonus_CountTokens",  # counts the tokens down; an extra life for every 100
     (0x08, 0x6205): "BigAnimalToken_SpawnDigits",
@@ -2013,7 +2013,7 @@ NAMES = {
     (0x09, 0x6983): "Player_ApplySlope_Entry",
     (0x09, 0x6D1E): "Barrel_RideTouch",  # landing on a thrown barrel rides it
     (0x09, 0x705E): "BarrelBreak_Effect",  # spawned by BreakBarrel
-    (0x09, 0x7416): "HiddenKongLetter_Touch",  # landing on the spot at full fall speed releases a KONG letter and patches the map
+    (0x09, 0x7416): "BuriedItem_Touch",  # a hand slap, or landing at full fall speed, throws up what is buried here (InitBuriedItem) and patches the map
     (0x0D, 0x4130): "RareLogo_Init",
     (0x0D, 0x4216): "RareLogo_LoadAttributes",
     (0x0D, 0x4266): "RareLogo_DecodeFrame",  # run-length frames into $c800

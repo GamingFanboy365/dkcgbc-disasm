@@ -132,34 +132,34 @@ FrameTiles_PlayerExpresso_Flap_4::
 FrameTiles_PlayerExpresso_Flap_5::
 	INCBIN "gfx/frames/2e/68a0.2bpp"
 
-FrameTiles_Klump2_1::
+FrameTiles_Krusha2_1::
 	INCBIN "gfx/frames/2e/69c0.2bpp"
 
-FrameTiles_Klump2_2::
+FrameTiles_Krusha2_2::
 	INCBIN "gfx/frames/2e/6ae0.2bpp"
 
-FrameTiles_Klump2_3::
+FrameTiles_Krusha2_3::
 	INCBIN "gfx/frames/2e/6c00.2bpp"
 
-FrameTiles_Klump2_4::
+FrameTiles_Krusha2_4::
 	INCBIN "gfx/frames/2e/6d40.2bpp"
 
-FrameTiles_Klump2_5::
+FrameTiles_Krusha2_5::
 	INCBIN "gfx/frames/2e/6e60.2bpp"
 
-FrameTiles_Klump2_6::
+FrameTiles_Krusha2_6::
 	INCBIN "gfx/frames/2e/6f80.2bpp"
 
-FrameTiles_Klump2_7::
+FrameTiles_Krusha2_7::
 	INCBIN "gfx/frames/2e/70c0.2bpp"
 
-FrameTiles_Klump2_8::
+FrameTiles_Krusha2_8::
 	INCBIN "gfx/frames/2e/7200.2bpp"
 
-FrameTiles_Klump2_9::
+FrameTiles_Krusha2_9::
 	INCBIN "gfx/frames/2e/7380.2bpp"
 
-FrameTiles_Klump2_10::
+FrameTiles_Krusha2_10::
 	INCBIN "gfx/frames/2e/74e0.2bpp"
 
 FrameTiles_Obj_TurnAround_12::
@@ -588,7 +588,7 @@ FrameSprites_PlayerExpresso_Flap_5::
 	db 8, -10
 	db 8, 4
 
-FrameSprites_Klump2_1::
+FrameSprites_Krusha2_1::
 	db -10, -29
 	db 0, 16
 	db 8, -26
@@ -599,7 +599,7 @@ FrameSprites_Klump2_1::
 	db 8, -10
 	db 0, 16
 
-FrameSprites_Klump2_2::
+FrameSprites_Krusha2_2::
 	db -10, -27
 	db 0, 16
 	db 8, -22
@@ -610,7 +610,7 @@ FrameSprites_Klump2_2::
 	db 8, -10
 	db 0, 16
 
-FrameSprites_Klump2_3::
+FrameSprites_Krusha2_3::
 	db -10, -25
 	db 0, 16
 	db 8, -23
@@ -622,7 +622,7 @@ FrameSprites_Klump2_3::
 	db 8, -34
 	db 0, 16
 
-FrameSprites_Klump2_4::
+FrameSprites_Krusha2_4::
 	db -9, -26
 	db 0, 16
 	db 8, -23
@@ -633,7 +633,7 @@ FrameSprites_Klump2_4::
 	db 8, -9
 	db 0, 16
 
-FrameSprites_Klump2_5::
+FrameSprites_Krusha2_5::
 	db -9, -28
 	db 0, 16
 	db 8, -22
@@ -644,7 +644,7 @@ FrameSprites_Klump2_5::
 	db 8, -9
 	db 0, 16
 
-FrameSprites_Klump2_6::
+FrameSprites_Krusha2_6::
 	db -10, -30
 	db 0, 16
 	db 8, -25
@@ -656,7 +656,7 @@ FrameSprites_Klump2_6::
 	db 8, -25
 	db 0, 16
 
-FrameSprites_Klump2_7::
+FrameSprites_Krusha2_7::
 	db -12, -29
 	db 0, 16
 	db 8, -22
@@ -668,7 +668,7 @@ FrameSprites_Klump2_7::
 	db 0, 16
 	db 8, -1
 
-FrameSprites_Klump2_8::
+FrameSprites_Krusha2_8::
 	db -14, -28
 	db 0, 16
 	db 8, -20
@@ -682,7 +682,7 @@ FrameSprites_Klump2_8::
 	db 0, 18
 	db 8, -20
 
-FrameSprites_Klump2_9::
+FrameSprites_Krusha2_9::
 	db -13, -28
 	db 0, 16
 	db 8, -22
@@ -695,7 +695,7 @@ FrameSprites_Klump2_9::
 	db 0, 16
 	db 8, -3
 
-FrameSprites_Klump2_10::
+FrameSprites_Krusha2_10::
 	db -12, -28
 	db 0, 19
 	db 8, -25

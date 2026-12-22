@@ -1647,65 +1647,65 @@ ObjInit_DumbDrum_Leave::
 	obj_end
 
 ObjInitTable_DumbDrum_SpawnEnemies::
-	dw ObjInit_Gnawty_1
-	dw ObjInit_Gnawty_2
-	dw ObjInit_Gnawty_3
-	dw ObjInit_Gnawty_4
-	dw ObjInit_Gnawty_5
-	dw ObjInit_Gnawty_6
-	dw ObjInit_Gnawty_7
-	dw ObjInit_Gnawty_8
+	dw ObjInit_DroppedEnemy_1
+	dw ObjInit_DroppedEnemy_2
+	dw ObjInit_DroppedEnemy_3
+	dw ObjInit_DroppedEnemy_4
+	dw ObjInit_DroppedEnemy_5
+	dw ObjInit_DroppedEnemy_6
+	dw ObjInit_DroppedEnemy_7
+	dw ObjInit_DroppedEnemy_8
 	dw ObjInit_Army_1
 	dw ObjInit_Army_1
 
-ObjInit_Gnawty_1::
-	obj_include ObjInit_Gnawty_9
+ObjInit_DroppedEnemy_1::
+	obj_include ObjInit_DroppedEnemy_9
 	obj_word OBJ_TARGET_XVEL, $ff00
 	obj_byte OBJ_OAM_ATTR, $20
 	obj_end
 
-ObjInit_Gnawty_2::
-	obj_include ObjInit_Gnawty_9
+ObjInit_DroppedEnemy_2::
+	obj_include ObjInit_DroppedEnemy_9
 	obj_word OBJ_TARGET_XVEL, $0100
 	obj_end
 
-ObjInit_Gnawty_3::
-	obj_include ObjInit_Gnawty_10
+ObjInit_DroppedEnemy_3::
+	obj_include ObjInit_DroppedEnemy_10
 	obj_word OBJ_TARGET_XVEL, $ff00
 	obj_byte OBJ_OAM_ATTR, $20
 	obj_end
 
-ObjInit_Gnawty_4::
-	obj_include ObjInit_Gnawty_10
+ObjInit_DroppedEnemy_4::
+	obj_include ObjInit_DroppedEnemy_10
 	obj_word OBJ_TARGET_XVEL, $0100
 	obj_end
 
-ObjInit_Gnawty_5::
-	obj_include ObjInit_Gnawty_12
+ObjInit_DroppedEnemy_5::
+	obj_include ObjInit_DroppedEnemy_12
 	obj_word OBJ_TARGET_XVEL, $ff00
 	obj_byte OBJ_OAM_ATTR, $20
 	obj_end
 
-ObjInit_Gnawty_6::
-	obj_include ObjInit_Gnawty_12
+ObjInit_DroppedEnemy_6::
+	obj_include ObjInit_DroppedEnemy_12
 	obj_word OBJ_TARGET_XVEL, $0100
 	obj_end
 
-ObjInit_Gnawty_7::
-	obj_include ObjInit_Gnawty_11
+ObjInit_DroppedEnemy_7::
+	obj_include ObjInit_DroppedEnemy_11
 	obj_word OBJ_TARGET_XVEL, $ff00
 	obj_byte OBJ_OAM_ATTR, $20
 	obj_end
 
-ObjInit_Gnawty_8::
-	obj_include ObjInit_Gnawty_11
+ObjInit_DroppedEnemy_8::
+	obj_include ObjInit_DroppedEnemy_11
 	obj_word OBJ_TARGET_XVEL, $0100
 	obj_end
 
-ObjInit_Gnawty_9::
+ObjInit_DroppedEnemy_9::
 	obj_include ObjInit_Gnawty_Common_1
-	obj_byte OBJ_BANK, BANK(Gnawty)
-	obj_word OBJ_HANDLER, Gnawty
+	obj_byte OBJ_BANK, BANK(DroppedEnemy)
+	obj_word OBJ_HANDLER, DroppedEnemy
 	obj_word OBJ_TOUCH_HANDLER, Touch_Enemy
 	obj_byte OBJ_VAR_2C, $02
 	obj_word OBJ_ANIM, Anim_RunKritterScript_1
@@ -1713,10 +1713,10 @@ ObjInit_Gnawty_9::
 	obj_word OBJ_PALETTE, $000e
 	obj_end
 
-ObjInit_Gnawty_10::
+ObjInit_DroppedEnemy_10::
 	obj_include ObjInit_Gnawty_Common_1
-	obj_byte OBJ_BANK, BANK(Gnawty)
-	obj_word OBJ_HANDLER, Gnawty
+	obj_byte OBJ_BANK, BANK(DroppedEnemy)
+	obj_word OBJ_HANDLER, DroppedEnemy
 	obj_word OBJ_TOUCH_HANDLER, Touch_Enemy
 	obj_byte OBJ_VAR_2C, $03
 	obj_byte OBJ_HITBOX, $39
@@ -1725,22 +1725,22 @@ ObjInit_Gnawty_10::
 	obj_word OBJ_XACCEL, $0040
 	obj_end
 
-ObjInit_Gnawty_11::
+ObjInit_DroppedEnemy_11::
 	obj_include ObjInit_Gnawty_Common_1
-	obj_byte OBJ_BANK, BANK(Gnawty)
-	obj_word OBJ_HANDLER, Gnawty
-	obj_word OBJ_TOUCH_HANDLER, Gnawty_Touch
+	obj_byte OBJ_BANK, BANK(DroppedEnemy)
+	obj_word OBJ_HANDLER, DroppedEnemy
+	obj_word OBJ_TOUCH_HANDLER, Klump_Touch
 	obj_byte OBJ_VAR_2C, $04
 	obj_byte OBJ_HITBOX, $43
 	obj_byte OBJ_PALETTE, $09
-	obj_word OBJ_ANIM, Anim_Krusha_1
+	obj_word OBJ_ANIM, Anim_Klump_1
 	obj_word OBJ_XACCEL, $0020
 	obj_end
 
-ObjInit_Gnawty_12::
+ObjInit_DroppedEnemy_12::
 	obj_include ObjInit_Gnawty_Common_1
-	obj_byte OBJ_BANK, BANK(Gnawty)
-	obj_word OBJ_HANDLER, Gnawty
+	obj_byte OBJ_BANK, BANK(DroppedEnemy)
+	obj_word OBJ_HANDLER, DroppedEnemy
 	obj_word OBJ_TOUCH_HANDLER, Klaptrap_Touch
 	obj_byte OBJ_VAR_2C, $05
 	obj_byte OBJ_HITBOX, $39
@@ -4784,7 +4784,7 @@ Zinger_Patrol::
 	jp NextObject
 
 
-Krusha::
+Klump_Recoil::
 	ld hl, wObjects + OBJ_VAR_32
 	add hl, bc
 	dec [hl]
@@ -4800,9 +4800,9 @@ Krusha::
 .else_5e37:
 	ld hl, wObjects + OBJ_ANIM
 	add hl, bc
-	ld [hl], LOW(Anim_Krusha_1)
+	ld [hl], LOW(Anim_Klump_1)
 	inc l
-	ld [hl], HIGH(Anim_Krusha_1)
+	ld [hl], HIGH(Anim_Klump_1)
 	ld hl, wObjects + OBJ_FLAGS
 	add hl, bc
 	ld a, [hl]
@@ -4812,9 +4812,9 @@ Krusha::
 	add hl, bc
 	ld [hl], $09
 	inc l
-	ld [hl], LOW(Gnawty_Red_Walk)
+	ld [hl], LOW(GroundEnemy_Walk)
 	inc l
-	ld [hl], HIGH(Gnawty_Red_Walk)
+	ld [hl], HIGH(GroundEnemy_Walk)
 	jr .loop
 
 .else_5e57:
@@ -4822,9 +4822,9 @@ Krusha::
 	add hl, bc
 	ld [hl], $09
 	inc l
-	ld [hl], LOW(Gnawty)
+	ld [hl], LOW(DroppedEnemy)
 	inc l
-	ld [hl], HIGH(Gnawty)
+	ld [hl], HIGH(DroppedEnemy)
 	jr .loop
 
 
@@ -6512,26 +6512,26 @@ Platform_Register::
 	ret
 
 
-Klump::
+Krusha::
 	ld hl, wObjects + OBJ_HANDLER
 	add hl, bc
-	ld [hl], LOW(Klump_Walk)
+	ld [hl], LOW(Krusha_Walk)
 	inc hl
-	ld [hl], HIGH(Klump_Walk)
+	ld [hl], HIGH(Krusha_Walk)
 	rst_farcall Obj_FaceMovement
 	call AnimateObject
 	call DespawnIfOutOfRange
 	jp NextObject
 
 
-Klump_Walk::
+Krusha_Walk::
 	rst_farcall Obj_PatrolOnTerrain
 	call AnimateObject
 	call DespawnIfOutOfRange
 	jp NextObject
 
 
-Klump2::
+Krusha2::
 	rst_farcall Obj_MoveOnTerrain
 	ld hl, wObjects + OBJ_VAR_32
 	add hl, bc
@@ -6539,14 +6539,14 @@ Klump2::
 	jr nz, .continue
 	ld hl, wObjects + OBJ_HANDLER
 	add hl, bc
-	ld [hl], LOW(Klump_Walk)
+	ld [hl], LOW(Krusha_Walk)
 	inc hl
-	ld [hl], HIGH(Klump_Walk)
+	ld [hl], HIGH(Krusha_Walk)
 	ld hl, wObjects + OBJ_ANIM
 	add hl, bc
-	ld [hl], LOW(Anim_Klump2_1)
+	ld [hl], LOW(Anim_Krusha2_1)
 	inc hl
-	ld [hl], HIGH(Anim_Klump2_1)
+	ld [hl], HIGH(Anim_Krusha2_1)
 	ld hl, wObjects + OBJ_XACCEL
 	add hl, bc
 	ld [hl], $20
@@ -9140,45 +9140,45 @@ ObjScript_Millstone_Scripted_7_Sub::
 
 ObjScript_BlackDrum_6_Sub::
 	db $02 ; spawn -- RunBlackDrumScript
-	dw ObjInit_Gnawty_14
+	dw ObjInit_DroppedEnemy_14
 	db $01, $78 ; wait
 	db $00 ; jump
 	dw ObjScript_BlackDrum_6_Sub
 
 ObjScript_BlackDrum_8_Sub::
 	db $02 ; spawn -- RunBlackDrumScript
-	dw ObjInit_Gnawty_15
+	dw ObjInit_DroppedEnemy_15
 	db $01, $78 ; wait
 	db $00 ; jump
 	dw ObjScript_BlackDrum_8_Sub
 
 ObjScript_BlackDrum_11_Sub::
 	db $02 ; spawn -- RunBlackDrumScript
-	dw ObjInit_Gnawty_17
+	dw ObjInit_DroppedEnemy_17
 	db $01, $78 ; wait
 	db $00 ; jump
 	dw ObjScript_BlackDrum_11_Sub
 
 ObjScript_BlackDrum_20_Sub::
 	db $02 ; spawn -- RunBlackDrumScript
-	dw ObjInit_Gnawty_18
+	dw ObjInit_DroppedEnemy_18
 	db $01, $78 ; wait
 	db $00 ; jump
 	dw ObjScript_BlackDrum_20_Sub
 
 ObjScript_BlackDrum_22_Sub::
 	db $02 ; spawn -- RunBlackDrumScript
-	dw ObjInit_Gnawty_17
+	dw ObjInit_DroppedEnemy_17
 	db $01, $78 ; wait
 	db $02 ; spawn
-	dw ObjInit_Gnawty_18
+	dw ObjInit_DroppedEnemy_18
 	db $01, $78 ; wait
 	db $00 ; jump
 	dw ObjScript_BlackDrum_22_Sub
 
 ObjScript_BlackDrum_24_Sub::
 	db $02 ; spawn -- RunBlackDrumScript
-	dw ObjInit_Gnawty_20
+	dw ObjInit_DroppedEnemy_20
 	db $01, $78 ; wait
 	db $00 ; jump
 	dw ObjScript_BlackDrum_24_Sub
@@ -9199,10 +9199,10 @@ ObjInit_Gnawty_Common_2::
 	obj_byte OBJ_LAYER, $01
 	obj_end
 
-ObjInit_Gnawty_13::
+ObjInit_DroppedEnemy_13::
 	obj_include ObjInit_Gnawty_Common_2
-	obj_byte OBJ_BANK, BANK(Gnawty)
-	obj_word OBJ_HANDLER, Gnawty
+	obj_byte OBJ_BANK, BANK(DroppedEnemy)
+	obj_word OBJ_HANDLER, DroppedEnemy
 	obj_word OBJ_TOUCH_HANDLER, Touch_Enemy
 	obj_byte OBJ_VAR_2C, $01
 	obj_byte OBJ_HITBOX, $42
@@ -9211,22 +9211,22 @@ ObjInit_Gnawty_13::
 	obj_word OBJ_XACCEL, $0020
 	obj_end
 
-ObjInit_Gnawty_14::
-	obj_include ObjInit_Gnawty_13
+ObjInit_DroppedEnemy_14::
+	obj_include ObjInit_DroppedEnemy_13
 	obj_byte OBJ_OAM_ATTR, $20
 	obj_word OBJ_TARGET_XVEL, $ff80
 	obj_end
 
-ObjInit_Gnawty_15::
-	obj_include ObjInit_Gnawty_13
+ObjInit_DroppedEnemy_15::
+	obj_include ObjInit_DroppedEnemy_13
 	obj_byte OBJ_OAM_ATTR, $00
 	obj_word OBJ_TARGET_XVEL, $0080
 	obj_end
 
-ObjInit_Gnawty_16::
+ObjInit_DroppedEnemy_16::
 	obj_include ObjInit_Gnawty_Common_2
-	obj_byte OBJ_BANK, BANK(Gnawty)
-	obj_word OBJ_HANDLER, Gnawty
+	obj_byte OBJ_BANK, BANK(DroppedEnemy)
+	obj_word OBJ_HANDLER, DroppedEnemy
 	obj_word OBJ_TOUCH_HANDLER, Touch_Enemy
 	obj_byte OBJ_VAR_2C, $03
 	obj_byte OBJ_HITBOX, $39
@@ -9235,22 +9235,22 @@ ObjInit_Gnawty_16::
 	obj_word OBJ_XACCEL, $0040
 	obj_end
 
-ObjInit_Gnawty_17::
-	obj_include ObjInit_Gnawty_16
+ObjInit_DroppedEnemy_17::
+	obj_include ObjInit_DroppedEnemy_16
 	obj_byte OBJ_OAM_ATTR, $20
 	obj_word OBJ_TARGET_XVEL, $ff00
 	obj_end
 
-ObjInit_Gnawty_18::
-	obj_include ObjInit_Gnawty_16
+ObjInit_DroppedEnemy_18::
+	obj_include ObjInit_DroppedEnemy_16
 	obj_byte OBJ_OAM_ATTR, $00
 	obj_word OBJ_TARGET_XVEL, $0100
 	obj_end
 
-ObjInit_Gnawty_19::
+ObjInit_DroppedEnemy_19::
 	obj_include ObjInit_Gnawty_Common_2
-	obj_byte OBJ_BANK, BANK(Gnawty)
-	obj_word OBJ_HANDLER, Gnawty
+	obj_byte OBJ_BANK, BANK(DroppedEnemy)
+	obj_word OBJ_HANDLER, DroppedEnemy
 	obj_word OBJ_TOUCH_HANDLER, Klaptrap_Touch
 	obj_byte OBJ_VAR_2C, $05
 	obj_byte OBJ_HITBOX, $39
@@ -9259,8 +9259,8 @@ ObjInit_Gnawty_19::
 	obj_byte OBJ_PALETTE, $0b
 	obj_end
 
-ObjInit_Gnawty_20::
-	obj_include ObjInit_Gnawty_19
+ObjInit_DroppedEnemy_20::
+	obj_include ObjInit_DroppedEnemy_19
 	obj_byte OBJ_OAM_ATTR, $20
 	obj_word OBJ_TARGET_XVEL, $ff00
 	obj_end

@@ -61,9 +61,9 @@ LevelObjects_ForestFrenzy::
 	db $6a, $b0
 	dw $05f6, $002f, ObjInit_Rope_28 ; x, y, object (bank $0E list)
 	db $6b, $b0
-	dw $066e, $00ea, ObjInit_HiddenKongLetter_8 ; x, y, object (bank $0E list)
+	dw $066e, $00ea, ObjInit_BuriedItem_8 ; x, y, object (bank $0E list)
 	db $6c, $b0
-	dw $06b9, $00ba, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $06b9, $00ba, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $6d, $b0
 	dw $06ce, $00b6, ObjInit_Kritter_Walk_11 ; x, y, object (bank $0E list)
 	db $6e, $b0
@@ -77,7 +77,7 @@ LevelObjects_ForestFrenzy::
 	db $72, $b0
 	dw $0816, $0080, ObjInit_StickerBananaBunch_2 ; x, y, object (bank $0E list)
 	db $73, $b0
-	dw $083d, $00ea, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $083d, $00ea, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $74, $b0
 	dw $0856, $00e4, ObjInit_Kritter_Walk_11 ; x, y, object (bank $0E list)
 	db $75, $b0
@@ -205,7 +205,7 @@ LevelObjects_ForestFrenzy::
 	db $b2, $b0
 	dw $1c60, $00f4, ObjInit_Barrel_11 ; x, y, object (bank $0E list)
 	db $b3, $b0
-	dw $1c90, $00fb, ObjInit_HiddenKongLetter_9 ; x, y, object (bank $0E list)
+	dw $1c90, $00fb, ObjInit_BuriedItem_9 ; x, y, object (bank $0E list)
 	db $b4, $b0
 	dw $1c98, $00f5, ObjInit_Kritter_Walk_32 ; x, y, object (bank $0E list)
 	db $b5, $b0
@@ -213,7 +213,7 @@ LevelObjects_ForestFrenzy::
 	db $b6, $b0
 	dw $1d63, $007d, ObjInit_Kritter_Walk_32 ; x, y, object (bank $0E list)
 	db $b7, $b0
-	dw $1dbc, $0042, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $1dbc, $0042, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $b8, $b0
 	dw $1dc3, $0043, ObjInit_Obj_Idle_3 ; x, y, object (bank $0E list)
 	db $b9, $b0
@@ -256,53 +256,53 @@ LevelObjects_JungleHijinxs::
 	db $61, $b0
 	dw $0059, $010b, ObjInit_Entrance_BananaHoard ; x, y, object (bank $0E list)
 	db $62, $b0
-	dw $0085, $0087, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0085, $0087, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $63, $b0
-	dw $00e8, $010b, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $00e8, $010b, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $64, $b0
-	dw $00ff, $010a, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $00ff, $010a, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $65, $b0
-	dw $0130, $010c, ObjInit_HiddenKongLetter_23 ; x, y, object (bank $0E list)
+	dw $0130, $010c, ObjInit_BuriedItem_23 ; x, y, object (bank $0E list)
 	db $66, $b0
-	dw $0133, $010a, ObjInit_Gnawty_Red_29 ; x, y, object (bank $0E list)
+	dw $0133, $010a, ObjInit_GroundEnemy_29 ; x, y, object (bank $0E list)
 	db $67, $b0
 	dw $0180, $0115, ObjInit_Barrel_9 ; x, y, object (bank $0E list)
 	db $68, $b0
 	dw $01f0, $0050, ObjInit_BananaBunch_6 ; x, y, object (bank $0E list)
 	db $69, $b0
-	dw $026f, $0057, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $026f, $0057, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $6a, $b0
 	dw $0270, $0088, ObjInit_KongLetter_12 ; x, y, object (bank $0E list)
 	db $6b, $b0
-	dw $0271, $00cc, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0271, $00cc, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $6c, $b0
-	dw $0293, $0114, ObjInit_Gnawty_Red_23 ; x, y, object (bank $0E list)
+	dw $0293, $0114, ObjInit_GroundEnemy_23 ; x, y, object (bank $0E list)
 	db $6d, $b0
 	dw $02af, $00d9, ObjInit_Kritter_Walk_34 ; x, y, object (bank $0E list)
 	db $6e, $b0
 	dw $0328, $0058, ObjInit_ExtraLifeBalloon_8 ; x, y, object (bank $0E list)
 	db $6f, $b0
-	dw $0358, $00da, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0358, $00da, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $70, $b0
-	dw $035a, $011a, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $035a, $011a, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $71, $b0
 	dw $0366, $00da, ObjInit_Kritter_Walk_36 ; x, y, object (bank $0E list)
 	db $72, $b0
-	dw $037d, $0058, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $037d, $0058, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $73, $b0
 	dw $0390, $00a0, ObjInit_BananaBunch_6 ; x, y, object (bank $0E list)
 	db $74, $b0
-	dw $03d7, $011b, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $03d7, $011b, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $75, $b0
-	dw $03d9, $00da, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $03d9, $00da, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $76, $b0
 	dw $03e9, $00da, ObjInit_Kritter_Walk_36 ; x, y, object (bank $0E list)
 	db $77, $b0
 	dw $0480, $005a, ObjInit_ExtraLifeBalloon_8 ; x, y, object (bank $0E list)
 	db $78, $b0
-	dw $0494, $00fc, ObjInit_Gnawty_Red_6 ; x, y, object (bank $0E list)
+	dw $0494, $00fc, ObjInit_GroundEnemy_6 ; x, y, object (bank $0E list)
 	db $79, $b0
-	dw $04ec, $00ec, ObjInit_Gnawty_Red_6 ; x, y, object (bank $0E list)
+	dw $04ec, $00ec, ObjInit_GroundEnemy_6 ; x, y, object (bank $0E list)
 	db $7a, $b0
 	dw $052d, $0044, ObjInit_ExtraLifeBalloon_10 ; x, y, object (bank $0E list)
 	db $7b, $b0
@@ -318,15 +318,15 @@ LevelObjects_JungleHijinxs::
 	db $80, $b0
 	dw $06f6, $011c, ObjInit_AnimalToken_11 ; x, y, object (bank $0E list)
 	db $81, $b0
-	dw $06f7, $00eb, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $06f7, $00eb, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $82, $b0
 	dw $0858, $012a, ObjInit_AnimalCrate_2 ; x, y, object (bank $0E list)
 	db $83, $b0
-	dw $08d2, $0133, ObjInit_Gnawty_Red_31 ; x, y, object (bank $0E list)
+	dw $08d2, $0133, ObjInit_GroundEnemy_31 ; x, y, object (bank $0E list)
 	db $84, $b0
-	dw $0935, $012a, ObjInit_Gnawty_Red_31 ; x, y, object (bank $0E list)
+	dw $0935, $012a, ObjInit_GroundEnemy_31 ; x, y, object (bank $0E list)
 	db $85, $b0
-	dw $0979, $0122, ObjInit_Gnawty_Red_31 ; x, y, object (bank $0E list)
+	dw $0979, $0122, ObjInit_GroundEnemy_31 ; x, y, object (bank $0E list)
 	db $86, $b0
 	dw $0a18, $00e8, ObjInit_KongLetter_14 ; x, y, object (bank $0E list)
 	db $87, $b0
@@ -338,27 +338,27 @@ LevelObjects_JungleHijinxs::
 	db $8a, $b0
 	dw $0c3b, $00ce, ObjInit_OpenedWall_2 ; x, y, object (bank $0E list)
 	db $8b, $b0
-	dw $0c85, $00c7, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0c85, $00c7, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $8c, $b0
 	dw $0c90, $0098, ObjInit_KongLetter_15 ; x, y, object (bank $0E list)
 	db $8d, $b0
 	dw $0cc5, $014a, ObjInit_BreakableWall_3 ; x, y, object (bank $0E list)
 	db $8e, $b0
-	dw $0cf0, $011c, ObjInit_HiddenKongLetter_24 ; x, y, object (bank $0E list)
+	dw $0cf0, $011c, ObjInit_BuriedItem_24 ; x, y, object (bank $0E list)
 	db $8f, $b0
-	dw $0d63, $014a, ObjInit_Gnawty_Red_14 ; x, y, object (bank $0E list)
+	dw $0d63, $014a, ObjInit_GroundEnemy_14 ; x, y, object (bank $0E list)
 	db $90, $b0
 	dw $0e5e, $00f5, ObjInit_BananaBunch_6 ; x, y, object (bank $0E list)
 	db $91, $b0
 	dw $0e8a, $0133, ObjInit_Obj_Idle_3 ; x, y, object (bank $0E list)
 	db $92, $b0
-	dw $0ebc, $012a, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0ebc, $012a, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $93, $b0
 	dw $0f17, $0155, ObjInit_StickerBananaBunch_2 ; x, y, object (bank $0E list)
 	db $94, $b0
 	dw $0f19, $0172, ObjInit_StickerPad_2 ; x, y, object (bank $0E list)
 	db $95, $b0
-	dw $0f1e, $012a, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0f1e, $012a, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $96, $b0
 	dw $0f2f, $00aa, ObjInit_BananaBunch_6 ; x, y, object (bank $0E list)
 	db $97, $b0
@@ -439,7 +439,7 @@ LevelObjects_OrangUtanGang::
 	db $72, $b0
 	dw $0957, $0089, ObjInit_AnimalCrate_3 ; x, y, object (bank $0E list)
 	db $73, $b0
-	dw $0957, $008b, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0957, $008b, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $74, $b0
 	dw $0992, $0127, ObjInit_KongLetter_13 ; x, y, object (bank $0E list)
 	db $75, $b0
@@ -485,7 +485,7 @@ LevelObjects_OrangUtanGang::
 	db $89, $b0
 	dw $13df, $00a5, ObjInit_MankyKong_3 ; x, y, object (bank $0E list)
 	db $8a, $b0
-	dw $14b0, $005c, ObjInit_HiddenKongLetter_10 ; x, y, object (bank $0E list)
+	dw $14b0, $005c, ObjInit_BuriedItem_10 ; x, y, object (bank $0E list)
 	db $8b, $b0
 	dw $14de, $0073, ObjInit_StickerBananaBunch_4 ; x, y, object (bank $0E list)
 	db $8c, $b0
@@ -493,13 +493,13 @@ LevelObjects_OrangUtanGang::
 	db $8d, $b0
 	dw $151f, $0059, ObjInit_Tire_2 ; x, y, object (bank $0E list)
 	db $8e, $b0
-	dw $152f, $013b, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $152f, $013b, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $8f, $b0
 	dw $1542, $013a, ObjInit_Kritter_Walk_33 ; x, y, object (bank $0E list)
 	db $90, $b0
 	dw $157d, $0072, ObjInit_StickerPad_4 ; x, y, object (bank $0E list)
 	db $91, $b0
-	dw $15b0, $005c, ObjInit_HiddenKongLetter_11 ; x, y, object (bank $0E list)
+	dw $15b0, $005c, ObjInit_BuriedItem_11 ; x, y, object (bank $0E list)
 	db $92, $b0
 	dw $164a, $00c6, ObjInit_Barrel_11 ; x, y, object (bank $0E list)
 	db $93, $b0
@@ -562,7 +562,7 @@ LevelObjects_RopeyRampage::
 	db $61, $b0
 	dw $012c, $0116, ObjInit_Army_3 ; x, y, object (bank $0E list)
 	db $62, $b0
-	dw $01a6, $00ab, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $01a6, $00ab, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $63, $b0
 	dw $01c6, $00aa, ObjInit_Kritter_Walk_37 ; x, y, object (bank $0E list)
 	db $64, $b0
@@ -574,13 +574,13 @@ LevelObjects_RopeyRampage::
 	db $67, $b0
 	dw $029c, $0015, ObjInit_Rope_2 ; x, y, object (bank $0E list)
 	db $68, $b0
-	dw $02d4, $00a8, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $02d4, $00a8, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $69, $b0
-	dw $0314, $00a8, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0314, $00a8, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $6a, $b0
 	dw $0325, $00a8, ObjInit_Army_3 ; x, y, object (bank $0E list)
 	db $6b, $b0
-	dw $0352, $0088, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0352, $0088, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $6c, $b0
 	dw $041b, $00b0, ObjInit_Kritter_Walk_38 ; x, y, object (bank $0E list)
 	db $6d, $b0
@@ -588,13 +588,13 @@ LevelObjects_RopeyRampage::
 	db $6e, $b0
 	dw $045f, $003a, ObjInit_Barrel_9 ; x, y, object (bank $0E list)
 	db $6f, $b0
-	dw $045f, $003a, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $045f, $003a, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $70, $b0
 	dw $04e6, $00b0, ObjInit_Kritter_Walk_38 ; x, y, object (bank $0E list)
 	db $71, $b0
 	dw $0539, $0052, ObjInit_AnimalToken_10 ; x, y, object (bank $0E list)
 	db $72, $b0
-	dw $057f, $00f5, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $057f, $00f5, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $73, $b0
 	dw $0580, $0040, ObjInit_SwingingRope_2 ; x, y, object (bank $0E list)
 	db $74, $b0
@@ -602,11 +602,11 @@ LevelObjects_RopeyRampage::
 	db $75, $b0
 	dw $06d1, $0032, ObjInit_SwingingRope_2 ; x, y, object (bank $0E list)
 	db $76, $b0
-	dw $073c, $0090, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $073c, $0090, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $77, $b0
 	dw $076f, $0077, ObjInit_KongLetter_13 ; x, y, object (bank $0E list)
 	db $78, $b0
-	dw $0774, $00a8, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0774, $00a8, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $79, $b0
 	dw $07a9, $0113, ObjInit_BarrelCannon_121 ; x, y, object (bank $0E list)
 	db $7a, $b0
@@ -628,17 +628,17 @@ LevelObjects_RopeyRampage::
 	db $82, $b0
 	dw $0ac9, $011f, ObjInit_Army_3 ; x, y, object (bank $0E list)
 	db $83, $b0
-	dw $0ac9, $0122, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0ac9, $0122, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $84, $b0
 	dw $0b3d, $0120, ObjInit_Army_3 ; x, y, object (bank $0E list)
 	db $85, $b0
-	dw $0b3d, $0120, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0b3d, $0120, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $86, $b0
 	dw $0b68, $004e, ObjInit_SwingingRope_2 ; x, y, object (bank $0E list)
 	db $87, $b0
 	dw $0b9c, $011a, ObjInit_Barrel_10 ; x, y, object (bank $0E list)
 	db $88, $b0
-	dw $0cd0, $00ab, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0cd0, $00ab, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $89, $b0
 	dw $0cd8, $00ab, ObjInit_Army_3 ; x, y, object (bank $0E list)
 	db $8a, $b0
@@ -658,11 +658,11 @@ LevelObjects_RopeyRampage::
 	db $91, $b0
 	dw $1055, $00dc, ObjInit_Zinger_Patrol_5 ; x, y, object (bank $0E list)
 	db $92, $b0
-	dw $10b0, $00d4, ObjInit_HiddenKongLetter_25 ; x, y, object (bank $0E list)
+	dw $10b0, $00d4, ObjInit_BuriedItem_25 ; x, y, object (bank $0E list)
 	db $93, $b0
-	dw $11d0, $00ba, ObjInit_HiddenKongLetter_26 ; x, y, object (bank $0E list)
+	dw $11d0, $00ba, ObjInit_BuriedItem_26 ; x, y, object (bank $0E list)
 	db $94, $b0
-	dw $11da, $00fa, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $11da, $00fa, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $95, $b0
 	dw $11de, $00ba, ObjInit_Army_3 ; x, y, object (bank $0E list)
 	db $96, $b0
@@ -684,7 +684,7 @@ LevelObjects_RopeyRampage::
 	db $9e, $b0
 	dw $1649, $0111, ObjInit_Army_3 ; x, y, object (bank $0E list)
 	db $9f, $b0
-	dw $1650, $0111, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $1650, $0111, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $a0, $b0
 	dw $16b6, $0096, ObjInit_KongLetter_15 ; x, y, object (bank $0E list)
 	db $a1, $b0
@@ -821,11 +821,11 @@ LevelObjects_BarrelCannonCanyon::
 	db $64, $b0
 	dw $0165, $0025, ObjInit_KongLetter_12 ; x, y, object (bank $0E list)
 	db $65, $b0
-	dw $01b0, $00ec, ObjInit_HiddenKongLetter_27 ; x, y, object (bank $0E list)
+	dw $01b0, $00ec, ObjInit_BuriedItem_27 ; x, y, object (bank $0E list)
 	db $66, $b0
 	dw $01f4, $0015, ObjInit_BarrelCannon_23 ; x, y, object (bank $0E list)
 	db $67, $b0
-	dw $0238, $00fe, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0238, $00fe, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $68, $b0
 	dw $024b, $00ba, ObjInit_Kritter_Walk_15 ; x, y, object (bank $0E list)
 	db $69, $b0
@@ -865,9 +865,9 @@ LevelObjects_BarrelCannonCanyon::
 	db $7a, $b0
 	dw $0a43, $00fa, ObjInit_Kritter_Walk_30 ; x, y, object (bank $0E list)
 	db $7b, $b0
-	dw $0a46, $0067, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0a46, $0067, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $7c, $b0
-	dw $0a6a, $00fb, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0a6a, $00fb, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $7d, $b0
 	dw $0a6b, $00fb, ObjInit_Kritter_Walk_30 ; x, y, object (bank $0E list)
 	db $7e, $b0
@@ -905,13 +905,13 @@ LevelObjects_BarrelCannonCanyon::
 	db $8e, $b0
 	dw $0ee6, $00ba, ObjInit_Kritter_Walk_5 ; x, y, object (bank $0E list)
 	db $8f, $b0
-	dw $0f4b, $00ca, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0f4b, $00ca, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $90, $b0
 	dw $0fbf, $009a, ObjInit_StarBarrel ; x, y, object (bank $0E list)
 	db $91, $b0
 	dw $10ab, $00f1, ObjInit_Kritter_Walk_31 ; x, y, object (bank $0E list)
 	db $92, $b0
-	dw $10ab, $00f1, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $10ab, $00f1, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $93, $b0
 	dw $10d7, $00da, ObjInit_Barrel_9 ; x, y, object (bank $0E list)
 	db $94, $b0
@@ -919,13 +919,13 @@ LevelObjects_BarrelCannonCanyon::
 	db $95, $b0
 	dw $11a4, $00ea, ObjInit_BreakableWall_4 ; x, y, object (bank $0E list)
 	db $96, $b0
-	dw $11c8, $00ba, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $11c8, $00ba, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $97, $b0
 	dw $11d4, $00ba, ObjInit_Kritter_Walk_30 ; x, y, object (bank $0E list)
 	db $98, $b0
 	dw $120b, $00fb, ObjInit_Barrel_10 ; x, y, object (bank $0E list)
 	db $99, $b0
-	dw $1249, $00ca, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $1249, $00ca, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $9a, $b0
 	dw $1319, $00fa, ObjInit_Kritter_Walk_5 ; x, y, object (bank $0E list)
 	db $9b, $b0
@@ -937,13 +937,13 @@ LevelObjects_BarrelCannonCanyon::
 	db $9e, $b0
 	dw $13f7, $00f7, ObjInit_BarrelCannon_3 ; x, y, object (bank $0E list)
 	db $9f, $b0
-	dw $13f8, $013b, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $13f8, $013b, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $a0, $b0
 	dw $14f1, $014b, ObjInit_Kritter_Walk_35 ; x, y, object (bank $0E list)
 	db $a1, $b0
 	dw $1548, $00b0, ObjInit_BarrelCannon_151 ; x, y, object (bank $0E list)
 	db $a2, $b0
-	dw $1550, $012c, ObjInit_HiddenKongLetter_28 ; x, y, object (bank $0E list)
+	dw $1550, $012c, ObjInit_BuriedItem_28 ; x, y, object (bank $0E list)
 	db $a3, $b0
 	dw $15dc, $0052, ObjInit_KongLetter_14 ; x, y, object (bank $0E list)
 	db $a4, $b0
@@ -995,15 +995,15 @@ LevelObjects_BarrelCannonCanyon::
 	db $bb, $b0
 	dw $1d51, $012a, ObjInit_Kritter_Walk_13 ; x, y, object (bank $0E list)
 	db $bc, $b0
-	dw $1d95, $00a8, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $1d95, $00a8, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $bd, $b0
-	dw $1daa, $012b, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $1daa, $012b, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $be, $b0
 	dw $1dab, $012b, ObjInit_Kritter_Walk_13 ; x, y, object (bank $0E list)
 	db $bf, $b0
 	dw $1e31, $0089, ObjInit_KongLetter_15 ; x, y, object (bank $0E list)
 	db $c0, $b0
-	dw $1e31, $00a8, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $1e31, $00a8, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $c1, $b0
 	dw $1e42, $0135, ObjInit_Obj_Idle_2 ; x, y, object (bank $0E list)
 	db $c2, $b0
@@ -1156,7 +1156,7 @@ LevelObjects_MineCartCarnage::
 	db $19, $80
 	dw $326c, $0128, BananaString_001 ; x, y, block in bank $03
 	db $60, $b0
-	dw $001d, $00a8, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $001d, $00a8, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $61, $b0
 	dw $006a, $00a8, ObjInit_Barrel_9 ; x, y, object (bank $0E list)
 	db $62, $b0
@@ -1259,7 +1259,7 @@ LevelObjects_StopAndGoStation::
 	db $62, $b0
 	dw $017b, $00c3, ObjInit_StopGoBarrel_8 ; x, y, object (bank $0E list)
 	db $63, $b0
-	dw $017c, $0108, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $017c, $0108, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $64, $b0
 	dw $01bd, $011a, ObjInit_Rockkroc_2 ; x, y, object (bank $0E list)
 	db $65, $b0
@@ -1273,7 +1273,7 @@ LevelObjects_StopAndGoStation::
 	db $69, $b0
 	dw $0379, $007e, ObjInit_Klaptrap_4 ; x, y, object (bank $0E list)
 	db $6a, $b0
-	dw $0390, $008b, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0390, $008b, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $6b, $b0
 	dw $03d9, $006b, ObjInit_KongLetter_12 ; x, y, object (bank $0E list)
 	db $6c, $b0
@@ -1297,7 +1297,7 @@ LevelObjects_StopAndGoStation::
 	db $75, $b0
 	dw $0811, $00e8, ObjInit_Rockkroc_4 ; x, y, object (bank $0E list)
 	db $76, $b0
-	dw $0855, $00e8, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0855, $00e8, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $77, $b0
 	dw $088e, $00e8, ObjInit_Rockkroc_5 ; x, y, object (bank $0E list)
 	db $78, $b0
@@ -1323,7 +1323,7 @@ LevelObjects_StopAndGoStation::
 	db $82, $b0
 	dw $0cd0, $0062, ObjInit_KongLetter_13 ; x, y, object (bank $0E list)
 	db $83, $b0
-	dw $0d2b, $0058, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0d2b, $0058, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $84, $b0
 	dw $0d77, $002b, ObjInit_StarBarrel ; x, y, object (bank $0E list)
 	db $85, $b0
@@ -1341,7 +1341,7 @@ LevelObjects_StopAndGoStation::
 	db $8b, $b0
 	dw $101a, $0049, ObjInit_Entrance_14 ; x, y, object (bank $0E list)
 	db $8c, $b0
-	dw $101b, $00e8, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $101b, $00e8, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $8d, $b0
 	dw $1078, $00e8, ObjInit_Klaptrap_4 ; x, y, object (bank $0E list)
 	db $8e, $b0
@@ -1470,7 +1470,7 @@ LevelObjects_MistyMine::
 	db $61, $b0
 	dw $0129, $00c5, ObjInit_SetBrightness_2 ; x, y, object (bank $0E list)
 	db $62, $b0
-	dw $015d, $00e8, ObjInit_Gnawty_Red_19 ; x, y, object (bank $0E list)
+	dw $015d, $00e8, ObjInit_GroundEnemy_19 ; x, y, object (bank $0E list)
 	db $63, $b0
 	dw $01cd, $00bd, ObjInit_SetBrightness_3 ; x, y, object (bank $0E list)
 	db $64, $b0
@@ -1502,7 +1502,7 @@ LevelObjects_MistyMine::
 	db $71, $b0
 	dw $0561, $00a8, ObjInit_Barrel_10 ; x, y, object (bank $0E list)
 	db $72, $b0
-	dw $05e2, $00ee, ObjInit_Gnawty_Red_19 ; x, y, object (bank $0E list)
+	dw $05e2, $00ee, ObjInit_GroundEnemy_19 ; x, y, object (bank $0E list)
 	db $73, $b0
 	dw $0603, $00e1, ObjInit_BlackDrum_16 ; x, y, object (bank $0E list)
 	db $74, $b0
@@ -1528,7 +1528,7 @@ LevelObjects_MistyMine::
 	db $7e, $b0
 	dw $0983, $00b8, ObjInit_BananaBunch_6 ; x, y, object (bank $0E list)
 	db $7f, $b0
-	dw $0a3c, $00a3, ObjInit_Gnawty_Red_19 ; x, y, object (bank $0E list)
+	dw $0a3c, $00a3, ObjInit_GroundEnemy_19 ; x, y, object (bank $0E list)
 	db $80, $b0
 	dw $0a69, $00ab, ObjInit_StickerPad_3 ; x, y, object (bank $0E list)
 	db $81, $b0
@@ -1542,7 +1542,7 @@ LevelObjects_MistyMine::
 	db $85, $b0
 	dw $0afd, $00cf, ObjInit_Barrel_10 ; x, y, object (bank $0E list)
 	db $86, $b0
-	dw $0b83, $00f7, ObjInit_Gnawty_Red_19 ; x, y, object (bank $0E list)
+	dw $0b83, $00f7, ObjInit_GroundEnemy_19 ; x, y, object (bank $0E list)
 	db $87, $b0
 	dw $0bc1, $00b4, ObjInit_SetBrightness_2 ; x, y, object (bank $0E list)
 	db $88, $b0
@@ -1562,13 +1562,13 @@ LevelObjects_MistyMine::
 	db $8f, $b0
 	dw $0f34, $00b5, ObjInit_SetBrightness_2 ; x, y, object (bank $0E list)
 	db $90, $b0
-	dw $0ff9, $00cf, ObjInit_Gnawty_Red_19 ; x, y, object (bank $0E list)
+	dw $0ff9, $00cf, ObjInit_GroundEnemy_19 ; x, y, object (bank $0E list)
 	db $91, $b0
 	dw $103d, $008a, ObjInit_StarBarrel ; x, y, object (bank $0E list)
 	db $92, $b0
-	dw $10e2, $00d8, ObjInit_Gnawty_Red_19 ; x, y, object (bank $0E list)
+	dw $10e2, $00d8, ObjInit_GroundEnemy_19 ; x, y, object (bank $0E list)
 	db $93, $b0
-	dw $1123, $00e0, ObjInit_Gnawty_Red_19 ; x, y, object (bank $0E list)
+	dw $1123, $00e0, ObjInit_GroundEnemy_19 ; x, y, object (bank $0E list)
 	db $94, $b0
 	dw $118b, $00e9, ObjInit_BlackDrum_19 ; x, y, object (bank $0E list)
 	db $95, $b0
@@ -1586,19 +1586,19 @@ LevelObjects_MistyMine::
 	db $9b, $b0
 	dw $13c4, $00ee, ObjInit_SetBrightness_3 ; x, y, object (bank $0E list)
 	db $9c, $b0
-	dw $13fc, $0121, ObjInit_Gnawty_Red_23 ; x, y, object (bank $0E list)
+	dw $13fc, $0121, ObjInit_GroundEnemy_23 ; x, y, object (bank $0E list)
 	db $9d, $b0
-	dw $1444, $0130, ObjInit_Gnawty_Red_23 ; x, y, object (bank $0E list)
+	dw $1444, $0130, ObjInit_GroundEnemy_23 ; x, y, object (bank $0E list)
 	db $9e, $b0
-	dw $148c, $0136, ObjInit_Gnawty_Red_23 ; x, y, object (bank $0E list)
+	dw $148c, $0136, ObjInit_GroundEnemy_23 ; x, y, object (bank $0E list)
 	db $9f, $b0
 	dw $14a3, $00ee, ObjInit_SetBrightness_2 ; x, y, object (bank $0E list)
 	db $a0, $b0
-	dw $14d4, $0137, ObjInit_Gnawty_Red_23 ; x, y, object (bank $0E list)
+	dw $14d4, $0137, ObjInit_GroundEnemy_23 ; x, y, object (bank $0E list)
 	db $a1, $b0
 	dw $1506, $013b, ObjInit_BlackDrum_9 ; x, y, object (bank $0E list)
 	db $a2, $b0
-	dw $15f1, $0104, ObjInit_Gnawty_Red_19 ; x, y, object (bank $0E list)
+	dw $15f1, $0104, ObjInit_GroundEnemy_19 ; x, y, object (bank $0E list)
 	db $a3, $b0
 	dw $162b, $0108, ObjInit_BlackDrum_12 ; x, y, object (bank $0E list)
 	db $a4, $b0
@@ -2080,21 +2080,21 @@ LevelObjects_TrickTrackTrek::
 	db $77, $b0
 	dw $1420, $0177, ObjInit_Entrance_32 ; x, y, object (bank $0E list)
 	db $78, $b0
-	dw $14b8, $0101, ObjInit_Gnawty_Red_35 ; x, y, object (bank $0E list)
+	dw $14b8, $0101, ObjInit_GroundEnemy_35 ; x, y, object (bank $0E list)
 	db $79, $b0
 	dw $14e8, $0119, ObjInit_TrackPlatform_Wait_3 ; x, y, object (bank $0E list)
 	db $7a, $b0
 	dw $14f4, $00c8, ObjInit_StarBarrel ; x, y, object (bank $0E list)
 	db $7b, $b0
-	dw $158d, $00b5, ObjInit_Gnawty_Red_25 ; x, y, object (bank $0E list)
+	dw $158d, $00b5, ObjInit_GroundEnemy_25 ; x, y, object (bank $0E list)
 	db $7c, $b0
 	dw $16bb, $010a, ObjInit_Zinger_Patrol_3 ; x, y, object (bank $0E list)
 	db $7d, $b0
 	dw $16bd, $00e0, ObjInit_DKBarrel_2 ; x, y, object (bank $0E list)
 	db $7e, $b0
-	dw $1769, $0097, ObjInit_Gnawty_Red_25 ; x, y, object (bank $0E list)
+	dw $1769, $0097, ObjInit_GroundEnemy_25 ; x, y, object (bank $0E list)
 	db $7f, $b0
-	dw $180b, $00a7, ObjInit_Gnawty_Red_25 ; x, y, object (bank $0E list)
+	dw $180b, $00a7, ObjInit_GroundEnemy_25 ; x, y, object (bank $0E list)
 	db $80, $b0
 	dw $1823, $00b8, ObjInit_StickerPad_3 ; x, y, object (bank $0E list)
 	db $81, $b0
@@ -2104,17 +2104,17 @@ LevelObjects_TrickTrackTrek::
 	db $83, $b0
 	dw $1ad3, $0088, ObjInit_Zinger_Patrol_18 ; x, y, object (bank $0E list)
 	db $84, $b0
-	dw $1c36, $00af, ObjInit_Gnawty_Red_27 ; x, y, object (bank $0E list)
+	dw $1c36, $00af, ObjInit_GroundEnemy_27 ; x, y, object (bank $0E list)
 	db $85, $b0
 	dw $1cae, $00ae, ObjInit_Entrance_33 ; x, y, object (bank $0E list)
 	db $86, $b0
-	dw $1ebb, $00aa, ObjInit_Gnawty_Red_17 ; x, y, object (bank $0E list)
+	dw $1ebb, $00aa, ObjInit_GroundEnemy_17 ; x, y, object (bank $0E list)
 	db $87, $b0
 	dw $1ee2, $00e7, ObjInit_DKBarrel_2 ; x, y, object (bank $0E list)
 	db $88, $b0
 	dw $1fc0, $0158, ObjInit_MiniNecky_2 ; x, y, object (bank $0E list)
 	db $89, $b0
-	dw $219b, $00ba, ObjInit_Gnawty_Red_7 ; x, y, object (bank $0E list)
+	dw $219b, $00ba, ObjInit_GroundEnemy_7 ; x, y, object (bank $0E list)
 	db $8a, $b0
 	dw $235c, $0071, ObjInit_Necky_ThrowNuts_3 ; x, y, object (bank $0E list)
 	db $8b, $b0
@@ -2197,7 +2197,7 @@ LevelObjects_PlatformPerils::
 	db $61, $b0
 	dw $0044, $01b7, ObjInit_Entrance_35 ; x, y, object (bank $0E list)
 	db $62, $b0
-	dw $00bc, $0195, ObjInit_Klump_3 ; x, y, object (bank $0E list)
+	dw $00bc, $0195, ObjInit_Krusha_3 ; x, y, object (bank $0E list)
 	db $63, $b0
 	dw $0100, $01da, ObjInit_ArrowPlatform_Wait_3 ; x, y, object (bank $0E list)
 	db $64, $b0
@@ -2215,9 +2215,9 @@ LevelObjects_PlatformPerils::
 	db $6a, $b0
 	dw $03e0, $0156, ObjInit_ArrowPlatform_Wait_4 ; x, y, object (bank $0E list)
 	db $6b, $b0
-	dw $0498, $0121, ObjInit_Gnawty_Red_15 ; x, y, object (bank $0E list)
+	dw $0498, $0121, ObjInit_GroundEnemy_15 ; x, y, object (bank $0E list)
 	db $6c, $b0
-	dw $04d1, $0141, ObjInit_Gnawty_Red_15 ; x, y, object (bank $0E list)
+	dw $04d1, $0141, ObjInit_GroundEnemy_15 ; x, y, object (bank $0E list)
 	db $6d, $b0
 	dw $057c, $0118, ObjInit_KongLetter_12 ; x, y, object (bank $0E list)
 	db $6e, $b0
@@ -2289,7 +2289,7 @@ LevelObjects_PlatformPerils::
 	db $8f, $b0
 	dw $1296, $00fc, ObjInit_StarBarrel ; x, y, object (bank $0E list)
 	db $90, $b0
-	dw $1313, $013f, ObjInit_Gnawty_Red_32 ; x, y, object (bank $0E list)
+	dw $1313, $013f, ObjInit_GroundEnemy_32 ; x, y, object (bank $0E list)
 	db $91, $b0
 	dw $1313, $0142, ObjInit_ArrowPlatform_Wait_14 ; x, y, object (bank $0E list)
 	db $92, $b0
@@ -2307,21 +2307,21 @@ LevelObjects_PlatformPerils::
 	db $98, $b0
 	dw $151b, $012e, ObjInit_ArrowPlatform_Wait_10 ; x, y, object (bank $0E list)
 	db $99, $b0
-	dw $15a8, $0115, ObjInit_Gnawty_Red_32 ; x, y, object (bank $0E list)
+	dw $15a8, $0115, ObjInit_GroundEnemy_32 ; x, y, object (bank $0E list)
 	db $9a, $b0
 	dw $15a8, $011a, ObjInit_ArrowPlatform_Wait_5 ; x, y, object (bank $0E list)
 	db $9b, $b0
-	dw $15fd, $008b, ObjInit_Gnawty_Red_32 ; x, y, object (bank $0E list)
+	dw $15fd, $008b, ObjInit_GroundEnemy_32 ; x, y, object (bank $0E list)
 	db $9c, $b0
 	dw $15fd, $0090, ObjInit_ArrowPlatform_Wait_18 ; x, y, object (bank $0E list)
 	db $9d, $b0
 	dw $163d, $0111, ObjInit_ArrowPlatform_Wait_12 ; x, y, object (bank $0E list)
 	db $9e, $b0
-	dw $16ef, $0117, ObjInit_Gnawty_Red_8 ; x, y, object (bank $0E list)
+	dw $16ef, $0117, ObjInit_GroundEnemy_8 ; x, y, object (bank $0E list)
 	db $9f, $b0
 	dw $16ef, $011e, ObjInit_ArrowPlatform_Wait_16 ; x, y, object (bank $0E list)
 	db $a0, $b0
-	dw $17cd, $00ba, ObjInit_Gnawty_Red_15 ; x, y, object (bank $0E list)
+	dw $17cd, $00ba, ObjInit_GroundEnemy_15 ; x, y, object (bank $0E list)
 	db $a1, $b0
 	dw $17d3, $00bb, ObjInit_TireHalf ; x, y, object (bank $0E list)
 	db $a2, $b0
@@ -2329,15 +2329,15 @@ LevelObjects_PlatformPerils::
 	db $a3, $b0
 	dw $1878, $002a, ObjInit_ArrowPlatform_Wait_18 ; x, y, object (bank $0E list)
 	db $a4, $b0
-	dw $18b3, $0076, ObjInit_Gnawty_Red_32 ; x, y, object (bank $0E list)
+	dw $18b3, $0076, ObjInit_GroundEnemy_32 ; x, y, object (bank $0E list)
 	db $a5, $b0
 	dw $18b4, $007b, ObjInit_ArrowPlatform_Wait_18 ; x, y, object (bank $0E list)
 	db $a6, $b0
-	dw $18fd, $00bf, ObjInit_Gnawty_Red_32 ; x, y, object (bank $0E list)
+	dw $18fd, $00bf, ObjInit_GroundEnemy_32 ; x, y, object (bank $0E list)
 	db $a7, $b0
 	dw $18ff, $00c9, ObjInit_ArrowPlatform_Wait_18 ; x, y, object (bank $0E list)
 	db $a8, $b0
-	dw $1949, $0108, ObjInit_Gnawty_Red_32 ; x, y, object (bank $0E list)
+	dw $1949, $0108, ObjInit_GroundEnemy_32 ; x, y, object (bank $0E list)
 	db $a9, $b0
 	dw $1949, $0112, ObjInit_ArrowPlatform_Wait_18 ; x, y, object (bank $0E list)
 	db $aa, $b0
@@ -2347,7 +2347,7 @@ LevelObjects_PlatformPerils::
 	db $ac, $b0
 	dw $1a75, $0127, ObjInit_Barrel_11 ; x, y, object (bank $0E list)
 	db $ad, $b0
-	dw $1ae7, $0122, ObjInit_Klump_5 ; x, y, object (bank $0E list)
+	dw $1ae7, $0122, ObjInit_Krusha_5 ; x, y, object (bank $0E list)
 	db $ae, $b0
 	dw $1ae8, $0127, ObjInit_ArrowPlatform_Wait_16 ; x, y, object (bank $0E list)
 	db $af, $b0
@@ -2361,11 +2361,11 @@ LevelObjects_PlatformPerils::
 	db $b3, $b0
 	dw $1c2f, $0146, ObjInit_ArrowPlatform_Wait_11 ; x, y, object (bank $0E list)
 	db $b4, $b0
-	dw $1cdc, $0149, ObjInit_Klump_5 ; x, y, object (bank $0E list)
+	dw $1cdc, $0149, ObjInit_Krusha_5 ; x, y, object (bank $0E list)
 	db $b5, $b0
 	dw $1cdc, $0150, ObjInit_ArrowPlatform_Wait_11 ; x, y, object (bank $0E list)
 	db $b6, $b0
-	dw $1d44, $003b, ObjInit_Klump_5 ; x, y, object (bank $0E list)
+	dw $1d44, $003b, ObjInit_Krusha_5 ; x, y, object (bank $0E list)
 	db $b7, $b0
 	dw $1d44, $0041, ObjInit_ArrowPlatform_Wait_7 ; x, y, object (bank $0E list)
 	db $b8, $b0
@@ -2383,7 +2383,7 @@ LevelObjects_PlatformPerils::
 	db $be, $b0
 	dw $1f04, $0116, ObjInit_ArrowPlatform_Wait_17 ; x, y, object (bank $0E list)
 	db $bf, $b0
-	dw $1fc9, $013a, ObjInit_Klump_5 ; x, y, object (bank $0E list)
+	dw $1fc9, $013a, ObjInit_Krusha_5 ; x, y, object (bank $0E list)
 	db $c0, $b0
 	dw $1fc9, $0142, ObjInit_ArrowPlatform_Wait_9 ; x, y, object (bank $0E list)
 	db $c1, $b0
@@ -2395,13 +2395,13 @@ LevelObjects_PlatformPerils::
 	db $c4, $b0
 	dw $20c4, $0092, ObjInit_KongLetter_15 ; x, y, object (bank $0E list)
 	db $c5, $b0
-	dw $215a, $00e4, ObjInit_Gnawty_Red_32 ; x, y, object (bank $0E list)
+	dw $215a, $00e4, ObjInit_GroundEnemy_32 ; x, y, object (bank $0E list)
 	db $c6, $b0
 	dw $215a, $00ec, ObjInit_ArrowPlatform_Wait_16 ; x, y, object (bank $0E list)
 	db $c7, $b0
 	dw $221d, $01b1, ObjInit_Entrance_36 ; x, y, object (bank $0E list)
 	db $c8, $b0
-	dw $2279, $0122, ObjInit_Gnawty_Red_15 ; x, y, object (bank $0E list)
+	dw $2279, $0122, ObjInit_GroundEnemy_15 ; x, y, object (bank $0E list)
 	db $c9, $b0
 	dw $22c9, $0133, ObjInit_Obj_Idle_2 ; x, y, object (bank $0E list)
 	db $ca, $b0
@@ -2532,11 +2532,11 @@ LevelObjects_TankedUpTrouble::
 	db $90, $b0
 	dw $13f7, $00fd, ObjInit_FuelBarrel_4 ; x, y, object (bank $0E list)
 	db $91, $b0
-	dw $14e2, $012d, ObjInit_Gnawty_Red_28 ; x, y, object (bank $0E list)
+	dw $14e2, $012d, ObjInit_GroundEnemy_28 ; x, y, object (bank $0E list)
 	db $92, $b0
 	dw $154c, $0127, ObjInit_TireHalf ; x, y, object (bank $0E list)
 	db $93, $b0
-	dw $1551, $012d, ObjInit_Gnawty_Red_28 ; x, y, object (bank $0E list)
+	dw $1551, $012d, ObjInit_GroundEnemy_28 ; x, y, object (bank $0E list)
 	db $94, $b0
 	dw $15b9, $00dc, ObjInit_FuelBarrel_5 ; x, y, object (bank $0E list)
 	db $95, $b0
@@ -2548,7 +2548,7 @@ LevelObjects_TankedUpTrouble::
 	db $98, $b0
 	dw $177f, $0133, ObjInit_KongLetter_14 ; x, y, object (bank $0E list)
 	db $99, $b0
-	dw $17c7, $00ef, ObjInit_Gnawty_Red_28 ; x, y, object (bank $0E list)
+	dw $17c7, $00ef, ObjInit_GroundEnemy_28 ; x, y, object (bank $0E list)
 	db $9a, $b0
 	dw $1806, $00fc, ObjInit_Zinger_Patrol_17 ; x, y, object (bank $0E list)
 	db $9b, $b0
@@ -2612,9 +2612,9 @@ LevelObjects_TankedUpTrouble::
 	db $b8, $b0
 	dw $22d5, $0186, ObjInit_Obj_Idle_3 ; x, y, object (bank $0E list)
 	db $b9, $b0
-	dw $2362, $0140, ObjInit_Gnawty_Red_23 ; x, y, object (bank $0E list)
+	dw $2362, $0140, ObjInit_GroundEnemy_23 ; x, y, object (bank $0E list)
 	db $ba, $b0
-	dw $240d, $0110, ObjInit_Gnawty_Red_23 ; x, y, object (bank $0E list)
+	dw $240d, $0110, ObjInit_GroundEnemy_23 ; x, y, object (bank $0E list)
 	db $bb, $b0
 	dw $248b, $00ca, ObjInit_BananaBunch_6 ; x, y, object (bank $0E list)
 	db $bc, $b0
@@ -2667,7 +2667,7 @@ LevelObjects_WinkysWalkway::
 	db $15, $80
 	dw $1820, $0060, BananaString_026 ; x, y, block in bank $03
 	db $60, $b0
-	dw $0082, $00be, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0082, $00be, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $61, $b0
 	dw $0118, $00ab, ObjInit_Kritter_Walk_9 ; x, y, object (bank $0E list)
 	db $62, $b0
@@ -2685,7 +2685,7 @@ LevelObjects_WinkysWalkway::
 	db $68, $b0
 	dw $0389, $006f, ObjInit_Necky_FlyPatrol_2 ; x, y, object (bank $0E list)
 	db $69, $b0
-	dw $03b9, $009d, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $03b9, $009d, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $6a, $b0
 	dw $03bb, $0031, ObjInit_AnimalCrate_5 ; x, y, object (bank $0E list)
 	db $6b, $b0
@@ -2703,7 +2703,7 @@ LevelObjects_WinkysWalkway::
 	db $71, $b0
 	dw $07bc, $00a8, ObjInit_BlackDrum_6 ; x, y, object (bank $0E list)
 	db $72, $b0
-	dw $08cd, $00c3, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $08cd, $00c3, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $73, $b0
 	dw $0906, $00c6, ObjInit_Necky_FlyPatrol_7 ; x, y, object (bank $0E list)
 	db $74, $b0
@@ -2717,7 +2717,7 @@ LevelObjects_WinkysWalkway::
 	db $78, $b0
 	dw $0ba4, $00b0, ObjInit_BlackDrum_6 ; x, y, object (bank $0E list)
 	db $79, $b0
-	dw $0cd7, $005d, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0cd7, $005d, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $7a, $b0
 	dw $0cd8, $0021, ObjInit_StarBarrel ; x, y, object (bank $0E list)
 	db $7b, $b0
@@ -2737,7 +2737,7 @@ LevelObjects_WinkysWalkway::
 	db $82, $b0
 	dw $1101, $00a2, ObjInit_StickerPad_3 ; x, y, object (bank $0E list)
 	db $83, $b0
-	dw $113b, $009d, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $113b, $009d, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $84, $b0
 	dw $113c, $0058, ObjInit_BlackDrum_6 ; x, y, object (bank $0E list)
 	db $85, $b0
@@ -2755,7 +2755,7 @@ LevelObjects_WinkysWalkway::
 	db $8b, $b0
 	dw $15ec, $000d, ObjInit_KongLetter_15 ; x, y, object (bank $0E list)
 	db $8c, $b0
-	dw $1678, $006f, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $1678, $006f, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $8d, $b0
 	dw $16a9, $0061, ObjInit_MiniNecky_2 ; x, y, object (bank $0E list)
 	db $8e, $b0
@@ -2814,13 +2814,13 @@ LevelObjects_MillstoneMayhem::
 	db $62, $b0
 	dw $00fa, $010a, ObjInit_Barrel_10 ; x, y, object (bank $0E list)
 	db $63, $b0
-	dw $0185, $0114, ObjInit_Klump_2 ; x, y, object (bank $0E list)
+	dw $0185, $0114, ObjInit_Krusha_2 ; x, y, object (bank $0E list)
 	db $64, $b0
 	dw $01c9, $0120, ObjInit_Barrel_10 ; x, y, object (bank $0E list)
 	db $65, $b0
-	dw $01f9, $012c, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $01f9, $012c, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $66, $b0
-	dw $024f, $0138, ObjInit_Klump_2 ; x, y, object (bank $0E list)
+	dw $024f, $0138, ObjInit_Krusha_2 ; x, y, object (bank $0E list)
 	db $67, $b0
 	dw $0286, $0138, ObjInit_Barrel_9 ; x, y, object (bank $0E list)
 	db $68, $b0
@@ -2828,7 +2828,7 @@ LevelObjects_MillstoneMayhem::
 	db $69, $b0
 	dw $0434, $0124, ObjInit_BarrelCannon_111 ; x, y, object (bank $0E list)
 	db $6a, $b0
-	dw $0470, $00ea, ObjInit_HiddenKongLetter_3 ; x, y, object (bank $0E list)
+	dw $0470, $00ea, ObjInit_BuriedItem_3 ; x, y, object (bank $0E list)
 	db $6b, $b0
 	dw $0523, $0100, ObjInit_Kritter_Walk_22 ; x, y, object (bank $0E list)
 	db $6c, $b0
@@ -2848,9 +2848,9 @@ LevelObjects_MillstoneMayhem::
 	db $73, $b0
 	dw $08c4, $00fe, ObjInit_Millstone_4 ; x, y, object (bank $0E list)
 	db $74, $b0
-	dw $09cd, $0113, ObjInit_Klump_2 ; x, y, object (bank $0E list)
+	dw $09cd, $0113, ObjInit_Krusha_2 ; x, y, object (bank $0E list)
 	db $75, $b0
-	dw $0a5d, $0100, ObjInit_Klump_2 ; x, y, object (bank $0E list)
+	dw $0a5d, $0100, ObjInit_Krusha_2 ; x, y, object (bank $0E list)
 	db $76, $b0
 	dw $0ae1, $0100, ObjInit_Millstone_5 ; x, y, object (bank $0E list)
 	db $77, $b0
@@ -2858,7 +2858,7 @@ LevelObjects_MillstoneMayhem::
 	db $78, $b0
 	dw $0c0f, $0148, ObjInit_Kritter_Walk_20 ; x, y, object (bank $0E list)
 	db $79, $b0
-	dw $0c42, $0148, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0c42, $0148, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $7a, $b0
 	dw $0c54, $0148, ObjInit_Kritter_Walk_20 ; x, y, object (bank $0E list)
 	db $7b, $b0
@@ -2870,15 +2870,15 @@ LevelObjects_MillstoneMayhem::
 	db $7e, $b0
 	dw $0eed, $00e9, ObjInit_Barrel_10 ; x, y, object (bank $0E list)
 	db $7f, $b0
-	dw $0fcc, $00da, ObjInit_Gnawty_Red_18 ; x, y, object (bank $0E list)
+	dw $0fcc, $00da, ObjInit_GroundEnemy_18 ; x, y, object (bank $0E list)
 	db $80, $b0
 	dw $1026, $00cc, ObjInit_Millstone_2 ; x, y, object (bank $0E list)
 	db $81, $b0
-	dw $10f0, $011a, ObjInit_HiddenKongLetter_4 ; x, y, object (bank $0E list)
+	dw $10f0, $011a, ObjInit_BuriedItem_4 ; x, y, object (bank $0E list)
 	db $82, $b0
-	dw $11ec, $00f0, ObjInit_Gnawty_Red_18 ; x, y, object (bank $0E list)
+	dw $11ec, $00f0, ObjInit_GroundEnemy_18 ; x, y, object (bank $0E list)
 	db $83, $b0
-	dw $1211, $00ee, ObjInit_Gnawty_Red_18 ; x, y, object (bank $0E list)
+	dw $1211, $00ee, ObjInit_GroundEnemy_18 ; x, y, object (bank $0E list)
 	db $84, $b0
 	dw $1250, $00fe, ObjInit_StickerBananaBunch_4 ; x, y, object (bank $0E list)
 	db $85, $b0
@@ -2888,15 +2888,15 @@ LevelObjects_MillstoneMayhem::
 	db $87, $b0
 	dw $1289, $008e, ObjInit_StickerPad_4 ; x, y, object (bank $0E list)
 	db $88, $b0
-	dw $1390, $0138, ObjInit_Gnawty_Red_18 ; x, y, object (bank $0E list)
+	dw $1390, $0138, ObjInit_GroundEnemy_18 ; x, y, object (bank $0E list)
 	db $89, $b0
 	dw $13ac, $0076, ObjInit_AnimalCrate_5 ; x, y, object (bank $0E list)
 	db $8a, $b0
-	dw $13c0, $0138, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $13c0, $0138, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $8b, $b0
-	dw $13c1, $0138, ObjInit_Gnawty_Red_18 ; x, y, object (bank $0E list)
+	dw $13c1, $0138, ObjInit_GroundEnemy_18 ; x, y, object (bank $0E list)
 	db $8c, $b0
-	dw $13f3, $0138, ObjInit_Gnawty_Red_18 ; x, y, object (bank $0E list)
+	dw $13f3, $0138, ObjInit_GroundEnemy_18 ; x, y, object (bank $0E list)
 	db $8d, $b0
 	dw $149f, $00b7, ObjInit_KongLetter_14 ; x, y, object (bank $0E list)
 	db $8e, $b0
@@ -2906,25 +2906,25 @@ LevelObjects_MillstoneMayhem::
 	db $90, $b0
 	dw $16a3, $00b4, ObjInit_Necky_ThrowNuts_2 ; x, y, object (bank $0E list)
 	db $91, $b0
-	dw $16a3, $0108, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $16a3, $0108, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $92, $b0
-	dw $17d9, $0153, ObjInit_Gnawty_Red_22 ; x, y, object (bank $0E list)
+	dw $17d9, $0153, ObjInit_GroundEnemy_22 ; x, y, object (bank $0E list)
 	db $93, $b0
-	dw $182f, $0153, ObjInit_Gnawty_Red_22 ; x, y, object (bank $0E list)
+	dw $182f, $0153, ObjInit_GroundEnemy_22 ; x, y, object (bank $0E list)
 	db $94, $b0
-	dw $18a0, $0122, ObjInit_Gnawty_Red_18 ; x, y, object (bank $0E list)
+	dw $18a0, $0122, ObjInit_GroundEnemy_18 ; x, y, object (bank $0E list)
 	db $95, $b0
 	dw $1a42, $00dd, ObjInit_KongLetter_15 ; x, y, object (bank $0E list)
 	db $96, $b0
 	dw $1a42, $0108, ObjInit_Necky_ThrowNuts_2 ; x, y, object (bank $0E list)
 	db $97, $b0
-	dw $1b7f, $013a, ObjInit_Gnawty_Red_18 ; x, y, object (bank $0E list)
+	dw $1b7f, $013a, ObjInit_GroundEnemy_18 ; x, y, object (bank $0E list)
 	db $98, $b0
 	dw $1b92, $0105, ObjInit_Millstone_5 ; x, y, object (bank $0E list)
 	db $99, $b0
-	dw $1bb2, $013a, ObjInit_Gnawty_Red_18 ; x, y, object (bank $0E list)
+	dw $1bb2, $013a, ObjInit_GroundEnemy_18 ; x, y, object (bank $0E list)
 	db $9a, $b0
-	dw $1c4a, $0108, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $1c4a, $0108, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $9b, $b0
 	dw $1d11, $00d7, ObjInit_Millstone_4 ; x, y, object (bank $0E list)
 	db $9c, $b0
@@ -2990,13 +2990,13 @@ LevelObjects_TempleTempest::
 	db $60, $b0
 	dw $0030, $00b2, ObjInit_AnimalToken_10 ; x, y, object (bank $0E list)
 	db $61, $b0
-	dw $010b, $0137, ObjInit_Gnawty_Red_26 ; x, y, object (bank $0E list)
+	dw $010b, $0137, ObjInit_GroundEnemy_26 ; x, y, object (bank $0E list)
 	db $62, $b0
-	dw $0145, $0123, ObjInit_Gnawty_Red_26 ; x, y, object (bank $0E list)
+	dw $0145, $0123, ObjInit_GroundEnemy_26 ; x, y, object (bank $0E list)
 	db $63, $b0
-	dw $0176, $0113, ObjInit_Gnawty_Red_26 ; x, y, object (bank $0E list)
+	dw $0176, $0113, ObjInit_GroundEnemy_26 ; x, y, object (bank $0E list)
 	db $64, $b0
-	dw $0180, $0118, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0180, $0118, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $65, $b0
 	dw $0232, $003f, ObjInit_Rope_15 ; x, y, object (bank $0E list)
 	db $66, $b0
@@ -3006,9 +3006,9 @@ LevelObjects_TempleTempest::
 	db $68, $b0
 	dw $038d, $00b9, ObjInit_Millstone_Scripted_2 ; x, y, object (bank $0E list)
 	db $69, $b0
-	dw $0440, $00e5, ObjInit_Gnawty_Red_26 ; x, y, object (bank $0E list)
+	dw $0440, $00e5, ObjInit_GroundEnemy_26 ; x, y, object (bank $0E list)
 	db $6a, $b0
-	dw $0501, $00e8, ObjInit_Gnawty_Red_26 ; x, y, object (bank $0E list)
+	dw $0501, $00e8, ObjInit_GroundEnemy_26 ; x, y, object (bank $0E list)
 	db $6b, $b0
 	dw $05d1, $00f8, ObjInit_BreakableWall_17 ; x, y, object (bank $0E list)
 	db $6c, $b0
@@ -3016,19 +3016,19 @@ LevelObjects_TempleTempest::
 	db $6d, $b0
 	dw $0783, $0096, ObjInit_Millstone_Scripted_3 ; x, y, object (bank $0E list)
 	db $6e, $b0
-	dw $0852, $00c8, ObjInit_Gnawty_Red_26 ; x, y, object (bank $0E list)
+	dw $0852, $00c8, ObjInit_GroundEnemy_26 ; x, y, object (bank $0E list)
 	db $6f, $b0
-	dw $08a1, $00d4, ObjInit_Gnawty_Red_26 ; x, y, object (bank $0E list)
+	dw $08a1, $00d4, ObjInit_GroundEnemy_26 ; x, y, object (bank $0E list)
 	db $70, $b0
 	dw $0972, $005f, ObjInit_SwingingRope_2 ; x, y, object (bank $0E list)
 	db $71, $b0
 	dw $0abd, $0077, ObjInit_Millstone_Scripted_4 ; x, y, object (bank $0E list)
 	db $72, $b0
-	dw $0b65, $00b6, ObjInit_Gnawty_Red_26 ; x, y, object (bank $0E list)
+	dw $0b65, $00b6, ObjInit_GroundEnemy_26 ; x, y, object (bank $0E list)
 	db $73, $b0
-	dw $0ba1, $00c3, ObjInit_Gnawty_Red_26 ; x, y, object (bank $0E list)
+	dw $0ba1, $00c3, ObjInit_GroundEnemy_26 ; x, y, object (bank $0E list)
 	db $74, $b0
-	dw $0bdd, $00d0, ObjInit_Gnawty_Red_26 ; x, y, object (bank $0E list)
+	dw $0bdd, $00d0, ObjInit_GroundEnemy_26 ; x, y, object (bank $0E list)
 	db $75, $b0
 	dw $0ca5, $005d, ObjInit_SwingingRope_2 ; x, y, object (bank $0E list)
 	db $76, $b0
@@ -3036,17 +3036,17 @@ LevelObjects_TempleTempest::
 	db $77, $b0
 	dw $0d4d, $005d, ObjInit_SwingingRope_2 ; x, y, object (bank $0E list)
 	db $78, $b0
-	dw $0e50, $00f3, ObjInit_Gnawty_Red_26 ; x, y, object (bank $0E list)
+	dw $0e50, $00f3, ObjInit_GroundEnemy_26 ; x, y, object (bank $0E list)
 	db $79, $b0
-	dw $0e8f, $0102, ObjInit_Gnawty_Red_26 ; x, y, object (bank $0E list)
+	dw $0e8f, $0102, ObjInit_GroundEnemy_26 ; x, y, object (bank $0E list)
 	db $7a, $b0
-	dw $0ece, $0108, ObjInit_Gnawty_Red_26 ; x, y, object (bank $0E list)
+	dw $0ece, $0108, ObjInit_GroundEnemy_26 ; x, y, object (bank $0E list)
 	db $7b, $b0
 	dw $0f1a, $0026, ObjInit_Rope_33 ; x, y, object (bank $0E list)
 	db $7c, $b0
 	dw $0f5e, $00a8, ObjInit_StarBarrel ; x, y, object (bank $0E list)
 	db $7d, $b0
-	dw $0fa1, $00d8, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0fa1, $00d8, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $7e, $b0
 	dw $1001, $0107, ObjInit_Barrel_9 ; x, y, object (bank $0E list)
 	db $7f, $b0
@@ -3076,7 +3076,7 @@ LevelObjects_TempleTempest::
 	db $8b, $b0
 	dw $1607, $00c3, ObjInit_TireHalf ; x, y, object (bank $0E list)
 	db $8c, $b0
-	dw $16cd, $00b4, ObjInit_HiddenKongLetter_12 ; x, y, object (bank $0E list)
+	dw $16cd, $00b4, ObjInit_BuriedItem_12 ; x, y, object (bank $0E list)
 	db $8d, $b0
 	dw $1758, $009b, ObjInit_Kritter_Walk_14 ; x, y, object (bank $0E list)
 	db $8e, $b0
@@ -3084,7 +3084,7 @@ LevelObjects_TempleTempest::
 	db $8f, $b0
 	dw $1891, $00b2, ObjInit_Kritter_Walk_14 ; x, y, object (bank $0E list)
 	db $90, $b0
-	dw $1892, $00b0, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $1892, $00b0, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $91, $b0
 	dw $18d9, $0098, ObjInit_Kritter_Walk_14 ; x, y, object (bank $0E list)
 	db $92, $b0
@@ -3092,7 +3092,7 @@ LevelObjects_TempleTempest::
 	db $93, $b0
 	dw $1ab5, $0094, ObjInit_TireHalf ; x, y, object (bank $0E list)
 	db $94, $b0
-	dw $1ad8, $002c, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $1ad8, $002c, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $95, $b0
 	dw $1ae9, $0085, ObjInit_Millstone_Scripted_6 ; x, y, object (bank $0E list)
 	db $96, $b0
@@ -3257,7 +3257,7 @@ LevelObjects_SnowBarrelBlast::
 	db $63, $b0
 	dw $0168, $0118, ObjInit_BarrelCannon_14 ; x, y, object (bank $0E list)
 	db $64, $b0
-	dw $0188, $0125, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $0188, $0125, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $65, $b0
 	dw $0270, $00ab, ObjInit_Necky_Fly_2 ; x, y, object (bank $0E list)
 	db $66, $b0
@@ -3289,7 +3289,7 @@ LevelObjects_SnowBarrelBlast::
 	db $73, $b0
 	dw $0742, $012f, ObjInit_Klaptrap_20 ; x, y, object (bank $0E list)
 	db $74, $b0
-	dw $075b, $0145, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $075b, $0145, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $75, $b0
 	dw $07c7, $0109, ObjInit_KongLetter_12 ; x, y, object (bank $0E list)
 	db $76, $b0
@@ -3321,11 +3321,11 @@ LevelObjects_SnowBarrelBlast::
 	db $83, $b0
 	dw $0ca8, $00c0, ObjInit_Klaptrap_7 ; x, y, object (bank $0E list)
 	db $84, $b0
-	dw $0dc1, $00d6, ObjInit_Gnawty_Red_23 ; x, y, object (bank $0E list)
+	dw $0dc1, $00d6, ObjInit_GroundEnemy_23 ; x, y, object (bank $0E list)
 	db $85, $b0
-	dw $0de3, $00f4, ObjInit_Gnawty_Red_23 ; x, y, object (bank $0E list)
+	dw $0de3, $00f4, ObjInit_GroundEnemy_23 ; x, y, object (bank $0E list)
 	db $86, $b0
-	dw $0e11, $0121, ObjInit_Gnawty_Red_23 ; x, y, object (bank $0E list)
+	dw $0e11, $0121, ObjInit_GroundEnemy_23 ; x, y, object (bank $0E list)
 	db $87, $b0
 	dw $0ea8, $012b, ObjInit_BarrelCannon_111 ; x, y, object (bank $0E list)
 	db $88, $b0
@@ -3353,7 +3353,7 @@ LevelObjects_SnowBarrelBlast::
 	db $93, $b0
 	dw $12b4, $0125, ObjInit_Entrance_39 ; x, y, object (bank $0E list)
 	db $94, $b0
-	dw $12f3, $00e3, ObjInit_Klump_7 ; x, y, object (bank $0E list)
+	dw $12f3, $00e3, ObjInit_Krusha_7 ; x, y, object (bank $0E list)
 	db $95, $b0
 	dw $1382, $00e5, ObjInit_StarBarrel ; x, y, object (bank $0E list)
 	db $96, $b0
@@ -3483,7 +3483,7 @@ LevelObjects_SnowBarrelBlast::
 	db $d4, $b0
 	dw $26aa, $0184, ObjInit_BarrelCannon_25 ; x, y, object (bank $0E list)
 	db $d5, $b0
-	dw $2735, $00a1, ObjInit_HiddenKongLetter_38 ; x, y, object (bank $0E list)
+	dw $2735, $00a1, ObjInit_BuriedItem_38 ; x, y, object (bank $0E list)
 	db $d6, $b0
 	dw $27a1, $00e0, ObjInit_Klaptrap_6 ; x, y, object (bank $0E list)
 	db $d7, $b0
@@ -3748,13 +3748,13 @@ LevelObjects_MineCartMadness::
 	db $18, $80
 	dw $2b2c, $0140, BananaString_034 ; x, y, block in bank $03
 	db $60, $b0
-	dw $00f6, $00a3, ObjInit_Gnawty_Red_28 ; x, y, object (bank $0E list)
+	dw $00f6, $00a3, ObjInit_GroundEnemy_28 ; x, y, object (bank $0E list)
 	db $61, $b0
-	dw $0156, $0060, ObjInit_Gnawty_Red_28 ; x, y, object (bank $0E list)
+	dw $0156, $0060, ObjInit_GroundEnemy_28 ; x, y, object (bank $0E list)
 	db $62, $b0
 	dw $0162, $0083, ObjInit_DKBarrel_2 ; x, y, object (bank $0E list)
 	db $63, $b0
-	dw $0194, $0049, ObjInit_Gnawty_Red_28 ; x, y, object (bank $0E list)
+	dw $0194, $0049, ObjInit_GroundEnemy_28 ; x, y, object (bank $0E list)
 	db $64, $b0
 	dw $01f9, $00eb, ObjInit_MineCart_2 ; x, y, object (bank $0E list)
 	db $65, $b0
@@ -3894,7 +3894,7 @@ LevelObjects_MineCartMadness::
 	db $a8, $b0
 	dw $2ad1, $0182, ObjInit_Tire_Top_3 ; x, y, object (bank $0E list)
 	db $a9, $b0
-	dw $2bd0, $013c, ObjInit_Gnawty_Red_28 ; x, y, object (bank $0E list)
+	dw $2bd0, $013c, ObjInit_GroundEnemy_28 ; x, y, object (bank $0E list)
 	db $aa, $b0
 	dw $2c81, $0159, ObjInit_Obj_Idle_2 ; x, y, object (bank $0E list)
 	db $ab, $b0
@@ -3941,7 +3941,7 @@ LevelObjects_OrangUtanGang_Area3::
 	db $60, $b0
 	dw $0038, $0058, ObjInit_Tire_Top_3 ; x, y, object (bank $0E list)
 	db $61, $b0
-	dw $008c, $008c, ObjInit_HiddenKongLetter_29 ; x, y, object (bank $0E list)
+	dw $008c, $008c, ObjInit_BuriedItem_29 ; x, y, object (bank $0E list)
 	db $62, $b0
 	dw $00b0, $008c, ObjInit_ReturnExit ; x, y, object (bank $0E list)
 	db 0 ; end
@@ -3950,9 +3950,9 @@ LevelObjects_OrangUtanGang_Area4::
 	db $60, $b0
 	dw $0038, $0058, ObjInit_Tire_Top_3 ; x, y, object (bank $0E list)
 	db $61, $b0
-	dw $006c, $008c, ObjInit_HiddenKongLetter_36 ; x, y, object (bank $0E list)
+	dw $006c, $008c, ObjInit_BuriedItem_36 ; x, y, object (bank $0E list)
 	db $62, $b0
-	dw $008c, $008c, ObjInit_HiddenKongLetter_37 ; x, y, object (bank $0E list)
+	dw $008c, $008c, ObjInit_BuriedItem_37 ; x, y, object (bank $0E list)
 	db $63, $b0
 	dw $00b0, $008c, ObjInit_ReturnExit ; x, y, object (bank $0E list)
 	db 0 ; end
@@ -3961,11 +3961,11 @@ LevelObjects_OrangUtanGang_Area5::
 	db $60, $b0
 	dw $0038, $0058, ObjInit_Tire_Top_3 ; x, y, object (bank $0E list)
 	db $61, $b0
-	dw $004c, $008c, ObjInit_HiddenKongLetter_30 ; x, y, object (bank $0E list)
+	dw $004c, $008c, ObjInit_BuriedItem_30 ; x, y, object (bank $0E list)
 	db $62, $b0
-	dw $006c, $008c, ObjInit_HiddenKongLetter_31 ; x, y, object (bank $0E list)
+	dw $006c, $008c, ObjInit_BuriedItem_31 ; x, y, object (bank $0E list)
 	db $63, $b0
-	dw $008c, $008c, ObjInit_HiddenKongLetter_32 ; x, y, object (bank $0E list)
+	dw $008c, $008c, ObjInit_BuriedItem_32 ; x, y, object (bank $0E list)
 	db $64, $b0
 	dw $00b0, $008c, ObjInit_ReturnExit ; x, y, object (bank $0E list)
 	db 0 ; end
@@ -4173,11 +4173,11 @@ LevelObjects_CandysChallenge1::
 	db $01, $b0
 	dw $0038, $0058, ObjInit_Tire_Top_3 ; x, y, object (bank $0E list)
 	db $02, $b0
-	dw $004c, $008c, ObjInit_HiddenKongLetter_33 ; x, y, object (bank $0E list)
+	dw $004c, $008c, ObjInit_BuriedItem_33 ; x, y, object (bank $0E list)
 	db $03, $b0
-	dw $006c, $008c, ObjInit_HiddenKongLetter_34 ; x, y, object (bank $0E list)
+	dw $006c, $008c, ObjInit_BuriedItem_34 ; x, y, object (bank $0E list)
 	db $04, $b0
-	dw $008c, $008c, ObjInit_HiddenKongLetter_35 ; x, y, object (bank $0E list)
+	dw $008c, $008c, ObjInit_BuriedItem_35 ; x, y, object (bank $0E list)
 	db $05, $b0
 	dw $00b0, $008c, ObjInit_ReturnExit ; x, y, object (bank $0E list)
 	db 0 ; end

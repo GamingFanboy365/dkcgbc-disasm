@@ -125,7 +125,7 @@ OBJ_LIST_RUNS = [
 # Tables of pointers to object initialiser lists: (bank, start, count)
 OBJ_LIST_TABLES = [
     (0x0A, 0x443C, 4),
-    (0x08, 0x583A, 13),  # picked by InitKongLetter at $5814 and InitObject
+    (0x08, 0x583A, 13),  # picked by InitBuriedItem at $5814 and InitObject
     (0x0A, 0x4A47, 10),  # spawned objects, indexed by a counter (DumbDrum_SpawnEnemies at $4a2c area)
 ]
 

@@ -3,55 +3,55 @@ INCLUDE "include/common.inc"
 
 SECTION "Bank $24", ROMX[$4000], BANK[$24]
 
-FrameTiles_Gnawty_Touch_1::
+FrameTiles_Klump_Touch_1::
 	INCBIN "gfx/frames/24/4000.2bpp"
 
-FrameTiles_Gnawty_Touch_2::
+FrameTiles_Klump_Touch_2::
 	INCBIN "gfx/frames/24/41a0.2bpp"
 
-FrameTiles_Gnawty_Touch_3::
+FrameTiles_Klump_Touch_3::
 	INCBIN "gfx/frames/24/4320.2bpp"
 
-FrameTiles_Gnawty_Touch_4::
+FrameTiles_Klump_Touch_4::
 	INCBIN "gfx/frames/24/44c0.2bpp"
 
-FrameTiles_Gnawty_Touch_5::
+FrameTiles_Klump_Touch_5::
 	INCBIN "gfx/frames/24/4660.2bpp"
 
-FrameTiles_Gnawty_Touch_6::
+FrameTiles_Klump_Touch_6::
 	INCBIN "gfx/frames/24/4780.2bpp"
 
-FrameTiles_Gnawty_Touch_7::
+FrameTiles_Klump_Touch_7::
 	INCBIN "gfx/frames/24/4920.2bpp"
 
 FrameTiles_Obj_TurnAround_3::
 	INCBIN "gfx/frames/24/4aa0.2bpp"
 
-FrameTiles_Krusha_1::
+FrameTiles_Klump_1::
 	INCBIN "gfx/frames/24/4c20.2bpp"
 
-FrameTiles_Krusha_2::
+FrameTiles_Klump_2::
 	INCBIN "gfx/frames/24/4dc0.2bpp"
 
-FrameTiles_Krusha_3::
+FrameTiles_Klump_3::
 	INCBIN "gfx/frames/24/4f00.2bpp"
 
-FrameTiles_Krusha_4::
+FrameTiles_Klump_4::
 	INCBIN "gfx/frames/24/5060.2bpp"
 
-FrameTiles_Krusha_5::
+FrameTiles_Klump_5::
 	INCBIN "gfx/frames/24/51c0.2bpp"
 
-FrameTiles_Krusha_6::
+FrameTiles_Klump_6::
 	INCBIN "gfx/frames/24/5380.2bpp"
 
-FrameTiles_Krusha_7::
+FrameTiles_Klump_7::
 	INCBIN "gfx/frames/24/5500.2bpp"
 
-FrameTiles_Krusha_8::
+FrameTiles_Klump_8::
 	INCBIN "gfx/frames/24/5660.2bpp"
 
-FrameTiles_Krusha_9::
+FrameTiles_Klump_9::
 	INCBIN "gfx/frames/24/57c0.2bpp"
 
 FrameTiles_AnimalCrate_1::
@@ -177,7 +177,7 @@ FrameTiles_Diddy_Crouch_7::
 FrameTiles_Diddy_Crouch_8::
 	INCBIN "gfx/frames/24/73a0.2bpp"
 
-FrameSprites_Gnawty_Touch_1::
+FrameSprites_Klump_Touch_1::
 	db -22, -22
 	db 8, -17
 	db 0, 16
@@ -192,7 +192,7 @@ FrameSprites_Gnawty_Touch_1::
 	db 0, 16
 	db 0, 22
 
-FrameSprites_Gnawty_Touch_2::
+FrameSprites_Klump_Touch_2::
 	db -20, -4
 	db 8, -39
 	db 0, 16
@@ -206,7 +206,7 @@ FrameSprites_Gnawty_Touch_2::
 	db 8, -19
 	db 0, 24
 
-FrameSprites_Gnawty_Touch_3::
+FrameSprites_Klump_Touch_3::
 	db -13, -41
 	db 0, 16
 	db 0, 16
@@ -221,7 +221,7 @@ FrameSprites_Gnawty_Touch_3::
 	db 8, -25
 	db 0, 21
 
-FrameSprites_Gnawty_Touch_4::
+FrameSprites_Klump_Touch_4::
 	db -16, -38
 	db 0, 16
 	db 0, 16
@@ -236,7 +236,7 @@ FrameSprites_Gnawty_Touch_4::
 	db 0, 16
 	db 8, -9
 
-FrameSprites_Gnawty_Touch_5::
+FrameSprites_Klump_Touch_5::
 	db -18, -35
 	db 0, 16
 	db 8, -10
@@ -247,7 +247,7 @@ FrameSprites_Gnawty_Touch_5::
 	db 0, 16
 	db 8, -1
 
-FrameSprites_Gnawty_Touch_6::
+FrameSprites_Klump_Touch_6::
 	db -22, -29
 	db 0, 16
 	db 8, -12
@@ -262,7 +262,7 @@ FrameSprites_Gnawty_Touch_6::
 	db 0, 16
 	db 8, -16
 
-FrameSprites_Gnawty_Touch_7::
+FrameSprites_Klump_Touch_7::
 	db -26, -23
 	db 0, 16
 	db 8, -14
@@ -290,7 +290,7 @@ FrameSprites_Obj_TurnAround_3::
 	db 0, 16
 	db 8, -10
 
-FrameSprites_Krusha_1::
+FrameSprites_Klump_1::
 	db -25, -19
 	db 8, 1
 	db 0, 16
@@ -305,7 +305,7 @@ FrameSprites_Krusha_1::
 	db 0, 16
 	db 8, -22
 
-FrameSprites_Krusha_2::
+FrameSprites_Klump_2::
 	db -15, -34
 	db 0, 16
 	db 0, 16
@@ -317,7 +317,7 @@ FrameSprites_Krusha_2::
 	db 0, 16
 	db 8, -15
 
-FrameSprites_Krusha_3::
+FrameSprites_Klump_3::
 	db -18, -31
 	db 0, 16
 	db 8, -28
@@ -330,7 +330,7 @@ FrameSprites_Krusha_3::
 	db 0, 16
 	db 8, -3
 
-FrameSprites_Krusha_4::
+FrameSprites_Klump_4::
 	db -23, -27
 	db 8, -5
 	db 0, 16
@@ -343,7 +343,7 @@ FrameSprites_Krusha_4::
 	db 8, -17
 	db 0, 16
 
-FrameSprites_Krusha_5::
+FrameSprites_Klump_5::
 	db -19, -30
 	db 0, 16
 	db 8, -28
@@ -359,7 +359,7 @@ FrameSprites_Krusha_5::
 	db 0, 16
 	db 8, -19
 
-FrameSprites_Krusha_6::
+FrameSprites_Klump_6::
 	db -15, -40
 	db 0, 16
 	db 0, 16
@@ -373,7 +373,7 @@ FrameSprites_Krusha_6::
 	db 8, -16
 	db 0, 16
 
-FrameSprites_Krusha_7::
+FrameSprites_Klump_7::
 	db -16, -34
 	db 0, 26
 	db 8, -35
@@ -386,7 +386,7 @@ FrameSprites_Krusha_7::
 	db 0, 16
 	db 8, 4
 
-FrameSprites_Krusha_8::
+FrameSprites_Klump_8::
 	db -16, -39
 	db 0, 16
 	db 0, 16
@@ -399,7 +399,7 @@ FrameSprites_Krusha_8::
 	db 8, -16
 	db 0, 16
 
-FrameSprites_Krusha_9::
+FrameSprites_Klump_9::
 	db -17, -30
 	db 0, 25
 	db 8, -38

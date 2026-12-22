@@ -663,56 +663,56 @@ Frame_Unused_15::
 Frame_Elevator_1::
 	frame FrameTiles_Elevator_1, FrameSprites_Elevator_1, 16
 
-Frame_Gnawty_Touch_1::
-	frame FrameTiles_Gnawty_Touch_1, FrameSprites_Gnawty_Touch_1, 26
+Frame_Klump_Touch_1::
+	frame FrameTiles_Klump_Touch_1, FrameSprites_Klump_Touch_1, 26
 
-Frame_Gnawty_Touch_2::
-	frame FrameTiles_Gnawty_Touch_2, FrameSprites_Gnawty_Touch_2, 24
+Frame_Klump_Touch_2::
+	frame FrameTiles_Klump_Touch_2, FrameSprites_Klump_Touch_2, 24
 
-Frame_Gnawty_Touch_3::
-	frame FrameTiles_Gnawty_Touch_3, FrameSprites_Gnawty_Touch_3, 26
+Frame_Klump_Touch_3::
+	frame FrameTiles_Klump_Touch_3, FrameSprites_Klump_Touch_3, 26
 
-Frame_Gnawty_Touch_4::
-	frame FrameTiles_Gnawty_Touch_4, FrameSprites_Gnawty_Touch_4, 26
+Frame_Klump_Touch_4::
+	frame FrameTiles_Klump_Touch_4, FrameSprites_Klump_Touch_4, 26
 
-Frame_Gnawty_Touch_5::
-	frame FrameTiles_Gnawty_Touch_5, FrameSprites_Gnawty_Touch_5, 18
+Frame_Klump_Touch_5::
+	frame FrameTiles_Klump_Touch_5, FrameSprites_Klump_Touch_5, 18
 
-Frame_Gnawty_Touch_6::
-	frame FrameTiles_Gnawty_Touch_6, FrameSprites_Gnawty_Touch_6, 26
+Frame_Klump_Touch_6::
+	frame FrameTiles_Klump_Touch_6, FrameSprites_Klump_Touch_6, 26
 
-Frame_Gnawty_Touch_7::
-	frame FrameTiles_Gnawty_Touch_7, FrameSprites_Gnawty_Touch_7, 24
+Frame_Klump_Touch_7::
+	frame FrameTiles_Klump_Touch_7, FrameSprites_Klump_Touch_7, 24
 
 Frame_Obj_TurnAround_3::
 	frame FrameTiles_Obj_TurnAround_3, FrameSprites_Obj_TurnAround_3, 24
 
-Frame_Krusha_1::
-	frame FrameTiles_Krusha_1, FrameSprites_Krusha_1, 26
+Frame_Klump_1::
+	frame FrameTiles_Klump_1, FrameSprites_Klump_1, 26
 
-Frame_Krusha_2::
-	frame FrameTiles_Krusha_2, FrameSprites_Krusha_2, 20
+Frame_Klump_2::
+	frame FrameTiles_Klump_2, FrameSprites_Klump_2, 20
 
-Frame_Krusha_3::
-	frame FrameTiles_Krusha_3, FrameSprites_Krusha_3, 22
+Frame_Klump_3::
+	frame FrameTiles_Klump_3, FrameSprites_Klump_3, 22
 
-Frame_Krusha_4::
-	frame FrameTiles_Krusha_4, FrameSprites_Krusha_4, 22
+Frame_Klump_4::
+	frame FrameTiles_Klump_4, FrameSprites_Klump_4, 22
 
-Frame_Krusha_5::
-	frame FrameTiles_Krusha_5, FrameSprites_Krusha_5, 28
+Frame_Klump_5::
+	frame FrameTiles_Klump_5, FrameSprites_Klump_5, 28
 
-Frame_Krusha_6::
-	frame FrameTiles_Krusha_6, FrameSprites_Krusha_6, 24
+Frame_Klump_6::
+	frame FrameTiles_Klump_6, FrameSprites_Klump_6, 24
 
-Frame_Krusha_7::
-	frame FrameTiles_Krusha_7, FrameSprites_Krusha_7, 22
+Frame_Klump_7::
+	frame FrameTiles_Klump_7, FrameSprites_Klump_7, 22
 
-Frame_Krusha_8::
-	frame FrameTiles_Krusha_8, FrameSprites_Krusha_8, 22
+Frame_Klump_8::
+	frame FrameTiles_Klump_8, FrameSprites_Klump_8, 22
 
-Frame_Krusha_9::
-	frame FrameTiles_Krusha_9, FrameSprites_Krusha_9, 22
+Frame_Klump_9::
+	frame FrameTiles_Klump_9, FrameSprites_Klump_9, 22
 
 Frame_AnimalCrate_1::
 	frame FrameTiles_AnimalCrate_1, FrameSprites_AnimalCrate_1, 12
@@ -2304,35 +2304,35 @@ Frame_PlayerExpresso_Flap_4::
 Frame_PlayerExpresso_Flap_5::
 	frame FrameTiles_PlayerExpresso_Flap_5, FrameSprites_PlayerExpresso_Flap_5, 18
 
-Frame_Klump2_1::
-	frame FrameTiles_Klump2_1, FrameSprites_Klump2_1, 18
+Frame_Krusha2_1::
+	frame FrameTiles_Krusha2_1, FrameSprites_Krusha2_1, 18
 
-Frame_Klump2_2::
-	frame FrameTiles_Klump2_2, FrameSprites_Klump2_2, 18
+Frame_Krusha2_2::
+	frame FrameTiles_Krusha2_2, FrameSprites_Krusha2_2, 18
 
-Frame_Klump2_3::
-	frame FrameTiles_Klump2_3, FrameSprites_Klump2_3, 20
+Frame_Krusha2_3::
+	frame FrameTiles_Krusha2_3, FrameSprites_Krusha2_3, 20
 
-Frame_Klump2_4::
-	frame FrameTiles_Klump2_4, FrameSprites_Klump2_4, 18
+Frame_Krusha2_4::
+	frame FrameTiles_Krusha2_4, FrameSprites_Krusha2_4, 18
 
-Frame_Klump2_5::
-	frame FrameTiles_Klump2_5, FrameSprites_Klump2_5, 18
+Frame_Krusha2_5::
+	frame FrameTiles_Krusha2_5, FrameSprites_Krusha2_5, 18
 
-Frame_Klump2_6::
-	frame FrameTiles_Klump2_6, FrameSprites_Klump2_6, 20
+Frame_Krusha2_6::
+	frame FrameTiles_Krusha2_6, FrameSprites_Krusha2_6, 20
 
-Frame_Klump2_7::
-	frame FrameTiles_Klump2_7, FrameSprites_Klump2_7, 20
+Frame_Krusha2_7::
+	frame FrameTiles_Krusha2_7, FrameSprites_Krusha2_7, 20
 
-Frame_Klump2_8::
-	frame FrameTiles_Klump2_8, FrameSprites_Klump2_8, 24
+Frame_Krusha2_8::
+	frame FrameTiles_Krusha2_8, FrameSprites_Krusha2_8, 24
 
-Frame_Klump2_9::
-	frame FrameTiles_Klump2_9, FrameSprites_Klump2_9, 22
+Frame_Krusha2_9::
+	frame FrameTiles_Krusha2_9, FrameSprites_Krusha2_9, 22
 
-Frame_Klump2_10::
-	frame FrameTiles_Klump2_10, FrameSprites_Klump2_10, 22
+Frame_Krusha2_10::
+	frame FrameTiles_Krusha2_10, FrameSprites_Krusha2_10, 22
 
 Frame_Obj_TurnAround_12::
 	frame FrameTiles_Obj_TurnAround_12, FrameSprites_Obj_TurnAround_12, 22
@@ -2340,23 +2340,23 @@ Frame_Obj_TurnAround_12::
 Frame_Obj_TurnAround_13::
 	frame FrameTiles_Obj_TurnAround_13, FrameSprites_Obj_TurnAround_13, 24
 
-Frame_Klump_Touch_1::
-	frame FrameTiles_Klump_Touch_1, FrameSprites_Klump_Touch_1, 24
+Frame_Krusha_Touch_1::
+	frame FrameTiles_Krusha_Touch_1, FrameSprites_Krusha_Touch_1, 24
 
-Frame_Klump_Touch_2::
-	frame FrameTiles_Klump_Touch_2, FrameSprites_Klump_Touch_2, 22
+Frame_Krusha_Touch_2::
+	frame FrameTiles_Krusha_Touch_2, FrameSprites_Krusha_Touch_2, 22
 
-Frame_Klump_Touch_3::
-	frame FrameTiles_Klump_Touch_3, FrameSprites_Klump_Touch_3, 18
+Frame_Krusha_Touch_3::
+	frame FrameTiles_Krusha_Touch_3, FrameSprites_Krusha_Touch_3, 18
 
-Frame_Klump_Touch_4::
-	frame FrameTiles_Klump_Touch_4, FrameSprites_Klump_Touch_4, 20
+Frame_Krusha_Touch_4::
+	frame FrameTiles_Krusha_Touch_4, FrameSprites_Krusha_Touch_4, 20
 
-Frame_Klump_Touch_5::
-	frame FrameTiles_Klump_Touch_5, FrameSprites_Klump_Touch_5, 24
+Frame_Krusha_Touch_5::
+	frame FrameTiles_Krusha_Touch_5, FrameSprites_Krusha_Touch_5, 24
 
-Frame_Klump_Touch_6::
-	frame FrameTiles_Klump_Touch_6, FrameSprites_Klump_Touch_6, 26
+Frame_Krusha_Touch_6::
+	frame FrameTiles_Krusha_Touch_6, FrameSprites_Krusha_Touch_6, 26
 
 Frame_Shop_KongReactTimer_1::
 	frame FrameTiles_Shop_KongReactTimer_1, FrameSprites_Shop_KongReactTimer_1, 2
@@ -2436,20 +2436,20 @@ Frame_PlayerWinky_11::
 Frame_PlayerWinky_12::
 	frame FrameTiles_PlayerWinky_12, FrameSprites_PlayerWinky_12, 12
 
-Frame_Klump2_11::
-	frame FrameTiles_Klump2_11, FrameSprites_Klump2_11, 20
+Frame_Krusha2_11::
+	frame FrameTiles_Krusha2_11, FrameSprites_Krusha2_11, 20
 
-Frame_Klump2_12::
-	frame FrameTiles_Klump2_12, FrameSprites_Klump2_12, 20
+Frame_Krusha2_12::
+	frame FrameTiles_Krusha2_12, FrameSprites_Krusha2_12, 20
 
-Frame_Klump2_13::
-	frame FrameTiles_Klump2_13, FrameSprites_Klump2_13, 20
+Frame_Krusha2_13::
+	frame FrameTiles_Krusha2_13, FrameSprites_Krusha2_13, 20
 
-Frame_Klump2_14::
-	frame FrameTiles_Klump2_14, FrameSprites_Klump2_14, 18
+Frame_Krusha2_14::
+	frame FrameTiles_Krusha2_14, FrameSprites_Krusha2_14, 18
 
-Frame_Klump2_15::
-	frame FrameTiles_Klump2_15, FrameSprites_Klump2_15, 18
+Frame_Krusha2_15::
+	frame FrameTiles_Krusha2_15, FrameSprites_Krusha2_15, 18
 
 Frame_Crownerang_1::
 	frame FrameTiles_Crownerang_1, FrameSprites_Crownerang_1, 4

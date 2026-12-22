@@ -28,3 +28,5 @@ The last Japanese one is Cranky's own: わかもの is a young person, and he ha
 ## How the pages were made
 
 The words were read out of the cartridges by the [disassembly project](../../README.md) this wiki belongs to. The translations back into English are our own, not official, and were written with AI help. Where we are unsure, the page says so. If a native speaker spots a mistake, the native speaker is right.
+
+[All articles](../README.md)

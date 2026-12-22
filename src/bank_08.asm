@@ -3840,7 +3840,7 @@ SetLevelFlag::
 	ret
 
 
-InitKongLetter::
+InitBuriedItem::
 	ld a, [wGameModeBit]
 	bit 1, a
 	jr z, .skip_57ef
@@ -3893,7 +3893,7 @@ InitKongLetter::
 .skip_582d:
 	add a, a
 	ld e, a
-	ld hl, ObjInitTable_InitKongLetter
+	ld hl, ObjInitTable_InitBuriedItem
 	add hl, de
 	ld a, [hli]
 	ld h, [hl]
@@ -3902,7 +3902,7 @@ InitKongLetter::
 	ret
 
 
-ObjInitTable_InitKongLetter::
+ObjInitTable_InitBuriedItem::
 	dw ObjInit_KongLetter_7
 	dw ObjInit_KongLetter_8
 	dw ObjInit_KongLetter_9

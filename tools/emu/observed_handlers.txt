@@ -3,7 +3,7 @@
 Obj_Idle | Obj_Idle, KongLetter, Entrance, SetBrightness | KongLetter, SetBrightness, ShuffleBonus_Spot, Entrance | KongLetter, KongLetter_FlyUp, Entrance, SetBrightness
 Obj_Animate | MasterNecky, VeryGnawty, MineCart, QueenB | MatchBonus_Item_Cycle, LevelFadeIn, Mincer_Fall, CollectedBanana_Fly | Mincer_Fall, Obj_MoveAndAnimate, CollectedBanana_Fly, BouncingCoconut_Bounce
 Obj_AnimateAndDespawn | Obj_AnimateAndDespawn, StarBarrel, StickerBananaBunch, Obj_Idle | StarBarrel, StickerBananaBunch, Obj_FallThenAnimate, BananaBunch_Count | BananaBunch_Count, StarBarrel_Sparkle, StickerBananaBunch, StarBarrel
-Obj_MoveAndAnimate | Gnawty_Red, Kritter_Walk, Klaptrap, Army | Gnawty_Red_Walk, Kritter_WalkTimed, Klaptrap_Walk, LevelFadeIn | HurtKong_RunAway, CollectedBanana_Fly, Gnawty, Kritter_Walk
+Obj_MoveAndAnimate | GroundEnemy, Kritter_Walk, Klaptrap, Army | GroundEnemy_Walk, Kritter_WalkTimed, Klaptrap_Walk, LevelFadeIn | HurtKong_RunAway, CollectedBanana_Fly, DroppedEnemy, Kritter_Walk
 Obj_FallThenIdle | Obj_Idle | Obj_Idle | Obj_Idle
 Obj_FallThenAnimate | Obj_Idle | Obj_Idle, Barrel_Carried | Obj_AnimateAndDespawn, BananaBunch_Count
 SpellBonus_Main | SpellBonus |  | 
@@ -65,8 +65,8 @@ Func_08_5d4a | Player | Snowflakes_Init |
 MiniAnimalToken_Collected | MiniAnimalToken | MiniAnimalToken, LevelFadeIn | MiniAnimalToken
 BigAnimalToken_Count | Obj_Idle | Obj_Idle | 
 MiniAnimalToken | MiniAnimalToken | MiniAnimalToken_Collected, LevelFadeIn | MiniAnimalToken_Collected
-Gnawty_Red | Gnawty_Red | Gnawty_Red_Walk, Obj_MoveAndAnimate | Gnawty_Red_Walk, Obj_MoveAndAnimate, Krusha
-Gnawty_Red_Walk | Gnawty_Red | Gnawty_Red, Krusha | Obj_MoveAndAnimate, Gnawty_Red, Krusha
+GroundEnemy | GroundEnemy | GroundEnemy_Walk, Obj_MoveAndAnimate | GroundEnemy_Walk, Obj_MoveAndAnimate, Klump_Recoil
+GroundEnemy_Walk | GroundEnemy | GroundEnemy, Klump_Recoil | Obj_MoveAndAnimate, GroundEnemy, Klump_Recoil
 Gnawty |  | LevelFadeIn, CollectedBanana_Fly, Obj_MoveAndAnimate, Army | Obj_MoveAndAnimate, CollectedBanana_Fly, Func_09_4dff
 Player_EnterLevel | Player | Player_Defeated_Exit, 96:9496, Player_ExitFade, ff:6f10 | Player_OnGround, Player_InAir, Player_Swim, Player_OnRope
 Player_EnterLevel_Walk | Player | Player_EnterLevel | Player_OnGround
@@ -203,7 +203,7 @@ Zinger_Move_Loop | Zinger_Move | Zinger_Move | Zinger_Move
 Zinger_Move2 | Zinger_Move2 | Zinger_Move2_Loop, OldFarCall | Zinger_Move2_Loop
 Zinger_Move2_Loop | Zinger_Move2 | Zinger_Move2 | Zinger_Move2
 Zinger_Patrol | Zinger_Patrol | OldFarCall | OldFarCall
-Krusha | Gnawty_Red | Gnawty_Red_Walk, Gnawty_Red | Gnawty_Red_Walk
+Klump_Recoil | GroundEnemy | GroundEnemy_Walk, GroundEnemy | GroundEnemy_Walk
 Necky_ThrowNuts | Necky_ThrowNuts | Necky_Throw | Necky_Throw, Obj_MoveAndAnimate
 Necky_Throw | Necky_ThrowNuts | Necky_ThrowNuts | Necky_ThrowNuts, Obj_MoveAndAnimate
 BouncingCoconut_Bounce |  | BouncingCoconut_Fall, LevelFadeIn, CollectedBanana_Fly, Func_09_4dff | BouncingCoconut_Fall, CollectedBanana_Fly, Func_09_4dff, Obj_MoveAndAnimate
@@ -238,9 +238,9 @@ TrackPlatform_Move | TrackPlatform_Wait | TrackPlatform_Wait |
 FuelPlatform_Wait | FuelPlatform_Wait |  | 
 ArrowPlatform_Wait | ArrowPlatform_Wait |  | ArrowPlatform_Move
 ArrowPlatform_Fall | ArrowPlatform_Wait | ArrowPlatform_Move | 
-Klump | Klump | Klump_Walk | Klump_Walk
-Klump_Walk | Klump | Klump, Klump2 | Klump, Klump2, Obj_MoveAndAnimate
-Klump2 | Klump | Klump_Walk | Klump_Walk
+Krusha | Krusha | Krusha_Walk | Krusha_Walk
+Krusha_Walk | Krusha | Krusha, Krusha2 | Krusha, Krusha2, Obj_MoveAndAnimate
+Krusha2 | Krusha | Krusha_Walk | Krusha_Walk
 MiniNecky | MiniNecky | MiniNecky_Spit, MiniNecky_Hover | MiniNecky_Spit, Obj_MoveAndAnimate, MiniNecky_Swoop
 MiniNecky_Hover | MiniNecky | MiniNecky_Spit | MiniNecky_Spit, Obj_MoveAndAnimate, MiniNecky
 MiniNecky_Spit | MiniNecky | MiniNecky, MiniNecky_Hover, MiniNecky_Swoop, Obj_MoveAndAnimate | MiniNecky_Hover, MiniNecky_Swoop, MiniNecky, Obj_MoveAndAnimate

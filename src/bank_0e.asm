@@ -410,10 +410,10 @@ ObjInit_OnOffBarrel_1::
 	obj_byte OBJ_LAYER, $02
 	obj_end
 
-ObjInit_Gnawty_Red_1::
+ObjInit_GroundEnemy_1::
 	obj_byte OBJ_FLAGS, $11
-	obj_byte OBJ_BANK, BANK(Gnawty_Red)
-	obj_word OBJ_HANDLER, Gnawty_Red
+	obj_byte OBJ_BANK, BANK(GroundEnemy)
+	obj_word OBJ_HANDLER, GroundEnemy
 	obj_word OBJ_TOUCH_HANDLER, Touch_Enemy
 	obj_byte OBJ_VAR_2C, $01
 	obj_byte OBJ_COLLISION, $04
@@ -425,13 +425,13 @@ ObjInit_Gnawty_Red_1::
 	obj_byte OBJ_LAYER, $01
 	obj_end
 
-ObjInit_Gnawty_Red_2::
-	obj_include ObjInit_Gnawty_Red_1
+ObjInit_GroundEnemy_2::
+	obj_include ObjInit_GroundEnemy_1
 	obj_byte OBJ_PALETTE, $08
 	obj_end
 
-ObjInit_Gnawty_Red_3::
-	obj_include ObjInit_Gnawty_Red_1
+ObjInit_GroundEnemy_3::
+	obj_include ObjInit_GroundEnemy_1
 	obj_byte OBJ_PALETTE, $0b
 	obj_end
 
@@ -490,42 +490,42 @@ ObjInit_Kritter_Jump_1::
 	obj_byte OBJ_LAYER, $01
 	obj_end
 
-ObjInit_Gnawty_Red_4::
+ObjInit_GroundEnemy_4::
 	obj_byte OBJ_FLAGS, $11
-	obj_byte OBJ_BANK, BANK(Gnawty_Red)
-	obj_word OBJ_HANDLER, Gnawty_Red
-	obj_word OBJ_TOUCH_HANDLER, Gnawty_Touch
+	obj_byte OBJ_BANK, BANK(GroundEnemy)
+	obj_word OBJ_HANDLER, GroundEnemy
+	obj_word OBJ_TOUCH_HANDLER, Klump_Touch
 	obj_byte OBJ_VAR_2C, $04
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_HITBOX, $43
 	obj_byte OBJ_PALETTE, $09
-	obj_word OBJ_ANIM, Anim_Krusha_1
+	obj_word OBJ_ANIM, Anim_Klump_1
 	obj_word OBJ_YACCEL, $0080
 	obj_word OBJ_XACCEL, $0020
 	obj_word OBJ_TARGET_YVEL, $07ff
 	obj_byte OBJ_LAYER, $01
 	obj_end
 
-ObjInit_Klump_1::
+ObjInit_Krusha_1::
 	obj_byte OBJ_FLAGS, $11
-	obj_byte OBJ_BANK, BANK(Klump)
-	obj_word OBJ_HANDLER, Klump
-	obj_word OBJ_TOUCH_HANDLER, Klump_Touch
+	obj_byte OBJ_BANK, BANK(Krusha)
+	obj_word OBJ_HANDLER, Krusha
+	obj_word OBJ_TOUCH_HANDLER, Krusha_Touch
 	obj_byte OBJ_VAR_2C, $07
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_HITBOX, $47
 	obj_byte OBJ_PALETTE, $09
-	obj_word OBJ_ANIM, Anim_Klump2_1
+	obj_word OBJ_ANIM, Anim_Krusha2_1
 	obj_word OBJ_YACCEL, $0080
 	obj_word OBJ_XACCEL, $0020
 	obj_word OBJ_TARGET_YVEL, $07ff
 	obj_byte OBJ_LAYER, $01
 	obj_end
 
-ObjInit_Gnawty_Red_5::
+ObjInit_GroundEnemy_5::
 	obj_byte OBJ_FLAGS, $11
-	obj_byte OBJ_BANK, BANK(Gnawty_Red)
-	obj_word OBJ_HANDLER, Gnawty_Red
+	obj_byte OBJ_BANK, BANK(GroundEnemy)
+	obj_word OBJ_HANDLER, GroundEnemy
 	obj_word OBJ_TOUCH_HANDLER, Touch_Enemy
 	obj_byte OBJ_VAR_2C, $03
 	obj_byte OBJ_COLLISION, $04
@@ -1001,20 +1001,20 @@ ObjInit_OpenedWall_1::
 	obj_word OBJ_HANDLER, OpenedWall
 	obj_end
 
-ObjInit_HiddenKongLetter_1::
+ObjInit_BuriedItem_1::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(Obj_Idle)
 	obj_word OBJ_HANDLER, Obj_Idle
-	obj_word OBJ_TOUCH_HANDLER, HiddenKongLetter_Touch
+	obj_word OBJ_TOUCH_HANDLER, BuriedItem_Touch
 	obj_byte OBJ_COLLISION, $08
 	obj_byte OBJ_HITBOX, $11
 	obj_end
 
-ObjInit_HiddenKongLetter_2::
+ObjInit_BuriedItem_2::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(Obj_Idle)
 	obj_word OBJ_HANDLER, Obj_Idle
-	obj_word OBJ_TOUCH_HANDLER, HiddenKongLetter_Touch
+	obj_word OBJ_TOUCH_HANDLER, BuriedItem_Touch
 	obj_byte OBJ_COLLISION, $08
 	obj_byte OBJ_HITBOX, $11
 	obj_byte OBJ_VAR_2F, $01
@@ -1675,182 +1675,182 @@ ObjInit_Kritter_Walk_39::
 	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_5_Sub
 	obj_end
 
-ObjInit_Gnawty_Red_6::
+ObjInit_GroundEnemy_6::
 	obj_word OBJ_TARGET_XVEL, $ff80
 	obj_word OBJ_VAR_2E, $001e
 	obj_word OBJ_VAR_30, $006f
-	obj_include ObjInit_Gnawty_Red_4
+	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
-ObjInit_Gnawty_Red_7::
+ObjInit_GroundEnemy_7::
 	obj_word OBJ_VAR_2E, $0001
 	obj_word OBJ_VAR_30, $0001
-	obj_include ObjInit_Gnawty_Red_4
+	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
-ObjInit_Gnawty_Red_8::
-	obj_include ObjInit_Gnawty_Red_4
+ObjInit_GroundEnemy_8::
+	obj_include ObjInit_GroundEnemy_4
 	obj_byte OBJ_OAM_ATTR, $20
 	obj_end
 
-ObjInit_Gnawty_Red_9::
+ObjInit_GroundEnemy_9::
 	obj_word OBJ_TARGET_XVEL, $ff80
 	obj_word OBJ_VAR_2E, $001e
 	obj_word OBJ_VAR_30, $0083
-	obj_include ObjInit_Gnawty_Red_4
+	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
-ObjInit_Gnawty_Red_10::
+ObjInit_GroundEnemy_10::
 	obj_word OBJ_TARGET_XVEL, $ff80
 	obj_word OBJ_VAR_2E, $001e
 	obj_word OBJ_VAR_30, $0026
-	obj_include ObjInit_Gnawty_Red_4
+	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
-ObjInit_Gnawty_Red_11::
+ObjInit_GroundEnemy_11::
 	obj_word OBJ_TARGET_XVEL, $0080
 	obj_word OBJ_VAR_2E, $0148
 	obj_word OBJ_VAR_30, $0009
-	obj_include ObjInit_Gnawty_Red_4
+	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
-ObjInit_Gnawty_Red_12::
+ObjInit_GroundEnemy_12::
 	obj_word OBJ_TARGET_XVEL, $0080
 	obj_word OBJ_VAR_2E, $0083
 	obj_word OBJ_VAR_30, $001e
-	obj_include ObjInit_Gnawty_Red_4
+	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
-ObjInit_Gnawty_Red_13::
+ObjInit_GroundEnemy_13::
 	obj_word OBJ_TARGET_XVEL, $fedb
 	obj_word OBJ_VAR_2E, $000f
 	obj_word OBJ_VAR_30, $0011
-	obj_include ObjInit_Gnawty_Red_4
+	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
-ObjInit_Gnawty_Red_14::
+ObjInit_GroundEnemy_14::
 	obj_word OBJ_TARGET_XVEL, $ff80
 	obj_word OBJ_VAR_2E, $00b3
 	obj_word OBJ_VAR_30, $0036
-	obj_include ObjInit_Gnawty_Red_4
+	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
-ObjInit_Gnawty_Red_15::
+ObjInit_GroundEnemy_15::
 	obj_word OBJ_TARGET_XVEL, $ff90
 	obj_word OBJ_VAR_2E, $000c
 	obj_word OBJ_VAR_30, $00d6
-	obj_include ObjInit_Gnawty_Red_4
+	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
-ObjInit_Gnawty_Red_16::
+ObjInit_GroundEnemy_16::
 	obj_word OBJ_TARGET_XVEL, $fef9
 	obj_word OBJ_VAR_2E, $000c
 	obj_word OBJ_VAR_30, $00d6
-	obj_include ObjInit_Gnawty_Red_4
+	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
-ObjInit_Gnawty_Red_17::
+ObjInit_GroundEnemy_17::
 	obj_word OBJ_TARGET_XVEL, $0107
 	obj_word OBJ_VAR_2E, $001f
 	obj_word OBJ_VAR_30, $007a
-	obj_include ObjInit_Gnawty_Red_4
+	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
-ObjInit_Klump_2::
+ObjInit_Krusha_2::
 	obj_word OBJ_TARGET_XVEL, $ff70
 	obj_word OBJ_VAR_2E, $001b
 	obj_word OBJ_VAR_30, $005d
-	obj_include ObjInit_Klump_1
+	obj_include ObjInit_Krusha_1
 	obj_end
 
-ObjInit_Klump_3::
+ObjInit_Krusha_3::
 	obj_word OBJ_TARGET_XVEL, $ff70
 	obj_word OBJ_VAR_2E, $001b
 	obj_word OBJ_VAR_30, $005d
-	obj_include ObjInit_Klump_1
+	obj_include ObjInit_Krusha_1
 	obj_byte OBJ_PALETTE, $19
 	obj_byte OBJ_VAR_33, $01
 	obj_end
 
-ObjInit_Klump_4::
+ObjInit_Krusha_4::
 	obj_word OBJ_TARGET_XVEL, $ff70
 	obj_word OBJ_VAR_2E, $0025
 	obj_word OBJ_VAR_30, $004b
-	obj_include ObjInit_Klump_1
+	obj_include ObjInit_Krusha_1
 	obj_byte OBJ_PALETTE, $19
 	obj_byte OBJ_VAR_33, $01
 	obj_end
 
-ObjInit_Klump_5::
-	obj_include ObjInit_Klump_1
+ObjInit_Krusha_5::
+	obj_include ObjInit_Krusha_1
 	obj_byte OBJ_OAM_ATTR, $20
 	obj_byte OBJ_PALETTE, $19
 	obj_byte OBJ_VAR_33, $01
 	obj_end
 
-ObjInit_Klump_6::
+ObjInit_Krusha_6::
 	obj_word OBJ_TARGET_XVEL, $ff70
 	obj_word OBJ_VAR_2E, $0016
 	obj_word OBJ_VAR_30, $0037
-	obj_include ObjInit_Klump_1
+	obj_include ObjInit_Krusha_1
 	obj_byte OBJ_PALETTE, $19
 	obj_byte OBJ_VAR_33, $01
 	obj_end
 
-ObjInit_Klump_7::
+ObjInit_Krusha_7::
 	obj_word OBJ_TARGET_XVEL, $0070
 	obj_word OBJ_VAR_2E, $000e
 	obj_word OBJ_VAR_30, $000d
-	obj_include ObjInit_Klump_1
+	obj_include ObjInit_Krusha_1
 	obj_end
 
-ObjInit_Klump_8::
+ObjInit_Krusha_8::
 	obj_word OBJ_TARGET_XVEL, $0090
 	obj_word OBJ_VAR_2E, $005d
 	obj_word OBJ_VAR_30, $001b
-	obj_include ObjInit_Klump_1
+	obj_include ObjInit_Krusha_1
 	obj_end
 
-ObjInit_Klump_9::
+ObjInit_Krusha_9::
 	obj_word OBJ_TARGET_XVEL, $0070
 	obj_word OBJ_VAR_2E, $000e
 	obj_word OBJ_VAR_30, $00a9
-	obj_include ObjInit_Klump_1
+	obj_include ObjInit_Krusha_1
 	obj_end
 
-ObjInit_Klump_10::
+ObjInit_Krusha_10::
 	obj_word OBJ_TARGET_XVEL, $0070
 	obj_word OBJ_VAR_2E, $000e
 	obj_word OBJ_VAR_30, $00dc
-	obj_include ObjInit_Klump_1
+	obj_include ObjInit_Krusha_1
 	obj_end
 
-ObjInit_Klump_11::
+ObjInit_Krusha_11::
 	obj_word OBJ_TARGET_XVEL, $0070
 	obj_word OBJ_VAR_2E, $000d
 	obj_word OBJ_VAR_30, $004c
-	obj_include ObjInit_Klump_1
+	obj_include ObjInit_Krusha_1
 	obj_end
 
-ObjInit_Klump_12::
+ObjInit_Krusha_12::
 	obj_word OBJ_TARGET_XVEL, $ff90
 	obj_word OBJ_VAR_2E, $0044
 	obj_word OBJ_VAR_30, $008e
-	obj_include ObjInit_Klump_1
+	obj_include ObjInit_Krusha_1
 	obj_end
 
-ObjInit_Klump_13::
+ObjInit_Krusha_13::
 	obj_word OBJ_TARGET_XVEL, $ff80
 	obj_word OBJ_VAR_2E, $000e
 	obj_word OBJ_VAR_30, $00a9
-	obj_include ObjInit_Klump_1
+	obj_include ObjInit_Krusha_1
 	obj_end
 
-ObjInit_Klump_14::
+ObjInit_Krusha_14::
 	obj_word OBJ_TARGET_XVEL, $ff70
 	obj_word OBJ_VAR_2E, $002c
 	obj_word OBJ_VAR_30, $0070
-	obj_include ObjInit_Klump_1
+	obj_include ObjInit_Krusha_1
 	obj_end
 
 ObjInit_Klaptrap_4::
@@ -2719,142 +2719,142 @@ ObjInit_Army_3::
 	obj_byte OBJ_VAR_2F, $c8
 	obj_end
 
-ObjInit_Gnawty_Red_18::
+ObjInit_GroundEnemy_18::
 	obj_word OBJ_TARGET_XVEL, $ff00
 	obj_word OBJ_VAR_2E, $0026
 	obj_word OBJ_VAR_30, $002e
-	obj_include ObjInit_Gnawty_Red_5
+	obj_include ObjInit_GroundEnemy_5
 	obj_end
 
-ObjInit_Gnawty_Red_19::
+ObjInit_GroundEnemy_19::
 	obj_word OBJ_TARGET_XVEL, $ff00
 	obj_word OBJ_VAR_2E, $000b
 	obj_word OBJ_VAR_30, $0070
-	obj_include ObjInit_Gnawty_Red_5
+	obj_include ObjInit_GroundEnemy_5
 	obj_end
 
-ObjInit_Gnawty_Red_20::
+ObjInit_GroundEnemy_20::
 	obj_word OBJ_TARGET_XVEL, $ff00
 	obj_word OBJ_VAR_2E, $0018
 	obj_word OBJ_VAR_30, $003c
-	obj_include ObjInit_Gnawty_Red_5
+	obj_include ObjInit_GroundEnemy_5
 	obj_end
 
-ObjInit_Gnawty_Red_21::
+ObjInit_GroundEnemy_21::
 	obj_word OBJ_TARGET_XVEL, $ff00
 	obj_word OBJ_VAR_2E, $000d
 	obj_word OBJ_VAR_30, $0030
-	obj_include ObjInit_Gnawty_Red_5
+	obj_include ObjInit_GroundEnemy_5
 	obj_end
 
-ObjInit_Gnawty_Red_22::
+ObjInit_GroundEnemy_22::
 	obj_word OBJ_TARGET_XVEL, $ff70
 	obj_word OBJ_VAR_2E, $0014
 	obj_word OBJ_VAR_30, $0013
-	obj_include ObjInit_Gnawty_Red_5
+	obj_include ObjInit_GroundEnemy_5
 	obj_end
 
-ObjInit_Gnawty_Red_23::
+ObjInit_GroundEnemy_23::
 	obj_word OBJ_TARGET_XVEL, $ff80
 	obj_word OBJ_VAR_2E, $0039
 	obj_word OBJ_VAR_30, $007a
-	obj_include ObjInit_Gnawty_Red_2
+	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
-ObjInit_Gnawty_Red_24::
+ObjInit_GroundEnemy_24::
 	obj_word OBJ_TARGET_XVEL, $ff6b
 	obj_word OBJ_VAR_2E, $000c
 	obj_word OBJ_VAR_30, $0093
-	obj_include ObjInit_Gnawty_Red_2
+	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
-ObjInit_Gnawty_Red_25::
+ObjInit_GroundEnemy_25::
 	obj_word OBJ_TARGET_XVEL, $ff80
 	obj_word OBJ_VAR_2E, $0089
 	obj_word OBJ_VAR_30, $001a
-	obj_include ObjInit_Gnawty_Red_2
+	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
-ObjInit_Gnawty_Red_26::
+ObjInit_GroundEnemy_26::
 	obj_word OBJ_TARGET_XVEL, $ff70
 	obj_word OBJ_VAR_2E, $0039
 	obj_word OBJ_VAR_30, $007a
-	obj_include ObjInit_Gnawty_Red_2
+	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
-ObjInit_Gnawty_Red_27::
+ObjInit_GroundEnemy_27::
 	obj_word OBJ_TARGET_XVEL, $ff70
 	obj_word OBJ_VAR_2E, $0006
 	obj_word OBJ_VAR_30, $0099
-	obj_include ObjInit_Gnawty_Red_2
+	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
-ObjInit_Gnawty_Red_28::
+ObjInit_GroundEnemy_28::
 	obj_word OBJ_TARGET_XVEL, $ff80
 	obj_word OBJ_VAR_2E, $002d
 	obj_word OBJ_VAR_30, $00cf
-	obj_include ObjInit_Gnawty_Red_2
+	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
-ObjInit_Gnawty_Red_29::
+ObjInit_GroundEnemy_29::
 	obj_word OBJ_TARGET_XVEL, $ff80
 	obj_word OBJ_VAR_2E, $0037
 	obj_word OBJ_VAR_30, $00c5
-	obj_include ObjInit_Gnawty_Red_2
+	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
-ObjInit_Gnawty_Red_30::
+ObjInit_GroundEnemy_30::
 	obj_word OBJ_TARGET_XVEL, $ff00
 	obj_word OBJ_VAR_2E, $002d
 	obj_word OBJ_VAR_30, $00cf
-	obj_include ObjInit_Gnawty_Red_2
+	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
-ObjInit_Gnawty_Red_31::
+ObjInit_GroundEnemy_31::
 	obj_word OBJ_TARGET_XVEL, $ff80
 	obj_word OBJ_VAR_2E, $0041
 	obj_word OBJ_VAR_30, $0078
-	obj_include ObjInit_Gnawty_Red_2
+	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
-ObjInit_Gnawty_Red_32::
-	obj_include ObjInit_Gnawty_Red_2
+ObjInit_GroundEnemy_32::
+	obj_include ObjInit_GroundEnemy_2
 	obj_byte OBJ_OAM_ATTR, $20
 	obj_end
 
-ObjInit_Gnawty_Red_33::
+ObjInit_GroundEnemy_33::
 	obj_word OBJ_TARGET_XVEL, $0080
 	obj_word OBJ_VAR_2E, $0022
 	obj_word OBJ_VAR_30, $0024
-	obj_include ObjInit_Gnawty_Red_2
+	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
-ObjInit_Gnawty_Red_34::
+ObjInit_GroundEnemy_34::
 	obj_word OBJ_TARGET_XVEL, $ff80
 	obj_word OBJ_VAR_2E, $000e
 	obj_word OBJ_VAR_30, $000f
-	obj_include ObjInit_Gnawty_Red_2
+	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
-ObjInit_Gnawty_Red_35::
+ObjInit_GroundEnemy_35::
 	obj_word OBJ_TARGET_XVEL, $0080
 	obj_word OBJ_VAR_2E, $000e
 	obj_word OBJ_VAR_30, $000f
-	obj_include ObjInit_Gnawty_Red_2
+	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
-ObjInit_Gnawty_Red_36::
+ObjInit_GroundEnemy_36::
 	obj_word OBJ_TARGET_XVEL, $ff80
 	obj_word OBJ_VAR_2E, $0037
 	obj_word OBJ_VAR_30, $0037
-	obj_include ObjInit_Gnawty_Red_2
+	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
-ObjInit_Gnawty_Red_37::
+ObjInit_GroundEnemy_37::
 	obj_word OBJ_TARGET_XVEL, $0080
 	obj_word OBJ_VAR_2E, $0064
 	obj_word OBJ_VAR_30, $00c8
-	obj_include ObjInit_Gnawty_Red_2
+	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
 ObjInit_Chomps_2::
@@ -5937,16 +5937,16 @@ ObjInit_BreakableWall_9::
 	obj_byte OBJ_VAR_35, $06
 	obj_end
 
-ObjInit_HiddenKongLetter_3::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_3::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $09
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_3
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_3
 	obj_end
 
-ObjInit_HiddenKongLetter_4::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_4::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $09
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_4
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_4
 	obj_end
 
 ObjInit_Entrance_17::
@@ -5963,10 +5963,10 @@ ObjInit_Entrance_18::
 	obj_byte OBJ_VAR_35, $05
 	obj_end
 
-ObjInit_HiddenKongLetter_5::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_5::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $00
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_5
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_5
 	obj_end
 
 ObjInit_Entrance_19::
@@ -5985,16 +5985,16 @@ ObjInit_BreakableWall_10::
 	obj_byte OBJ_VAR_35, $05
 	obj_end
 
-ObjInit_HiddenKongLetter_6::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_6::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $08
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_6
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_6
 	obj_end
 
-ObjInit_HiddenKongLetter_7::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_7::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $08
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_7
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_7
 	obj_end
 
 ObjInit_BreakableWall_11::
@@ -6013,16 +6013,16 @@ ObjInit_Entrance_20::
 	obj_byte OBJ_VAR_35, $04
 	obj_end
 
-ObjInit_HiddenKongLetter_8::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_8::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $06
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_8
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_8
 	obj_end
 
-ObjInit_HiddenKongLetter_9::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_9::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $06
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_9
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_9
 	obj_end
 
 ObjInit_BreakableWall_12::
@@ -6050,16 +6050,16 @@ ObjInit_BreakableWall_13::
 	obj_byte OBJ_VAR_35, $05
 	obj_end
 
-ObjInit_HiddenKongLetter_10::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_10::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $0b
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_10
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_10
 	obj_end
 
-ObjInit_HiddenKongLetter_11::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_11::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $06
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_11
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_11
 	obj_end
 
 ObjInit_BreakableWall_14::
@@ -6107,10 +6107,10 @@ ObjInit_Entrance_22::
 	obj_byte OBJ_VAR_35, $06
 	obj_end
 
-ObjInit_HiddenKongLetter_12::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_12::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $02
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_12
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_12
 	obj_end
 
 ObjInit_BreakableWall_18::
@@ -6174,10 +6174,10 @@ ObjInit_Entrance_24::
 	obj_word OBJ_VAR_30, LevelEntrance_SlipslideRide_5
 	obj_end
 
-ObjInit_HiddenKongLetter_13::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_13::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $0b
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_13
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_13
 	obj_end
 
 ObjInit_Entrance_25::
@@ -6212,10 +6212,10 @@ ObjInit_Entrance_27::
 	obj_byte OBJ_VAR_35, $05
 	obj_end
 
-ObjInit_HiddenKongLetter_14::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_14::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $07
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_14
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_14
 	obj_end
 
 ObjInit_Entrance_28::
@@ -6234,10 +6234,10 @@ ObjInit_BreakableWall_24::
 	obj_byte OBJ_VAR_35, $05
 	obj_end
 
-ObjInit_HiddenKongLetter_15::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_15::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $07
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_15
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_15
 	obj_end
 
 ObjInit_BreakableWall_25::
@@ -6249,40 +6249,40 @@ ObjInit_BreakableWall_25::
 	obj_byte OBJ_VAR_35, $07
 	obj_end
 
-ObjInit_HiddenKongLetter_16::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_16::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $03
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_16
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_16
 	obj_end
 
-ObjInit_HiddenKongLetter_17::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_17::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $06
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_17
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_17
 	obj_end
 
-ObjInit_HiddenKongLetter_18::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_18::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $09
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_18
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_18
 	obj_end
 
-ObjInit_HiddenKongLetter_19::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_19::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $06
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_19
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_19
 	obj_end
 
-ObjInit_HiddenKongLetter_20::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_20::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $08
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_20
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_20
 	obj_end
 
-ObjInit_HiddenKongLetter_21::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_21::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $01
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_21
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_21
 	obj_end
 
 ObjInit_Entrance_29::
@@ -6292,10 +6292,10 @@ ObjInit_Entrance_29::
 	obj_byte OBJ_VAR_35, $04
 	obj_end
 
-ObjInit_HiddenKongLetter_22::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_22::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $05
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_22
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_22
 	obj_end
 
 ObjInit_BreakableWall_26::
@@ -6307,40 +6307,40 @@ ObjInit_BreakableWall_26::
 	obj_byte OBJ_VAR_35, $05
 	obj_end
 
-ObjInit_HiddenKongLetter_23::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_23::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $05
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_23
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_23
 	obj_end
 
-ObjInit_HiddenKongLetter_24::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_24::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $08
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_24
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_24
 	obj_end
 
-ObjInit_HiddenKongLetter_25::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_25::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $09
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_25
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_25
 	obj_end
 
-ObjInit_HiddenKongLetter_26::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_26::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $0a
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_26
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_26
 	obj_end
 
-ObjInit_HiddenKongLetter_27::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_27::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $06
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_27
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_27
 	obj_end
 
-ObjInit_HiddenKongLetter_28::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_28::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $02
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_28
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_28
 	obj_end
 
 ObjInit_BreakableWall_27::
@@ -6508,62 +6508,62 @@ ObjInit_BreakableWall_29::
 	obj_byte OBJ_VAR_35, $09
 	obj_end
 
-ObjInit_HiddenKongLetter_29::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_29::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $03
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_29
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_29
 	obj_end
 
-ObjInit_HiddenKongLetter_30::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_30::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_30
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_30
 	obj_end
 
-ObjInit_HiddenKongLetter_31::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_31::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_31
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_31
 	obj_end
 
-ObjInit_HiddenKongLetter_32::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_32::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $06
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_32
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_32
 	obj_end
 
-ObjInit_HiddenKongLetter_33::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_33::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_30
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_30
 	obj_end
 
-ObjInit_HiddenKongLetter_34::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_34::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $0c
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_31
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_31
 	obj_end
 
-ObjInit_HiddenKongLetter_35::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_35::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_32
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_32
 	obj_end
 
-ObjInit_HiddenKongLetter_36::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_36::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_36
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_36
 	obj_end
 
-ObjInit_HiddenKongLetter_37::
-	obj_include ObjInit_HiddenKongLetter_1
+ObjInit_BuriedItem_37::
+	obj_include ObjInit_BuriedItem_1
 	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_30, MapPatch_HiddenKongLetter_37
+	obj_word OBJ_VAR_30, MapPatch_BuriedItem_37
 	obj_end
 
-ObjInit_HiddenKongLetter_38::
-	obj_include ObjInit_HiddenKongLetter_2
+ObjInit_BuriedItem_38::
+	obj_include ObjInit_BuriedItem_2
 	obj_byte OBJ_VAR_2E, $04
 	obj_end
 

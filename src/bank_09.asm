@@ -16,22 +16,22 @@ Touch_Enemy::
 	jp CheckPlayerContact.next_object
 
 
-Gnawty_Red::
+GroundEnemy::
 	ld hl, wObjects + OBJ_HANDLER
 	add hl, bc
-	ld [hl], LOW(Gnawty_Red_Walk)
+	ld [hl], LOW(GroundEnemy_Walk)
 	inc l
-	ld [hl], HIGH(Gnawty_Red_Walk)
+	ld [hl], HIGH(GroundEnemy_Walk)
 	rst_farcall Obj_FaceMovement
 
-Gnawty_Red_Walk::
+GroundEnemy_Walk::
 	call Obj_PatrolOnTerrain
 	call AnimateObject
 	call DespawnIfOutOfRange
 	jp NextObject
 
 
-Gnawty::
+DroppedEnemy::
 	call Obj_MoveOnTerrain
 	ld hl, wObjects + OBJ_VAR_0A
 	add hl, bc
@@ -7210,7 +7210,7 @@ Zinger_Touch::
 	jr .loop_70ac
 
 
-Gnawty_Touch::
+Klump_Touch::
 	ld hl, hContactObject
 	ld a, [hli]
 	ld d, [hl]
@@ -7236,14 +7236,14 @@ Gnawty_Touch::
 .loop:
 	ld hl, wObjects + OBJ_ANIM
 	add hl, bc
-	ld [hl], LOW(Anim_Gnawty_Touch_1)
+	ld [hl], LOW(Anim_Klump_Touch_1)
 	inc l
-	ld [hl], HIGH(Anim_Gnawty_Touch_1)
+	ld [hl], HIGH(Anim_Klump_Touch_1)
 	call DefeatObject
 	jr .continue
 
 .else_712d:
-	ld hl, ObjInit_Krusha
+	ld hl, ObjInit_Klump_Recoil
 	call ApplyObjInit
 	call Obj_KnockAway
 	call Player_Recoil
@@ -7259,10 +7259,10 @@ Gnawty_Touch::
 	jr .loop
 
 
-ObjInit_Krusha::
-	obj_byte OBJ_BANK, BANK(Krusha)
-	obj_word OBJ_HANDLER, Krusha
-	obj_word OBJ_ANIM, Anim_Krusha_3
+ObjInit_Klump_Recoil::
+	obj_byte OBJ_BANK, BANK(Klump_Recoil)
+	obj_word OBJ_HANDLER, Klump_Recoil
+	obj_word OBJ_ANIM, Anim_Klump_3
 	obj_byte OBJ_VAR_32, $14
 	obj_end
 
@@ -7708,7 +7708,7 @@ ClamboPearl::
 	jp NextObject
 
 
-HiddenKongLetter_Touch::
+BuriedItem_Touch::
 	ld hl, wObjects + OBJ_VAR_2F
 	add hl, bc
 	ld a, [hl]
@@ -7756,7 +7756,7 @@ HiddenKongLetter_Touch::
 	ld [hl], d
 	ld e, a
 	ld d, $00
-	rst_farcall InitKongLetter
+	rst_farcall InitBuriedItem
 .continue_746b:
 	jp CheckPlayerContact.next_object
 
@@ -8303,7 +8303,7 @@ ObjInit_ArrowPlatform_Fall_1::
 	obj_word OBJ_YACCEL, $0005
 	obj_end
 
-Klump_Touch::
+Krusha_Touch::
 	ldh a, [hContactMask]
 	and $80
 	jr nz, .continue_785f
@@ -8343,16 +8343,16 @@ Klump_Touch::
 .loop:
 	ld hl, wObjects + OBJ_ANIM
 	add hl, bc
-	ld [hl], LOW(Anim_Klump_Touch_1)
+	ld [hl], LOW(Anim_Krusha_Touch_1)
 	inc hl
-	ld [hl], HIGH(Anim_Klump_Touch_1)
+	ld [hl], HIGH(Anim_Krusha_Touch_1)
 	call DefeatObject
 	jr .continue_7865
 
 .else_785c:
 	call Player_Recoil
 .continue_785f:
-	ld hl, ObjInit_Klump2
+	ld hl, ObjInit_Krusha2
 	call ApplyObjInit
 .continue_7865:
 	jp CheckPlayerContact.next_object
@@ -8366,10 +8366,10 @@ Klump_Touch::
 	jr .loop
 
 
-ObjInit_Klump2::
-	obj_byte OBJ_BANK, BANK(Klump2)
-	obj_word OBJ_HANDLER, Klump2
-	obj_word OBJ_ANIM, Anim_Klump2_3
+ObjInit_Krusha2::
+	obj_byte OBJ_BANK, BANK(Krusha2)
+	obj_word OBJ_HANDLER, Krusha2
+	obj_word OBJ_ANIM, Anim_Krusha2_3
 	obj_byte OBJ_VAR_32, $3c
 	obj_word OBJ_XVEL, $0000
 	obj_word OBJ_XACCEL, $0000

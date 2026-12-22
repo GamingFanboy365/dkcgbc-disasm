@@ -72,19 +72,19 @@ FrameTiles_PlayerWinky_11::
 FrameTiles_PlayerWinky_12::
 	INCBIN "gfx/frames/2f/5580.2bpp"
 
-FrameTiles_Klump2_11::
+FrameTiles_Krusha2_11::
 	INCBIN "gfx/frames/2f/5640.2bpp"
 
-FrameTiles_Klump2_12::
+FrameTiles_Krusha2_12::
 	INCBIN "gfx/frames/2f/5780.2bpp"
 
-FrameTiles_Klump2_13::
+FrameTiles_Krusha2_13::
 	INCBIN "gfx/frames/2f/58c0.2bpp"
 
-FrameTiles_Klump2_14::
+FrameTiles_Krusha2_14::
 	INCBIN "gfx/frames/2f/5a00.2bpp"
 
-FrameTiles_Klump2_15::
+FrameTiles_Krusha2_15::
 	INCBIN "gfx/frames/2f/5b20.2bpp"
 
 FrameTiles_Crownerang_1::
@@ -132,22 +132,22 @@ FrameTiles_Shop_KongCelebrate_8::
 FrameTiles_Shop_KongCelebrate_9::
 	INCBIN "gfx/frames/2f/6a40.2bpp"
 
-FrameTiles_Klump_Touch_1::
+FrameTiles_Krusha_Touch_1::
 	INCBIN "gfx/frames/2f/6bc0.2bpp"
 
-FrameTiles_Klump_Touch_2::
+FrameTiles_Krusha_Touch_2::
 	INCBIN "gfx/frames/2f/6d40.2bpp"
 
-FrameTiles_Klump_Touch_3::
+FrameTiles_Krusha_Touch_3::
 	INCBIN "gfx/frames/2f/6ea0.2bpp"
 
-FrameTiles_Klump_Touch_4::
+FrameTiles_Krusha_Touch_4::
 	INCBIN "gfx/frames/2f/6fc0.2bpp"
 
-FrameTiles_Klump_Touch_5::
+FrameTiles_Krusha_Touch_5::
 	INCBIN "gfx/frames/2f/7100.2bpp"
 
-FrameTiles_Klump_Touch_6::
+FrameTiles_Krusha_Touch_6::
 	INCBIN "gfx/frames/2f/7280.2bpp"
 
 FrameTiles_Shop_KongReactTimer_1::
@@ -383,7 +383,7 @@ FrameSprites_PlayerWinky_12::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_Klump2_11::
+FrameSprites_Krusha2_11::
 	db -16, -28
 	db 0, 24
 	db 8, -32
@@ -395,7 +395,7 @@ FrameSprites_Klump2_11::
 	db 8, -23
 	db 0, 16
 
-FrameSprites_Klump2_12::
+FrameSprites_Krusha2_12::
 	db -16, -29
 	db 0, 25
 	db 8, -36
@@ -407,7 +407,7 @@ FrameSprites_Klump2_12::
 	db 8, -23
 	db 0, 16
 
-FrameSprites_Klump2_13::
+FrameSprites_Krusha2_13::
 	db -16, -29
 	db 0, 25
 	db 8, -37
@@ -419,7 +419,7 @@ FrameSprites_Klump2_13::
 	db 8, -23
 	db 0, 16
 
-FrameSprites_Klump2_14::
+FrameSprites_Krusha2_14::
 	db -15, -30
 	db 0, 25
 	db 8, -37
@@ -430,7 +430,7 @@ FrameSprites_Klump2_14::
 	db 0, 16
 	db 8, -20
 
-FrameSprites_Klump2_15::
+FrameSprites_Krusha2_15::
 	db -15, -31
 	db 0, 26
 	db 8, -37
@@ -595,7 +595,7 @@ FrameSprites_Shop_KongCelebrate_9::
 	db 0, 16, $02
 	db 8, -10, $02
 
-FrameSprites_Klump_Touch_1::
+FrameSprites_Krusha_Touch_1::
 	db -18, -32
 	db 0, 16
 	db 0, 16
@@ -609,7 +609,7 @@ FrameSprites_Klump_Touch_1::
 	db 0, 16
 	db 8, -6
 
-FrameSprites_Klump_Touch_2::
+FrameSprites_Krusha_Touch_2::
 	db -16, -29
 	db 0, 16
 	db 8, -21
@@ -622,7 +622,7 @@ FrameSprites_Klump_Touch_2::
 	db 0, 16
 	db 8, -6
 
-FrameSprites_Klump_Touch_3::
+FrameSprites_Krusha_Touch_3::
 	db -16, -23
 	db 0, 16
 	db 8, -20
@@ -633,7 +633,7 @@ FrameSprites_Klump_Touch_3::
 	db 8, 6
 	db 8, 6
 
-FrameSprites_Klump_Touch_4::
+FrameSprites_Krusha_Touch_4::
 	db -18, -11
 	db 8, -12
 	db 0, 16
@@ -645,7 +645,7 @@ FrameSprites_Klump_Touch_4::
 	db 8, 1
 	db 8, 4
 
-FrameSprites_Klump_Touch_5::
+FrameSprites_Krusha_Touch_5::
 	db -18, -12
 	db 8, -12
 	db 0, 16
@@ -659,7 +659,7 @@ FrameSprites_Klump_Touch_5::
 	db 8, -17
 	db 8, 0
 
-FrameSprites_Klump_Touch_6::
+FrameSprites_Krusha_Touch_6::
 	db -19, -13
 	db 8, -11
 	db 0, 16

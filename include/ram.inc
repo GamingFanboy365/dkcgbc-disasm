@@ -292,7 +292,7 @@ DEF wCranky_KongShown      EQU $cbd8 ; a Kong is on screen (Kremlings and Kongs)
 DEF wCranky_RepeatTimer    EQU $cbd9 ; auto-repeat of left and right
 DEF wCranky_ShotMask       EQU $cbda ; bit per target already hit
 DEF wCranky_TargetIcon     EQU $cbdb
-DEF wCranky_TargetHits     EQU $cbdc ; (8 bytes) hits on each target; 4 knocks it down
+DEF wCranky_TargetHits     EQU $cbdc ; (8 bytes) hits on each target; at 4 it is gone (a banana bunch in the Kremling games)
 DEF wCranky_TargetTimers   EQU $cbe4 ; (8 bytes) 
 DEF wCranky_SpawnRate      EQU $cbec ; per-game speed of spawning; raised as the game goes on
 DEF wCranky_SpawnRate2     EQU $cbed ; second spawn parameter
@@ -310,7 +310,7 @@ DEF wCranky_Ending         EQU $cc07 ; the end effect has started
 DEF wCranky_WantedRange    EQU $cc08 ; Wanted: how many kinds the random suspects are picked from
 DEF wCranky_CrosshairBlink EQU $cc09 ; frames the crosshair blinks after a hit
 DEF wCranky_ScreenFlash    EQU $cc0a ; frames the screen flashes
-DEF wCranky_ShipsSunk      EQU $cc0b ; Galleon Gunner: ships hit
+DEF wCranky_PortsPlugged   EQU $cc0b ; Galleon Gunner: gun ports plugged; 6 wins
 DEF wCranky_KremlingSpeed  EQU $cc0c ; (2 bytes) Kremling games: speed and its fraction
 DEF wCranky_ScreenBuffer   EQU $d000 ; (2048 bytes) WRAMX: background being built
 DEF wCranky_ActorType      EQU $db00 ; (32 bytes) routine in Cranky_RunActors' table; 0 = free

@@ -1157,18 +1157,18 @@ NAMES = {
     (0xF5, 0x4A3E): "Cranky_GalleonGunner_SetGradient",
     (0xFE, 0x4662): "Cranky_WaitLineAndUpdateSound",  # waits for line $82, then FE_UpdateSound
     (0xFE, 0x77B0): "Cranky_UpdateTileAnims",
-    (0xFE, 0x44B9): "Cranky_EndEffect_BuddiesBeware",
-    (0xFE, 0x44BC): "Cranky_EndEffect_BarrelOKremlings",
-    (0xFE, 0x44BF): "Cranky_EndEffect_Wanted",
-    (0xFE, 0x44C2): "Cranky_EndEffect_KremlingKrackdown",
-    (0xFE, 0x44C5): "Cranky_EndEffect_KremlingsAndKongs",
-    (0xFE, 0x44C8): "Cranky_EndEffect_GalleonGunner",
-    (0xFE, 0x4570): "Cranky_EndTally_BuddiesBeware",
-    (0xFE, 0x4573): "Cranky_EndTally_BarrelOKremlings",
-    (0xFE, 0x4576): "Cranky_EndTally_Wanted",
-    (0xFE, 0x4579): "Cranky_EndTally_KremlingKrackdown",
-    (0xFE, 0x457C): "Cranky_EndTally_KremlingsAndKongs",
-    (0xFE, 0x457F): "Cranky_EndTally_GalleonGunner",
+    (0xFE, 0x44B9): "Cranky_WinEffect_BuddiesBeware",
+    (0xFE, 0x44BC): "Cranky_WinEffect_BarrelOKremlings",
+    (0xFE, 0x44BF): "Cranky_WinEffect_Wanted",
+    (0xFE, 0x44C2): "Cranky_WinEffect_KremlingKrackdown",
+    (0xFE, 0x44C5): "Cranky_WinEffect_KremlingsAndKongs",
+    (0xFE, 0x44C8): "Cranky_WinEffect_GalleonGunner",
+    (0xFE, 0x4570): "Cranky_LoseEffect_BuddiesBeware",
+    (0xFE, 0x4573): "Cranky_LoseEffect_BarrelOKremlings",
+    (0xFE, 0x4576): "Cranky_LoseEffect_Wanted",
+    (0xFE, 0x4579): "Cranky_LoseEffect_KremlingKrackdown",
+    (0xFE, 0x457C): "Cranky_LoseEffect_KremlingsAndKongs",
+    (0xFE, 0x457F): "Cranky_LoseEffect_GalleonGunner",
     (0xFE, 0x47FB): "Cranky_Shoot_BuddiesBeware",
     (0xFE, 0x47FE): "Cranky_Shoot_BarrelOKremlings",
     (0xFE, 0x4801): "Cranky_Shoot_Wanted",
@@ -1317,14 +1317,14 @@ NAMES = {
     #     $cbf1-$cbf3; shots left $cbee; game number [$cbbf]
     (0xFE, 0x40C4): "Cranky_MainLoop",
     (0xFE, 0x41CB): "Cranky_EndingFrame",  # the frame loop while the game winds down
-    (0xFE, 0x4221): "Cranky_GalleonGunner_CheckLost",
-    (0xFE, 0x4248): "Cranky_CheckAllTargetsDown",
+    (0xFE, 0x4221): "Cranky_GalleonGunner_CheckWon",  # all six gun ports in state $0f (plugged)
+    (0xFE, 0x4248): "Cranky_Kremlings_CheckEnd",  # lost if one of the 8 banana bunches has gone (4 hits), won at 0 points
     (0xFE, 0x42A0): "Cranky_BarrelOKremlings_UseBarrel",
-    (0xFE, 0x42AE): "Cranky_CheckGameOver",  # time up: tally, fade out, results
+    (0xFE, 0x42AE): "Cranky_CheckWon",  # won when the points, counted down, reach 0
     (0xFE, 0x4486): "Cranky_GetScores",
-    (0xFE, 0x44A5): "Cranky_EndEffect",  # by game number, jp table at $44b9
-    (0xFE, 0x44CB): "Cranky_GalleonGunner_EndEffectBody",
-    (0xFE, 0x455C): "Cranky_EndTally",  # by game number, jp table at $4570
+    (0xFE, 0x44A5): "Cranky_WinEffect",  # by game number, jp table at $44b9
+    (0xFE, 0x44CB): "Cranky_GalleonGunner_WinEffectBody",
+    (0xFE, 0x455C): "Cranky_LoseEffect",  # by game number, jp table at $4570
     (0xFE, 0x4582): "Cranky_TallyBonus",  # counts the bonus into the score
     (0xFE, 0x4609): "Cranky_Nop",
     (0xFE, 0x460A): "Cranky_AreActorsGone",
@@ -1480,7 +1480,7 @@ NAMES = {
     (0xFE, 0x71B0): "Cranky_Kremlings_SpeedUp",
     (0xFE, 0x71D9): "Cranky_Kremlings_SpawnWave",
     (0xFE, 0x7303): "Cranky_Spawn_GalleonGunner_Body",
-    (0xFE, 0x73A9): "Cranky_GalleonGunner_SpawnShip",
+    (0xFE, 0x73A9): "Cranky_GalleonGunner_PickPort",
     (0xFE, 0x7498): "Cranky_SaveRandomState",
     (0xFE, 0x74B3): "Cranky_NextWave",
     (0xFE, 0x74C2): "Cranky_LinkPacket_Code",  # copied to $cc94 for link play

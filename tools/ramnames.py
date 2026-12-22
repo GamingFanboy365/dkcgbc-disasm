@@ -521,7 +521,7 @@ CRANKY = [
     (0xCBD9, 1, "wCranky_RepeatTimer", "auto-repeat of left and right"),
     (0xCBDA, 1, "wCranky_ShotMask", "bit per target already hit"),
     (0xCBDB, 1, "wCranky_TargetIcon", ""),
-    (0xCBDC, 8, "wCranky_TargetHits", "hits on each target; 4 knocks it down"),
+    (0xCBDC, 8, "wCranky_TargetHits", "hits on each target; at 4 it is gone (a banana bunch in the Kremling games)"),
     (0xCBE4, 8, "wCranky_TargetTimers", ""),
     (0xCBEC, 1, "wCranky_SpawnRate", "per-game speed of spawning; raised as the game goes on"),
     (0xCBED, 1, "wCranky_SpawnRate2", "second spawn parameter"),
@@ -539,7 +539,7 @@ CRANKY = [
     (0xCC08, 1, "wCranky_WantedRange", "Wanted: how many kinds the random suspects are picked from"),
     (0xCC09, 1, "wCranky_CrosshairBlink", "frames the crosshair blinks after a hit"),
     (0xCC0A, 1, "wCranky_ScreenFlash", "frames the screen flashes"),
-    (0xCC0B, 1, "wCranky_ShipsSunk", "Galleon Gunner: ships hit"),
+    (0xCC0B, 1, "wCranky_PortsPlugged", "Galleon Gunner: gun ports plugged; 6 wins"),
     (0xCC0C, 2, "wCranky_KremlingSpeed", "Kremling games: speed and its fraction"),
     (0xD000, 0x800, "wCranky_ScreenBuffer", "WRAMX: background being built"),
     # actor arrays: 32 actors, one byte each per field; [hCranky_Actor] indexes them

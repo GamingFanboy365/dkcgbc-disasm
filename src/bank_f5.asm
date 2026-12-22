@@ -1526,7 +1526,7 @@ Cranky_SetUp_GalleonGunner_Body::
 	ld [wCranky_Ammo], a
 	xor a
 	ld [wCranky_AmmoMax], a
-	ld [wCranky_ShipsSunk], a
+	ld [wCranky_PortsPlugged], a
 	ld a, $0d
 	ld [wCranky_ActorType], a
 	ld [wCranky_ActorType + 1], a

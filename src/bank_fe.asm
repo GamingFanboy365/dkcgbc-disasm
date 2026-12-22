@@ -269,7 +269,7 @@ Cranky_EndingFrame::
 	jr Cranky_EndingFrame
 
 
-Cranky_GalleonGunner_CheckLost::
+Cranky_GalleonGunner_CheckWon::
 	ld a, [wCranky_ActorType]
 	cp $0f
 	ret nz
@@ -288,34 +288,34 @@ Cranky_GalleonGunner_CheckLost::
 	ld a, [wCranky_ActorType + 5]
 	cp $0f
 	ret nz
-	jp Cranky_CheckGameOver.game_over
+	jp Cranky_CheckWon.win
 
 
-Cranky_CheckAllTargetsDown::
+Cranky_Kremlings_CheckEnd::
 	ld a, [wCranky_TargetHits]
 	cp $04
-	jp z, Cranky_CheckGameOver.tally
+	jp z, Cranky_CheckWon.lose
 	ld a, [wCranky_TargetHits + 1]
 	cp $04
-	jp z, Cranky_CheckGameOver.tally
+	jp z, Cranky_CheckWon.lose
 	ld a, [wCranky_TargetHits + 2]
 	cp $04
-	jp z, Cranky_CheckGameOver.tally
+	jp z, Cranky_CheckWon.lose
 	ld a, [wCranky_TargetHits + 3]
 	cp $04
-	jp z, Cranky_CheckGameOver.tally
+	jp z, Cranky_CheckWon.lose
 	ld a, [wCranky_TargetHits + 4]
 	cp $04
-	jp z, Cranky_CheckGameOver.tally
+	jp z, Cranky_CheckWon.lose
 	ld a, [wCranky_TargetHits + 5]
 	cp $04
-	jp z, Cranky_CheckGameOver.tally
+	jp z, Cranky_CheckWon.lose
 	ld a, [wCranky_TargetHits + 6]
 	cp $04
-	jp z, Cranky_CheckGameOver.tally
+	jp z, Cranky_CheckWon.lose
 	ld a, [wCranky_TargetHits + 7]
 	cp $04
-	jp z, Cranky_CheckGameOver.tally
+	jp z, Cranky_CheckWon.lose
 	ld a, [wCranky_Mode]
 	cp $02
 	ret z
@@ -328,20 +328,20 @@ Cranky_CheckAllTargetsDown::
 	ld a, [wCranky_Score + 2]
 	or a
 	ret nz
-	jp Cranky_CheckGameOver.game_over
+	jp Cranky_CheckWon.win
 
 
 Cranky_BarrelOKremlings_UseBarrel::
 	ld a, [wCranky_Barrels]
 	or a
-	jp z, Cranky_CheckGameOver.tally
+	jp z, Cranky_CheckWon.lose
 	dec a
 	ld [wCranky_Barrels], a
 	ld a, $21
 	ret
 
 
-Cranky_CheckGameOver::
+Cranky_CheckWon::
 	ld a, [wCranky_Score + 2]
 	or a
 	ret nz
@@ -351,11 +351,11 @@ Cranky_CheckGameOver::
 	ld a, [wCranky_Score]
 	or a
 	ret nz
-.game_over:
+.win:
 	ld a, [wCranky_Mode]
 	cp $02
 	jr z, .wait_end
-	call Cranky_EndEffect
+	call Cranky_WinEffect
 	ld a, BANK(Cranky_FadeOut)
 	ld hl, Cranky_FadeOut
 	call FarCall_A_HL
@@ -376,11 +376,11 @@ Cranky_CheckGameOver::
 	ld c, $00
 	ret
 
-.tally:
+.lose:
 	ld a, [wCranky_Mode]
 	cp $02
 	jr z, .wait_end
-	call Cranky_EndTally
+	call Cranky_LoseEffect
 	ld a, BANK(Cranky_FadeOut)
 	ld hl, Cranky_FadeOut
 	call FarCall_A_HL
@@ -414,7 +414,7 @@ Cranky_CheckGameOver::
 	ld a, [wCranky_LinkIn + 2]
 	cp $03
 	jr nz, .loop_4323
-	call Cranky_EndTally
+	call Cranky_LoseEffect
 	ld a, [wCranky_Score]
 	and $0f
 	ld [wCranky_LinkState], a
@@ -609,7 +609,7 @@ Cranky_GetScores::
 	ret
 
 
-Cranky_EndEffect::
+Cranky_WinEffect::
 	ld a, $01
 	ld [wCranky_Ending], a
 	ld a, [wCranky_Game]
@@ -625,31 +625,31 @@ Cranky_EndEffect::
 	jp hl
 
 
-Cranky_EndEffect_BuddiesBeware::
+Cranky_WinEffect_BuddiesBeware::
 	jp Cranky_Nop
 
 
-Cranky_EndEffect_BarrelOKremlings::
+Cranky_WinEffect_BarrelOKremlings::
 	jp Cranky_TallyBonus
 
 
-Cranky_EndEffect_Wanted::
+Cranky_WinEffect_Wanted::
 	jp Cranky_TallyBonus
 
 
-Cranky_EndEffect_KremlingKrackdown::
+Cranky_WinEffect_KremlingKrackdown::
 	jp Cranky_TallyBonus
 
 
-Cranky_EndEffect_KremlingsAndKongs::
+Cranky_WinEffect_KremlingsAndKongs::
 	jp Cranky_TallyBonus
 
 
-Cranky_EndEffect_GalleonGunner::
-	jp Cranky_GalleonGunner_EndEffectBody
+Cranky_WinEffect_GalleonGunner::
+	jp Cranky_GalleonGunner_WinEffectBody
 
 
-Cranky_GalleonGunner_EndEffectBody::
+Cranky_GalleonGunner_WinEffectBody::
 	ld a, $06
 	ldh [hCranky_Actor], a
 	ld a, $12
@@ -734,7 +734,7 @@ Cranky_GalleonGunner_EndEffectBody::
 	ret
 
 
-Cranky_EndTally::
+Cranky_LoseEffect::
 	ld a, $01
 	ld [wCranky_Ending], a
 	ld a, [wCranky_Game]
@@ -750,27 +750,27 @@ Cranky_EndTally::
 	jp hl
 
 
-Cranky_EndTally_BuddiesBeware::
+Cranky_LoseEffect_BuddiesBeware::
 	jp Cranky_Nop
 
 
-Cranky_EndTally_BarrelOKremlings::
+Cranky_LoseEffect_BarrelOKremlings::
 	jp Cranky_TallyBonus
 
 
-Cranky_EndTally_Wanted::
+Cranky_LoseEffect_Wanted::
 	jp Cranky_TallyBonus
 
 
-Cranky_EndTally_KremlingKrackdown::
+Cranky_LoseEffect_KremlingKrackdown::
 	jp Cranky_TallyBonus
 
 
-Cranky_EndTally_KremlingsAndKongs::
+Cranky_LoseEffect_KremlingsAndKongs::
 	jp Cranky_TallyBonus
 
 
-Cranky_EndTally_GalleonGunner::
+Cranky_LoseEffect_GalleonGunner::
 	jp Cranky_Nop
 
 
@@ -1302,7 +1302,7 @@ Cranky_Shoot_BarrelOKremlings_Body::
 	dec a
 	ld [wCranky_Result], a
 	ret nz
-	jp Cranky_CheckGameOver.tally
+	jp Cranky_CheckWon.lose
 
 
 Cranky_Shoot_Wanted_Body::
@@ -1358,7 +1358,7 @@ Cranky_Shoot_Wanted_Body::
 	ld a, [wCranky_Result]
 	dec a
 	ld [wCranky_Result], a
-	jp z, Cranky_CheckGameOver.tally
+	jp z, Cranky_CheckWon.lose
 	pop af
 	ret
 
@@ -1383,7 +1383,7 @@ Cranky_Shoot_Wanted_Body::
 	ld a, [wCranky_Result]
 	dec a
 	ld [wCranky_Result], a
-	jp z, Cranky_CheckGameOver.tally
+	jp z, Cranky_CheckWon.lose
 	ret
 
 
@@ -1646,11 +1646,11 @@ Cranky_Shoot_GalleonGunner_Body::
 	pop af
 	ld [hl], a
 	call Cranky_SpawnHitEffect
-	ld a, [wCranky_ShipsSunk]
+	ld a, [wCranky_PortsPlugged]
 	inc a
-	ld [wCranky_ShipsSunk], a
+	ld [wCranky_PortsPlugged], a
 	cp $06
-	jp z, Cranky_CheckGameOver.game_over
+	jp z, Cranky_CheckWon.win
 	ret
 
 
@@ -3835,7 +3835,7 @@ Cranky_ResumeFromPause::
 	call Cranky_UpdateTileAnims
 	ld a, [wCranky_LinkIn + 2]
 	cp $04
-	jp z, Cranky_CheckGameOver.finish
+	jp z, Cranky_CheckWon.finish
 	jr .loop
 
 .else:
@@ -3936,7 +3936,7 @@ Cranky_Pause::
 	call Cranky_PauseLoop
 	ld a, [wCranky_PauseItem]
 	or a
-	jp z, Cranky_CheckGameOver.quit
+	jp z, Cranky_CheckWon.quit
 	ld a, BANK(FE_ClearOAM)
 	ld hl, FE_ClearOAM
 	call FarCall_A_HL
@@ -4339,7 +4339,7 @@ Cranky_CheckQuit::
 	cp $00
 	ret z
 	cp $03
-	jp z, Cranky_CheckGameOver.wait_end
+	jp z, Cranky_CheckWon.wait_end
 	ret
 
 
@@ -4475,7 +4475,7 @@ Cranky_RemoteEvent_TargetHit::
 	ld a, [hl]
 	inc a
 	cp $04
-	jp z, Cranky_CheckGameOver.tally
+	jp z, Cranky_CheckWon.lose
 	inc [hl]
 	ld a, b
 	ld hl, wCranky_ShotMask
@@ -4944,7 +4944,7 @@ Cranky_Actor_BuddiesBeware_Pop::
 	dec a
 	ld [wCranky_Result], a
 	jp nz, Cranky_NextActor
-	jp Cranky_CheckGameOver.tally
+	jp Cranky_CheckWon.lose
 
 
 Cranky_Actor_BuddiesBeware_Run::
@@ -5186,7 +5186,7 @@ Cranky_Actor_BuddiesBeware_Move::
 	ld a, [hl]
 	cp $04
 	call nz, Cranky_SubtractPoints
-	call Cranky_CheckGameOver
+	call Cranky_CheckWon
 	xor a
 	ld hl, wCranky_ActorType
 	push af
@@ -5866,7 +5866,7 @@ Cranky_Actor_GalleonShip::
 	ld a, BANK(FE_UnpackPalettes)
 	ld hl, FE_UnpackPalettes
 	call FarCall_A_HL
-	jp Cranky_CheckGameOver.tally
+	jp Cranky_CheckWon.lose
 
 
 Cranky_Actor_Type15::
@@ -7733,7 +7733,7 @@ Cranky_Spawn_BarrelOKremlings_Body::
 	jr nz, .skip_6c74
 	ld a, [wCranky_Score + 2]
 	or a
-	jp z, Cranky_CheckGameOver.game_over
+	jp z, Cranky_CheckWon.win
 .skip_6c74:
 	ldh a, [hCranky_LinkMode]
 	cp $bb
@@ -7939,7 +7939,7 @@ Cranky_Spawn_Wanted_Body::
 	jr nz, .skip_6db1
 	ld a, [wCranky_Score + 2]
 	or a
-	jp z, Cranky_CheckGameOver.game_over
+	jp z, Cranky_CheckWon.win
 .skip_6db1:
 	ld a, [wCranky_Wanted + $0a]
 	or a
@@ -7947,7 +7947,7 @@ Cranky_Spawn_Wanted_Body::
 	ld a, [wCranky_Result]
 	dec a
 	ld [wCranky_Result], a
-	jp z, Cranky_CheckGameOver.tally
+	jp z, Cranky_CheckWon.lose
 .continue_6dc1:
 	xor a
 	ld [wCranky_Wanted + $0a], a
@@ -7980,7 +7980,7 @@ Cranky_Spawn_Wanted_Body::
 	ld [wCranky_TargetsUp], a
 	ld a, [wCranky_Wanted + 3]
 	or a
-	jp z, Cranky_CheckGameOver.tally
+	jp z, Cranky_CheckWon.lose
 	ld a, [wCranky_Wanted + 5]
 	or a
 	jr z, .else
@@ -8386,7 +8386,7 @@ Cranky_Wanted_SpawnRandom::
 
 
 Cranky_Spawn_Kremlings_Body::
-	call Cranky_CheckAllTargetsDown
+	call Cranky_Kremlings_CheckEnd
 	ldh a, [hCranky_LinkMode]
 	cp $bb
 	jr nz, .else_70a0
@@ -8590,7 +8590,7 @@ Cranky_Kremlings_SpeedUp::
 	jr z, .done
 	ld hl, wCranky_Barrels
 	dec [hl]
-	jp z, Cranky_CheckGameOver.game_over
+	jp z, Cranky_CheckWon.win
 .done:
 	ld a, [wCranky_SpawnRate]
 	srl a
@@ -8800,7 +8800,7 @@ Cranky_Kremlings_SpawnWave::
 
 
 Cranky_Spawn_GalleonGunner_Body::
-	call Cranky_GalleonGunner_CheckLost
+	call Cranky_GalleonGunner_CheckWon
 	ld a, [wCranky_SpawnRate2]
 	or a
 	jr z, .else_7311
@@ -8836,7 +8836,7 @@ Cranky_Spawn_GalleonGunner_Body::
 	cp $0f
 	jr z, .loop
 	push bc
-	call Cranky_GalleonGunner_SpawnShip
+	call Cranky_GalleonGunner_PickPort
 	pop bc
 	ld a, b
 	ld hl, wCranky_ShotMask
@@ -8877,7 +8877,7 @@ Cranky_Spawn_GalleonGunner_Body::
 	ld [wCranky_TargetsUp], a
 	ld a, $4e
 	ld [wCranky_SpawnRate2], a
-	ld a, [wCranky_ShipsSunk]
+	ld a, [wCranky_PortsPlugged]
 	ld b, a
 	ld a, [wCranky_ActorsUp]
 	inc a
@@ -8895,7 +8895,7 @@ Cranky_Spawn_GalleonGunner_Body::
 	ret
 
 
-Cranky_GalleonGunner_SpawnShip::
+Cranky_GalleonGunner_PickPort::
 	ldh a, [hFE_RandomState]
 	ld l, a
 	ldh a, [hFE_RandomState + 1]
@@ -9072,7 +9072,7 @@ Cranky_SaveRandomState::
 Cranky_NextWave::
 	ldh a, [hCranky_LinkMode]
 	cp $bb
-	jp z, Cranky_GalleonGunner_SpawnShip.next_wave
+	jp z, Cranky_GalleonGunner_PickPort.next_wave
 	call Cranky_SaveRandomState
 	ld hl, wCranky_Spawned
 	inc [hl]

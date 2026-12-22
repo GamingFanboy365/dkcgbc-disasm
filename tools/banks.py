@@ -119,7 +119,7 @@ def level_objects(rom, descriptors):
 def text_bank(rom, b):
     """A text bank ($10-$14, one per language): 16 group pointers at $4000,
     each group a list of string pointers, strings ended by 0. $0D is a new
-    line; letters past $7F are code page 437 (é = $82, ñ = $A4, ß = $E1)."""
+    line; letters past $7F are code page 850 (é = $82, ñ = $A4, ß = $E1, Á = $B5)."""
     groups = [rw(rom, b, 0x4000 + 2 * k) for k in range(16)]
     order = sorted(set(groups))
     first_string = None

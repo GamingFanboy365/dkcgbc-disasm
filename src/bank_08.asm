@@ -842,11 +842,11 @@ SpellBonus_Item_Spread::
 	ld a, [hl]
 	add a, $3c
 	ld [hl], a
-	jr nc, .skip
+	jr nc, .jp_run
 	ld hl, wObjects + OBJ_XACCEL
 	add hl, bc
 	inc [hl]
-.skip:
+.jp_run:
 	jp SpellBonus_Main.run
 
 
@@ -941,11 +941,11 @@ SpellBonus_Item_Gather::
 	ld a, [hl]
 	add a, $3c
 	ld [hl], a
-	jr nc, .skip
+	jr nc, .jp_run
 	ld hl, wObjects + OBJ_XACCEL
 	add hl, bc
 	dec [hl]
-.skip:
+.jp_run:
 	jp SpellBonus_Main.run
 
 

@@ -7,6 +7,7 @@ gives each one a name that says what kind of place it is:
   .done        straight-line code from the label reaches a ret within a few
                instructions (no calls or branches on the way)
   .jp_Name     the label is an unconditional jump to the global label Name
+  .jp_name     the same for a local label named by hand in another routine
   .loop        some instruction later in the same routine jumps back to it
   .skip        a conditional jump a few instructions back skips to it
   .else        the code just before it never falls through (ends in an
@@ -18,8 +19,9 @@ gives each one a name that says what kind of place it is:
 
 A name used once in a routine is written as it is; when a routine has
 several labels of a kind, each gets its address (.loop_44f5, .loop_4502),
-which also keeps them easy to find in a debugger. Labels named by hand
-(HAND_NAMES below) come first.
+which also keeps them easy to find in a debugger. Labels named by hand come
+first: HAND_NAMES below for those other routines jump to, and
+tools/locallabels.py for the engine and the player code.
 """
 
 DONE_MAX = 6     # instructions from the label to the ret for .done
@@ -241,6 +243,12 @@ def name_locals(locals_, names, insns, bank_size, off):
             o += i.length
         return out
 
+    def where(o):
+        return o // bank_size, (o % bank_size) + (0x4000 if o >= bank_size else 0)
+
+    import locallabels
+    described = locallabels.names({where(o): names.get(scope) for o, (scope, _) in locals_.items()})
+
     prev_of = {o + i.length: o for o, i in insns.items()}
 
     def kind(o, scope):
@@ -255,6 +263,10 @@ def name_locals(locals_, names, insns, bank_size, off):
             t = _target_off(i, o, bank_size, off)
             if t is not None and t in names and not names[t].startswith("."):
                 return "jp_" + names[t], False
+            if t is not None and t in locals_:
+                key = (t // bank_size, (t % bank_size) + (0x4000 if t >= bank_size else 0))
+                if key in HAND_NAMES and locals_[t][0] != scope:
+                    return "jp_" + HAND_NAMES[key].replace("jp_", ""), False
         run = steps(o, DONE_MAX + 1)
         if run and run[-1][1].op in (0xC9, 0xD9) and all(
                 x.flow not in BRANCHES + ("retc", "rst", "jphl") for _, x in run[:-1]):
@@ -295,7 +307,9 @@ def name_locals(locals_, names, insns, bank_size, off):
         for o, (k, hand) in kinds.items():
             addr = (o % bank_size) + (0x4000 if o // bank_size else 0)
             nm = k if hand or count[k] == 1 else "%s_%04x" % (k, addr)
-            locals_[o] = (scope, "." + nm)
+            locals_[o] = (scope, "." + described.get(where(o), nm))
+        here = [locals_[o][1] for o in offs]
+        assert len(here) == len(set(here)), "two local labels of one name in " + names[scope]
     import os
     dump = os.environ.get("LOCALS_DUMP")
     if dump:

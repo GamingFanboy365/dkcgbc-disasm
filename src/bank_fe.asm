@@ -3080,10 +3080,10 @@ Cranky_DrawCrosshairBlinking::
 	ldh [hFE_Scratch], a
 	ld a, [wCranky_CrosshairBlink]
 	or a
-	jr z, .skip_5233
+	jr z, .jp_draw
 	ld a, $01
 	ldh [hFE_Scratch], a
-.skip_5233:
+.jp_draw:
 	jr Cranky_DrawCrosshairAt.draw
 
 

@@ -3038,7 +3038,7 @@ NAMES = {
     (0x0F, 0x4369): "ObjInit_Shop_SetKongAnim",
     (0x0F, 0x4397): "ObjInit_Shop_LeaveTimer",
     (0x0F, 0x4568): "ByteTable_Shop_Update",
-    (0x0F, 0x46F0): "Masks_Save_MarkLevelCleared",
+    (0x0F, 0x46F0): "LevelBonusMasks",
     (0x0F, 0x491C): "WorldPalettes_0",
     (0x0F, 0x495C): "WorldPalettesTail_0",
     (0x0F, 0x4B1C): "WorldPalettes_1",

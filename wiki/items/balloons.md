@@ -1,6 +1,6 @@
 # Extra Life Balloons
 
-Balloons with a Kong's face give extra lives: one for red, two for green and three for blue. They drift off if nobody grabs them. The level data has only two green balloons and a single blue one, in [Snow Barrel Blast](../levels/snow-barrel-blast.md).
+Balloons with a Kong's face give extra lives: one for red, two for green and three for blue. They drift off if nobody grabs them. A life can also be earned on foot: bounce on enemies without touching the ground, and the eighth bounce and every one after it pays a life. The level data has only two green balloons and a single blue one, in [Snow Barrel Blast](../levels/snow-barrel-blast.md).
 
 ## Where to find them
 

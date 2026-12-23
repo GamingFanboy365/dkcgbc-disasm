@@ -1,6 +1,6 @@
 # Shuffling game
 
-The prize is shown once and then jumps between hiding places. When it stops, there is one guess. It is a game for people who do not blink.
+The prize jumps about between four hiding places. It moves nineteen times, and the pause between moves shrinks as it goes, from about a fifth of a second to almost nothing. When it stops, there is one guess. It is a game for people who do not blink.
 
 ## Where to play it
 

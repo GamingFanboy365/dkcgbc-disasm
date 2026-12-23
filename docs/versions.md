@@ -1,6 +1,6 @@
 # Other versions of the ROM
 
-This repository disassembles the retail ROM (`DK COUNTRY`, game code `BDDE`). Two other builds have been compared with it so far: the Japanese release, *Donkey Kong 2001*, and a USA kiosk demo. Neither ROM is in the repository; like `baserom.gbc`, each person supplies their own. The earlier demo build (`Donkey Kong Country (U) [demo]`) will get its own repository and is not covered here.
+This repository disassembles the retail ROM (`DK COUNTRY`, game code `BDDE`). Two other builds have been compared with it so far: the Japanese release, *Donkey Kong 2001*, and a USA kiosk demo. Neither ROM is in the repository; like `baserom.gbc`, each person supplies their own. The kiosk demo also has a disassembly of its own, [dkcgbcdemo-disasm](https://github.com/GamingFanboy365/dkcgbcdemo-disasm), whose [notes](https://github.com/GamingFanboy365/dkcgbcdemo-disasm/blob/main/docs/differences.md) cover its banks, tables and RAM (the same ROM, SHA-1 `38fedd71736d258e31d3062864d28449e7c3f1c5`).
 
 Everything below was found by comparing the ROMs byte by byte, by disassembling the parts that differ, by running each version's own sound driver through `tools/sounddriver.py`, and by booting each version in PyBoy. What has not been checked yet is listed at the end.
 

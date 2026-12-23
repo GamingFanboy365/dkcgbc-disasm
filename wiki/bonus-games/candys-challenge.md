@@ -2,6 +2,8 @@
 
 [Candy Kong](../characters/candy-kong.md) has a shack in every world, with one challenge in each. The prize is a [coin](../items/bonus-coins.md), and the challenge closes once it is won.
 
+In the kiosk demo the shack in Kongo Jungle is on the map but cannot be entered.
+
 | World | Challenge |
 |---|---|
 | Kongo Jungle | bounce off a tire and land on the right one of three buried spots |

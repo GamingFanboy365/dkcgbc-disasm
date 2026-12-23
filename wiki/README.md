@@ -118,6 +118,9 @@ These articles describe this version and not the SNES one. The counts in the tab
 | [Cranky's Cabin](features/crankys-cabin.md) | Place |
 | [Sticker Book](features/sticker-book.md) | Feature |
 | [Versions](features/versions.md) | Feature |
+| [101%](features/completion.md) | Feature |
+| [Link play](features/link-play.md) | Feature |
+| [Make Flag](features/make-flag.md) | Feature |
 
 ## Languages
 

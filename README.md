@@ -385,7 +385,7 @@ Every bank now has a known purpose:
 
 ### Plan
 
-This repository covers the retail ROM only. The goal is a complete (100%) disassembly, with every byte identified and decoded and every routine named. The earlier demo build (`Donkey Kong Country (U) [demo]`) will get a separate repository. The order of work:
+This repository covers the retail ROM only. The goal is a complete (100%) disassembly, with every byte identified and decoded and every routine named. The earlier in-store demo (`DKC DISPLAY`, game code `BDYE`) has a repository of its own, [dkcgbcdemo-disasm](https://github.com/GamingFanboy365/dkcgbcdemo-disasm). The order of work:
 
 1. ~~Identify every byte.~~ Done: every byte of the ROM now has a known kind (code, a decoded structure, graphics, located raw data or padding). The few things that were identified but not explained have been settled since; [`docs/unused.md`](docs/unused.md) lists them under Open questions.
 2. ~~Convert the located raw data into readable or editable form.~~ Done: level maps, blocks, terrain and samples are editable files; the Rare logo animation, the Funky's Fishing sprite animations and tables, the Hi-Score screen, Crosshair Cranky's pause text and the code the game copies to RAM are decoded.
@@ -399,7 +399,7 @@ This repository covers the retail ROM only. The goal is a complete (100%) disass
 4. ~~Write high bytes of RAM pointers symbolically (`ld h, $b0` as `HIGH(sSaveFile0)`) and the remaining HRAM buffers loaded into `hl` as their names.~~ Done: `tools/rampages.py` (see RAM above).
 5. ~~Settle the open questions in [`docs/unused.md`](docs/unused.md).~~ Done: the tiles at `$F2:5760` and `$F7:7F60` and the small front-end tables all have a known use now; the list there says what each turned out to be.
 6. ~~Compare the game with two more versions.~~ Done, in [`docs/versions.md`](docs/versions.md): the Japanese release, *Donkey Kong 2001* (`BDDJ`), which drops the European languages for a Japanese font and text and changes three songs only as a side effect of moved data, and the USA kiosk demo (`DKC DISPLAY`, `BDYE`), an earlier build with Print, Link-Up and Bonus switched off in its menu, Red Team and Yellow Team result messages, and Crosshair Cranky still chosen from a plain menu. The demo also restarts the console once a boss is beaten. Neither ROM is in this repository; like `baserom.gbc`, each person supplies their own.
-7. Separately: corrections and more detail for the [`wiki/`](wiki/README.md) (see below) and the demo ROM's own repository.
+7. ~~Separately: corrections and more detail for the [`wiki/`](wiki/README.md) (see below) and the demo ROM's own repository.~~ Done: the bonus-game, item and barrel articles have been checked against the code and corrected, with new pages on [the 101%](wiki/features/completion.md), [Link play](wiki/features/link-play.md) and [Make Flag](wiki/features/make-flag.md). The demo is disassembled in [dkcgbcdemo-disasm](https://github.com/GamingFanboy365/dkcgbcdemo-disasm), and what was found out about it here has been added to its notes.
 
 Running the ROM in an emulator (PyBoy and mGBA, used only locally and never in the build) has become part of the method. It identifies what each part of the ROM is and shows which code and data the game really touches at run time, which catches what static tracing misses and settles whether content is truly unused.
 

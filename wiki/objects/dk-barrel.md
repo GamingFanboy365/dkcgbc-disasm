@@ -2,7 +2,7 @@
 
 The barrel with DK on it holds the missing Kong. One kind stands on the ground and has to be thrown; the other floats and breaks at a touch. If both Kongs are already there, it is only a barrel.
 
-Every boss arena has a floating one near the entrance. An option on the menu removes DK Barrels from the whole game, and clearing the game that way counts towards 101%.
+Every boss arena has one near the entrance, but only for a Kong who arrives alone. With both Kongs there it is taken away before the fight starts. An option on the menu removes DK Barrels from the whole game, and finishing the game that way counts towards [101%](../features/completion.md).
 
 ## Where to find them
 

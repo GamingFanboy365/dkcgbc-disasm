@@ -1,6 +1,8 @@
 # Matching game
 
-A row of barrels or pictures keeps changing. Hit each one to stop it. If they all stop on the same picture, that is the prize.
+A row of pictures keeps changing, and jumping into one stops it. In most rooms there are three, and all of them have to stop on the same picture, which is then the prize. One jump can stop only one picture. Stopping on a [Zinger](../enemies/zinger.md) loses at once.
+
+Five levels have a second kind with four pictures, which have to stop on K, O, N and G, each in its own place. The prize there is always a red balloon. Those levels are [Tree Top Town](../levels/tree-top-town.md), [Slipslide Ride](../levels/slipslide-ride.md), [Platform Perils](../levels/platform-perils.md), and [Elevator Antics](../levels/elevator-antics.md) and [Manic Mincers](../levels/manic-mincers.md), which share a room.
 
 It is the most common of the four games.
 

@@ -2,7 +2,7 @@
 
 *Snow Barrel Blast* is level 1 of [Gorilla Glacier](gorilla-glacier.md).
 
-Forty-eight barrel cannons, the most in any level, fired through falling snow and past seventeen Neckys. Cranky's hint, *down isn't always out*, is worth believing exactly once.
+Forty-eight barrel cannons, the most in any level, fired through falling snow and past eighteen Neckys. Cranky's hint, *down isn't always out*, is worth believing exactly once.
 
 | | |
 |---|---|

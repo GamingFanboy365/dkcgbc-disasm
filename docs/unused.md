@@ -114,7 +114,7 @@ World map 7 is reached by no location in the location table, but it is not unuse
 
 ## Title screen
 
-The title picks one of four slots with `[$B0C1] & 3`, but slot 3 is an exact copy of slot 2 (same map, palettes and tileset). So the game shows only three title pictures. One of its four selections simply repeats the jungle picture, which could be filler or a placeholder for a fourth picture that was never made.
+The title picks one of four slots with `[$B0C1] & 3`, but slot 3 is an exact copy of slot 2 (same map, palettes and tileset). So there are only three title pictures. The number itself only goes from 0 to 2 (`Save_ComputeSummaries`), so slot 3 is never picked. The kiosk demo has the same four slots and does count to 3, so the jungle picture comes up there twice as often as the others. The repeat could be filler or a placeholder for a fourth picture that was never made.
 
 ## Front-end picture table
 

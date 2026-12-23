@@ -93,6 +93,9 @@ OTHER.update({
 # 16-bit immediates and addresses the general rules leave as numbers:
 # (bank, routine): {value: name}
 WORDS = {
+    (0x08, "BarrelCannon_Loaded"): {0x51C8: "BarrelCannon_TurnToAim", 0x5400: "BarrelCannon_AutoRotate",
+                                    0x5458: "BarrelCannon_SwingForward"},
+    (0x08, "BarrelCannon_TurnToAim"): {0x5227: "BarrelCannon_Fire", 0x5400: "BarrelCannon_AutoRotate"},
     (0x09, "Tire_BouncePlayer"): {0xFF82: "hJoyUsed"},
     (0x50, "Fishing_LinkGame"): {0xFF8A: "hFishing_LinkOut", 0xFFED: "hFishing_FinalPartnerScore",
                                  0xFFE9: "hFishing_FinalScore"},

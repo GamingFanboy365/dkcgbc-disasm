@@ -2878,16 +2878,16 @@ BarrelCannon_Loaded::
 	add hl, bc
 	dec [hl]
 	jp nz, NextObject
-	ld de, $51c8
+	ld de, BarrelCannon_TurnToAim
 	ld hl, wObjects + CANNON_OPTIONS
 	add hl, bc
 	bit 5, [hl]
 	jr z, .skip_51b7
-	ld de, $5400
+	ld de, BarrelCannon_AutoRotate
 .skip_51b7:
 	bit 6, [hl]
 	jr z, .skip_51be
-	ld de, $5458
+	ld de, BarrelCannon_SwingForward
 .skip_51be:
 	ld hl, wObjects + OBJ_HANDLER
 	add hl, bc
@@ -2941,12 +2941,12 @@ BarrelCannon_TurnToAim::
 	ld hl, wObjects + OBJ_ANIM_WORD + 1
 	add hl, bc
 	ld [hl], $05
-	ld de, $5227
+	ld de, BarrelCannon_Fire
 	ld hl, wObjects + CANNON_OPTIONS
 	add hl, bc
 	bit 3, [hl]
 	jr nz, .skip
-	ld de, $5400
+	ld de, BarrelCannon_AutoRotate
 .skip:
 	ld hl, wObjects + OBJ_HANDLER
 	add hl, bc

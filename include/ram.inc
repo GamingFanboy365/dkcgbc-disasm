@@ -525,7 +525,7 @@ DEF sSaveFile0             EQU $b000 ; (64 bytes) save file 1 (layout: SAVE_* in
 DEF sSaveFile1             EQU $b040 ; (64 bytes) save file 2
 DEF sSaveFile2             EQU $b080 ; (64 bytes) save file 3
 DEF sSystemFile            EQU $b0c0 ; fourth record: settings shared by the files
-DEF sTitlePicture          EQU $b0c1 ; title screen picture, advanced at every power-on (0-2)
+DEF sTitlePicture          EQU $b0c1 ; title screen picture (0-2), advanced when the main menu opens
 DEF sStickersFound         EQU $b0c2 ; (3 bytes) one bit per sticker found in any file
 DEF sMostBonusCoins        EQU $b0c5 ; most bonus coins in any file; unlocks link modes in the front end
 DEF sOptions               EQU $b0c6 ; the front end's options: bit 0 DK Barrels, bit 1 Star Barrels (see wGameModeBit), bit 2 sound effects off

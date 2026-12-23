@@ -196,7 +196,7 @@ SRAM = [
     (0xB040, 0x40, "sSaveFile1", "save file 2"),
     (0xB080, 0x40, "sSaveFile2", "save file 3"),
     (0xB0C0, 1, "sSystemFile", "fourth record: settings shared by the files"),
-    (0xB0C1, 1, "sTitlePicture", "title screen picture, advanced at every power-on (0-2)"),
+    (0xB0C1, 1, "sTitlePicture", "title screen picture (0-2), advanced when the main menu opens"),
     (0xB0C2, 3, "sStickersFound", "one bit per sticker found in any file"),
     (0xB0C5, 1, "sMostBonusCoins", "most bonus coins in any file; unlocks link modes in the front end"),
     (0xB0C6, 1, "sOptions", "the front end's options: bit 0 DK Barrels, bit 1 Star Barrels "

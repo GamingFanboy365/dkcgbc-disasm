@@ -1508,7 +1508,7 @@ NAMES = {
     (0x50, 0x43EA): "Fishing_OnePlayerFrame",
     (0x50, 0x444F): "Fishing_DrawCharacters",
     (0x50, 0x4463): "Fishing_StartFanfare",
-    (0x50, 0x4479): "Fishing_CheckScore500",
+    (0x50, 0x4479): "Fishing_CheckScore5Million",
     (0x50, 0x44A7): "Fishing_LinkCheckEnd",
     (0x50, 0x44DC): "Fishing_LinkDrainMeter",
     (0x50, 0x4571): "Fishing_InitSound",

@@ -359,7 +359,7 @@ DEF wFishing_PartnerPaused EQU $c8a9 ; the other player has paused
 DEF wFishing_SamplePlaying EQU $c8aa ; set after Fishing_PlaySample starts a speech sample, cleared when it ends
 DEF wFishing_BGRGB         EQU $c9a0 ; (96 bytes) BG palettes as R, G, B bytes, for fades (Fishing_UnpackPalettes)
 DEF wFishing_LinkBuffer    EQU $ca00 ; (256 bytes) bytes received from the other Game Boy, stored by frame number (wFishing_LinkFrameOut)
-DEF wSerialHandlerAddr     EQU $cffb ; address part of wSerialTrampoline: Funky's Fishing writes $CB00 (Fishing_SerialHandler) here; nothing found writes the jp opcode before it
+DEF wSerialHandlerAddr     EQU $cffb ; address part of wSerialTrampoline: Funky's Fishing writes $CB00 (Fishing_SerialHandler) here; the jp opcode before it is written by FE_WriteJumpSlot while the link is set up
 DEF wFishing_BGPalettes    EQU $d800 ; (128 bytes) palettes a fade goes to: BG, then OBJ at $d880
 DEF wFishing_OBJPalettes   EQU $d880 ; (128 bytes) 
 DEF wFishing_OBJRGB        EQU $d900 ; (96 bytes) OBJ palettes as R, G, B bytes, for fades
@@ -398,7 +398,7 @@ DEF wFishing_HookedCount   EQU $de8c
 DEF wFishing_Catch         EQU $de8d ; (8 bytes) kinds of the fish in this catch; $ff = none
 DEF wFishing_CatchCount    EQU $de95
 DEF wFishing_CatchByKind   EQU $de96 ; (5 bytes) fish of each kind in this catch, for combos
-DEF wFishing_Score         EQU $de9b ; (4 bytes) score, highest byte first (Fishing_CheckScore500 compares its low three bytes with 500)
+DEF wFishing_Score         EQU $de9b ; (4 bytes) score, two digits a byte, lowest byte first (Fishing_CheckScore5Million compares its top three bytes with 5,000,000)
 DEF wFishing_ScoreDigits   EQU $de9f ; (4 bytes) score digits being drawn
 DEF wFishing_PointsToAdd   EQU $dea3
 DEF wFishing_PartnerScore  EQU $dea4 ; (5 bytes) link play: the other player's score (and a flag before it)
@@ -438,7 +438,7 @@ DEF wFishing_PauseCursorPos EQU $df6c ; (2 bytes)
 DEF wFishing_PauseTextInfo EQU $df6e ; (6 bytes) 
 DEF wFishing_Unused_df74   EQU $df74 ; (2 bytes) cleared by Fishing_Init, never read
 DEF wFishing_Fanfare       EQU $df76 ; a fanfare is playing (Fishing_StartFanfare)
-DEF wFishing_Reached500    EQU $df77 ; the score has passed 500
+DEF wFishing_Reached5Million EQU $df77 ; the score has passed 5,000,000
 DEF wFishing_SpawnTimer    EQU $df78 ; (3 bytes) frames to the next fish, and how many may swim
 DEF wFishing_PartnerState  EQU $df7b ; link play: the other player's state
 DEF hFishing_LinkOut       EQU $ff8a ; (16 bytes) packet sent to the other Game Boy

@@ -640,7 +640,7 @@ FISHING = [
     (0xC9A0, 0x60, "wFishing_BGRGB", "BG palettes as R, G, B bytes, for fades (Fishing_UnpackPalettes)"),
     (0xCA00, 0x100, "wFishing_LinkBuffer", "bytes received from the other Game Boy, stored by frame number (wFishing_LinkFrameOut)"),
     (0xCFFB, 0, "wSerialHandlerAddr", "address part of wSerialTrampoline: Funky's Fishing writes $CB00 "
-                                      "(Fishing_SerialHandler) here; nothing found writes the jp opcode before it"),
+                                      "(Fishing_SerialHandler) here; the jp opcode before it is written by FE_WriteJumpSlot while the link is set up"),
     (0xD800, 0x80, "wFishing_BGPalettes", "palettes a fade goes to: BG, then OBJ at $d880"),
     (0xD880, 0x80, "wFishing_OBJPalettes", ""),
     (0xD900, 0x60, "wFishing_OBJRGB", "OBJ palettes as R, G, B bytes, for fades"),
@@ -679,7 +679,7 @@ FISHING = [
     (0xDE8D, 8, "wFishing_Catch", "kinds of the fish in this catch; $ff = none"),
     (0xDE95, 1, "wFishing_CatchCount", ""),
     (0xDE96, 5, "wFishing_CatchByKind", "fish of each kind in this catch, for combos"),
-    (0xDE9B, 4, "wFishing_Score", "score, highest byte first (Fishing_CheckScore500 compares its low three bytes with 500)"),
+    (0xDE9B, 4, "wFishing_Score", "score, two digits a byte, lowest byte first (Fishing_CheckScore5Million compares its top three bytes with 5,000,000)"),
     (0xDE9F, 4, "wFishing_ScoreDigits", "score digits being drawn"),
     (0xDEA3, 1, "wFishing_PointsToAdd", ""),
     (0xDEA4, 5, "wFishing_PartnerScore", "link play: the other player's score (and a flag before it)"),
@@ -719,7 +719,7 @@ FISHING = [
     (0xDF6E, 6, "wFishing_PauseTextInfo", ""),
     (0xDF74, 2, "wFishing_Unused_df74", "cleared by Fishing_Init, never read"),
     (0xDF76, 1, "wFishing_Fanfare", "a fanfare is playing (Fishing_StartFanfare)"),
-    (0xDF77, 1, "wFishing_Reached500", "the score has passed 500"),
+    (0xDF77, 1, "wFishing_Reached5Million", "the score has passed 5,000,000"),
     (0xDF78, 3, "wFishing_SpawnTimer", "frames to the next fish, and how many may swim"),
     (0xDF7B, 1, "wFishing_PartnerState", "link play: the other player's state"),
 ]

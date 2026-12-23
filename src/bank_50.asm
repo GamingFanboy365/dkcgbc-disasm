@@ -461,7 +461,7 @@ Fishing_LinkFrame::
 	call Fishing_LinkReceiveState
 	call Fishing_LinkSendState
 	call Fishing_StartFanfare
-	call Fishing_CheckScore500
+	call Fishing_CheckScore5Million
 	call Fishing_DrawMeter
 	call Fishing_DrawLinkMeter
 	call Fishing_ScrollWater
@@ -498,7 +498,7 @@ Fishing_LinkFrame::
 	call Fishing_LinkReceiveState
 	call Fishing_LinkSendState
 	call Fishing_StartFanfare
-	call Fishing_CheckScore500
+	call Fishing_CheckScore5Million
 	call Fishing_DrawMeter
 	call Fishing_DrawLinkMeter
 	call Fishing_ScrollWater
@@ -651,8 +651,8 @@ Fishing_StartFanfare::
 	ret
 
 
-Fishing_CheckScore500::
-	ld a, [wFishing_Reached500]
+Fishing_CheckScore5Million::
+	ld a, [wFishing_Reached5Million]
 	or a
 	ret nz
 	ld a, [wFishing_Score]
@@ -672,7 +672,7 @@ Fishing_CheckScore500::
 
 .done:
 	ld a, $01
-	ld [wFishing_Reached500], a
+	ld [wFishing_Reached5Million], a
 	ret
 
 
@@ -1168,7 +1168,7 @@ Fishing_Init::
 	ld [wFishing_Combo], a
 	ld [wFishing_ComboKind], a
 	ld [wFishing_Fanfare], a
-	ld [wFishing_Reached500], a
+	ld [wFishing_Reached5Million], a
 	ld a, $03
 	ld [wFishing_EndState + 4], a
 	call Fishing_DrawComboText
@@ -1327,7 +1327,7 @@ Fishing_LinkSendState::
 	ld [hli], a
 	ld a, [wFishing_EndState]
 	ld [hli], a
-	ld a, [wFishing_Reached500]
+	ld a, [wFishing_Reached5Million]
 	ld [hli], a
 	ld a, [wFishing_PointsToAdd]
 	ld [hli], a

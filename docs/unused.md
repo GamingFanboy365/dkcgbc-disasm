@@ -120,7 +120,7 @@ The title picks one of four slots with `[$B0C1] & 3`, but slot 3 is an exact cop
 
 `PictureTable` (149 records) ends with four placeholders, records 145–148. They point at a "map" inside the palette block and at tiles past the end of bank `$6F`'s data, so they hold no picture. The table also repeats some records back to back: the English and French main-menu text appear 7 and 8 times. That's more likely one picture reused for several menu states than unused content.
 
-Two of the pictures are still unexplained: picture 97, Funky floating in a rubber ring among the barrels, and picture 131 (repeated as 132), Funky in his boat full of bananas. They look like the losing and winning screens of Funky's Fishing. No code found loads them: no constant picture number, no table entry and no direct reference to their maps, palettes or tiles. Single-player fishing never reached a final screen in testing, and Link-up fishing can't be tested without a second Game Boy. So whether players ever see them is still open.
+Two of the pictures are still unexplained: picture 97, Funky floating in a rubber ring among the barrels, and picture 131 (repeated as 132), Funky in his boat full of bananas. They look like the losing and winning screens of Funky's Fishing. No code found loads them: no constant picture number, no table entry and no direct reference to their maps, palettes or tiles. The fishing game's usual endings have now been played in the American/European and the Japanese version: the one-player game over, with and without a new high score, and the link game won and lost. They all use the plain stone frame, picture 96, and neither of these two came up. So they are most likely unused result screens. Not tried: a drawn link game, and a one-player game played through to level 9.
 
 ### Candy Klash and Funky Bomber
 
@@ -135,7 +135,7 @@ These two names belong to the Bonus menu, but the game never shows them there. T
 | Instructions | bank `$FF` has instructions for Funky's Fishing and for every Crosshair Cranky mode, and none for either name |
 | Code | no program or code path for either has been found; the bonus programs identified are Funky's Fishing (`$50`–`$52`), the Hi-Score screen (`$55`) and Crosshair Cranky (front end) |
 
-So Candy Klash and Funky Bomber are not reachable in single-player play. They look like the Bonus menu's original first two entries, replaced by Funky Fishing and Hi-Score late enough that the old label graphics and text lists were left in. Funky Bomber may simply be an earlier name for the fishing game: its own instructions describe a "combo attack". One path is still untested: the Link-up menu, which only continues once a second Game Boy is connected.
+So Candy Klash and Funky Bomber are not reachable in single-player play. They look like the Bonus menu's original first two entries, replaced by Funky Fishing and Hi-Score late enough that the old label graphics and text lists were left in. Funky Bomber may simply be an earlier name for the fishing game: its own instructions describe a "combo attack". The kiosk demo supports that: in its link menu the item that starts the fishing game is labelled FUNKY BOMBER (seen with two linked consoles, [versions.md](versions.md)). Retail's link menu, opened the same way, reads FUNKY FISHING, VIEW ITEMS and CROSSHAIR CRANKY, so no menu of the finished game shows either name.
 
 #### Title sprites and "COMING SOON Q3"
 

@@ -97,6 +97,8 @@ The menu words are pictures. The Japanese ones are on six new sheets, pictures 1
 **Link games.** Run in mGBA with two consoles on an emulated cable, two Japanese ones, two retail ones, and one of each. Link-Up is hidden until some save file has a bonus coin. Both players choose it, one presses Start, and that player picks the game while the other waits. The results:
 
 - Funky's Fishing plays to the end of its timer, and the winner is right on both screens.
+- A drawn game of Funky's Fishing works too, between two consoles of either version or one of each. American/European cartridges show "Player 1 Draws", "Player 2 Draws" and the shared score between them; Japanese ones say ひきわけ for both and show no score. It was played with nobody fishing (0 each) and with the same catch landed by both players (two fish and 8,610 points each in retail, one fish and 7,500 each in the Japanese version).
+- The player whose bar lasts longer gets a bonus. Once the other bar is empty, the rest of theirs drains quickly and each step is worth 10,000 points (`Fishing_LinkDrainMeter`). So a tie needs both bars to end together, and one frame's difference at the start can be enough to break it: in some games where nobody touched a button, player 1 still had one step left and won by 10,000 to 0.
 - The five Crosshair Cranky games all start and show the same scene on both consoles. Kremlings and Kongs was played to a draw, and Kremling Krackdown to a win for each side.
 - Start pauses both consoles: the one that pressed it gets Continue and Quit, the other the word "pause".
 - After a match the first player is asked whether to play again.

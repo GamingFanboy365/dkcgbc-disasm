@@ -161,7 +161,19 @@ UNIONS = [
     (0xC500, 0x100, "wSpriteLayer0", "in levels: sprites of layer 0 (front), merged into wShadowOAM"),
     (0xC600, 0x100, "wSpriteLayer1", "in levels: layer 1"),
     (0xC700, 0x100, "wSpriteLayer2", "in levels: layer 2 (back)"),
-    (0xC900, 0x100, "wMapNodeData", "on the world map: a byte per node (bits 0-6 its song)"),
+    (0xC800, 0x100, "wMapNodeState", "on the world map: a byte per node, the marker drawn on it (0 = none); $ff ends the list"),
+    (0xC900, 0x100, "wMapNodeExits", "on the world map: a byte per node. Bits 4-7: buttons that lead out of it "
+                                     "(as in hJoyHeld); bit 0: every bonus of the level found or the bonus coin taken; "
+                                     "it changes the colour of the node's name"),
+    (0xCA00, 0x100, "wMapNodePaths", "on the world map: a byte per node, the paths drawn from it (WorldMap_GetPathBits)"),
+    (0xC800, 0x800, "wRareLogoBuffer", "while the Rare logo shows: tiles and map being built (bank $0d)"),
+    (0xD000, 0x100, "wSoundChannel1", "WRAM bank 4: state of sound channel 1, music and its sound effect; "
+                                      "2-4 follow, $100 bytes apart"),
+    (0xD100, 0x100, "wSoundChannel2", ""),
+    (0xD200, 0x100, "wSoundChannel3", ""),
+    (0xD300, 0x100, "wSoundChannel4", ""),
+    (0xD800, 0x800, "wLevelObjStrings", "WRAM bank 4, in levels: 16 bytes per level object, copied by "
+                                        "LoadLevelObjects (a banana string's rows)"),
 ]
 
 # Shadow OAM's end, used as a pointer
@@ -173,7 +185,13 @@ WRAM_EXTRA = [
 # $b000-$b0ff the save files, with backup copies at $b100, $b200 and $b300.
 SRAM = [
     (0xA000, 0x800, "sWorkRAM", "cleared at power-on"),
-    (0xA800, 0x800, "sLevelObjects", "the level's object tables, $100 bytes apart (BuildSpawnGrid)"),
+    # the level's objects: eight tables of 256 bytes, indexed by OBJ_SPAWN_INDEX
+    (0xA800, 0x100, "sLevelObjState", "a byte per object of the level: bit 0 it is out, bit 1 don't bring it back, "
+                                      "bit 2 opened or used, bits 4-7 set by the level's list"),
+    (0xA900, 0x200, "sLevelObjX", "x: 256 low bytes, then 256 high bytes"),
+    (0xAB00, 0x200, "sLevelObjY", "y, likewise"),
+    (0xAD00, 0x200, "sLevelObjInit", "pointer to its ObjInit list, or to its slot in wLevelObjStrings"),
+    (0xAF00, 0x100, "sSpawnGroupCount", "a count per object: objects still out that belong to it (OBJ_SPAWN_GROUP)"),
     (0xB000, 0x40, "sSaveFile0", "save file 1 (layout: SAVE_* in include/ram.inc)"),
     (0xB040, 0x40, "sSaveFile1", "save file 2"),
     (0xB080, 0x40, "sSaveFile2", "save file 3"),
@@ -286,6 +304,9 @@ for _a, _n in list(SRAM_TABLE.items()):
         SRAM_TABLE[_a] = "sSaveFile%d + %s + %s" % ((_a - 0xB000) >> 6, _SAVE[base], _off((_a & 0x3F) - base))
 
 
+RARE_LOGO = _table([e for e in UNIONS if e[2] == "wRareLogoBuffer"])
+
+
 def lookup(v, bank, main=True):
     """Name for RAM address v used in bank, or None. main: code of the main
     game (not the front end or the programs in banks $50+)."""
@@ -293,6 +314,8 @@ def lookup(v, bank, main=True):
         if main or 0xF0 <= bank <= 0xFE or bank == 0x55:
             return SRAM_TABLE.get(v)
         return None
+    if bank == 0x0D and v in RARE_LOGO:
+        return RARE_LOGO[v]
     if main:
         return MAIN.get(v)
     return None
@@ -366,6 +389,7 @@ FE_COMMON_HRAM = [
     (0xFF93, 1, "hFE_JoyPrevious", "buttons held the frame before"),
     (0xFF94, 4, "hFE_RandomState", "FE_Random's state (FE_SeedRandom)"),
     (0xFF98, 2, "hFE_Scratch2", "scratch: sprite position and attributes while placing sprites, box sizes"),
+    (0xFF9B, 1, "hFE_FarCallBank", "bank FarCall_A_HL was asked for"),
     (0xFF9A, 1, "hFE_FrameCounter", "counts menu frames; seeds FE_Random when a game starts"),
 ]
 
@@ -484,6 +508,7 @@ FE_MENUS_HRAM = [
 ]
 
 CRANKY = [
+    (0xCA00, 0x100, "wCranky_LinkBuffer", "bytes received from the other Game Boy (hCranky_LinkReceivePos)"),
     (0xCB00, 0xA0, "wCranky_OAMBuffer", "sprites built during the frame (Cranky_CopyOAMBuffer)"),
     (0xCBA0, 0x10, "wCranky_LinkIn", "state received from the other Game Boy"),
     (0xCBB0, 1, "wCranky_TargetHit", "actor under the crosshair when B fires (from Cranky_Input)"),
@@ -542,6 +567,7 @@ CRANKY = [
     (0xCC0B, 1, "wCranky_PortsPlugged", "Galleon Gunner: gun ports plugged; 6 wins"),
     (0xCC0C, 2, "wCranky_KremlingSpeed", "Kremling games: speed and its fraction"),
     (0xD000, 0x800, "wCranky_ScreenBuffer", "WRAMX: background being built"),
+    (0xD800, 0x800, "wCranky_SavedBGMap", "copy of the menus' screen, put back by Cranky_RestoreBGMap"),
     # actor arrays: 32 actors, one byte each per field; [hCranky_Actor] indexes them
     (0xDB00, 0x20, "wCranky_ActorType", "routine in Cranky_RunActors' table; 0 = free"),
     (0xDB20, 0x20, "wCranky_ActorX", ""),

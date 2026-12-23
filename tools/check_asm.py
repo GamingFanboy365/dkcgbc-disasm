@@ -110,8 +110,8 @@ class Asm:
     def eval(self, expr, pc=None, scope=None, bank_of=None):
         e = expr.strip()
         e = re.sub(r"BANK\(([\w.]+)\)", lambda m: str(self.label_bank(m.group(1), scope)), e)
-        e = re.sub(r"LOW\(([\w.]+)\)", lambda m: str(self.eval(m.group(1), pc, scope) & 0xFF), e)
-        e = re.sub(r"HIGH\(([\w.]+)\)", lambda m: str(self.eval(m.group(1), pc, scope) >> 8 & 0xFF), e)
+        e = re.sub(r"LOW\(([^()]+)\)", lambda m: str(self.eval(m.group(1), pc, scope) & 0xFF), e)
+        e = re.sub(r"HIGH\(([^()]+)\)", lambda m: str(self.eval(m.group(1), pc, scope) >> 8 & 0xFF), e)
         e = e.replace("@", str(pc) if pc is not None else "@")
 
         def name(m):

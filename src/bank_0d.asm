@@ -41,27 +41,27 @@ RareLogo_Init::
 	ld hl, wOBJPalettesOut
 	call FillMemory
 	xor a
-	ld hl, $c800
+	ld hl, wRareLogoBuffer
 	ld bc, $0800
 	call FillMemory
 	xor a
 	ldh [rVBK], a
-	ld de, $c800
+	ld de, wRareLogoBuffer
 	ld hl, $0800
 	ld c, $7f
 	call HDMACopy
-	ld de, $c800
+	ld de, wRareLogoBuffer
 	ld hl, $1000
 	ld c, $7f
 	call HDMACopy
 	ld a, $01
 	ldh [rVBK], a
 	ld a, $07
-	ld hl, $c800
+	ld hl, wRareLogoBuffer
 	ld bc, $0400
 	call FillMemory
 	xor a
-	ld hl, $c866
+	ld hl, wRareLogoBuffer + $66
 	ld de, $5f00
 	ld bc, $0b08
 .loop_419b:
@@ -77,18 +77,18 @@ RareLogo_Init::
 	pop bc
 	dec b
 	jr nz, .loop_419b
-	ld de, $c800
+	ld de, wRareLogoBuffer
 	ld hl, $1800
 	ld c, $23
 	call HDMACopy
 	xor a
 	ldh [rVBK], a
 	ld a, $58
-	ld hl, $c800
+	ld hl, wRareLogoBuffer
 	ld bc, $0400
 	call FillMemory
 	xor a
-	ld hl, $c866
+	ld hl, wRareLogoBuffer + $66
 	ld bc, $0b08
 	ld de, $0020
 .loop_41cd:
@@ -105,7 +105,7 @@ RareLogo_Init::
 	inc hl
 	dec c
 	jr nz, .loop_41cd
-	ld de, $c800
+	ld de, wRareLogoBuffer
 	ld hl, $1800
 	ld c, $23
 	call HDMACopy
@@ -119,7 +119,7 @@ RareLogo_Init::
 	ld bc, $000f
 	call HDMACopy
 	xor a
-	ld hl, $c800
+	ld hl, wRareLogoBuffer
 	ld bc, $0800
 	call FillMemory
 	ld a, $e9
@@ -133,11 +133,11 @@ RareLogo_LoadAttributes::
 	ld a, $01
 	ldh [rVBK], a
 	ld a, $07
-	ld hl, $c800
+	ld hl, wRareLogoBuffer
 	ld bc, $0400
 	call FillMemory
 	xor a
-	ld hl, $c866
+	ld hl, wRareLogoBuffer + $66
 	ld de, $5f00
 	ld bc, $0b08
 .loop_422f:
@@ -155,17 +155,17 @@ RareLogo_LoadAttributes::
 	pop bc
 	dec b
 	jr nz, .loop_422f
-	ld de, $c800
+	ld de, wRareLogoBuffer
 	ld hl, $1800
 	ld c, $23
 	call HDMACopy
 	xor a
 	ldh [rVBK], a
 	ld de, BGTiles_RareLogo
-	ld hl, $c800
+	ld hl, wRareLogoBuffer
 	ld bc, $0580
 	call CopyBytes
-	ld de, $c800
+	ld de, wRareLogoBuffer
 	ld hl, $1000
 	ld c, $57
 	call HDMACopy
@@ -178,7 +178,7 @@ RareLogo_DecodeFrame::
 	ld a, [wObjectFreeList + 1]
 	ld d, a
 	ld b, $00
-	ld hl, $c800
+	ld hl, wRareLogoBuffer
 .loop_4273:
 	ld a, [de]
 	inc de
@@ -213,7 +213,7 @@ RareLogo_StartHDMA::
 	ldh [rVBK], a
 	ld a, $00
 	ldh [rHDMA2], a
-	ld a, $c8
+	ld a, HIGH(wRareLogoBuffer)
 	ldh [rHDMA1], a
 	ld a, $10
 	ldh [rHDMA3], a

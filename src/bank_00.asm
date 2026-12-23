@@ -1255,7 +1255,7 @@ LoadMapColumn::
 	srl h
 	rr l
 	ld a, l
-	add a, $d0
+	add a, HIGH(wWRAMX)
 	ld d, a
 	ld a, l
 	and $07
@@ -1286,7 +1286,7 @@ LoadMapColumn::
 	ldh a, [hMapBlockRow]
 	add a, b
 	ld b, a
-	ld h, $c3
+	ld h, HIGH(wMapColumnBuffer)
 	ld a, l
 	and $3f
 	or $80
@@ -1382,7 +1382,7 @@ LoadMapRow::
 	srl h
 	rr l
 	ld a, l
-	add a, $d0
+	add a, HIGH(wWRAMX)
 	ld d, a
 	ldh a, [hCameraX]
 	ld l, a
@@ -1443,7 +1443,7 @@ LoadMapRow::
 	ldh a, [hMapBlockRow]
 	add a, b
 	ld b, a
-	ld h, $c3
+	ld h, HIGH(wMapRowBuffer)
 	ld a, l
 	and $3f
 	or $c0
@@ -1566,7 +1566,7 @@ LoadMapColumn_Vertical::
 	add a, e
 	ld e, a
 	ld a, h
-	add a, $d0
+	add a, HIGH(wWRAMX)
 	ld d, a
 	ld a, l
 	and $07
@@ -1597,7 +1597,7 @@ LoadMapColumn_Vertical::
 	ldh a, [hMapBlockRow]
 	add a, b
 	ld b, a
-	ld h, $c3
+	ld h, HIGH(wMapColumnBuffer)
 	ld a, l
 	and $3f
 	or $80
@@ -1650,7 +1650,7 @@ LoadMapColumn_Vertical::
 	jr nz, .same_map_bank
 	ld a, d
 	and $f0
-	or $d0
+	or HIGH(wWRAMX)
 	ld d, a
 	ldh a, [rSVBK]
 	xor $04
@@ -1742,7 +1742,7 @@ LoadMapRow_Vertical::
 	add a, l
 	ld e, a
 	ld a, d
-	add a, $d0
+	add a, HIGH(wWRAMX)
 	ld d, a
 	ld a, l
 	and $07
@@ -1773,7 +1773,7 @@ LoadMapRow_Vertical::
 	ldh a, [hMapBlockRow]
 	add a, b
 	ld b, a
-	ld h, $c3
+	ld h, HIGH(wMapRowBuffer)
 	ld a, l
 	and $3f
 	or $c0
@@ -1973,7 +1973,7 @@ DrawMapArea::
 	ld e, a
 	ld a, h
 	and $0f
-	or $d0
+	or HIGH(wWRAMX)
 	ld h, a
 	ld c, [hl]
 	ld a, e
@@ -1992,7 +1992,7 @@ DrawMapArea::
 	jr z, .got_plane
 	inc c
 .got_plane:
-	ld h, $c3
+	ld h, HIGH(wMapColumnBuffer)
 	ld a, l
 	rla
 	rla
@@ -2035,7 +2035,7 @@ DrawMapArea::
 	ld e, $00
 	srl d
 	rr e
-	ld a, $c3
+	ld a, HIGH(wMapColumnBuffer)
 	ldh [rHDMA1], a
 	ld a, $80
 	ldh [rHDMA2], a
@@ -2116,7 +2116,7 @@ DrawMapArea_Vertical::
 	ld l, a
 	ld a, h
 	and $0f
-	or $d0
+	or HIGH(wWRAMX)
 	ld h, a
 	ld c, [hl]
 	ld a, e
@@ -2135,7 +2135,7 @@ DrawMapArea_Vertical::
 	jr z, .got_plane
 	inc c
 .got_plane:
-	ld h, $c3
+	ld h, HIGH(wMapColumnBuffer)
 	ld a, l
 	and $3f
 	rla
@@ -2175,7 +2175,7 @@ DrawMapArea_Vertical::
 	ld e, $00
 	srl d
 	rr e
-	ld a, $c3
+	ld a, HIGH(wMapColumnBuffer)
 	ldh [rHDMA1], a
 	ld a, $80
 	ldh [rHDMA2], a
@@ -2249,7 +2249,7 @@ SetMapCell::
 	ld e, a
 	ld a, b
 	and $0f
-	or $d0
+	or HIGH(wWRAMX)
 	ld b, a
 	ld a, [hli]
 	ld [bc], a
@@ -2286,7 +2286,7 @@ SetMapCell::
 	ld c, a
 	ld a, b
 	and $0f
-	or $d0
+	or HIGH(wWRAMX)
 	ld b, a
 	ld a, [hli]
 	ld [bc], a
@@ -2549,7 +2549,7 @@ CopyOAMBuffersForward::
 	ldh a, [hSpriteLayerFill + 2]
 	or a
 	jr z, .layer_1
-	ld d, $c7
+	ld d, HIGH(wSpriteLayer2)
 	ld e, a
 	cp l
 	jr c, .copy_layer_2
@@ -2576,7 +2576,7 @@ CopyOAMBuffersForward::
 	ldh a, [hSpriteLayerFill + 1]
 	or a
 	jr z, .layer_0
-	ld d, $c6
+	ld d, HIGH(wSpriteLayer1)
 	ld e, a
 	cp l
 	jr c, .copy_layer_1
@@ -2603,7 +2603,7 @@ CopyOAMBuffersForward::
 	ldh a, [hSpriteLayerFill]
 	or a
 	jr z, .fill_rest
-	ld d, $c5
+	ld d, HIGH(wSpriteLayer0)
 	ld e, a
 	cp l
 	jr c, .copy_layer_0
@@ -2642,7 +2642,7 @@ CopyOAMBuffersForward::
 CopyOAMBuffersBackward::
 	ld hl, wShadowOAM
 	ldh a, [hSpriteLayerFill]
-	ld d, $c5
+	ld d, HIGH(wSpriteLayer0)
 	ld e, a
 	or a
 	jr z, .layer_1
@@ -2671,7 +2671,7 @@ CopyOAMBuffersBackward::
 	jr nc, .copy_layer_0
 .layer_1:
 	ldh a, [hSpriteLayerFill + 1]
-	ld d, $c6
+	ld d, HIGH(wSpriteLayer1)
 	ld e, a
 	or a
 	jr z, .layer_2
@@ -2700,7 +2700,7 @@ CopyOAMBuffersBackward::
 	jr nc, .copy_layer_1
 .layer_2:
 	ldh a, [hSpriteLayerFill + 2]
-	ld d, $c7
+	ld d, HIGH(wSpriteLayer2)
 	ld e, a
 	or a
 	jr z, .fill_rest
@@ -3318,21 +3318,21 @@ DrawObject::
 	jr z, .done
 	ld hl, wObjects + OBJ_LAYER
 	add hl, bc
-	ld a, $a2
+	ld a, LOW(hSpriteLayerFill)
 	add a, [hl]
 	ld e, a
-	ld d, $ff
+	ld d, HIGH(hSpriteLayerFill)
 	ld a, [de]
 	ldh [hSpriteLayerPos], a
-	ld a, $c5
+	ld a, HIGH(wSpriteLayer0)
 	add a, [hl]
 	ldh [hSpriteLayerHigh], a
 	call DrawSpriteFrame
 	ldh a, [hSpriteLayerHigh]
-	sub $c5
-	add a, $a2
+	sub HIGH(wSpriteLayer0)
+	add a, LOW(hSpriteLayerFill)
 	ld e, a
-	ld d, $ff
+	ld d, HIGH(hSpriteLayerFill)
 	ldh a, [hSpriteLayerPos]
 	ld [de], a
 .done:
@@ -3352,7 +3352,7 @@ HUD_DrawBananas::
 	xor a
 	ldh [hSpriteX + 1], a
 	ldh [hSpriteY + 1], a
-	ld h, $c5
+	ld h, HIGH(wSpriteLayer0)
 	ldh a, [hSpriteLayerFill]
 	ld l, a
 	ldh a, [hSpriteY]
@@ -3410,7 +3410,7 @@ HUD_DrawLives::
 	add hl, bc
 	ld a, [hl]
 	ldh [hSpriteAttr], a
-	ld h, $c5
+	ld h, HIGH(wSpriteLayer0)
 	ldh a, [hSpriteLayerFill]
 	ld l, a
 	ldh a, [hSpriteY]
@@ -3479,7 +3479,7 @@ HUD_DrawItems::
 	ldh [hSpriteY + 1], a
 	ldh a, [hSpriteLayerFill]
 	ldh [hSpriteLayerPos], a
-	ld a, $c5
+	ld a, HIGH(wSpriteLayer0)
 	ldh [hSpriteLayerHigh], a
 	xor a
 	ldh [hSpriteAttr], a
@@ -3621,7 +3621,7 @@ HUD_DrawItems::
 	ld a, [hl]
 	add a, $10
 	ldh [hSpriteY], a
-	ld h, $c5
+	ld h, HIGH(wSpriteLayer0)
 	ldh a, [hSpriteLayerPos]
 	ld l, a
 	rlca
@@ -3717,7 +3717,7 @@ CheckObjectOnScreen::
 	add hl, bc
 	ld a, [hl]
 	ldh [hSpriteAttr], a
-	ld h, $c7
+	ld h, HIGH(wSpriteLayer2)
 	ldh a, [hSpriteLayerFill + 2]
 	ld l, a
 .next_piece:
@@ -3745,7 +3745,7 @@ DrawIcon16::
 	ld l, a
 	rlca
 	ret c
-	ld h, $c5
+	ld h, HIGH(wSpriteLayer0)
 	ldh a, [hSpriteY]
 	ld [hli], a
 	ldh a, [hSpriteX]
@@ -3861,7 +3861,7 @@ BuildSpawnGrid::
 	ldh a, [hMapFlags]
 	rrca
 	jr c, .vertical
-	ld de, sLevelObjects
+	ld de, sLevelObjState
 .next_object:
 	ld a, [de]
 	or a
@@ -3878,7 +3878,7 @@ BuildSpawnGrid::
 	swap a
 	ld l, a
 	and $07
-	or $a0
+	or HIGH(sWorkRAM)
 	ld h, a
 	ld a, l
 	and $f0
@@ -3891,13 +3891,13 @@ BuildSpawnGrid::
 	dec hl
 	ld [hl], e
 .advance:
-	ld d, $a8
+	ld d, HIGH(sLevelObjState)
 	inc e
 	jr nz, .next_object
 	ret
 
 .vertical:
-	ld de, sLevelObjects
+	ld de, sLevelObjState
 .next_object_vertical:
 	ld a, [de]
 	or a
@@ -3926,7 +3926,7 @@ BuildSpawnGrid::
 	ld a, h
 	rra
 	rr l
-	or $a0
+	or HIGH(sWorkRAM)
 	ld h, a
 .find_end_vertical:
 	ld a, [hli]
@@ -3936,7 +3936,7 @@ BuildSpawnGrid::
 	dec hl
 	ld [hl], e
 .advance_vertical:
-	ld d, $a8
+	ld d, HIGH(sLevelObjState)
 	inc e
 	jr nz, .next_object_vertical
 	ret
@@ -3952,7 +3952,7 @@ LoadLevelObjects::
 	or a
 	jr z, .banana_strings
 	ld e, a
-	ld d, $a8
+	ld d, HIGH(sLevelObjState)
 	ld c, $07
 .copy_fields:
 	ld a, [hli]
@@ -3960,7 +3960,7 @@ LoadLevelObjects::
 	inc d
 	dec c
 	jr nz, .copy_fields
-	ld d, $a8
+	ld d, HIGH(sLevelObjState)
 	ld a, [de]
 	and $30
 	cp $10
@@ -3983,7 +3983,7 @@ LoadLevelObjects::
 .next_banana_string:
 	inc e
 	ret z
-	ld d, $a8
+	ld d, HIGH(sLevelObjState)
 	ld a, [de]
 	bit 7, a
 	jr z, .next_banana_string
@@ -4008,9 +4008,9 @@ GetLevelObjStringSlot::
 	add hl, hl
 	add hl, hl
 	ld a, h
-	add a, $d8
+	add a, HIGH(wLevelObjStrings)
 	ld h, a
-	ld d, $ad
+	ld d, HIGH(sLevelObjInit)
 	ld a, [de]
 	ld c, a
 	ld a, l
@@ -4030,7 +4030,7 @@ SpawnLevelObjects::
 	or a
 	ret z
 	ld e, a
-	ld d, $a8
+	ld d, HIGH(sLevelObjState)
 	ld a, [de]
 	and $03
 	jr nz, SpawnLevelObjects
@@ -4089,7 +4089,7 @@ SpawnLevelObjects::
 	ld a, [hli]
 	sbc a, b
 	jr c, .spawn
-	ld d, $a9
+	ld d, HIGH(sLevelObjX)
 	ld a, [de]
 	ld c, a
 	inc d
@@ -4110,7 +4110,7 @@ SpawnLevelObjects::
 .spawn:
 	call AllocObject
 	jr c, GetLevelObjStringSlot.pop_and_spawn
-	ld d, $a9
+	ld d, HIGH(sLevelObjX)
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld [hl], e
@@ -4134,13 +4134,13 @@ SpawnLevelObjects::
 	ld a, [de]
 	inc d
 	ld [hli], a
-	ld d, $ad
+	ld d, HIGH(sLevelObjInit)
 	ld a, [de]
 	ld l, a
 	inc d
 	ld a, [de]
 	ld h, a
-	ld d, $a8
+	ld d, HIGH(sLevelObjState)
 	ld a, [de]
 	or $01
 	ld [de], a
@@ -4217,7 +4217,7 @@ SpawnObjectGroup::
 	jr z, .spawn
 	inc de
 	ld l, a
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 	inc [hl]
 	jr .count_member
 
@@ -4237,7 +4237,7 @@ ApplyObjInit::
 	ld de, $0000
 	push de
 .start_list:
-	ld a, $c8
+	ld a, HIGH(wObjects)
 	add a, b
 	ld d, a
 .next_field:
@@ -4296,7 +4296,7 @@ AllocObject::
 	add a, a
 	add a, $00
 	ld l, a
-	ld h, $c4
+	ld h, HIGH(wObjectFreeList)
 	ld a, [hli]
 	ld b, [hl]
 	ld c, a
@@ -4318,7 +4318,7 @@ MarkObjectSpawnDone::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, [hl]
-	ld h, $a8
+	ld h, HIGH(sLevelObjState)
 	set 1, [hl]
 	res 0, [hl]
 	ret
@@ -4333,7 +4333,7 @@ DeleteObject::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, [hl]
-	ld h, $a8
+	ld h, HIGH(sLevelObjState)
 	res 0, [hl]
 .delete:
 	ld hl, wObjects + OBJ_FLAGS
@@ -4344,7 +4344,7 @@ DeleteObject::
 	ld hl, wObjects + OBJ_SPAWN_GROUP
 	add hl, bc
 	ld l, [hl]
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 	dec [hl]
 .free_slot:
 	xor a
@@ -4362,7 +4362,7 @@ DeleteObject::
 	add a, a
 	add a, $00
 	ld l, a
-	ld h, $c4
+	ld h, HIGH(wObjectFreeList)
 	ld a, c
 	ld [hli], a
 	ld [hl], b
@@ -4506,7 +4506,7 @@ SpawnObjectsOnScroll::
 	swap a
 	ld l, a
 	and $07
-	or $a0
+	or HIGH(sWorkRAM)
 	ld h, a
 	ld a, l
 	and $f0
@@ -4551,7 +4551,7 @@ SpawnObjectsOnScroll::
 	ld a, h
 	rra
 	rr l
-	or $a0
+	or HIGH(sWorkRAM)
 	ld h, a
 	call SpawnLevelObjects
 	pop hl
@@ -4956,7 +4956,7 @@ WorldMapLCDHandler::
 	push hl
 	ldh a, [hRasterPos]
 	ld l, a
-	ld h, $c5
+	ld h, HIGH(wRasterTable)
 	ld a, [hli]
 	or a
 	jr nz, .load_palette
@@ -4974,7 +4974,7 @@ WorldMapLCDHandler::
 	ldh [c], a
 	ld a, [hli]
 	push hl
-	ld h, $c2
+	ld h, HIGH(wBGPalettesOut)
 	ld l, a
 	inc c
 .wait_hblank:
@@ -5109,7 +5109,7 @@ WorldMap_ReadNode::
 	ld e, a
 	ld a, [wMapNode]
 	ld l, a
-	ld h, $c9
+	ld h, HIGH(wMapNodeExits)
 	ld a, [hl]
 	and e
 	ret z
@@ -5352,7 +5352,7 @@ DrawWorldMapScreen::
 	ld c, a
 	ld hl, wWRAMX
 	add hl, bc
-	ld d, $c3
+	ld d, HIGH(wMapRowBuffer)
 	ld a, e
 	rra
 	rra
@@ -5535,7 +5535,7 @@ WorldMap_UpdateNodeSong::
 	ld [wMapNodeSong], a
 	ld a, [wMapNode]
 	ld l, a
-	ld h, $c9
+	ld h, HIGH(wMapNodeExits)
 	ld a, $0b
 	bit 0, [hl]
 	jr z, .got_attr
@@ -5919,7 +5919,7 @@ GetTerrainUnderObject::
 	ldh [hTerrainTemp], a
 	ld l, a
 	ldh a, [hTerrainTemp + 2]
-	or $d0
+	or HIGH(wWRAMX)
 	ld h, a
 	ldh a, [hTerrainTemp + 1]
 	or $40
@@ -6057,7 +6057,7 @@ GetTerrainUnderObject::
 	ldh [rSVBK], a
 	ld a, h
 	and $0f
-	or $d0
+	or HIGH(wWRAMX)
 	ld h, a
 	ld a, [hl]
 	pop hl
@@ -6118,7 +6118,7 @@ GetTerrainUnderObject::
 	ldh [rSVBK], a
 	ld a, h
 	and $0f
-	or $d0
+	or HIGH(wWRAMX)
 	ld h, a
 	ld a, [hl]
 	pop hl
@@ -6151,7 +6151,7 @@ GetTerrainUnderObject::
 	ldh [rSVBK], a
 	ld a, h
 	and $0f
-	or $d0
+	or HIGH(wWRAMX)
 	ld h, a
 	ld a, [hl]
 	pop hl
@@ -6245,7 +6245,7 @@ RasterLCDHandler::
 	ld c, a
 	ld a, [wTitleSwapPos]
 	ld l, a
-	ld h, $cf
+	ld h, HIGH(wTitlePaletteSwaps)
 	ld a, [hli]
 	cp $ff
 	jr z, .return
@@ -6310,7 +6310,7 @@ State_EnterLevel::
 	ld d, $00
 	inc a
 	ld l, a
-	ld h, $d4
+	ld h, HIGH(wBonusesFound)
 	bit 7, [hl]
 	ld hl, $57b4
 	jr z, .got_entrance
@@ -6495,7 +6495,7 @@ State_LoadLevel::
 	rrca
 	rrca
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 	ld a, [wLevel]
 	or l
 	ld l, a
@@ -6515,7 +6515,7 @@ State_LoadLevel::
 	add a, a
 	add a, a
 	ld l, a
-	ld h, $d4
+	ld h, HIGH(wBonusesFound)
 	xor a
 	ld [hli], a
 	ld [hli], a
@@ -6530,7 +6530,7 @@ State_LoadLevel::
 	add a, a
 	add a, a
 	ld l, a
-	ld h, $d4
+	ld h, HIGH(wBonusesFound)
 	ld a, [hl]
 	and $0f
 	ld [hli], a
@@ -7240,7 +7240,7 @@ DrawPauseScreen::
 	ldh [hSpriteFrame + 1], a
 	ld a, $00
 	ldh [hSpriteLayerPos], a
-	ld a, $c0
+	ld a, HIGH(wShadowOAM)
 	ldh [hSpriteLayerHigh], a
 	xor a
 	ldh [hSpriteAttr], a
@@ -7598,7 +7598,7 @@ PreloadObjPalettes::
 	add a, a
 	ld b, a
 	push hl
-	ld h, $d6
+	ld h, HIGH(wObjPaletteSlots)
 	ld l, a
 	inc [hl]
 	inc l
@@ -7648,7 +7648,7 @@ PreloadObjPalettes::
 AllocObjPalette::
 	add a, a
 	ret z
-	ld h, $d6
+	ld h, HIGH(wObjPaletteSlots)
 	ld l, a
 	ld a, $04
 	ldh [rSVBK], a
@@ -7677,7 +7677,7 @@ AllocObjPalette::
 	push de
 	add a, $80
 	ld c, a
-	ld b, $d6
+	ld b, HIGH(wObjPaletteSlots)
 	ld a, [bc]
 	inc l
 	push hl
@@ -7688,7 +7688,7 @@ AllocObjPalette::
 	add a, a
 	add a, $82
 	ld e, a
-	ld d, $c1
+	ld d, HIGH(wBGPalettes)
 	ld a, [$4000]
 	push af
 	ld a, $80
@@ -7723,7 +7723,7 @@ AllocObjPalette::
 FreeObjPalette::
 	add a, a
 	ret z
-	ld h, $d6
+	ld h, HIGH(wObjPaletteSlots)
 	ld l, a
 	ld a, $04
 	ldh [rSVBK], a
@@ -7739,7 +7739,7 @@ FreeObjPalette::
 	ldh [hFreeObjPalettes], a
 	add a, $7f
 	ld c, a
-	ld b, $d6
+	ld b, HIGH(wObjPaletteSlots)
 	ld a, [hl]
 	ld [bc], a
 	pop bc
@@ -7870,7 +7870,7 @@ FadePalettesToBlack::
 	ld b, $00
 .next_colour:
 	push bc
-	ld h, $c1
+	ld h, HIGH(wBGPalettes)
 	ld l, b
 	ld a, [hli]
 	ld e, a
@@ -7893,7 +7893,7 @@ FadePalettesToBlack::
 .store:
 	ld d, h
 	ld e, l
-	ld h, $c2
+	ld h, HIGH(wBGPalettesOut)
 	ld l, b
 	ld a, e
 	ld [hli], a
@@ -7912,7 +7912,7 @@ FadePalettesToWhite::
 	ld b, $00
 .next_colour:
 	push bc
-	ld h, $c1
+	ld h, HIGH(wBGPalettes)
 	ld l, b
 	ld a, [hli]
 	cpl
@@ -7938,7 +7938,7 @@ FadePalettesToWhite::
 .store:
 	ld d, h
 	ld e, l
-	ld h, $c2
+	ld h, HIGH(wBGPalettesOut)
 	ld l, b
 	ld a, e
 	cpl
@@ -8088,7 +8088,7 @@ IsMusicPlaying::
 CheckChannelSFX::
 	ld a, $04
 	ldh [rSVBK], a
-	ld a, $cf
+	ld a, HIGH(wSoundChannel1) - 1
 	add a, d
 	ld h, a
 	ld l, $39
@@ -8115,7 +8115,7 @@ StartSFX::
 	ld d, [hl]
 	ld e, a
 	ld h, b
-	ld a, $d0
+	ld a, HIGH(wSoundChannel1)
 	sub h
 	jr nz, .not_channel_1
 	ldh [rNR10], a
@@ -8446,7 +8446,7 @@ PlaySong::
 	add hl, bc
 	ld e, l
 	ld d, h
-	ld h, $d0
+	ld h, HIGH(wSoundChannel1)
 .init_channel:
 	ld l, $21
 	ld a, [de]
@@ -8502,25 +8502,25 @@ StartQueuedSFX::
 	ld a, [wSFXQueue]
 	or a
 	jr z, .check_queue_2
-	ld b, $d0
+	ld b, HIGH(wSoundChannel1)
 	call StartSFX
 .check_queue_2:
 	ld a, [wSFXQueue + 1]
 	or a
 	jr z, .check_queue_3
-	ld b, $d1
+	ld b, HIGH(wSoundChannel2)
 	call StartSFX
 .check_queue_3:
 	ld a, [wSFXQueue + 2]
 	or a
 	jr z, .check_queue_4
-	ld b, $d2
+	ld b, HIGH(wSoundChannel3)
 	call StartSFX
 .check_queue_4:
 	ld a, [wSFXQueue + 3]
 	or a
 	jr z, .clear_queue
-	ld b, $d3
+	ld b, HIGH(wSoundChannel4)
 	call StartSFX
 .clear_queue:
 	xor a
@@ -8539,7 +8539,7 @@ UpdateMusic::
 	inc hl
 	rra
 	ld [hl], a
-	ld h, $d0
+	ld h, HIGH(wSoundChannel1)
 .next_channel:
 	ld a, [wMusicBank]
 	ld [rROMB0], a
@@ -8555,10 +8555,10 @@ UpdateMusic::
 	call nz, UpdateSFXChannel
 	inc h
 	ld a, h
-	cp $d4
+	cp HIGH(wSoundChannel4) + 1
 	jr nz, .next_channel
 	ld de, $ff11
-	ld h, $d0
+	ld h, HIGH(wSoundChannel1)
 .write_channel:
 	ld l, $51
 	ld c, [hl]
@@ -8596,7 +8596,7 @@ UpdateMusic::
 	inc e
 	inc h
 	ld a, h
-	cp $d4
+	cp HIGH(wSoundChannel4) + 1
 	jr c, .write_channel
 	ld a, [wMusicSweepActive]
 	and a
@@ -9595,7 +9595,7 @@ MusCmd_TransposeAdd::
 MusCmd_TransposeAll::
 	ld h, b
 	ld a, [de]
-	ld b, $d0
+	ld b, HIGH(wSoundChannel1)
 	ld c, $28
 	ld [bc], a
 	inc b
@@ -10165,18 +10165,18 @@ DespawnIfOutOfRange::
 	or a
 	jr z, .check_position
 	ld l, a
-	ld h, $a8
+	ld h, HIGH(sLevelObjState)
 	bit 6, [hl]
 	jr z, .check_spawn_point
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 	ld a, [hl]
 	or a
 	ret nz
 .check_spawn_point:
-	ld h, $a8
+	ld h, HIGH(sLevelObjState)
 	bit 1, [hl]
 	jr nz, .check_position
-	ld h, $a9
+	ld h, HIGH(sLevelObjX)
 	ld e, [hl]
 	inc h
 	ld d, [hl]
@@ -10196,7 +10196,7 @@ DespawnIfOutOfRange::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, [hl]
-	ld h, $ab
+	ld h, HIGH(sLevelObjY)
 	ld e, [hl]
 	inc h
 	ld d, [hl]
@@ -10266,7 +10266,7 @@ GetOffsetFromSpawnX::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, [hl]
-	ld h, $a9
+	ld h, HIGH(sLevelObjX)
 	ld e, [hl]
 	inc h
 	ld d, [hl]
@@ -10288,7 +10288,7 @@ GetOffsetFromSpawnY::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, [hl]
-	ld h, $ab
+	ld h, HIGH(sLevelObjY)
 	ld e, [hl]
 	inc h
 	ld d, [hl]
@@ -10718,10 +10718,10 @@ MusicCommandHandlers::
 
 
 FarCall_A_HL::
-	ldh [$ff9b], a
+	ldh [hFE_FarCallBank], a
 	ldh a, [hFE_ROMBank]
 	push af
-	ldh a, [$ff9b]
+	ldh a, [hFE_FarCallBank]
 	ldh [hFE_ROMBank], a
 	ld [rROMB0], a
 	ld a, $3f

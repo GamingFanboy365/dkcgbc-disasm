@@ -225,7 +225,7 @@ WorldMap_DrawLevelMarkers::
 .loop_41a9:
 	push bc
 	push hl
-	ld h, $c8
+	ld h, HIGH(wMapNodeState)
 	ld l, c
 	ld a, [hl]
 	cp $ff
@@ -298,7 +298,7 @@ WorldMap_DrawCursor::
 	push hl
 	ld a, [wMapNode]
 	ld c, a
-	ld b, $ca
+	ld b, HIGH(wMapNodePaths)
 	ld a, [bc]
 	ld e, a
 	or a
@@ -460,16 +460,16 @@ WorldMap_SetUpMarkers::
 	inc e
 .done_42f3:
 	ld a, $ff
-	ld d, $c8
+	ld d, HIGH(wMapNodeState)
 	ld [de], a
 	ret
 
 .loop_42f9:
-	ld d, $c8
+	ld d, HIGH(wMapNodeState)
 	ld [de], a
-	ld d, $c9
+	ld d, HIGH(wMapNodeExits)
 	ld [de], a
-	ld d, $ca
+	ld d, HIGH(wMapNodePaths)
 	ld [de], a
 	jr .loop_42eb
 
@@ -503,7 +503,7 @@ WorldMap_SetUpMarkers::
 	pop hl
 	bit 4, [hl]
 	jr z, .skip
-	ld d, $c9
+	ld d, HIGH(wMapNodeExits)
 	ld a, [de]
 	or $01
 	ld [de], a
@@ -565,7 +565,7 @@ WorldMap_SetUpMarkers::
 	ld a, [hl]
 	push af
 	add a, $04
-	ld d, $c8
+	ld d, HIGH(wMapNodeState)
 	ld [de], a
 	ld a, [bc]
 	ld l, a
@@ -583,10 +583,10 @@ WorldMap_SetUpMarkers::
 	rrca
 	add a, l
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 	bit 6, [hl]
 	jp z, .loop_42eb
-	ld d, $c9
+	ld d, HIGH(wMapNodeExits)
 	ld a, [de]
 	or $01
 	ld [de], a
@@ -608,7 +608,7 @@ WorldMap_SetUpMarkers::
 	jr z, .else_43d9
 .loop_43c8:
 	ld a, $01
-	ld d, $c8
+	ld d, HIGH(wMapNodeState)
 	ld [de], a
 	ld a, [bc]
 	ld l, a
@@ -623,7 +623,7 @@ WorldMap_SetUpMarkers::
 	cp $06
 	jr z, .loop_43c8
 	ld a, $01
-	ld d, $c8
+	ld d, HIGH(wMapNodeState)
 	ld [de], a
 	ld a, [bc]
 	ld l, a
@@ -654,7 +654,7 @@ WorldMap_SetUpMarkers::
 	cp $06
 	jr z, .else_4422
 	ld a, $03
-	ld d, $c8
+	ld d, HIGH(wMapNodeState)
 	ld [de], a
 	ld a, [bc]
 	ld l, a
@@ -667,7 +667,7 @@ WorldMap_SetUpMarkers::
 
 .else_4422:
 	xor a
-	ld d, $c8
+	ld d, HIGH(wMapNodeState)
 	ld [de], a
 	ld a, [bc]
 	ld l, a
@@ -683,7 +683,7 @@ WorldMap_SetUpMarkers::
 	ld a, $00
 	jp nc, .loop_42f9
 	ld a, $14
-	ld d, $c8
+	ld d, HIGH(wMapNodeState)
 	ld [de], a
 	ld a, [bc]
 	ld l, a
@@ -700,7 +700,7 @@ WorldMap_GetLevelState::
 	rrca
 	or l
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 	ld a, [wGameModeBit]
 	and [hl]
 	jr z, .done_4464
@@ -713,7 +713,7 @@ WorldMap_GetLevelState::
 .done_4464:
 	ld a, $03
 .done_4466:
-	ld d, $c8
+	ld d, HIGH(wMapNodeState)
 	ld [de], a
 	ret
 
@@ -726,7 +726,7 @@ WorldMap_GetPathBits::
 	adc a, $4d
 	ld h, a
 	ld a, [hl]
-	ld d, $ca
+	ld d, HIGH(wMapNodePaths)
 	ld [de], a
 	ld l, a
 	ld h, $00
@@ -750,7 +750,7 @@ WorldMap_GetPathBits::
 	jr z, .done
 	set 5, h
 .done:
-	ld d, $c9
+	ld d, HIGH(wMapNodeExits)
 	ld a, h
 	ld [de], a
 	ret

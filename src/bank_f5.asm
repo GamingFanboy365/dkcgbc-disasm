@@ -964,7 +964,7 @@ Cranky_StartHBlankDMA::
 Cranky_RestoreBGMap::
 	ld a, $02
 	ldh [rSVBK], a
-	ld hl, $d800
+	ld hl, wCranky_SavedBGMap
 	ld bc, wCranky_ScreenBuffer
 	ld de, $0800
 	ld a, $45
@@ -1190,8 +1190,8 @@ Cranky_ResetState::
 	inc c
 	dec b
 	jr nz, .loop_46a2
-	ld hl, $ffad
-	ld c, $bd
+	ld hl, hCranky_LinkIn
+	ld c, LOW(hCranky_LinkIn2)
 	ld b, $10
 .loop_46af:
 	ld [hli], a
@@ -1638,7 +1638,7 @@ Cranky_DrawScreen::
 	and $03
 	dec a
 	jr nz, .loop_49dc
-	ld b, $cb
+	ld b, HIGH(wCranky_OAMBuffer)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -1670,7 +1670,7 @@ Cranky_DrawScreen::
 	and $03
 	dec a
 	jr nz, .loop_4a24
-	ld b, $cb
+	ld b, HIGH(wCranky_OAMBuffer)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL

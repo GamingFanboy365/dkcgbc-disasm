@@ -411,6 +411,7 @@ FE_RAM_NAMES = {
     0xC8E7: "FE_FarCopySprites", # $F0:528B, by FE_InstallSpriteCopy
     0xC930: "FE_UpdateSound",    # $F0:52F8, by FE_InstallSoundRoutines
     0xC94B: "FE_PlaySong",       # $F0:5313
+    0xCCF5: "FE_VBlankMenuColours",  # 3 colours after FE_VBlank_MenuBody's code
     0xFF87: "FE_OAMDMA",         # $F0:4016 (HRAM)
 }
 
@@ -434,6 +435,7 @@ FISHING_RAM_NAMES = {
     0xCCA5: "Fishing_VBlank",            # updates the sound
     0xCCC0: "Fishing_STATScroll",        # scroll split at lines $2a and $3f
     0xCCE2: "Fishing_STATSample",       # one sample byte to NR50; Fishing_STATPatch jumps here on every other scanline
+    0xFF80: "Fishing_OAMDMA",            # OAM DMA (HRAM); Fishing_VBlankWork sets the page it copies
     # operands the game rewrites inside that code
     0xCCDE: "Fishing_STATPatch",         # 2 bytes of Fishing_STATScroll, set to nop nop when samples stop
     0xCCE3: "Fishing_SampleBank",        # operand of Fishing_STATSample's ld a, n (the sample's bank)

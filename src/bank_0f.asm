@@ -24,7 +24,7 @@ Shop_CandysChallenge::
 	rrca
 	add a, l
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 	xor a
 	bit 6, [hl]
 	jr z, .skip
@@ -875,7 +875,7 @@ NewGame_InitState::
 	rrca
 	add a, $30
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 	ld a, [hli]
 	ld [wPlayTimeHours], a
 	ld a, [hli]
@@ -904,7 +904,7 @@ NewGame_InitState::
 	rrca
 	rrca
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 	xor a
 	ld c, $18
 .loop_463f:
@@ -931,7 +931,7 @@ Save_MarkLevelCleared::
 	rrca
 	or l
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 	ld a, [hl]
 	and $07
 	jr nz, .skip_466d
@@ -977,7 +977,7 @@ Save_MarkLevelCleared::
 	add a, a
 	add a, a
 	ld l, a
-	ld h, $d4
+	ld h, HIGH(wBonusesFound)
 	ld a, [hli]
 	ld c, a
 	ld a, [hli]
@@ -1066,7 +1066,7 @@ Save_CheckFiles::
 	ld c, $40
 .loop_475b:
 	push bc
-	ld h, $b3
+	ld h, HIGH(sSaveBackup3)
 	ld b, [hl]
 	dec h
 	ld c, [hl]
@@ -1121,7 +1121,7 @@ Save_CheckFiles::
 	rrca
 	rrca
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 	ld c, $40
 	xor a
 .loop_47a2:
@@ -1143,8 +1143,8 @@ Save_WriteFile::
 	rrca
 	ld e, a
 	ld l, a
-	ld d, $b0
-	ld h, $b1
+	ld d, HIGH(sSaveFile0)
+	ld h, HIGH(sSaveBackup1)
 	ld bc, $0040
 	call CopyBytes
 	ld a, [wSaveFile]
@@ -1152,8 +1152,8 @@ Save_WriteFile::
 	rrca
 	ld e, a
 	ld l, a
-	ld d, $b0
-	ld h, $b2
+	ld d, HIGH(sSaveFile0)
+	ld h, HIGH(sSaveBackup2)
 	ld bc, $0040
 	call CopyBytes
 	ld a, [wSaveFile]
@@ -1161,8 +1161,8 @@ Save_WriteFile::
 	rrca
 	ld e, a
 	ld l, a
-	ld d, $b0
-	ld h, $b3
+	ld d, HIGH(sSaveFile0)
+	ld h, HIGH(sSaveBackup3)
 	ld bc, $0040
 	call CopyBytes
 	ret
@@ -1172,8 +1172,8 @@ Save_Checksum::
 	rrca
 	rrca
 	ld l, a
-	ld h, $b0
-	ld bc, sLevelObjects + $255
+	ld h, HIGH(sSaveFile0)
+	ld bc, $aa55
 	ld e, $3e
 .loop:
 	ld a, [hli]
@@ -1196,7 +1196,7 @@ Save_EraseFile::
 	rrca
 	rrca
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 	ld c, $40
 	xor a
 .loop:
@@ -1219,7 +1219,7 @@ Save_ComputeSummaries::
 	add a, a
 	add a, $40
 	ld l, a
-	ld h, $c3
+	ld h, HIGH(wFileSummaries)
 	ld [hl], e
 	inc l
 	ld [hl], d
@@ -1245,7 +1245,7 @@ Save_ComputeSummaries::
 	rrca
 	rrca
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 .loop_4845:
 	ld a, [hl]
 	bit 5, a
@@ -1263,9 +1263,9 @@ Save_ComputeSummaries::
 	srl a
 	srl a
 	srl a
-	add a, $c2
+	add a, LOW(sStickersFound)
 	ld l, a
-	adc a, $b0
+	adc a, HIGH(sStickersFound)
 	sub l
 	ld h, a
 	ld a, e
@@ -1329,7 +1329,7 @@ Save_CountCompletion::
 	rrca
 	inc a
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 	ld de, $0000
 	ld c, $22
 .loop_48d4:

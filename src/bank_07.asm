@@ -234,11 +234,11 @@ Title_UpdatePalettes::
 	ld b, a
 	ld c, $08
 	push hl
-	ld h, $c2
+	ld h, HIGH(wBGPalettesOut)
 	ld a, $00
 	add a, e
 	ld l, a
-	ld d, $ce
+	ld d, HIGH(wTitlePalettes)
 	ld a, $00
 	add a, b
 	ld e, a

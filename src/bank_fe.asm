@@ -130,7 +130,7 @@ Cranky_MainLoop::
 	call Cranky_AnimateBackgroundTiles
 	call Cranky_DrawAmmo
 	call Cranky_FlashScreen
-	ld b, $cb
+	ld b, HIGH(wCranky_OAMBuffer)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -261,7 +261,7 @@ Cranky_EndingFrame::
 	call Cranky_AnimateBackgroundTiles
 	call Cranky_DrawAmmo
 	call Cranky_FlashScreen
-	ld b, $cb
+	ld b, HIGH(wCranky_OAMBuffer)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -460,7 +460,7 @@ Cranky_CheckWon::
 	and $03
 	dec a
 	jr nz, .loop_4386
-	ld b, $c0
+	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -507,7 +507,7 @@ Cranky_CheckWon::
 	and $03
 	dec a
 	jr nz, .loop_43de
-	ld b, $c0
+	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -723,7 +723,7 @@ Cranky_GalleonGunner_WinEffectBody::
 	call Cranky_UpdateTileAnims
 	call Cranky_AnimateBackgroundTiles
 	call Cranky_DrawAmmo
-	ld b, $cb
+	ld b, HIGH(wCranky_OAMBuffer)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -812,7 +812,7 @@ Cranky_TallyBonus::
 	call Cranky_UpdateTileAnims
 	call Cranky_AnimateBackgroundTiles
 	call Cranky_DrawAmmo
-	ld b, $cb
+	ld b, HIGH(wCranky_OAMBuffer)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -867,7 +867,7 @@ Cranky_TallyFrame::
 	call Cranky_DrawTimer
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
-	ld b, $cb
+	ld b, HIGH(wCranky_OAMBuffer)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -3805,7 +3805,7 @@ Cranky_ResumeFromPause::
 	call FarCall_A_HL
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
-	ld b, $c0
+	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -3823,7 +3823,7 @@ Cranky_ResumeFromPause::
 	call Cranky_DrawPauseText
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
-	ld b, $c0
+	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -3847,7 +3847,7 @@ Cranky_ResumeFromPause::
 	call FarCall_A_HL
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
-	ld b, $c0
+	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -3873,7 +3873,7 @@ Cranky_Pause::
 	call FarCall_A_HL
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
-	ld b, $c0
+	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -3912,7 +3912,7 @@ Cranky_Pause::
 	call FarCall_A_HL
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
-	ld b, $c0
+	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -3942,7 +3942,7 @@ Cranky_Pause::
 	call FarCall_A_HL
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
-	ld b, $c0
+	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -3957,7 +3957,7 @@ Cranky_Pause::
 	call FarCall_A_HL
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
-	ld b, $c0
+	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -4031,7 +4031,7 @@ Cranky_PauseShowCursor::
 	inc e
 	inc e
 	inc e
-	ld d, $c0
+	ld d, HIGH(wFE_ShadowOAM)
 	ld a, [wCranky_PauseItem]
 	ld hl, wCranky_PauseCursorY
 	add a, l
@@ -4051,7 +4051,7 @@ Cranky_PauseShowCursor::
 	jr nz, .loop
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
-	ld b, $c0
+	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -4070,7 +4070,7 @@ Cranky_PauseHideCursor::
 	inc e
 	inc e
 	inc e
-	ld d, $c0
+	ld d, HIGH(wFE_ShadowOAM)
 	ld a, [wCranky_PauseItem]
 	ld hl, wCranky_PauseCursorY
 	add a, l
@@ -4090,7 +4090,7 @@ Cranky_PauseHideCursor::
 	jr nz, .loop
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
-	ld b, $c0
+	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -4149,7 +4149,7 @@ Cranky_DrawPauseText::
 	ld a, $f0
 	ld [wFE_FarBank], a
 	push de
-	ld d, $c0
+	ld d, HIGH(wFE_ShadowOAM)
 .loop:
 	ld a, [hli]
 	cp $87
@@ -4653,7 +4653,7 @@ Cranky_DrawTarget::
 	and $e0
 	ld l, a
 	xor h
-	add a, $d4
+	add a, HIGH(wCranky_ScreenBuffer + $400)
 	ld h, a
 	ld a, b
 	add a, l
@@ -8176,7 +8176,7 @@ Cranky_Wanted_ShowPoster::
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
 	call Cranky_AnimateBackgroundTiles
-	ld b, $cb
+	ld b, HIGH(wCranky_OAMBuffer)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -8207,7 +8207,7 @@ Cranky_Wanted_PosterFrames::
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
 	call Cranky_AnimateBackgroundTiles
-	ld b, $cb
+	ld b, HIGH(wCranky_OAMBuffer)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
@@ -9082,8 +9082,8 @@ Cranky_NextWave::
 Cranky_LinkPacket_Code::
 	ldh a, [hCranky_LinkReceivePos + 1]
 	ld e, a
-	ld d, $ca
-	ld c, $9d
+	ld d, HIGH(wCranky_LinkBuffer)
+	ld c, LOW(hCranky_LinkOut)
 	ld hl, $0000
 	ld b, $0e
 .loop:
@@ -9115,11 +9115,11 @@ Cranky_LinkPacket_Code::
 
 
 Cranky_LinkSendPacket_Code::
-	ld c, $ad
+	ld c, LOW(hCranky_LinkIn)
 	ldh a, [hCranky_LinkSending]
 	or a
 	jr z, .skip
-	ld c, $bd
+	ld c, LOW(hCranky_LinkIn2)
 .skip:
 	ld a, c
 	ldh [hCranky_LinkPos], a
@@ -9176,7 +9176,7 @@ Cranky_LinkExchangeByte_Code::
 
 
 Cranky_LinkStart_Code::
-	ld hl, $ff9d
+	ld hl, hCranky_LinkOut
 	ld a, l
 	ldh [hCranky_LinkPos], a
 	ld a, $10
@@ -9547,7 +9547,7 @@ Cranky_LinkReceiveState::
 	ld hl, wCranky_LinkIn
 	ldh a, [hCranky_LinkReceivePos]
 	ld c, a
-	ld b, $ca
+	ld b, HIGH(wCranky_LinkBuffer)
 	ld d, $10
 .loop_7760:
 	ld a, [bc]
@@ -9577,7 +9577,7 @@ Cranky_LinkReceiveState::
 	and $03
 	dec a
 	jr nz, .loop_7781
-	ld b, $c0
+	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL

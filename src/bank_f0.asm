@@ -264,7 +264,7 @@ FE_SetDoubleSpeed::
 FE_SaveHRAM::
 	ld a, $06
 	ldh [rSVBK], a
-	ld hl, $ff80
+	ld hl, _HRAM
 	ld bc, wFE_SavedHRAM
 	ld d, $7f
 	call FE_CopyBytesShort
@@ -280,7 +280,7 @@ FE_SaveState::
 	ld bc, wFE_SavedState
 	ld de, $0780
 	call FE_CopyBytes
-	ld hl, $ff80
+	ld hl, _HRAM
 	ld bc, wFE_SavedHRAMState
 	ld d, $7f
 	call FE_CopyBytesShort
@@ -292,7 +292,7 @@ FE_SaveState::
 FE_RestoreHRAM::
 	ld a, $06
 	ldh [rSVBK], a
-	ld bc, $ff80
+	ld bc, _HRAM
 	ld hl, wFE_SavedHRAM
 	ld d, $7f
 	call FE_CopyBytesShort
@@ -335,7 +335,7 @@ FE_RestoreState::
 	ld hl, wFE_SavedState
 	ld de, $0780
 	call FE_CopyBytes
-	ld bc, $ff80
+	ld bc, _HRAM
 	ld hl, wFE_SavedHRAMState
 	ld d, $7f
 	call FE_CopyBytesShort
@@ -1838,7 +1838,7 @@ FE_LoadPictureForPrinter::
 	ld a, d
 	cp $e0
 	jr nz, .skip_4962
-	ld d, $d0
+	ld d, HIGH(wWRAMX)
 	ld hl, rSVBK
 	inc [hl]
 .skip_4962:
@@ -1901,7 +1901,7 @@ FE_LoadPictureForPrinter::
 	ldh a, [rSVBK]
 	inc a
 	ldh [rSVBK], a
-	ld d, $d0
+	ld d, HIGH(wWRAMX)
 .skip_49b9:
 	xor a
 	pop bc
@@ -2182,7 +2182,7 @@ FE_DrawSpriteAnim::
 	add hl, de
 	add hl, de
 	ld e, a
-	ld d, $c0
+	ld d, HIGH(wFE_ShadowOAM)
 	call FE_PlaceSpritesSteppedFlip
 	ld a, c
 	cp $00
@@ -2220,7 +2220,7 @@ FE_DrawSpriteAnim::
 	ld a, d
 	ld d, $00
 	add hl, de
-	ld d, $c0
+	ld d, HIGH(wFE_ShadowOAM)
 	ld e, a
 	call FE_PlaceSpritesFixed
 	ld a, c
@@ -2263,7 +2263,7 @@ FE_DrawSpriteAnim::
 	ld a, d
 	ld d, $00
 	add hl, de
-	ld d, $c0
+	ld d, HIGH(wFE_ShadowOAM)
 	ld e, a
 	push hl
 	push de
@@ -2307,7 +2307,7 @@ FE_DrawSpriteAnim::
 	ld a, d
 	ld d, $00
 	add hl, de
-	ld d, $c0
+	ld d, HIGH(wFE_ShadowOAM)
 	ld e, a
 	push hl
 	push de
@@ -2351,7 +2351,7 @@ FE_DrawSpriteAnim::
 	ld a, d
 	ld d, $00
 	add hl, de
-	ld d, $c0
+	ld d, HIGH(wFE_ShadowOAM)
 	ld e, a
 	push hl
 	push de
@@ -2397,7 +2397,7 @@ FE_PlaceSpritesFixed::
 	ld l, [hl]
 	ld h, a
 	ld a, d
-	ld d, $c0
+	ld d, HIGH(wFE_ShadowOAM)
 .loop:
 	push af
 	ld a, e
@@ -2461,7 +2461,7 @@ FE_PlaceSpritesStepped::
 	ld l, [hl]
 	ld h, a
 	ld a, d
-	ld d, $c0
+	ld d, HIGH(wFE_ShadowOAM)
 .loop:
 	push af
 	ld a, e
@@ -2563,7 +2563,7 @@ FE_PlaceSpritesSteppedFlip::
 
 .else_51b8:
 	ld a, d
-	ld d, $c0
+	ld d, HIGH(wFE_ShadowOAM)
 .loop_51bb:
 	push af
 	ld a, e
@@ -2606,7 +2606,7 @@ FE_PlaceSpritesSteppedFlip::
 	add a, b
 	ld b, a
 	ld a, d
-	ld d, $c0
+	ld d, HIGH(wFE_ShadowOAM)
 .loop_51ec:
 	push af
 	ld a, e
@@ -2663,7 +2663,7 @@ FE_PlaceSpritesSteppedFlip::
 	add a, c
 	ld c, a
 	ld a, d
-	ld d, $c0
+	ld d, HIGH(wFE_ShadowOAM)
 .loop_5229:
 	push af
 	ld a, e
@@ -2710,7 +2710,7 @@ FE_PlaceSpritesSteppedFlip::
 	add a, b
 	ld b, a
 	ld a, d
-	ld d, $c0
+	ld d, HIGH(wFE_ShadowOAM)
 .loop_525f:
 	push af
 	ld a, e
@@ -5060,7 +5060,7 @@ FE_DrawText::
 	ld h, $00
 	add hl, hl
 	add hl, hl
-	ld b, $d4
+	ld b, HIGH(wFE_ScreenBuffer + $400)
 	add hl, bc
 	ld b, h
 	ld c, l
@@ -5141,7 +5141,7 @@ FE_DrawTextOnMap::
 	ld h, $00
 	add hl, hl
 	add hl, hl
-	ld b, $d4
+	ld b, HIGH(wFE_ScreenBuffer + $400)
 	add hl, bc
 	ld b, h
 	ld c, l
@@ -5219,7 +5219,7 @@ FE_DrawBox::
 	ld e, d
 	add hl, hl
 	add hl, hl
-	ld d, $d4
+	ld d, HIGH(wFE_ScreenBuffer + $400)
 	add hl, de
 	ld a, $02
 	ldh [rSVBK], a

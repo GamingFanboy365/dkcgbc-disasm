@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hints  # noqa: E402
 import objfields  # noqa: E402
 import ramnames  # noqa: E402
+import rampages  # noqa: E402
 from run_trace import make  # noqa: E402
 from tracer import BANK_SIZE, off  # noqa: E402
 from hwregs import HW_REGS  # noqa: E402
@@ -320,8 +321,11 @@ class Emitter:
                     return t.replace("{n8}", "%s(%s)" % (fr[2], lab))
         if "{n16}" in t:
             v = i.imm
-            txt = None
-            if 0xF0 <= bank <= 0xFE and v in hints.FE_RAM_NAMES:
+            routine = self.names.get(self.scope_of(o))
+            txt = rampages.word_name(bank, routine, v)
+            if txt or rampages.is_number(bank, routine, v):
+                pass
+            elif 0xF0 <= bank <= 0xFE and v in hints.FE_RAM_NAMES:
                 txt = hints.FE_RAM_NAMES[v]
             elif 0x50 <= bank <= 0x56 and v in hints.FISHING_RAM_NAMES:
                 txt = hints.FISHING_RAM_NAMES[v]
@@ -379,6 +383,9 @@ class Emitter:
                 lab = self.qref(tb, target)
                 if lab:
                     txt = "%s(%s)" % (part, lab)
+            if txt is None:
+                scope = self.scope_of(o)
+                txt = rampages.byte_name(bank, self.names.get(scope), t.split("{n8}")[0].rstrip(" ,"), i.imm)
             t = t.replace("{n8}", txt or hexb(i.imm))
         elif "{s8}" in t:
             v = i.imm - 0x100 if i.imm >= 0x80 else i.imm
@@ -530,7 +537,14 @@ class Emitter:
                     return hints.FISHING_RAM_NAMES[a]
                 return "RAMCode_%02x_%04x" % (bank, a)
 
+            routine = self.names.get(o)
+
+            def byte_name(op, v):
+                return rampages.byte_name(bank, routine, op, v)
+
             def ext_name(v, tmpl):
+                if tmpl != "ldh" and rampages.word_name(bank, routine, v):
+                    return rampages.word_name(bank, routine, v)
                 if tmpl == "ldh" or (v >= 0xFF00 and ("[{n16}]" in tmpl or tmpl.startswith("ld hl,"))):
                     return HW_REGS.get(v) or (self.ram_name_at(v, bank, 0) if fe or fish else None)
                 if (tmpl.startswith("jp") or tmpl.startswith("call")) and v < 0x4000:
@@ -538,7 +552,7 @@ class Emitter:
                 if (fe or fish) and 0xA000 <= v < 0xFF00 and not tmpl.startswith("ld bc,"):
                     return self.ram_name_at(v, bank, 0)
                 return None
-            consts, body = ramcode.lines(buf, dst, ents, name_of, ext_name)
+            consts, body = ramcode.lines(buf, dst, ents, name_of, ext_name, byte_name)
             # entry points named in ramnames.FE_RAM_CODE are defined in ram.inc
             consts = [(nm, a) for nm, a in consts if not nm.startswith(("FE_", "Cranky_", "Fishing_"))]
             res = [(o, "; runs from $%04x" % dst)]
@@ -873,6 +887,7 @@ class Emitter:
             for b in sorted(self.gfx_deps):
                 f.write("src/bank_%02x.o: %s\n" % (b, " ".join(sorted(set(self.gfx_deps[b])))))
         t = self.t
+        rampages.check_used()
         total = sum(i.length for i in t.insns.values())
         print("banks with code:", " ".join("%02x" % b for b in code))
         print("traced code bytes: %d, functions: %d" % (total, len(self.names)))

@@ -11,7 +11,7 @@ Obj_ReleaseSpawnGroup::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, [hl]
-	ld h, $a8
+	ld h, HIGH(sLevelObjState)
 	bit 0, [hl]
 	jr nz, .jp_NextObject
 	ld a, $04
@@ -21,7 +21,7 @@ Obj_ReleaseSpawnGroup::
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 .loop:
 	ld a, [de]
 	inc de
@@ -502,7 +502,7 @@ CollideWithTerrain::
 	bit 7, a
 	ret nz
 	ld e, a
-	ld d, $d5
+	ld d, HIGH(wPlatforms)
 	ld hl, wObjects + OBJ_YSUB
 	add hl, bc
 	ld a, [de]
@@ -1922,7 +1922,7 @@ BonusPrize_WaitCollected::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, [hl]
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 	ld a, [hl]
 	or a
 	jr nz, .skip
@@ -1999,7 +1999,7 @@ Bonus_ShowPrize::
 	ld a, [hl]
 	ldh [hSavedSlot], a
 	ld l, a
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 	inc [hl]
 	rst_farcall SaveObjectPosition
 	ld hl, wObjects + BONUS_PRIZE
@@ -2091,14 +2091,14 @@ BonusCoin_Count::
 	rrca
 	add a, l
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 	set 6, [hl]
 	ld a, [wSaveFile]
 	rrca
 	rrca
 	add a, $35
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 	inc [hl]
 	push bc
 	rst_farcall Save_WriteFile
@@ -3436,7 +3436,7 @@ OpenedWall::
 	add a, a
 	add a, a
 	ld l, a
-	ld h, $d4
+	ld h, HIGH(wBonusesFound)
 	ld a, [hli]
 	and e
 	jr nz, .else
@@ -3473,7 +3473,7 @@ BreakableWall::
 	add a, a
 	add a, a
 	ld l, a
-	ld h, $d4
+	ld h, HIGH(wBonusesFound)
 	ld a, [hli]
 	and e
 	jr nz, .else
@@ -3488,7 +3488,7 @@ BreakableWall::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, a
-	ld h, $a8
+	ld h, HIGH(sLevelObjState)
 	bit 2, [hl]
 	jr nz, .continue_55e0
 	set 2, [hl]
@@ -3536,7 +3536,7 @@ Entrance::
 	add a, a
 	add a, a
 	ld l, a
-	ld h, $d4
+	ld h, HIGH(wBonusesFound)
 	ld a, [hli]
 	and e
 	jr nz, .else
@@ -3552,7 +3552,7 @@ Entrance::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, a
-	ld h, $a8
+	ld h, HIGH(sLevelObjState)
 	bit 2, [hl]
 	jr nz, .continue_5643
 	set 2, [hl]
@@ -3593,7 +3593,7 @@ Entrance_BananaHoard::
 	rrca
 	or $29
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 	ld a, [hl]
 	and $07
 	jr z, .skip
@@ -3754,7 +3754,7 @@ Sticker_Count::
 	rrca
 	or l
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 	set 5, [hl]
 	rst_farcall Save_WriteFile
 	pop bc
@@ -3806,7 +3806,7 @@ IsStickerAvailable::
 	rrca
 	or l
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 	bit 5, [hl]
 	ret
 
@@ -3824,7 +3824,7 @@ SetLevelFlag::
 	add a, a
 	add a, a
 	ld l, a
-	ld h, $d4
+	ld h, HIGH(wBonusesFound)
 	ld a, [hl]
 	or e
 	ld [hli], a
@@ -3859,7 +3859,7 @@ InitBuriedItem::
 	add a, a
 	add a, a
 	ld l, a
-	ld h, $d4
+	ld h, HIGH(wBonusesFound)
 	pop af
 	or a
 	jr nz, .else_580d
@@ -4421,7 +4421,7 @@ AnimalCrate::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, [hl]
-	ld h, $a8
+	ld h, HIGH(sLevelObjState)
 	bit 2, [hl]
 	jr z, .continue
 	ld a, [wPlayer + PLAYER_ANIMAL]
@@ -5203,7 +5203,7 @@ ObjectDigits::
 	db %00110000, %01001000, %00010000, %01001000, %00110000 ; 3
 
 MiniAnimalToken_Draw::
-	ld h, $c5
+	ld h, HIGH(wSpriteLayer0)
 	ldh a, [hSpriteLayerFill]
 	ld l, a
 	add a, $08
@@ -5249,7 +5249,7 @@ AnimalBonus_DrawCount::
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld h, $c5
+	ld h, HIGH(wSpriteLayer0)
 	ldh a, [hSpriteLayerFill]
 	ld l, a
 	ld a, $14
@@ -5333,7 +5333,7 @@ AnimalBonus_DrawCount::
 	and $f0
 	ret z
 .skip:
-	ld h, $c5
+	ld h, HIGH(wSpriteLayer0)
 	ldh a, [hSpriteLayerFill]
 	ld l, a
 	ld a, $14

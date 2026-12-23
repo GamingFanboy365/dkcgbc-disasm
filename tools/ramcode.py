@@ -76,7 +76,7 @@ def trace(buf, base, entries):
     return insns, labels
 
 
-def lines(buf, base, entries, name_of, ext_name=None):
+def lines(buf, base, entries, name_of, ext_name=None, byte_name=None):
     """(label constants, assembly lines) for the block."""
     insns, labels = trace(buf, base, entries)
     out, a, end = [], base, base + len(buf)
@@ -107,7 +107,8 @@ def lines(buf, base, entries, name_of, ext_name=None):
             elif "{a8}" in t:
                 t = t.replace("{a8}", (ext_name(0xFF00 | imm, "ldh") if ext_name else None) or "$ff%02x" % imm)
             elif "{n8}" in t:
-                t = t.replace("{n8}", "$%02x" % imm)
+                op = t.split("{n8}")[0].rstrip(" ,")
+                t = t.replace("{n8}", (byte_name and byte_name(op, imm)) or "$%02x" % imm)
             elif "{s8}" in t:
                 t = t.replace("{s8}", "%d" % (imm - 256 if imm >= 128 else imm))
             out.append("\t" + t)

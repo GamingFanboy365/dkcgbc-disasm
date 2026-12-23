@@ -168,7 +168,7 @@ FE_Alphabet_DrawArrows::
 	call FarCall_A_HL
 	ld a, $26
 	ldh [hFE_Scratch2 + 1], a
-	ld bc, sWorkRAM + $48
+	ld bc, $a048
 	ld d, $09
 	xor a
 	ldh [hFE_Scratch], a
@@ -5422,16 +5422,16 @@ FE_Link_ExchangeChoices::
 
 
 FE_Link_AgreeOnChoices::
-	ld hl, $ff9d
+	ld hl, hFE_LinkBuffer
 	call FE_Link_MajorityOfThree
 	ld [wFE_Ring], a
-	ld hl, $ffa0
+	ld hl, hFE_LinkBuffer + 3
 	call FE_Link_MajorityOfThree
 	ld [wFE_RingItem], a
-	ld hl, $ffa3
+	ld hl, hFE_LinkBuffer + 6
 	call FE_Link_MajorityOfThree
 	ldh [hFE_RandomState], a
-	ld hl, $ffa6
+	ld hl, hFE_LinkBuffer + 9
 	call FE_Link_MajorityOfThree
 	ldh [hFE_RandomState + 1], a
 	ret

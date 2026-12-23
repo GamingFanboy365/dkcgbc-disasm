@@ -126,7 +126,15 @@ DEF wTileAnimBuffer        EQU $d800 ; (1024 bytes) WRAM bank 4: the animal bonu
 DEF wSpriteLayer0          EQU $c500 ; (256 bytes) in levels: sprites of layer 0 (front), merged into wShadowOAM
 DEF wSpriteLayer1          EQU $c600 ; (256 bytes) in levels: layer 1
 DEF wSpriteLayer2          EQU $c700 ; (256 bytes) in levels: layer 2 (back)
-DEF wMapNodeData           EQU $c900 ; (256 bytes) on the world map: a byte per node (bits 0-6 its song)
+DEF wMapNodeState          EQU $c800 ; (256 bytes) on the world map: a byte per node, the marker drawn on it (0 = none); $ff ends the list
+DEF wRareLogoBuffer        EQU $c800 ; (2048 bytes) while the Rare logo shows: tiles and map being built (bank $0d)
+DEF wMapNodeExits          EQU $c900 ; (256 bytes) on the world map: a byte per node. Bits 4-7: buttons that lead out of it (as in hJoyHeld); bit 0: every bonus of the level found or the bonus coin taken; it changes the colour of the node's name
+DEF wMapNodePaths          EQU $ca00 ; (256 bytes) on the world map: a byte per node, the paths drawn from it (WorldMap_GetPathBits)
+DEF wSoundChannel1         EQU $d000 ; (256 bytes) WRAM bank 4: state of sound channel 1, music and its sound effect; 2-4 follow, $100 bytes apart
+DEF wSoundChannel2         EQU $d100 ; (256 bytes) 
+DEF wSoundChannel3         EQU $d200 ; (256 bytes) 
+DEF wSoundChannel4         EQU $d300 ; (256 bytes) 
+DEF wLevelObjStrings       EQU $d800 ; (2048 bytes) WRAM bank 4, in levels: 16 bytes per level object, copied by LoadLevelObjects (a banana string's rows)
 
 ; Front end (banks $F0-$FE): shared by the menus and Crosshair Cranky
 DEF wFE_ShadowOAM          EQU $c000 ; (160 bytes) front end's sprite attributes, copied to OAM by FE_OAMDMA
@@ -148,6 +156,7 @@ DEF hFE_JoyPrevious        EQU $ff93 ; buttons held the frame before
 DEF hFE_RandomState        EQU $ff94 ; (4 bytes) FE_Random's state (FE_SeedRandom)
 DEF hFE_Scratch2           EQU $ff98 ; (2 bytes) scratch: sprite position and attributes while placing sprites, box sizes
 DEF hFE_FrameCounter       EQU $ff9a ; counts menu frames; seeds FE_Random when a game starts
+DEF hFE_FarCallBank        EQU $ff9b ; bank FarCall_A_HL was asked for
 
 ; Front end: the menus (banks $F0-$F4)
 DEF wFE_RingSize           EQU $c960 ; items on the current ring (2-5)
@@ -257,6 +266,7 @@ DEF hFE_SerialDone         EQU $ffb0 ; set by the serial handlers when a transfe
 DEF hFE_LinkPartnerFound   EQU $ffb1
 
 ; Crosshair Cranky (banks $F5, $FE)
+DEF wCranky_LinkBuffer     EQU $ca00 ; (256 bytes) bytes received from the other Game Boy (hCranky_LinkReceivePos)
 DEF wCranky_OAMBuffer      EQU $cb00 ; (160 bytes) sprites built during the frame (Cranky_CopyOAMBuffer)
 DEF wCranky_LinkIn         EQU $cba0 ; (16 bytes) state received from the other Game Boy
 DEF wCranky_TargetHit      EQU $cbb0 ; actor under the crosshair when B fires (from Cranky_Input)
@@ -313,6 +323,7 @@ DEF wCranky_ScreenFlash    EQU $cc0a ; frames the screen flashes
 DEF wCranky_PortsPlugged   EQU $cc0b ; Galleon Gunner: gun ports plugged; 6 wins
 DEF wCranky_KremlingSpeed  EQU $cc0c ; (2 bytes) Kremling games: speed and its fraction
 DEF wCranky_ScreenBuffer   EQU $d000 ; (2048 bytes) WRAMX: background being built
+DEF wCranky_SavedBGMap     EQU $d800 ; (2048 bytes) copy of the menus' screen, put back by Cranky_RestoreBGMap
 DEF wCranky_ActorType      EQU $db00 ; (32 bytes) routine in Cranky_RunActors' table; 0 = free
 DEF wCranky_ActorX         EQU $db20 ; (32 bytes) 
 DEF wCranky_ActorY         EQU $db40 ; (32 bytes) 
@@ -505,7 +516,11 @@ DEF FE_FarCopyBankSwitchingRAM EQU $cef7
 
 ; Save RAM (SRAM bank 0)
 DEF sWorkRAM               EQU $a000 ; (2048 bytes) cleared at power-on
-DEF sLevelObjects          EQU $a800 ; (2048 bytes) the level's object tables, $100 bytes apart (BuildSpawnGrid)
+DEF sLevelObjState         EQU $a800 ; (256 bytes) a byte per object of the level: bit 0 it is out, bit 1 don't bring it back, bit 2 opened or used, bits 4-7 set by the level's list
+DEF sLevelObjX             EQU $a900 ; (512 bytes) x: 256 low bytes, then 256 high bytes
+DEF sLevelObjY             EQU $ab00 ; (512 bytes) y, likewise
+DEF sLevelObjInit          EQU $ad00 ; (512 bytes) pointer to its ObjInit list, or to its slot in wLevelObjStrings
+DEF sSpawnGroupCount       EQU $af00 ; (256 bytes) a count per object: objects still out that belong to it (OBJ_SPAWN_GROUP)
 DEF sSaveFile0             EQU $b000 ; (64 bytes) save file 1 (layout: SAVE_* in include/ram.inc)
 DEF sSaveFile1             EQU $b040 ; (64 bytes) save file 2
 DEF sSaveFile2             EQU $b080 ; (64 bytes) save file 3

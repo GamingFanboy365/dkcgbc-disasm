@@ -63,7 +63,7 @@ LevelExit_Touch::
 	add a, a
 	inc a
 	ld l, a
-	ld h, $d4
+	ld h, HIGH(wBonusesFound)
 	res 7, [hl]
 	rst_farcall Player_BeginExit
 	pop bc
@@ -1361,7 +1361,7 @@ KingKRool_Touch::
 	ld a, [hl]
 	ldh [hSavedSlot], a
 	ld l, a
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 	ld a, [hl]
 	or a
 	jr z, .play_sound
@@ -3233,7 +3233,7 @@ Player_LeaveAnimal::
 	ld hl, wObjects + PLAYER_HELD_OBJECT
 	add hl, bc
 	ld l, [hl]
-	ld h, $a8
+	ld h, HIGH(sLevelObjState)
 	res 1, [hl]
 	ld a, [wLevelKind]
 	and $0f
@@ -6419,7 +6419,7 @@ CollectedBanana_Fly::
 	ld l, a
 	rlca
 	jr c, .count_down
-	ld h, $c5
+	ld h, HIGH(wSpriteLayer0)
 	ldh a, [hSpriteX + 1]
 	or a
 	jr nz, .count_down
@@ -6874,7 +6874,7 @@ DKBarrel_Touch::
 	add a, a
 	add a, a
 	ld l, a
-	ld h, $d4
+	ld h, HIGH(wBonusesFound)
 	ld a, [hli]
 	ld e, a
 	set 7, [hl]
@@ -7492,7 +7492,7 @@ Tire_BouncePlayer::
 	add hl, bc
 	bit 7, [hl]
 	jr nz, .small_bounce
-	ld hl, $ff82
+	ld hl, hJoyUsed
 	ldh a, [hJoyHeld]
 	bit 0, a
 	jr nz, .big_bounce
@@ -7786,7 +7786,7 @@ BreakableWall_Touch::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, a
-	ld h, $a8
+	ld h, HIGH(sLevelObjState)
 	set 2, [hl]
 	ld hl, wItemsInFlight
 	inc [hl]
@@ -7850,7 +7850,7 @@ Entrance_Touch::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, a
-	ld h, $a8
+	ld h, HIGH(sLevelObjState)
 	bit 2, [hl]
 	jr nz, .go_through
 	set 2, [hl]
@@ -8649,7 +8649,7 @@ AnimalCrate_Open::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, [hl]
-	ld h, $a8
+	ld h, HIGH(sLevelObjState)
 	set 2, [hl]
 	call DeleteObject
 	ld hl, wObjects + CRATE_ANIMAL

@@ -1320,9 +1320,9 @@ QueenB_PaletteColour::
 	add a, a
 	add a, a
 	add a, $06
-	add a, $80
+	add a, LOW(wOBJPalettes)
 	ld l, a
-	adc a, $c1
+	adc a, HIGH(wOBJPalettes)
 	sub l
 	ld h, a
 	ret
@@ -1590,7 +1590,7 @@ DumbDrum_SpawnEnemies::
 	ld a, [hl]
 	ldh [hSavedSlot], a
 	ld l, a
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 	inc [hl]
 	ld hl, ObjInitTable_DumbDrum_SpawnEnemies
 	add hl, de
@@ -1790,7 +1790,7 @@ DumbDrum_WaitForEnemies::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, [hl]
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 	ld a, [hl]
 	or a
 	jp nz, NextObject
@@ -1916,7 +1916,7 @@ KingKRool_Throw::
 	ld a, [hl]
 	ldh [hSavedSlot], a
 	ld l, a
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 	inc [hl]
 	rst_farcall SaveObjectPosition
 	ld hl, wObjects + BOSS_HITS
@@ -2017,7 +2017,7 @@ KingKRool_WaitForCrown::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, [hl]
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 	ld a, [hl]
 	or a
 	jr nz, .skip
@@ -2415,7 +2415,7 @@ KingKRool_WaitForProjectiles::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, [hl]
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 	ld a, [hl]
 	or a
 	jp z, KingKRool.set_anim
@@ -2429,7 +2429,7 @@ KingKRool_SpawnProjectile::
 	ld a, [hl]
 	ldh [hSavedSlot], a
 	ld l, a
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 	inc [hl]
 	push bc
 	push de
@@ -2633,7 +2633,7 @@ KingKRool_FakeDefeat::
 	ld a, [hl]
 	ldh [hSavedSlot], a
 	ld l, a
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 	inc [hl]
 	ld hl, hScratch
 	ld [hl], c
@@ -2719,7 +2719,7 @@ KingKRool_FakeKredits::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, [hl]
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 	ld a, [hl]
 	or a
 	jr nz, KingKRool_FakeDefeat.animate
@@ -3585,7 +3585,7 @@ HUD_Items_Draw::
 	add a, a
 	add a, a
 	ld l, a
-	ld h, $d4
+	ld h, HIGH(wBonusesFound)
 	ld a, [hl]
 	and $0f
 	ld hl, wObjects + HUD_COUNT
@@ -3609,7 +3609,7 @@ HUD_Items_Draw::
 	rrca
 	add a, $35
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 	ld a, [hl]
 	ld hl, wObjects + HUD_COUNT
 	add hl, bc
@@ -3772,7 +3772,7 @@ KongLetter::
 	add a, a
 	add a, a
 	ld e, a
-	ld d, $d4
+	ld d, HIGH(wBonusesFound)
 	ld a, [de]
 	ld hl, wObjects + LETTER_BIT
 	add hl, bc
@@ -3826,7 +3826,7 @@ KongLetter_Collected::
 	add a, a
 	add a, a
 	ld l, a
-	ld h, $d4
+	ld h, HIGH(wBonusesFound)
 	ld a, e
 	or [hl]
 	ld [hl], a
@@ -3936,7 +3936,7 @@ Bananas::
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld h, $c5
+	ld h, HIGH(wSpriteLayer0)
 	ldh a, [hSpriteLayerFill]
 	ld l, a
 	push bc
@@ -4109,7 +4109,7 @@ BarrelSupply::
 	ld a, [hl]
 	ldh [hSavedSlot], a
 	ld l, a
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 	inc [hl]
 	rst_farcall SaveObjectPosition
 	push bc
@@ -4144,7 +4144,7 @@ BarrelSupply_Wait::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, [hl]
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 	ld a, [hl]
 	or a
 	jr nz, .jp_NextObject
@@ -4211,7 +4211,7 @@ StarBarrel::
 	add a, a
 	inc a
 	ld l, a
-	ld h, $d4
+	ld h, HIGH(wBonusesFound)
 	bit 7, [hl]
 	jr nz, .else
 .jp_NextObject:
@@ -4632,7 +4632,7 @@ Kritter_Jump_Loop::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, [hl]
-	ld h, $ab
+	ld h, HIGH(sLevelObjY)
 	ld e, [hl]
 	inc h
 	ld d, [hl]
@@ -6391,9 +6391,9 @@ FuelPlatform_Travel::
 	add a, a
 	add a, a
 	add a, $06
-	add a, $80
+	add a, LOW(wOBJPalettes)
 	ld l, a
-	adc a, $c1
+	adc a, HIGH(wOBJPalettes)
 	sub l
 	ld h, a
 	ld a, [de]
@@ -6470,7 +6470,7 @@ Platform_Register::
 	ld a, [wPlatformsNextSize]
 	add a, $7e
 	ld e, a
-	ld d, $d5
+	ld d, HIGH(wPlatforms)
 	ld hl, wObjects + OBJ_YSUB
 	add hl, bc
 	ld a, [hli]
@@ -7589,7 +7589,7 @@ Millstone_UpdateRider::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, [hl]
-	ld h, $a8
+	ld h, HIGH(sLevelObjState)
 	bit 0, [hl]
 	push bc
 	ld hl, wObjects + MILLSTONE_RIDER
@@ -7860,7 +7860,7 @@ Snowflakes::
 	ld hl, wSnowflakes
 	ldh a, [hSpriteLayerFill]
 	ld c, a
-	ld b, $c5
+	ld b, HIGH(wSpriteLayer0)
 .loop_70fe:
 	ld a, [hli]
 	ld e, a
@@ -7951,7 +7951,7 @@ RunBlackDrumScript::
 	ld a, [hl]
 	ldh [hSavedSlot], a
 	ld l, a
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 	inc [hl]
 	push bc
 	push de
@@ -8020,7 +8020,7 @@ BlackDrum_Wait::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
 	ld l, [hl]
-	ld h, $af
+	ld h, HIGH(sSpawnGroupCount)
 	ld a, [hl]
 	ld hl, wObjects + DRUM_LIMIT
 	add hl, bc
@@ -8204,7 +8204,7 @@ ExtraLifeBalloon::
 	add a, a
 	add a, a
 	ld l, a
-	ld h, $d4
+	ld h, HIGH(wBonusesFound)
 	ld a, [hli]
 	and e
 	jr nz, .else_7302

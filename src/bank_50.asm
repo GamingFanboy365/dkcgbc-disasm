@@ -139,7 +139,7 @@ Fishing_LinkGame::
 	jr .loop_40ea
 
 .else_40d5:
-	ld hl, $ff8a
+	ld hl, hFishing_LinkOut
 	ld a, l
 	ldh [hFishing_LinkPos], a
 	ldh a, [hFishing_LinkLength]
@@ -248,7 +248,7 @@ Fishing_LinkGame::
 	ld a, [wFishing_Score + 3]
 	ldh [hFishing_FinalScore], a
 	ld b, a
-	ld hl, $ffed
+	ld hl, hFishing_FinalPartnerScore
 	call Fishing_Compare24
 	jr z, .else_41a3
 	jr c, .else_41a8
@@ -263,7 +263,7 @@ Fishing_LinkGame::
 .else_41a8:
 	ld hl, $0000
 .done:
-	ld bc, $ffe9
+	ld bc, hFishing_FinalScore
 	di
 	xor a
 	ldh [rIE], a
@@ -665,7 +665,7 @@ Fishing_CheckScore5Million::
 	ldh [hFishing_Scratch], a
 	ld bc, $0500
 	ld de, $0000
-	ld hl, $ffc8
+	ld hl, hFishing_Scratch
 	call Fishing_Compare24
 	jr c, .done
 	ret
@@ -1302,11 +1302,11 @@ Fishing_LinkSendState::
 	ldh a, [hFishing_LinkBuffer]
 	xor $01
 	jr z, .else
-	ld hl, $ffaa
+	ld hl, hFishing_LinkInB
 	jr .continue
 
 .else:
-	ld hl, $ff9a
+	ld hl, hFishing_LinkInA
 .continue:
 	push hl
 	xor a
@@ -1514,9 +1514,9 @@ Fishing_VBlankWork::
 	srl a
 	srl a
 	add a, h
-	ld bc, $ff81
+	ld bc, Fishing_OAMDMA + 1
 	ld [bc], a
-	call $ff80
+	call Fishing_OAMDMA
 	ld hl, wFishing_FrameCounter
 	inc [hl]
 	call Fishing_UploadScoreRow
@@ -4249,7 +4249,7 @@ Fishing_CheckNextLevel::
 	ldh [hFishing_Scratch + 1], a
 	ld a, [wFishing_Score + 3]
 	ldh [hFishing_Scratch], a
-	ld hl, $ffc8
+	ld hl, hFishing_Scratch
 	call Fishing_Compare24
 	jr z, .else_594b
 	jr c, .else_594b
@@ -5877,7 +5877,7 @@ Fishing_ClearVRAM::
 
 
 Fishing_ClearHRAM::
-	ld hl, $ff80
+	ld hl, _HRAM
 	ld b, $71
 	xor a
 .loop:

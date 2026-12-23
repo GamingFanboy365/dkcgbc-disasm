@@ -430,6 +430,7 @@ DEF FE_HDMA           EQU $c8cd
 DEF FE_FarCopySprites EQU $c8e7
 DEF FE_UpdateSound    EQU $c930
 DEF FE_PlaySong       EQU $c94b
+DEF FE_VBlankMenuColours EQU $ccf5
 DEF FE_OAMDMA         EQU $ff87
 
 ; Funky's Fishing's runtime in RAM (FISHING_RAM_NAMES in tools/hints.py)
@@ -453,5 +454,6 @@ DEF Fishing_STATPatch          EQU $ccde
 DEF Fishing_STATSample         EQU $cce2
 DEF Fishing_SampleBank         EQU $cce3
 DEF Fishing_SamplePos          EQU $cce8
+DEF Fishing_OAMDMA             EQU $ff80
 
 ENDC

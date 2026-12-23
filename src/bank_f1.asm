@@ -2438,13 +2438,13 @@ FE_CopyTo_Confirm::
 	add a, a
 	add a, a
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 	ld a, [wFE_CopyDest]
 	swap a
 	add a, a
 	add a, a
 	ld c, a
-	ld b, $b0
+	ld b, HIGH(sSaveFile0)
 	ld d, $40
 .loop:
 	ld a, [hli]
@@ -2524,7 +2524,7 @@ FE_EraseFile_Confirm::
 	add a, a
 	add a, a
 	ld l, a
-	ld h, $b0
+	ld h, HIGH(sSaveFile0)
 	xor a
 	ld d, $40
 .loop:
@@ -3670,7 +3670,7 @@ RAMCopy_f1_57f0_to_ccba::
 	ldh [rBCPD], a
 	pop af
 	ldh [rSVBK], a
-	ld hl, $ccf5
+	ld hl, FE_VBlankMenuColours
 	ld a, [hli]
 	ldh [rBCPD], a
 	ld a, [hli]
@@ -3766,7 +3766,7 @@ RAMCopy_f1_587d_to_cd47::
 	bit 0, a
 	jr nz, @ +56 ; RAMCode_f1_cd94
 	push hl
-	ld h, $db
+	ld h, HIGH(wFE_GradientColours)
 	ld l, a
 	ld a, $86
 	ldh [rBCPS], a
@@ -3790,7 +3790,7 @@ RAMCopy_f1_587d_to_cd47::
 	bit 0, a
 	jr nz, @ +22 ; RAMCode_f1_cd94
 	push hl
-	ld h, $db
+	ld h, HIGH(wFE_GradientColours)
 	ld l, a
 	ld a, $80
 	ldh [rBCPS], a
@@ -4791,7 +4791,7 @@ FE_Printer_CopyAcrossWRAMBanks::
 	ld a, d
 	cp $e0
 	jr nz, .skip
-	ld d, $d0
+	ld d, HIGH(wWRAMX)
 	ldh a, [hFE_Scratch + 1]
 	inc a
 	ldh [hFE_Scratch + 1], a
@@ -7756,7 +7756,7 @@ FE_StickerBook_DrawSticker::
 	and $e0
 	ld l, a
 	xor h
-	add a, $d0
+	add a, HIGH(wFE_ScreenBuffer)
 	ld h, a
 	ld a, e
 	add a, l

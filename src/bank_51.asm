@@ -805,7 +805,7 @@ FishingRuntime::
 	ld b, a
 	add a, l
 	ld [wFishing_LinkFrameOut], a
-	ld de, $ff8a
+	ld de, hFishing_LinkOut
 	call Fishing_CopyBytesShort
 	ret
 
@@ -888,7 +888,7 @@ FishingRuntime::
 	ld a, [hli]
 	ld [Fishing_SamplePos], a
 	ld a, [hli]
-	ld [$cce9], a
+	ld [Fishing_SamplePos + 1], a
 	ld a, [hli]
 	ldh [hFishing_SampleFrames], a
 	ld hl, Fishing_STATPatch

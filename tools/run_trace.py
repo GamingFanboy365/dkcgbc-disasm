@@ -566,7 +566,7 @@ def parse_banks(t, rom):
                                          "no reader found")], "=CrankyData_fe_7891")
     B = lambda a: rom[off(0xFE, a)]  # noqa: E731
     W = lambda a: B(a) | B(a + 1) << 8  # noqa: E731
-    t._claim(0xFE, 0x7BD9, 13, "rows", [("db", ["%d" % B(a), "%d" % B(a + 1)], "by [$cbf0]" if a == 0x7BD9 else None)
+    t._claim(0xFE, 0x7BD9, 13, "rows", [("db", ["%d" % B(a), "%d" % B(a + 1)], "entrance, target; by wCranky_ActorsUp" if a == 0x7BD9 else None)
                                         for a in range(0x7BD9, 0x7BE5, 2)] + [("db", ["$ff"], None)], "=CrankyPairs_fe_7bd9")
     recs = [W(0x7BE6 + 2 * k) for k in range(7)]
     t._claim(0xFE, 0x7BE6, 14, "rows", [("dw", [ref(0xFE, r) for r in recs], "by [$cbfc]")], "=CrankyLevelTable")
@@ -908,7 +908,7 @@ def parse_banks(t, rom):
                                       for k in range(0, 224, 16)], "=CharTileTable")
     for a, n in ((0x35, 3), (0x43, 5), (0x4C, 4), (0x53, 5), (0x5B, 5), (0xFB, 5)):
         t._claim(0, a, n, "rows", [("ds", ["%d" % n, "$00"], "padding between restart vectors")], "=Padding_00_%04x" % a)
-    t._claim(0, 0xF6, 2, "rows", [("dw", ["$c329"], "a RAM address, read by FE_SoundTest_DrawNumber in bank $f1")], "=RAMPointer_00_00f6")
+    t._claim(0, 0xF6, 2, "rows", [("dw", ["$c329"], "a RAM address, read by FE_SoundTest_Play in bank $f1")], "=RAMPointer_00_00f6")
     t._claim(8, 0x5365, 16, "rows", [("db", ["%" + format(v, "08b") for v in bytes_(8, 0x5365, 8)], None),
                                      ("db", ["%" + format(v, "08b") for v in bytes_(8, 0x536D, 8)], None)],
              "=Flags_08_5365")  # by OBJ_ANIM_WORD >> 4; bits 7 and 6 tested (BarrelCannon_Fire at $5265 area)
@@ -961,7 +961,7 @@ def parse_banks(t, rom):
     t._claim(0xF1, 0x4D01, 2, "rows", [("db", ["$00", "$00"], "pads the ret entry above to 3 bytes")], "=.jp_table_pad")
     t._claim(0xF1, 0x5CA9, 24, "rows", [("db", ["$%02x" % v for v in bytes_(0xF1, 0x5CA9 + 4 * k, 4)], None) for k in range(6)],
              "=SpritePositions_f1_5ca9")  # x, y, sprite animation, direction (bit 7) for FE_ViewItems_DrawItem
-    t._claim(0xF1, 0x5D0A, 30, "rows", [("db", ["$%02x" % v for v in bytes_(0xF1, 0x5D0A + 10 * k, 10)], "copied to $%04x" % d)
+    t._claim(0xF1, 0x5D0A, 30, "rows", [("db", ["$%02x" % v for v in bytes_(0xF1, 0x5D0A + 10 * k, 10)], "%s, copied to $%04x" % ({0xC9E6: "initialise", 0xC9FE: "end of data", 0xCA08: "ask for status"}[d], d))
                                         for k, d in enumerate((0xC9E6, 0xC9FE, 0xCA08))], "=Defaults_f1_5d0a")
     t._claim(0xF1, 0x678A, 32, "rows", [("db", ["$%02x" % v for v in bytes_(0xF1, 0x678A, 10)], "not read in any session, nothing points here"),
                                         ("dw", ["$6798", "$67a1"], None),
@@ -996,9 +996,8 @@ def parse_banks(t, rom):
     t._claim(0xF1, 0x6A1D, 20, "rows", [("dw", [ref(0xF1, lw[2 * k]), ref(0xF1, lw[2 * k + 1])], ("English", "German", "French", "Italian", "Spanish")[k])
                                         for k in range(5)], "=LanguageWordTiles")  # LoadLanguageWordTiles copies the first of each pair
     t._claim(0xF1, 0x6A31, 15, "rows", [("ds", ["15", "$00"], "padding")], "=.pad_6a31")
-    t._claim(0xF1, 0x6FD0, 16, "rows", hexrow("db", bytes(bytes_(0xF1, 0x6FD0, 16))), "=Tile_f1_6fd0")  # a 10th tile after the 9 LoadLanguageWordTiles copies
     t._claim(0xF1, 0x6FE0, 154, "rows", [("db", ["$%02x" % v for v in bytes_(0xF1, a, 16)][:min(16, 0x707A - a)], None)
-                                         for a in range(0x6FE0, 0x707A, 16)], "=Pairs_f1_6fe0")  # by [$c986]: value, offset from $c329 - 1 (FE_SoundTest_DrawNumber)
+                                         for a in range(0x6FE0, 0x707A, 16)], "=Pairs_f1_6fe0")  # by wFE_SoundTestEffect: effect, slot 1-4 of wSFXQueue (FE_SoundTest_Play)
     # last front-end leftovers: unreached bytes after a ret/jr/jp
     for b, a, bs, c in ((0xF2, 0x4A38, [0xC9], "ret"), (0xF2, 0x4A4D, [0xC6, 0x18], "add a, $18"), (0xF2, 0x6F25, [0xC9], "ret"),
                         (0xFE, 0x4E37, [0xC9], "ret"), (0xFE, 0x6E52, [0xC9], "ret")):
@@ -1007,11 +1006,12 @@ def parse_banks(t, rom):
     t._claim(0xF5, 0x4AE2, 14, "rows", [("ds", ["14", "$00"], "padding")], "=Padding_f5_4ae2")
     t._claim(0xFE, 0x76A1, 3, "rows", [("db", ["$c3"], "jp $cc0e, copied by Cranky_SetSerialJump to the serial interrupt's"),
                                        ("dw", ["$cc0e"], "RAM trampoline (the address in the vector at $0059)")], "=SerialJump_fe_76a1")
-    t._claim(0xFE, 0x47C4, 3, "rows", [("db", ["%d" % v for v in bytes_(0xFE, 0x47C4, 3)], "added to [$cbc8] by [$dc20 + [$ff9c]] - 2")],
+    t._claim(0xFE, 0x47C4, 3, "rows", [("db", ["%d" % v for v in bytes_(0xFE, 0x47C4, 3)], "points for a green, blue and red Kremling")],
              "=ByteTable_fe_47c4")
-    t._claim(0xFE, 0x6958, 18, "rows", [("db", ["$%02x" % v for v in bytes_(0xFE, 0x6958 + 3 * k, 3)], None) for k in range(6)],
+    t._claim(0xFE, 0x6958, 18, "rows", [("db", ["%d" % bytes_(0xFE, 0x6958 + 3 * k, 1)[0]] + ["$%02x" % v for v in bytes_(0xFE, 0x6959 + 3 * k, 2)],
+                                          "direction (2 right, 6 left), x, y" + ("" if k < 2 else " - unused")) for k in range(6)],
              "=Triples_fe_6958")  # d, b, c by index (Func_fe_69xx)
-    t._claim(0xFE, 0x6CCE, 7, "rows", [("db", ["%d" % v for v in bytes_(0xFE, 0x6CCE, 7)], "by a random number below 7 (FE_RandomBelow)")],
+    t._claim(0xFE, 0x6CCE, 7, "rows", [("db", ["%d" % v for v in bytes_(0xFE, 0x6CCE, 7)], "by a random number 0-6: green, blue or red Kremling")],
              "=ByteTable_fe_6cce")
     t._claim(0x0B, 0x6C1F, 1, "rows", [("db", ["$00"], "padding")], "=Padding_0b_6c1f")
     t._claim(0x0F, 0x4568, 7, "rows", [("db", ["%d" % v for v in bytes_(0x0F, 0x4568, 7)], "by [$c30a]")], "=ByteTable_0f_4568")

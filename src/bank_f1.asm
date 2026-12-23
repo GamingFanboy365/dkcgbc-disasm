@@ -2037,8 +2037,8 @@ FE_SoundTest::
 	ld a, $00
 	call FE_PlaySong
 	xor a
-	ld [wFE_SoundTestSong], a
-	call FE_SoundTest_DrawNumber
+	ld [wFE_SoundTestEffect], a
+	call FE_SoundTest_Play
 .loop_4d92:
 	ld a, BANK(FE_ReadJoypadPressed)
 	ld hl, FE_ReadJoypadPressed
@@ -2047,7 +2047,7 @@ FE_SoundTest::
 	bit 1, a
 	jr nz, .else
 	bit 0, a
-	call nz, FE_SoundTest_DrawNumber
+	call nz, FE_SoundTest_Play
 	ldh a, [hFE_JoyInput]
 	bit 4, a
 	call nz, FE_SoundTest_Next
@@ -2068,8 +2068,8 @@ FE_SoundTest::
 	ret
 
 
-FE_SoundTest_DrawNumber::
-	ld a, [wFE_SoundTestSong]
+FE_SoundTest_Play::
+	ld a, [wFE_SoundTestEffect]
 	add a, a
 	ld hl, $6fe0
 	add a, l
@@ -2096,26 +2096,26 @@ FE_SoundTest_DrawNumber::
 
 
 FE_SoundTest_Previous::
-	ld a, [wFE_SoundTestSong]
+	ld a, [wFE_SoundTestEffect]
 	dec a
 	cp $ff
 	jr nz, .skip
 	ld a, $47
 .skip:
-	ld [wFE_SoundTestSong], a
-	call FE_SoundTest_DrawNumber
+	ld [wFE_SoundTestEffect], a
+	call FE_SoundTest_Play
 	ret
 
 
 FE_SoundTest_Next::
-	ld a, [wFE_SoundTestSong]
+	ld a, [wFE_SoundTestEffect]
 	inc a
 	cp $48
 	jr nz, .skip
 	xor a
 .skip:
-	ld [wFE_SoundTestSong], a
-	call FE_SoundTest_DrawNumber
+	ld [wFE_SoundTestEffect], a
+	call FE_SoundTest_Play
 	ret
 
 
@@ -4465,17 +4465,17 @@ FE_Printer_InitPackets::
 	call FE_CopyBytes_F1
 	ld hl, wFE_PrinterInitPacket
 	call FE_Printer_InitInitPacket
-	ld hl, wFE_PrinterStatusPacket
-	call FE_Printer_InitStatusPacket
-	ld hl, wFE_PrinterDataHeader
+	ld hl, wFE_PrinterEmptyDataPacket
 	call FE_Printer_InitEmptyDataPacket
+	ld hl, wFE_PrinterDataHeader
+	call FE_Printer_InitStatusPacket
 	ret
 
 
-PrinterPacketDefaults::
-	db $88, $33, $01, $00, $00, $00, $01, $00, $00, $00 ; copied to $c9e6
-	db $88, $33, $04, $00, $00, $00, $04, $00, $00, $00 ; copied to $c9fe
-	db $88, $33, $0f, $00, $00, $00, $0f, $00, $00, $00 ; copied to $ca08
+PrinterPacketTemplates::
+	db $88, $33, $01, $00, $00, $00, $01, $00, $00, $00 ; initialise, copied to $c9e6
+	db $88, $33, $04, $00, $00, $00, $04, $00, $00, $00 ; end of data, copied to $c9fe
+	db $88, $33, $0f, $00, $00, $00, $0f, $00, $00, $00 ; ask for status, copied to $ca08
 
 FE_Printer_InitInitPacket::
 	ld bc, $000a
@@ -4485,15 +4485,15 @@ FE_Printer_InitInitPacket::
 	ret
 
 
-FE_Printer_InitStatusPacket::
+FE_Printer_InitEmptyDataPacket::
 	ld bc, $000a
 	ld de, $5d14
-	ld hl, wFE_PrinterStatusPacket
+	ld hl, wFE_PrinterEmptyDataPacket
 	call FE_CopyBytes_F1
 	ret
 
 
-FE_Printer_InitEmptyDataPacket::
+FE_Printer_InitStatusPacket::
 	ld bc, $000a
 	ld de, $5d1e
 	ld hl, wFE_PrinterDataHeader
@@ -4776,7 +4776,7 @@ FE_Printer_SendEmptyData::
 	ld bc, $5208
 	call FE_DelayLoop
 	ld bc, $000a
-	ld hl, wFE_PrinterStatusPacket
+	ld hl, wFE_PrinterEmptyDataPacket
 	call FE_Printer_SendPacket
 	ret
 
@@ -6220,13 +6220,10 @@ LanguageWordTiles::
 BGTiles_LanguageWords::
 	INCBIN "gfx/bgtiles/f1/6a40.2bpp"
 
-BGTiles_LanguageWordExtras::
+BGTiles_TitleOptionDigits::
 	INCBIN "gfx/bgtiles/f1/6f40.2bpp"
 
-Tile_LanguageWordExtrasEnd::
-	db $73, $7e, $13, $1e, $f3, $fe, $83, $fe, $86, $fc, $fc, $78, $78, $00, $00, $00
-
-Pairs_FE_SoundTest_DrawNumber::
+SoundTestEffects::
 	db $01, $02, $03, $02, $05, $02, $07, $02, $08, $02, $0a, $02, $0c, $02, $0e, $02
 	db $10, $02, $12, $04, $14, $04, $16, $04, $18, $04, $1a, $02, $1d, $02, $1e, $02
 	db $20, $04, $22, $04, $24, $02, $27, $02, $28, $02, $2b, $02, $2c, $02, $2e, $02

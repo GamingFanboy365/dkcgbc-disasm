@@ -1157,8 +1157,8 @@ Cranky_ResetState::
 	ld [wCranky_TargetTimers + 6], a
 	ld [wCranky_TargetTimers + 7], a
 	ld [wCranky_AmmoTile], a
-	ld [wCranky_Time], a
-	ld [wCranky_TimeFrames], a
+	ld [wCranky_PointsToGive], a
+	ld [wCranky_PointsToTake], a
 	ld [wCranky_Score], a
 	ld [wCranky_Score + 1], a
 	ld [wCranky_Score + 2], a
@@ -1622,8 +1622,8 @@ Cranky_DrawScreen::
 	ld a, BANK(Cranky_DrawScore)
 	ld hl, Cranky_DrawScore
 	call FarCall_A_HL
-	ld a, BANK(Cranky_DrawTimer)
-	ld hl, Cranky_DrawTimer
+	ld a, BANK(Cranky_DrawPlayerIcon)
+	ld hl, Cranky_DrawPlayerIcon
 	call FarCall_A_HL
 	ld a, BANK(Cranky_WaitLineAndUpdateSound)
 	ld hl, Cranky_WaitLineAndUpdateSound
@@ -1654,8 +1654,8 @@ Cranky_DrawScreen::
 	ld a, BANK(Cranky_DrawScore)
 	ld hl, Cranky_DrawScore
 	call FarCall_A_HL
-	ld a, BANK(Cranky_DrawTimer)
-	ld hl, Cranky_DrawTimer
+	ld a, BANK(Cranky_DrawPlayerIcon)
+	ld hl, Cranky_DrawPlayerIcon
 	call FarCall_A_HL
 	ld a, BANK(Cranky_WaitLineAndUpdateSound)
 	ld hl, Cranky_WaitLineAndUpdateSound

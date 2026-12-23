@@ -192,7 +192,7 @@ Vector_PlaySong::
 
 
 RAMPointer_Vector_PlaySong::
-	dw $c329 ; a RAM address, read by FE_SoundTest_DrawNumber in bank $f1
+	dw $c329 ; a RAM address, read by FE_SoundTest_Play in bank $f1
 
 Vector_00f8::
 	jp Decompress.jp_write_save_file

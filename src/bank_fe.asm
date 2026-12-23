@@ -118,12 +118,12 @@ Cranky_MainLoop::
 	call Cranky_UpdateTargets
 	call Cranky_SetAmmoIcon
 	call Cranky_HandleRemoteEvent
-	call Cranky_CountDownTime
-	call Cranky_CheckTimeUp
+	call Cranky_GivePendingPoint
+	call Cranky_TakePendingPoint
 	call Cranky_BeginOAM
 	call Cranky_DrawCrosshair
 	call Cranky_DrawScore
-	call Cranky_DrawTimer
+	call Cranky_DrawPlayerIcon
 	call Cranky_DrawActors
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
@@ -240,12 +240,12 @@ Cranky_EndingFrame::
 	call Cranky_RunActors
 	call Cranky_UpdateTargets
 	call Cranky_SetAmmoIcon
-	call Cranky_CountDownTime
-	call Cranky_CheckTimeUp
+	call Cranky_GivePendingPoint
+	call Cranky_TakePendingPoint
 	call Cranky_BeginOAM
 	call Cranky_DrawCrosshair
 	call Cranky_DrawScore
-	call Cranky_DrawTimer
+	call Cranky_DrawPlayerIcon
 	call Cranky_DrawActors
 	call Cranky_WaitLineAndUpdateSound
 .loop_41fb:
@@ -713,11 +713,11 @@ Cranky_GalleonGunner_WinEffectBody::
 	ld a, $01
 	ldh [rSVBK], a
 	call Cranky_RunActors
-	call Cranky_CountDownTime
-	call Cranky_CheckTimeUp
+	call Cranky_GivePendingPoint
+	call Cranky_TakePendingPoint
 	call Cranky_BeginOAM
 	call Cranky_DrawScore
-	call Cranky_DrawTimer
+	call Cranky_DrawPlayerIcon
 	call Cranky_DrawActors
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
@@ -777,22 +777,22 @@ Cranky_LoseEffect_GalleonGunner::
 Cranky_TallyBonus::
 	ld a, $00
 	ld [wCranky_State], a
-	ld a, [wCranky_TimeFrames]
+	ld a, [wCranky_PointsToTake]
 	ld b, a
-	ld [wCranky_Time], a
+	ld [wCranky_PointsToGive], a
 	sub b
 	jr c, .else
-	ld [wCranky_Time], a
+	ld [wCranky_PointsToGive], a
 	xor a
-	ld [wCranky_TimeFrames], a
+	ld [wCranky_PointsToTake], a
 	jr .loop_45a3
 
 .else:
 	cpl
 	inc a
-	ld [wCranky_TimeFrames], a
+	ld [wCranky_PointsToTake], a
 	xor a
-	ld [wCranky_Time], a
+	ld [wCranky_PointsToGive], a
 .loop_45a3:
 	ldh a, [hFE_FrameCounter]
 	inc a
@@ -802,11 +802,11 @@ Cranky_TallyBonus::
 	call Cranky_RunActors
 	call Cranky_UpdateTargets
 	call Cranky_SetAmmoIcon
-	call Cranky_CountDownTime
-	call Cranky_CheckTimeUp
+	call Cranky_GivePendingPoint
+	call Cranky_TakePendingPoint
 	call Cranky_BeginOAM
 	call Cranky_DrawScoreNow
-	call Cranky_DrawTimer
+	call Cranky_DrawPlayerIcon
 	call Cranky_DrawActors
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
@@ -864,7 +864,7 @@ Cranky_TallyFrame::
 	ldh [rSVBK], a
 	call Cranky_BeginOAM
 	call Cranky_DrawScore
-	call Cranky_DrawTimer
+	call Cranky_DrawPlayerIcon
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
 	ld b, HIGH(wCranky_OAMBuffer)
@@ -887,10 +887,10 @@ Cranky_IsTallyDone::
 	ld a, [wCranky_Score + 2]
 	and $f0
 	ret nz
-	ld a, [wCranky_Time]
+	ld a, [wCranky_PointsToGive]
 	or a
 	ret nz
-	ld a, [wCranky_TimeFrames]
+	ld a, [wCranky_PointsToTake]
 	or a
 	ret
 
@@ -1129,8 +1129,8 @@ Cranky_RepeatRight::
 	ret
 
 
-ByteTable_Cranky_RepeatRight::
-	db 1, 2, 5 ; added to [$cbc8] by [$dc20 + [$ff9c]] - 2
+BarrelOKremlings_KindPoints::
+	db 1, 2, 5 ; points for a green, blue and red Kremling
 
 Cranky_Shoot::
 	ld a, [wCranky_Mode]
@@ -1279,9 +1279,9 @@ Cranky_Shoot_BarrelOKremlings_Body::
 	jr nc, .skip
 	inc h
 .skip:
-	ld a, [wCranky_TimeFrames]
+	ld a, [wCranky_PointsToTake]
 	add a, [hl]
-	ld [wCranky_TimeFrames], a
+	ld [wCranky_PointsToTake], a
 	ld a, [$00f6]
 	ld l, a
 	ld a, [$00f7]
@@ -1369,7 +1369,7 @@ Cranky_Shoot_Wanted_Body::
 	ld h, a
 	inc hl
 	ld [hl], $64
-	call Cranky_SubtractPoints
+	call Cranky_SubtractPoint
 	call Cranky_RemoveActor
 	pop af
 	ret
@@ -1528,7 +1528,7 @@ Cranky_Shoot_Kremlings_Body::
 	ld h, a
 	inc hl
 	ld [hl], $64
-	ld hl, wCranky_TimeFrames
+	ld hl, wCranky_PointsToTake
 	inc [hl]
 	ld hl, wCranky_ActorY
 	ldh a, [hCranky_Actor]
@@ -1598,7 +1598,7 @@ Cranky_Shoot_GalleonGunner_Body::
 	ld a, [hl]
 	cp $0e
 	ret nz
-	call Cranky_SubtractPoints
+	call Cranky_SubtractPoint
 	ldh a, [hCranky_Actor]
 	ld hl, wCranky_ShotMask
 	call Cranky_SetBitN
@@ -1894,9 +1894,9 @@ Cranky_LinkShoot_BarrelOKremlings_Body::
 	jr nc, .skip
 	inc h
 .skip:
-	ld a, [wCranky_Time]
+	ld a, [wCranky_PointsToGive]
 	add a, [hl]
-	ld [wCranky_Time], a
+	ld [wCranky_PointsToGive], a
 	ld a, [$00f6]
 	ld l, a
 	ld a, [$00f7]
@@ -1913,7 +1913,7 @@ Cranky_LinkShoot_BarrelOKremlings_Body::
 	pop af
 	dec a
 	jp nz, .loop
-	ld hl, wCranky_TimeFrames
+	ld hl, wCranky_PointsToTake
 	inc [hl]
 	ret
 
@@ -1961,7 +1961,7 @@ Cranky_LinkShoot_Wanted_Body::
 	ld a, [wCranky_Wanted + 8]
 	cp b
 	jr z, .else_4cb9
-	ld hl, wCranky_TimeFrames
+	ld hl, wCranky_PointsToTake
 	inc [hl]
 	ld a, [$00f6]
 	ld l, a
@@ -1980,7 +1980,7 @@ Cranky_LinkShoot_Wanted_Body::
 	ld h, a
 	inc hl
 	ld [hl], $64
-	ld hl, wCranky_Time
+	ld hl, wCranky_PointsToGive
 	inc [hl]
 	call Cranky_RemoveActorLink
 	pop af
@@ -2136,7 +2136,7 @@ Cranky_LinkShoot_Kremlings_Body::
 	ld h, a
 	inc hl
 	ld [hl], $64
-	ld hl, wCranky_Time
+	ld hl, wCranky_PointsToGive
 	inc [hl]
 	ld hl, wCranky_ActorY
 	ldh a, [hCranky_Actor]
@@ -3475,7 +3475,7 @@ Cranky_CountTargetsUp::
 	ret
 
 
-Cranky_FlashScore::
+Cranky_AddPoint::
 	ld hl, wCranky_Score + 2
 	set 4, [hl]
 	ld a, [wCranky_Score + 2]
@@ -3493,7 +3493,7 @@ Cranky_FlashScore::
 	ret
 
 
-Cranky_SubtractPoints::
+Cranky_SubtractPoint::
 	ld a, $03
 	ld [wCranky_ScoreFlash + 2], a
 	ld a, [wCranky_Score + 2]
@@ -3708,7 +3708,7 @@ Cranky_SetAmmoIcon_Common::
 	ret
 
 
-Cranky_DrawTimer::
+Cranky_DrawPlayerIcon::
 	ldh a, [hCranky_LinkMode]
 	cp $bb
 	jr z, .else
@@ -3736,7 +3736,7 @@ Cranky_DrawTimer::
 	ret
 
 
-Cranky_CheckTimeUp::
+Cranky_TakePendingPoint::
 	ld a, [wCranky_Score + 2]
 	bit 5, a
 	ret nz
@@ -3752,11 +3752,11 @@ Cranky_CheckTimeUp::
 	ret nz
 	bit 4, a
 	ret nz
-	ld a, [wCranky_TimeFrames]
+	ld a, [wCranky_PointsToTake]
 	or a
 	ret z
 	dec a
-	ld [wCranky_TimeFrames], a
+	ld [wCranky_PointsToTake], a
 	ld a, [wCranky_Score + 2]
 	or a
 	jr nz, .skip
@@ -3767,11 +3767,11 @@ Cranky_CheckTimeUp::
 	or a
 	ret z
 .skip:
-	call Cranky_SubtractPoints
+	call Cranky_SubtractPoint
 	ret
 
 
-Cranky_CountDownTime::
+Cranky_GivePendingPoint::
 	ld a, [wCranky_Score + 2]
 	bit 5, a
 	ret nz
@@ -3787,12 +3787,12 @@ Cranky_CountDownTime::
 	ret nz
 	bit 4, a
 	ret nz
-	ld a, [wCranky_Time]
+	ld a, [wCranky_PointsToGive]
 	or a
 	ret z
 	dec a
-	ld [wCranky_Time], a
-	call Cranky_FlashScore
+	ld [wCranky_PointsToGive], a
+	call Cranky_AddPoint
 	ret
 
 
@@ -5185,7 +5185,7 @@ Cranky_Actor_BuddiesBeware_Move::
 	ld l, a
 	ld a, [hl]
 	cp $04
-	call nz, Cranky_SubtractPoints
+	call nz, Cranky_SubtractPoint
 	call Cranky_CheckWon
 	xor a
 	ld hl, wCranky_ActorType
@@ -7196,13 +7196,13 @@ Cranky_Spawn_GalleonGunner::
 	jp Cranky_Spawn_GalleonGunner_Body
 
 
-Triples_Cranky_Spawn_GalleonGunner::
-	db $02, $00, $34
-	db $06, $b0, $54
-	db $02, $00, $74
-	db $06, $b0, $34
-	db $02, $00, $54
-	db $06, $b0, $74
+BuddiesBeware_Entrances::
+	db 2, $00, $34 ; direction (2 right, 6 left), x, y
+	db 6, $b0, $54 ; direction (2 right, 6 left), x, y
+	db 2, $00, $74 ; direction (2 right, 6 left), x, y - unused
+	db 6, $b0, $34 ; direction (2 right, 6 left), x, y - unused
+	db 2, $00, $54 ; direction (2 right, 6 left), x, y - unused
+	db 6, $b0, $74 ; direction (2 right, 6 left), x, y - unused
 
 Cranky_Spawn_BuddiesBeware_Body::
 	call Cranky_BuddiesBeware_CountActors
@@ -7791,8 +7791,8 @@ Cranky_Spawn_BarrelOKremlings_Body::
 	ret
 
 
-ByteTable_Cranky_Spawn_BarrelOKremlings_Body::
-	db 0, 0, 0, 0, 1, 1, 2 ; by a random number below 7 (FE_RandomBelow)
+BarrelOKremlings_KindOdds::
+	db 0, 0, 0, 0, 1, 1, 2 ; by a random number 0-6: green, blue or red Kremling
 
 Cranky_BarrelOKremlings_SpawnBarrel::
 	push de
@@ -8168,7 +8168,7 @@ Cranky_Wanted_ShowPoster::
 	call Cranky_RunActors
 	call Cranky_BeginOAM
 	call Cranky_DrawScore
-	call Cranky_DrawTimer
+	call Cranky_DrawPlayerIcon
 	call Cranky_DrawActors
 	ld a, BANK(FE_ReadJoypadPressed)
 	ld hl, FE_ReadJoypadPressed
@@ -8203,7 +8203,7 @@ Cranky_Wanted_PosterFrames::
 	push af
 	call Cranky_BeginOAM
 	call Cranky_DrawScore
-	call Cranky_DrawTimer
+	call Cranky_DrawPlayerIcon
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
 	call Cranky_AnimateBackgroundTiles
@@ -9947,8 +9947,8 @@ CrankyPaletteChoice::
 	db 0, 8, 12, 17, 17, 0, 0, 7 ; Kremlings and Kongs
 	db 0, 8, 19, 20, 21, 0, 0, 7 ; Galleon Gunner
 
-CrankyPairs_CrankyPaletteChoice::
-	db 0, 4 ; by [$cbf0]
+BuddiesBeware_SpawnOrder::
+	db 0, 4 ; entrance, target; by wCranky_ActorsUp
 	db 0, 3
 	db 0, 2
 	db 0, 4

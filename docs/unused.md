@@ -223,6 +223,8 @@ A few more pieces of code in the main game's banks can't be reached:
 | `$00:03F5`, `$00:1DB5` | a `jr` and a `ret` that nothing reaches, at the end of other code |
 | `$F2:4A38`, `$F2:4A4D`, `$F2:6F25`, `$FE:4E37`, `$FE:6E52` | a `ret` (or `add a, $18`) right after a `ret`, `jr` or `jp`, in the front-end program |
 
+**Points that are dropped.** Crosshair Cranky changes the score one point at a time, from two counters of points still to give and to take (`wCranky_PointsToGive`, `wCranky_PointsToTake`). When a game ends, `Cranky_TallyBonus` starts by working out the difference between the two, but where it should read the first counter it writes to it (`ld [nn], a` for `ld a, [nn]`). The difference is therefore always 0 and both counters are cleared, so points still waiting are lost. Tested in the emulator in Barrel O'Kremlings and Kremling Krackdown, with the score forced to 0 to end the game and the counters set to 5 and 2 by hand: both became 0. Buddies Beware and Galleon Gunner skip this routine. How often points are really waiting at that moment was not measured. *Donkey Kong 2001* has the same instructions.
+
 **A reversal that never happens.** In the spelling bonus game, a blue banana makes the ring of letters turn the other way. Touching a wrong letter was apparently meant to do the same before the game is lost: `SpellBonus_Letter_Touch` negates the word at offset `$31`, which is the ring's speed (`SPELL_SPEED`). But it does so in the letter's own object slot instead of the ring's, where that word is spare, so nothing visible happens. Tested in the emulator with the game placed in Jungle Hijinxs and the Kong moved onto the items: a blue banana turned the ring's speed from `$0180` to `$FE80`, while a wrong letter left it at `$0100` and negated a marker value put in the letter's word.
 
 ## Front-end data
@@ -234,7 +236,13 @@ Funky's Fishing's sprite animations 10 and 11 each have one more frame's data af
 
 The Options ring has the remains of a fifth option. `OptionVariables` lists four variables, and the fourth, `wFE_OptionTitle`, has no ring item: `Ring_05` holds SFX, Sound Test, Star Barrels and DK Barrels, and no ring uses action `$13`, the one that would change it. The code for it is all there. `FE_SelectRingItem` counts option 3 from 0 to 4 where the others flip between 0 and 1, and `FE_DrawRingExtras` draws it as a digit when the Options ring's item 4 is selected, at the columns in `OptionColumns_Title`; the ring's items stop at 3. The kiosk demo shows what it was: its Options ring has a fifth item labelled TITLE with a number from 1 to 5 after it. Nothing reads the number there either (see `docs/versions.md`).
 
-The two `LanguageWordTiles` pointers per language name two 8-tile words, but `LoadLanguageWordTiles` only copies the first of each pair. The second words (at `$F1:6AC0`, `$6BC0`, `$6CC0`, `$6DC0` and `$6EC0`) may be loaded somewhere not found yet.
+The option's digits are still there too: `BGTiles_TitleOptionDigits` (`$F1:6F40`) holds 1 to 5, the only values it had, and they are copied to VRAM whenever the menus load the words ON and OFF. (Those words are `BGTiles_LanguageWords`. `LanguageWordTiles` has a pointer to each word, but `LoadLanguageWordTiles` reads only the first and copies both words in one go, so the second pointer of each language is what goes unused.)
+
+**Three fishing samples.** Funky's Fishing has 11 digitized samples and plays eight. `Fishing_PlaySample` is called from seven places, and between them they ask for samples 0, 3, 4, 5, 6, 7, 8 and 10. Nothing asks for 1, 2 or 9 (`data/samples/sample_01.wav`, `sample_02.wav` and `sample_09.wav`, between half a second and a second long). *Donkey Kong 2001* has the same calls with the same numbers. The kiosk demo has none of the 11 recordings.
+
+**Sounds the sound test leaves out.** It counts from 0 to 71 and wraps around, which ends at effect `$8E`. `SoundTestEffects` goes on for five more, `$90` to `$98`, and the last two of the game's effects, `$9A` and `$9C`, aren't in it. The list and the count apparently weren't kept up as effects were added. This is no sign that the effects themselves are unused: `$92` is the small bounce on a tire, for one.
+
+**Four entrances in Buddies Beware.** `BuddiesBeware_Entrances` lists six ways in, from the left and the right on each of the three rows. The order list only ever uses two of them: from the left on the top row, and once in every six from the right on the middle row.
 
 ## Object data
 
@@ -266,6 +274,16 @@ These turned up nothing unused, which is worth knowing too:
 
 ## Open questions
 
-Every byte of the ROM is now identified, so this list holds things whose kind is known but whose use isn't yet. The 256 tiles at `$F2:5760` (after the letter piece records) and the four tiles at `$F7:7F60` (after the front-end sprites) have no known loader. They need more emulator runs (Link-up, Print, the credits) before they can be called unused. A few small front-end tables are decoded by size and reader but not by meaning: `PrinterPacketDefaults` (`$F1:5D0A`) (copied to `$C9E6`, `$C9FE` and `$CA08`), `Pairs_FE_SoundTest_DrawNumber` (`$F1:6FE0`) (written relative to the RAM address `$C329` kept in ROM at `$00F6`), `Triples_Cranky_Spawn_GalleonGunner` (`$FE:6958`) and `ByteTable_Cranky_Spawn_BarrelOKremlings_Body` (`$FE:6CCE`). The 11th Funky's Fishing sample, which fills bank `$56`, wasn't heard in any session, but it's in the sample table, so it isn't unused on that evidence.
+Nothing is left on this list. Every byte of the ROM is identified, and the items whose use wasn't known have all been traced to the code that reads them:
+
+| Item | What it is | How it was settled |
+|---|---|---|
+| 256 tiles at `$F2:5760` (`BGTiles_BannerPieces`) | the pictures around a Make Flag banner: eight framed heads (`$5760`), then the KONG letters, bananas, rope and vines, once for the sides (`$5F60`) and once for the ends (`$6360`), 16 tiles each. `FE_DrawBannerBorder` repeats the side pieces; `FE_DrawBannerEndPiece` and `FE_DrawBannerStartPiece` pick two heads each at random | seen in banners printed with an emulated Game Boy Printer |
+| Four tiles at `$F7:7F60` (`BGTiles_MenuCursor`) | the corner of the frame that marks the chosen sticker or key, and an arrow. The Sticker Book loads the corner (`FE_LoadStickerFrameTile`), Make Flag both (`FE_LoadMenuFrameTiles`) | found in VRAM on both screens |
+| `PrinterPacketTemplates` (`$F1:5D0A`) | three empty Game Boy Printer packets: `$88 $33`, the command, no compression, length 0 and the checksum. The commands are `$01` initialise, `$04` with no data (end of the picture) and `$0F` ask for the status | matches the packets the emulated printer received |
+| `SoundTestEffects` (`$F1:6FE0`) | the sound test's list: a sound effect and which of the four slots of `wSFXQueue` it goes to (the word at `$00F6` is that variable's address). Bit 0 of the effect means "restart it if it is playing", which the sound test clears | all 72 reachable entries played, each in its slot |
+| `BuddiesBeware_Entrances` (`$FE:6958`) and `BuddiesBeware_SpawnOrder` (`$FE:7BD9`) | where a buddy walks in (direction, x, y), and in which order the entrances and the targets are used | seen in play |
+| `BarrelOKremlings_KindOdds` (`$FE:6CCE`) | which Kremling pops out: green four times in seven, blue two, red one. They are worth 1, 2 and 5 points (`BarrelOKremlings_KindPoints`, `$FE:47C4`) | 90 Kremlings counted: 57 green, 22 blue, 11 red |
+| The 11th fishing sample, which fills bank `$56` | played when a level is reached (`Fishing_CheckNextLevel`) | seen starting at level 2 |
 
 The names once marked tentative have all been checked against the code: `Entrance_BananaHoard` (the doorway at the start of Jungle Hijinxs, which leads to DK's banana hoard once Gang-Plank Galleon is cleared), `Player_Crawl` (formerly `Player_Carry`: low ceilings make the Kong crawl), `Player_RollPause` (formerly `Player_AfterThrow`: a second roll within the cooldown ends in a short stop) and `HUD_PartnerIcon`. Every sprite frame the game uses now has a palette; the 70 frames still drawn gray are all among the unused ones above.

@@ -750,8 +750,8 @@ NAMES = {
     (0xF1, 0x4D24): "FE_ViewItems_Start",
     (0xF1, 0x4D28): "FE_Alphabet_Start",
     (0xF1, 0x4D31): "FE_CrosshairCranky_Start",  # leaves the front end (main game stack) with the game number in d and e
-    (0xF1, 0x4D86): "FE_SoundTest",  # left/right pick a song, A plays it, B leaves
-    (0xF1, 0x4DC4): "FE_SoundTest_DrawNumber",
+    (0xF1, 0x4D86): "FE_SoundTest",  # left/right pick and play a sound effect, A repeats it, B leaves
+    (0xF1, 0x4DC4): "FE_SoundTest_Play",
     (0xF1, 0x4DE5): "FE_SoundTest_Previous",
     (0xF1, 0x4DF6): "FE_SoundTest_Next",
     (0xF1, 0x4E06): "FE_FunkysFishing_Start",
@@ -819,8 +819,8 @@ NAMES = {
     (0xF1, 0x5CD1): "FE_ViewItems_LoadPalettes",
     (0xF1, 0x5CE0): "FE_Printer_InitPackets",  # packet templates and the serial routine (copied to $ce87)
     (0xF1, 0x5D28): "FE_Printer_InitInitPacket",
-    (0xF1, 0x5D35): "FE_Printer_InitStatusPacket",
-    (0xF1, 0x5D42): "FE_Printer_InitEmptyDataPacket",
+    (0xF1, 0x5D35): "FE_Printer_InitEmptyDataPacket",
+    (0xF1, 0x5D42): "FE_Printer_InitStatusPacket",
     (0xF1, 0x5D4F): "FE_Printer_BuildPrintPacket",  # $88 $33, command 2: sheets, margins, palette, exposure
     (0xF1, 0x5D79): "FE_Printer_SendInit",  # command 1
     (0xF1, 0x5D96): "FE_Printer_SendPrint",
@@ -1325,7 +1325,7 @@ NAMES = {
     (0xFE, 0x44A5): "Cranky_WinEffect",  # by game number, jp table at $44b9
     (0xFE, 0x44CB): "Cranky_GalleonGunner_WinEffectBody",
     (0xFE, 0x455C): "Cranky_LoseEffect",  # by game number, jp table at $4570
-    (0xFE, 0x4582): "Cranky_TallyBonus",  # counts the bonus into the score
+    (0xFE, 0x4582): "Cranky_TallyBonus",  # runs until the score has settled; its first lines drop pending points (docs/unused.md)
     (0xFE, 0x4609): "Cranky_Nop",
     (0xFE, 0x460A): "Cranky_AreActorsGone",
     (0xFE, 0x461B): "Cranky_TallyFrame",
@@ -1385,17 +1385,17 @@ NAMES = {
     (0xFE, 0x5354): "Cranky_AnimateBackgroundTiles",  # CrankyTileAnimTable ($79cf)
     (0xFE, 0x541C): "Cranky_DrawAmmo",
     (0xFE, 0x5457): "Cranky_CountTargetsUp",
-    (0xFE, 0x5474): "Cranky_FlashScore",
-    (0xFE, 0x5494): "Cranky_SubtractPoints",
+    (0xFE, 0x5474): "Cranky_AddPoint",
+    (0xFE, 0x5494): "Cranky_SubtractPoint",
     (0xFE, 0x54D5): "Cranky_DrawScoreNow",
     (0xFE, 0x54D8): "Cranky_DrawScore",
     (0xFE, 0x5597): "Cranky_DigitBlinkDown",
     (0xFE, 0x55A1): "Cranky_DigitRollUp",
     (0xFE, 0x55B4): "Cranky_SetAmmoIcon",  # by game number, jr table at $55c1
     (0xFE, 0x55CB): "Cranky_SetAmmoIcon_Common",
-    (0xFE, 0x55D8): "Cranky_DrawTimer",
-    (0xFE, 0x560C): "Cranky_CheckTimeUp",
-    (0xFE, 0x5645): "Cranky_CountDownTime",
+    (0xFE, 0x55D8): "Cranky_DrawPlayerIcon",
+    (0xFE, 0x560C): "Cranky_TakePendingPoint",
+    (0xFE, 0x5645): "Cranky_GivePendingPoint",
     (0xFE, 0x566D): "Cranky_ResumeFromPause",
     (0xFE, 0x5703): "Cranky_Pause",  # Start: the pause menu (CrankyPauseText): continue / quit
     (0xFE, 0x580B): "Cranky_PauseLoop",
@@ -1808,9 +1808,8 @@ NAMES = {
     (0x45, 0x4000): "BGTiles_Title_Mines",
     (0x45, 0x5F50): "BGTiles_Title_Jungle",
     (0xF1, 0x6A40): "BGTiles_LanguageWords",
-    (0xF1, 0x6F40): "BGTiles_LanguageWordExtras",  # 9 tiles LoadLanguageWordTiles copies to $8e60
-    (0xF1, 0x6FD0): "Tile_LanguageWordExtrasEnd",
-    (0xF7, 0x7F60): "BGTiles_AfterFESprites_Unused",
+    (0xF1, 0x6F40): "BGTiles_TitleOptionDigits",  # 10 tiles LoadLanguageWordTiles copies to $8e60
+    (0xF7, 0x7F60): "BGTiles_MenuCursor",
     (0xF5, 0x4AF0): "BGTiles_CrankyAnim_BuddiesBeware",  # background animation frames
     (0xF5, 0x4FF0): "BGTiles_CrankyAnim_KremlingsAndKongs",
     (0xF5, 0x63F0): "BGTiles_CrankyAnim_KremlingKrackdown",
@@ -1891,8 +1890,8 @@ NAMES = {
     (0xF1, 0x67AA): "ByteTable_FE_IsRingItemHidden",
     (0xF1, 0x678A): "Unused_AfterRingCircle",
     (0xF1, 0x64CB): "PrintDarknessLevels",  # FE_SetPrintDarkness, FE_GetPrintDarkness
-    (0xF1, 0x5D0A): "PrinterPacketDefaults",  # FE_Printer_InitInitPacket
-    (0xF1, 0x6FE0): "Pairs_FE_SoundTest_DrawNumber",
+    (0xF1, 0x5D0A): "PrinterPacketTemplates",  # FE_Printer_InitInitPacket
+    (0xF1, 0x6FE0): "SoundTestEffects",
     (0xF1, 0x68A2): "StickerPage_0",
     (0xF1, 0x68C6): "StickerPage_1",
     (0xF1, 0x68D2): "StickerPage_2",

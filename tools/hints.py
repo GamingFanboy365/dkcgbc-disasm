@@ -368,14 +368,14 @@ EXTRA_TILES = [
     (0xF5, 0x4DF0, 32, "Crosshair Cranky: tiles copied by Cranky_DrawAmmo"),
     (0x07, 0x6000, 12, "title screen sprite tiles (copied to VRAM $81c0)"),
     (0x08, 0x7800, 128, "animal buddy icons (Rambi, Expresso, Enguarde, Winky), 8x16 sprites"),
-    (0xF2, 0x5760, 256, "front-end tiles after the letter piece records; no user found yet"),
-    (0xF1, 0x6F40, 9, "front-end tiles copied to VRAM $8e60 (Func_f1_54xx)"),
-    (0xF1, 0x6A40, 80, "front-end sprite words (8x16); loader not found yet"),
+    (0xF2, 0x5760, 256, "Make Flag: 8 animal heads, 4 side borders, 4 end borders, 16 tiles each (FE_DrawBannerEndPiece, FE_DrawBannerBorder)"),
+    (0xF1, 0x6F40, 10, "digits 1-5 (8x16) of the dropped TITLE option, copied to VRAM $8e60 (LoadLanguageWordTiles)"),
+    (0xF1, 0x6A40, 80, "ON and OFF in five languages, 16 tiles each (8x16; LoadLanguageWordTiles)"),
     # the strip runs on from BGTiles_1b_4000 ($5fd0); WorldMap_LoadGalleonTiles copies a
     # 20-tile window of it to VRAM $8200, picked by [$c607] (WorldMapTileSources)
     (0x1B, 0x6000, 79, "world map animated tiles (rest of the $5fd0 strip)"),
     (0x31, 0x5CA0, 62, "sparkle sprite tiles (8x16) after the last frame tiles; no frame points here"),
-    (0xF7, 0x7F60, 4, "tiles after the front-end sprites; no loader found"),
+    (0xF7, 0x7F60, 4, "cursor corner and arrow (FE_LoadStickerFrameTile, FE_LoadMenuFrameTiles)"),
     (0x55, 0x4870, 55, "Hi-Score tiles, copied to VRAM bank 1 at $8c90"),
     (0x55, 0x4BE0, 128, "Hi-Score tiles, copied to $9000"),
     (0x55, 0x53E0, 128, "Hi-Score tiles, copied to $8800"),

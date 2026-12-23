@@ -178,7 +178,7 @@ DEF wFE_EntryMode          EQU $c981 ; how the front end was entered (d): 0 main
 DEF wFE_EntryArg           EQU $c982 ; second entry argument (e)
 DEF wFE_CopySource         EQU $c983 ; save file copied from
 DEF wFE_CopyDest           EQU $c984 ; save file copied to
-DEF wFE_SoundTestSong      EQU $c986 ; song number in the sound test
+DEF wFE_SoundTestEffect    EQU $c986 ; sound effect picked in the sound test (0-71, SoundTestEffects index)
 DEF wFE_StickerPage        EQU $c988 ; Sticker Book page (0-4, wrapping around)
 DEF wFE_MenuChoice         EQU $c989 ; option chosen in a menu (3 = Are you sure?)
 DEF wFE_GridMoves          EQU $c98a ; (4 bytes) item reached by up, down, left and right ($ff = none): Sticker Book and Make Flag keyboard
@@ -219,8 +219,8 @@ DEF wFE_VBlankTimer        EQU $c9e3 ; (2 bytes) frames counted down by the VBla
 DEF wFE_Letter             EQU $c9e5 ; letter shown in Alphabet (0-$33)
 DEF wFE_PrinterInitPacket  EQU $c9e6 ; (10 bytes) Game Boy Printer packets, built by FE_Printer_InitPackets
 DEF wFE_PrinterPrintPacket EQU $c9f0 ; (14 bytes) 
-DEF wFE_PrinterStatusPacket EQU $c9fe ; (10 bytes) 
-DEF wFE_PrinterDataHeader  EQU $ca08 ; (10 bytes) header of a data packet
+DEF wFE_PrinterEmptyDataPacket EQU $c9fe ; (10 bytes) data packet of length 0: end of the picture
+DEF wFE_PrinterDataHeader  EQU $ca08 ; (10 bytes) header of a data packet; starts out as the status request
 DEF wFE_PrinterData        EQU $ca12 ; (640 bytes) 640 bytes of tile data for one data packet
 DEF wFE_PrinterStatus      EQU $cc9c ; (2 bytes) the two status bytes the printer answered
 DEF wFE_PrinterBusy        EQU $cc9e ; set while a packet is being sent
@@ -287,8 +287,8 @@ DEF wCranky_TileBuffer     EQU $cbc2 ; sprite tile buffer in use (double-buffere
 DEF wCranky_AmmoIcon       EQU $cbc3 ; ammunition icon of this game
 DEF wCranky_Mode           EQU $cbc4 ; 1 one player, 2 link play
 DEF wCranky_SavedSP        EQU $cbc5 ; (2 bytes) stack pointer to return to when the game ends
-DEF wCranky_Time           EQU $cbc7 ; time left
-DEF wCranky_TimeFrames     EQU $cbc8 ; frames to the next time step
+DEF wCranky_PointsToGive   EQU $cbc7 ; points waiting to be added to the score, one at a time (Cranky_GivePendingPoint)
+DEF wCranky_PointsToTake   EQU $cbc8 ; points waiting to be taken off it (Cranky_TakePendingPoint); alone, a hit takes points off and 0 wins
 DEF wCranky_Barrels        EQU $cbc9 ; barrels or waves left (Barrel O'Kremlings, Kremling games)
 DEF wCranky_DimLevel       EQU $cbca ; background dimming while paused
 DEF wCranky_Song           EQU $cbcb ; song of the game (Cranky_LoadBackground)

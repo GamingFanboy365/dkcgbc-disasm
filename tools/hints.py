@@ -368,7 +368,7 @@ EXTRA_TILES = [
     (0xF5, 0x4DF0, 32, "Crosshair Cranky: tiles copied by Cranky_DrawAmmo"),
     (0x07, 0x6000, 12, "title screen sprite tiles (copied to VRAM $81c0)"),
     (0x08, 0x7800, 128, "animal buddy icons (Rambi, Expresso, Enguarde, Winky), 8x16 sprites"),
-    (0xF2, 0x5760, 256, "Make Flag: 8 animal heads, 4 side borders, 4 end borders, 16 tiles each (FE_DrawBannerEndPiece, FE_DrawBannerBorder)"),
+    (0xF2, 0x5760, 256, "Make Flag: 8 character portraits (on their side), 4 side borders, 4 end borders, 16 tiles each (FE_DrawBannerEndPiece, FE_DrawBannerBorder)"),
     (0xF1, 0x6F40, 10, "digits 1-5 (8x16) of the dropped TITLE option, copied to VRAM $8e60 (LoadLanguageWordTiles)"),
     (0xF1, 0x6A40, 80, "ON and OFF in five languages, 16 tiles each (8x16; LoadLanguageWordTiles)"),
     # the strip runs on from BGTiles_1b_4000 ($5fd0); WorldMap_LoadGalleonTiles copies a

@@ -2,7 +2,7 @@
 
 *Blackout Basement* is level 6 of [Kremkroc Industries](kremkroc-industries.md).
 
-The lights go out at regular intervals. Everything keeps moving while they are out, the Kongs included, so remembering the last thing you saw is the main skill.
+The lights go out at regular intervals. Everything keeps moving while they are out, the Kongs included, so remembering the last thing you saw is the main skill. In the Japanese version the change is slower and smaller, and it never gets as dark.
 
 | | |
 |---|---|

@@ -2,7 +2,7 @@
 
 *Stop & Go Station* is level 4 of [Monkey Mines](monkey-mines.md).
 
-Rock Krocs run through this mine and nothing can hurt them. Hitting a Stop barrel puts them all to sleep for a few seconds, and the rest of the level is spent hurrying. A doorway at the very start, behind the Kongs, is a warp to further along the level, one of only two such shortcuts this version kept.
+Rock Krocs run through this mine and nothing can hurt them. Hitting a Stop barrel puts them all to sleep for a few seconds, and the rest of the level is spent hurrying. A doorway at the very start, behind the Kongs, is a warp to further along the level, one of only two such shortcuts this version kept. In the last half second before the Rock Krocs wake, the whole level flashes three times as a warning. The Japanese version leaves the flashes out.
 
 | | |
 |---|---|

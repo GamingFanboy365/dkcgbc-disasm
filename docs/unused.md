@@ -168,6 +168,8 @@ Label sheet 30 (English; sheets 83, 87, 91 and 95 in the other languages) holds 
 | COPY FROM / COPY TO | 37, 38 | rings 11 and 12 (copying a save file) |
 | CANDY KLASH / FUNKY BOMBER | 10, 11 | nothing |
 
+Four words on the sheet before it are unused as well. Picture 29 reads SOUND TEST, STAR BARRELS, DK BARRELS, TITLE, STANDARD, TYRES, NECKY'S and ON/OFF BARREL. The first three are items of the Options ring and TITLE was one in the kiosk demo. STANDARD, TYRES, NECKY'S and ON/OFF BARREL (ids 27 to 30) are in no ring of retail, the kiosk demo or the Japanese version, and no code stores their ids. Tires, Neckys and On/Off Barrels are all things in the levels, so the four may have been the choices of one menu, but nothing says which.
+
 Ring 15 is the Link-up mode list. It reads Kremlings and Kongs, Barrel O'Kremlings, Kremling Krackdown, Buddies Beware, Wanted, the same order as the instruction texts in bank `$FF`. Its first and third words come from a newer sheet, record 122 (rows KREMLING KRACKDOWN and KREMLINGS AND KONGS, after RESTART GAME, HI-SCORE and FUNKY FISHING). So two of sheet 30's five mode words were replaced. BADDY GENERATOR is never shown, and no mode, text or code uses that name. It is most likely the old name of Kremling Krackdown or of Kremlings and Kongs, but nothing in the ROM says which.
 
 Galleon Gunner, on the other hand, is a real mode, but a secret one. In single-player, Crosshair Cranky is played from a map of DK Isle (`CrosshairCranky`, bank `$FE`, entered with the island node number 1–6 in `h`). Running the game in PyBoy and setting the SRAM bytes involved shows how the nodes open:

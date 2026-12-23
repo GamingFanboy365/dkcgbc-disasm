@@ -226,7 +226,7 @@ Besides the adventure itself, the cartridge holds two more programs, each with i
 |---|---|
 | Main menu | Adventure, Bonus, Link, Print, Options |
 | Save files | three files, with copy and erase |
-| Options | sound test, view items, alphabet, make flag, language, and toggles such as "DK barrels on/off", "Neckys on/off" and "normal tyres" |
+| Options | sound test, view items, alphabet, make flag, language, and switches for sound effects, DK Barrels and Star Barrels |
 | Bonus games | *Crosshair Cranky*, with its modes "Kremling Krackdown", "Kremlings and Kongs", "Barrel O'Kremlings", "Wanted" and "Buddies Beware" (instructions included) and the hidden "Galleon Gunner", and *Funky's Fishing* |
 | Link play | link-cable two-player messages |
 | Game Boy Printer | printer support, with status messages, a picture album and unlockable print features |

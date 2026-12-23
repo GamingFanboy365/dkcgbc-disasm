@@ -3797,8 +3797,8 @@ Cranky_CountDownTime::
 
 
 Cranky_ResumeFromPause::
-	ld a, BANK(Cranky_UndimBackground)
-	ld hl, Cranky_UndimBackground
+	ld a, BANK(Cranky_DimBackground)
+	ld hl, Cranky_DimBackground
 	call FarCall_A_HL
 	ld a, BANK(FE_ClearOAM)
 	ld hl, FE_ClearOAM
@@ -3855,8 +3855,8 @@ Cranky_ResumeFromPause::
 	ld a, BANK(Cranky_LoadPalettes)
 	ld hl, Cranky_LoadPalettes
 	call FarCall_A_HL
-	ld a, BANK(Cranky_DimBackground)
-	ld hl, Cranky_DimBackground
+	ld a, BANK(Cranky_UndimBackground)
+	ld hl, Cranky_UndimBackground
 	call FarCall_A_HL
 	ret
 
@@ -3865,8 +3865,8 @@ Cranky_Pause::
 	ld a, $06
 	ld [wCranky_DimLevel], a
 	ld [wCranky_State], a
-	ld a, BANK(Cranky_UndimBackground)
-	ld hl, Cranky_UndimBackground
+	ld a, BANK(Cranky_DimBackground)
+	ld hl, Cranky_DimBackground
 	call FarCall_A_HL
 	ld a, BANK(FE_ClearOAM)
 	ld hl, FE_ClearOAM
@@ -3965,8 +3965,8 @@ Cranky_Pause::
 	ld a, BANK(Cranky_LoadPalettes)
 	ld hl, Cranky_LoadPalettes
 	call FarCall_A_HL
-	ld a, BANK(Cranky_DimBackground)
-	ld hl, Cranky_DimBackground
+	ld a, BANK(Cranky_UndimBackground)
+	ld hl, Cranky_UndimBackground
 	call FarCall_A_HL
 	ret
 
@@ -8142,8 +8142,8 @@ Cranky_Wanted_ShowPoster::
 	ld hl, Cranky_ClearGradient
 	call FarCall_A_HL
 	call Cranky_Wanted_PosterFrames
-	ld a, BANK(Cranky_UndimAfterPause)
-	ld hl, Cranky_UndimAfterPause
+	ld a, BANK(Cranky_DimForPoster)
+	ld hl, Cranky_DimForPoster
 	call FarCall_A_HL
 	ld a, [wCranky_Wanted + 9]
 	ld b, $00
@@ -8187,8 +8187,8 @@ Cranky_Wanted_ShowPoster::
 	or a
 	jr nz, .loop_6f19
 	call Cranky_Wanted_PosterFrames
-	ld a, BANK(Cranky_DimForPause)
-	ld hl, Cranky_DimForPause
+	ld a, BANK(Cranky_UndimAfterPoster)
+	ld hl, Cranky_UndimAfterPoster
 	call FarCall_A_HL
 	ld a, $00
 	ld [wCranky_State], a

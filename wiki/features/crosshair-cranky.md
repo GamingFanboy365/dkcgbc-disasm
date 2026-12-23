@@ -2,7 +2,7 @@
 
 Crosshair Cranky is a shooting gallery. [Cranky](../characters/cranky-kong.md) aims and Kremlings pop up. It has five games: Kremling Krackdown, Kremlings and Kongs, Barrel O' Kremlings, Wanted and Buddies Beware. Alone, the player starts with Kremlings and Kongs, and the others open one by one on a map of the island.
 
-A sixth game, Galleon Gunner, appears when any save file has beaten [King K. Rool](../characters/king-k-rool.md). His ship sails up next to Cranky's hut, and the player plugs its gun ports with coconuts. The European and American version never explains it. The Japanese one has instructions.
+A sixth game, Galleon Gunner, appears when any save file has beaten [King K. Rool](../characters/king-k-rool.md). His ship sails up next to Cranky's hut, and the player plugs its gun ports with coconuts. The European and American version never explains it. The Japanese one has instructions, and it is kinder: an open port stays open half a second longer.
 
 ## In other languages
 

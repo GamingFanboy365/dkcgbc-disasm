@@ -997,7 +997,7 @@ Cranky_SetWRAMBank1::
 	ret
 
 
-Cranky_DimForPause::
+Cranky_UndimAfterPoster::
 	ld a, $60
 .loop:
 	push af
@@ -1023,7 +1023,7 @@ Cranky_DimForPause::
 	ret
 
 
-Cranky_UndimAfterPause::
+Cranky_DimForPoster::
 	ld a, $f8
 .loop:
 	push af
@@ -1049,7 +1049,7 @@ Cranky_UndimAfterPause::
 	ret
 
 
-Cranky_DimBackground::
+Cranky_UndimBackground::
 	ld a, $60
 .loop:
 	push af
@@ -1078,7 +1078,7 @@ Cranky_DimBackground::
 	ret
 
 
-Cranky_UndimBackground::
+Cranky_DimBackground::
 	ld a, $f8
 .loop:
 	push af

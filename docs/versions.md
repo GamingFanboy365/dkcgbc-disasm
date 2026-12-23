@@ -50,11 +50,13 @@ The Japanese text is a rewrite rather than a translation; the wiki's [language p
 |---|---|---|---|
 | Blackout Basement's lights (`LightsFlicker`, `$0A:6DF5`) | brightness jumps between `$20` and `$80` every 64 frames, just over a second | between `$40` and `$70`, staying 85 and 90 frames | seen in PyBoy |
 | Stop & Go Station's warning (`StopGoTimer`, `$0A:6E23`) | in the last half second the level's colours flash back and forth three times before the change | no flashes, one change when the time is up; the barrels' signs also wait until then | seen in PyBoy (palette changes at frames 35, 40, 45, 52, 55, 58 and 60 of the last 60, against frame 60 only) |
-| The title picture (`Title_UpdatePalettes`) | the scroll has to be waited out | A, Start or Select jumps to its end, and the wait before it is 50 frames instead of 120 | read from the code |
-| A life won when none are left (`GiveExtraLife`, `$09:4095`) | ignored while `wLives` is `$FF`, the value `LoseLife` leaves after the last life | sets the counter to 0, so the life counts | read from the code |
-| Erasing the last of the three save files (`FE_EraseFile_Confirm`) | the stickers found, the coin record, the Crosshair Cranky unlocks and the Hi-Score table stay | all of them are cleared as well | read from the code |
-| Funky's Fishing with sound effects off | the sample player does not look at the option | the option is handed to the game, and the sample player returns at once | read from the code |
+| The title picture (`Title_UpdatePalettes`) | the scroll has to be waited out | A, Start or Select jumps to its end, and the wait before it is 50 frames instead of 120 | seen in PyBoy: the scroll ends 286 frames after the title starts in retail, pressed or not; in Japan after 216, or 107 with a press at frame 100 |
+| A life won when none are left (`GiveExtraLife`, `$09:4095`) | ignored while `wLives` is `$FF`, the value `LoseLife` leaves after the last life | sets the counter to 0, so the life counts | seen in PyBoy, with the counter set to `$FF` by hand and the hundredth banana collected |
+| Erasing the last of the three save files (`FE_EraseFile_Confirm`) | the stickers found, the coin record, the Crosshair Cranky unlocks and the Hi-Score table stay | all of them are cleared as well | seen in PyBoy, erasing the only used file from the menu with test values in save RAM |
+| Funky's Fishing with sound effects off | the sample player does not look at the option | the option is handed to the game, and the sample player returns at once | seen in PyBoy, with the option byte set by hand: retail played all 191 samples asked for, Japan none of 204 |
 | Funky's Fishing, level 9 | the timer bar almost stops (below) | it goes on speeding up | seen in PyBoy |
+| Galleon Gunner's ports (`Cranky_SetUp_GalleonGunner_Body`, `$F5:48D6`) | an open gun port stays open for `$40` frames, about a second | `$60` frames, about a second and a half | seen in PyBoy (63 and 95 frames) |
+| Pausing Crosshair Cranky (`Cranky_DimBackground`, `$F5:45C1`) | the picture fades to about 40% in some 40 frames | to about 30% in some 24 frames | seen in PyBoy |
 
 The first two look like one decision. Both remove or soften a full-screen flash, and Japan had become careful about flashing pictures after a television episode made viewers ill in 1997, but nothing in the ROM gives the reason. It was not done everywhere: Loopy Lights' timer still blinks its lights before they go out (`LightsTimer` is unchanged).
 
@@ -66,6 +68,18 @@ The first two look like one decision. Both remove or soften a full-screen flash,
 | Japan | 65 | 60 | 55 | 50 | 45 | 40 | 35 | 30 | 25 |
 
 So the last level of the retail game, meant to be the hardest, drains the bar more than eight times slower than level 8. The Japanese build subtracts the one and rewrites the table to start at 65 and end at 25. Both rows were measured in PyBoy by giving the game a high score and calling the routine; in retail the bar then lost one step every 256 frames.
+
+**Menus.** Every changed block of the front end's banks (`$F0`, `$F1`, `$F2`) has now been read. The rings, their items, icons and actions are identical (all 16 entries of `RingTable`), and apart from the option and erase rows above, nothing in the menus behaves differently. What changed is how text gets on the screen. Retail loads a font and points the background map at it; the Japanese build draws the text of a screen into a buffer at `$D000` and then uploads that buffer as tiles, with a new routine at `$F1:440F` that has no counterpart in retail. That explains most of the small differences:
+
+- `FE_LoadMenuFont` and the new upload wait for a safe moment on the LCD instead of for the VBlank flag.
+- The end, line and space codes in menu text are `$FF`, `$FE` and `$FD` rather than `$87`, `$86` and `$20`.
+- The look-ups by language are gone (`FE_GetTextPointer`, `FE_DrawRingLabel`).
+- Some text in the printing screens and the banner maker uses another palette number.
+- A few numbers sit one or two columns further along, to fit the new words.
+
+The menu words are pictures. The Japanese ones are on six new sheets, pictures 145 to 150 of `PictureTable` (retail has 149 pictures, numbered from 0, and the Japanese build 151). The German, French, Italian and Spanish sheets lost their maps, but their tiles are all still in the ROM, so the European menu words are there with nothing to draw them.
+
+**Crosshair Cranky.** The rules are the same. The level records, wave lists, target tables and screen coordinates in bank `$FE` match byte for byte once moved pointers are allowed for. All six games were also started in both builds and left alone for 20 seconds: the starting scores and spawn settings agree, and for Buddies Beware, Barrel O'Kremlings, Kremling Krackdown and Wanted so does every second after that. (In Kremlings and Kongs the spawn timer drifts apart by a few frames, as it depends on random numbers.) Beyond the two rows in the table and the Galleon Gunner instructions, the differences are the pause box, which has its own Japanese lettering and one more palette, and the actor arrays, which moved up by `$100` bytes (`wCranky_ActorType` is at `$DC00`) to make room for the text buffer.
 
 **Music.** Run through each version's own driver, 32 of the 35 songs write exactly the same values to the sound chip as in retail for two minutes or to their end. The other three are:
 
@@ -180,4 +194,4 @@ A note is an index into `NotePeriods` (`$3607`), 63 frequency values, and the ch
 
 ## Not checked yet
 
-For the Japanese version: the smaller changes in the front end's menus and in Crosshair Cranky, which go with the new text but were not all read, and the four rows marked "read from the code" above, which were not seen in play. For the kiosk demo: whether the team messages are reached by some path the static search misses, whether the closed worlds' levels can be played to the end, whether the visible map changes other than the Tree Top Town row can be seen in play, what the TITLE option was meant to choose (nothing reads it), and what the link game does with a second console attached (for either build: where the serial trampoline gets its `jp` opcode was not found).
+For the Japanese version: printing, the infrared port and the link games, whose code was compared but not run. For the kiosk demo: whether the team messages are reached by some path the static search misses, whether the closed worlds' levels can be played to the end, whether the visible map changes other than the Tree Top Town row can be seen in play, what the TITLE option was meant to choose (nothing reads it), and what the link game does with a second console attached (for either build: where the serial trampoline gets its `jp` opcode was not found).

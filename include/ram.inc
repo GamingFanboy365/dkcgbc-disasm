@@ -243,7 +243,7 @@ DEF wFE_IRRole             EQU $dd1e ; 2 when this Game Boy starts the infrared 
 DEF wFE_IRStatus           EQU $dd1f ; $aa: packet received; other values are errors (FE_IR_SetError)
 DEF wFE_IRTimings          EQU $dd20 ; (4 bytes) pulse lengths measured at start-up for this CPU speed (FE_IR_Init)
 DEF wFE_IRThreshold        EQU $dd24 ; length that tells a 1 from a 0
-DEF wFE_IRPacket           EQU $dd25 ; (4 bytes) packet received: $37, kind, check bytes
+DEF wFE_IRPacket           EQU $dd25 ; (4 bytes) packet sent or received: sticker number, $37, then the sticker number twice more as a check
 DEF wFE_IRHeader           EQU $de29 ; (5 bytes) header of the packet sent: $5a, length, checksum
 DEF wFE_SavedHRAMState     EQU $de80 ; (128 bytes) copy of the front end's own HRAM (FE_SaveState)
 DEF hFE_LinkBuffer         EQU $ff9d ; (12 bytes) bytes exchanged by link cable (menu choices, scores)

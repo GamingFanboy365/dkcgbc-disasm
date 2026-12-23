@@ -467,7 +467,7 @@ FE_MENUS = [
     (0xDD1F, 1, "wFE_IRStatus", "$aa: packet received; other values are errors (FE_IR_SetError)"),
     (0xDD20, 4, "wFE_IRTimings", "pulse lengths measured at start-up for this CPU speed (FE_IR_Init)"),
     (0xDD24, 1, "wFE_IRThreshold", "length that tells a 1 from a 0"),
-    (0xDD25, 4, "wFE_IRPacket", "packet received: $37, kind, check bytes"),
+    (0xDD25, 4, "wFE_IRPacket", "packet sent or received: sticker number, $37, then the sticker number twice more as a check"),
     (0xDE29, 5, "wFE_IRHeader", "header of the packet sent: $5a, length, checksum"),
     (0xDE80, 0x80, "wFE_SavedHRAMState", "copy of the front end's own HRAM (FE_SaveState)"),
 ]

@@ -51,7 +51,7 @@ Obj_GetFacingOffset::
 	adc a, [hl]
 	ldh [hScratch + 1], a
 	push bc
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + PLAYER_HELD_OBJECT
 	add hl, bc
 	ld a, [hli]
 	ld b, [hl]
@@ -85,7 +85,7 @@ SaveObjectPosition::
 	ldh [hTempY], a
 	ld a, [hl]
 	ldh [hTempY + 1], a
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	ld a, [hl]
 	ldh [hTempX2], a
@@ -113,7 +113,7 @@ MoveObjectToSavedPosition::
 	ld [hli], a
 	ldh a, [hTempY + 1]
 	ld [hli], a
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	ldh a, [hTempX2]
 	ld [hl], a
@@ -293,7 +293,7 @@ Obj_MoveToTarget::
 
 
 VeryGnawty::
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + BOSS_GUARD
 	add hl, bc
 	ld [hl], $00
 	ld hl, wObjects + OBJ_X
@@ -315,7 +315,7 @@ VeryGnawty::
 	ld [hl], LOW(VeryGnawty_Hop)
 	inc l
 	ld [hl], HIGH(VeryGnawty_Hop)
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + GNAWTY_TIMER
 	add hl, bc
 	ld [hl], $05
 	call AnimateObject
@@ -329,13 +329,13 @@ VeryGnawty_Hop::
 	ld a, [hl]
 	rlca
 	jr c, .continue
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + GNAWTY_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .continue
 	ld a, $5c
 	ld [wSFXQueue + 1], a
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BOSS_HITS
 	add hl, bc
 	ld a, [hl]
 	add a, a
@@ -349,7 +349,7 @@ VeryGnawty_Hop::
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BOSS_HITS
 	add hl, bc
 	ld a, [hl]
 	add a, a
@@ -402,7 +402,7 @@ VeryGnawty_Hop::
 
 
 ObjYVelTable_VeryGnawty_Hop::
-	dw $fd00, $fd00, $fd00, $fd00 ; Y velocity by OBJ_VAR_2E
+	dw $fd00, $fd00, $fd00, $fd00 ; Y velocity by BOSS_HITS
 	dw $fd00, $fce0, $fce0, $fce0
 	dw $fce0, $fce0, $0200, $0210
 	dw $0220, $0230, $0240, $0200
@@ -410,7 +410,7 @@ ObjYVelTable_VeryGnawty_Hop::
 
 VeryGnawty_Land::
 	call VeryGnawty_TurnAtEdge
-	ld hl, wObjects + OBJ_VAR_0C
+	ld hl, wObjects + OBJ_GROUND_DIST + 1
 	add hl, bc
 	ld a, [hl]
 	rlca
@@ -420,14 +420,14 @@ VeryGnawty_Land::
 	add hl, bc
 	ld [hli], a
 	ld [hl], a
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BOSS_HITS
 	add hl, bc
 	ld e, [hl]
 	ld d, $00
 	ld hl, Timers_VeryGnawty_Land
 	add hl, de
 	ld a, [hl]
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + GNAWTY_TIMER
 	add hl, bc
 	ld [hl], a
 	ld hl, wObjects + OBJ_HANDLER
@@ -445,7 +445,7 @@ VeryGnawty_Land::
 
 
 Timers_VeryGnawty_Land::
-	db 20, 18, 16, 14, 12, 10, 8, 6, 4, 2 ; OBJ_VAR_30 by OBJ_VAR_2E
+	db 20, 18, 16, 14, 12, 10, 8, 6, 4, 2 ; GNAWTY_TIMER by BOSS_HITS
 
 VeryGnawty_Recoil::
 	ld hl, wObjects + OBJ_ANIM_FLAGS
@@ -473,13 +473,13 @@ VeryGnawty_Hit::
 	ld a, [hl]
 	rlca
 	jr c, .continue
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BOSS_HITS
 	add hl, bc
 	ld a, [hl]
 	sub $05
 	ld de, $4192
 	jr c, .skip
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + GNAWTY_ANGRY_HOPS
 	add hl, bc
 	ld [hl], a
 	ld de, $4319
@@ -489,7 +489,7 @@ VeryGnawty_Hit::
 	ld a, e
 	ld [hli], a
 	ld [hl], d
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + GNAWTY_TIMER
 	add hl, bc
 	ld [hl], $0a
 .continue:
@@ -507,7 +507,7 @@ VeryGnawty_AngryHop::
 	ld a, [hl]
 	rlca
 	jr c, .continue
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + GNAWTY_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .continue
@@ -566,7 +566,7 @@ VeryGnawty_AngryHop::
 
 VeryGnawty_AngryLand::
 	call VeryGnawty_TurnAtEdge
-	ld hl, wObjects + OBJ_VAR_0C
+	ld hl, wObjects + OBJ_GROUND_DIST + 1
 	add hl, bc
 	ld a, [hl]
 	rlca
@@ -576,10 +576,10 @@ VeryGnawty_AngryLand::
 	add hl, bc
 	ld [hli], a
 	ld [hl], a
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + GNAWTY_TIMER
 	add hl, bc
 	ld [hl], $05
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + GNAWTY_ANGRY_HOPS
 	add hl, bc
 	dec [hl]
 	ld de, $4319
@@ -638,10 +638,10 @@ VeryGnawty_TurnAtEdge::
 
 
 MasterNecky::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BOSS_HITS
 	add hl, bc
 	ld a, [hl]
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + NECKY_BOSS_NUTS
 	add hl, bc
 	sub $05
 	jr nc, .skip
@@ -649,7 +649,7 @@ MasterNecky::
 .skip:
 	inc a
 	ld [hl], a
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + BOSS_GUARD
 	add hl, bc
 	ld [hl], $01
 	call Random
@@ -685,8 +685,8 @@ ObjInit_MasterNecky_Enter_1::
 	obj_byte OBJ_BANK, BANK(MasterNecky_Enter)
 	obj_word OBJ_HANDLER, MasterNecky_Enter
 	obj_byte OBJ_XSUB, $00
-	obj_byte OBJ_VAR_36, $00
-	obj_byte OBJ_VAR_32, $00
+	obj_byte NECKY_BOSS_STATE, $00
+	obj_byte NECKY_BOSS_REACH, $00
 	obj_byte OBJ_COLLISION, $04
 	obj_end
 
@@ -704,27 +704,27 @@ ObjInit_MasterNecky_Enter_3::
 
 ObjInit_MasterNecky_Enter_4::
 	obj_include ObjInit_MasterNecky_Enter_2
-	obj_byte OBJ_VAR_31, $38
+	obj_byte NECKY_BOSS_BASE_Y, $38
 	obj_end
 
 ObjInit_MasterNecky_Enter_5::
 	obj_include ObjInit_MasterNecky_Enter_2
-	obj_byte OBJ_VAR_31, $60
+	obj_byte NECKY_BOSS_BASE_Y, $60
 	obj_end
 
 ObjInit_MasterNecky_Enter_6::
 	obj_include ObjInit_MasterNecky_Enter_3
-	obj_byte OBJ_VAR_31, $38
+	obj_byte NECKY_BOSS_BASE_Y, $38
 	obj_end
 
 ObjInit_MasterNecky_Enter_7::
 	obj_include ObjInit_MasterNecky_Enter_3
-	obj_byte OBJ_VAR_31, $60
+	obj_byte NECKY_BOSS_BASE_Y, $60
 	obj_end
 
 MasterNecky_Enter::
 	call ApplyXVelocity
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + NECKY_BOSS_REACH
 	add hl, bc
 	inc [hl]
 	ld a, [hl]
@@ -744,7 +744,7 @@ ObjInit_MasterNecky_Spit::
 	obj_word OBJ_HANDLER, MasterNecky_Spit
 	obj_word OBJ_ANIM, Anim_MasterNecky_Spit
 	obj_byte OBJ_ANIM_FLAGS, $80
-	obj_byte OBJ_VAR_36, $01
+	obj_byte NECKY_BOSS_STATE, $01
 	obj_end
 
 MasterNecky_Spit::
@@ -759,7 +759,7 @@ MasterNecky_Spit::
 	ld [hl], LOW(MasterNecky_AfterSpit)
 	inc l
 	ld [hl], HIGH(MasterNecky_AfterSpit)
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + NECKY_BOSS_NUTS
 	add hl, bc
 	dec [hl]
 	rst_farcall SaveObjectPosition
@@ -838,7 +838,7 @@ MasterNecky_AfterSpit::
 	ld a, [hl]
 	rlca
 	jr c, MasterNecky_Bob
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + NECKY_BOSS_NUTS
 	add hl, bc
 	ld a, [hl]
 	or a
@@ -855,13 +855,13 @@ MasterNecky_AfterSpit::
 ObjInit_MasterNecky_Pause::
 	obj_byte OBJ_BANK, BANK(MasterNecky_Pause)
 	obj_word OBJ_HANDLER, MasterNecky_Pause
-	obj_byte OBJ_VAR_2F, $00
-	obj_byte OBJ_VAR_34, $50
-	obj_byte OBJ_VAR_36, $02
+	obj_byte BOSS_GUARD, $00
+	obj_byte NECKY_BOSS_PAUSE, $50
+	obj_byte NECKY_BOSS_STATE, $02
 	obj_end
 
 MasterNecky_Bob::
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + NECKY_BOSS_ANGLE
 	add hl, bc
 	ld a, [hl]
 	add a, $02
@@ -871,7 +871,7 @@ MasterNecky_Bob::
 	sra e
 	sra e
 	sra e
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + NECKY_BOSS_BASE_Y
 	add hl, bc
 	ld a, [hl]
 	add a, e
@@ -884,7 +884,7 @@ MasterNecky_Bob::
 
 
 MasterNecky_Pause::
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + NECKY_BOSS_PAUSE
 	add hl, bc
 	dec [hl]
 	jr nz, .jp_MasterNecky_Bob
@@ -893,7 +893,7 @@ MasterNecky_Pause::
 	ld [hl], LOW(MasterNecky_Withdraw)
 	inc l
 	ld [hl], HIGH(MasterNecky_Withdraw)
-	ld hl, wObjects + OBJ_VAR_36
+	ld hl, wObjects + NECKY_BOSS_STATE
 	add hl, bc
 	ld [hl], $03
 .jp_MasterNecky_Bob:
@@ -907,7 +907,7 @@ MasterNecky_Withdraw::
 	rlca
 	jr c, MasterNecky_Bob
 	call UndoXVelocity
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + NECKY_BOSS_REACH
 	add hl, bc
 	ld a, [hl]
 	dec [hl]
@@ -922,7 +922,7 @@ MasterNecky_Withdraw::
 
 
 MasterNecky_Defeated::
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + NECKY_BOSS_REACH
 	add hl, bc
 	ld a, [hl]
 	cp $70
@@ -956,7 +956,7 @@ MasterNecky_Recoil::
 	ld a, [hl]
 	rlca
 	jr c, .continue
-	ld hl, wObjects + OBJ_VAR_36
+	ld hl, wObjects + NECKY_BOSS_STATE
 	add hl, bc
 	ld a, [hl]
 	ld hl, ObjInit_MasterNecky_Enter_8
@@ -991,17 +991,17 @@ ObjInit_MasterNecky_AfterSpit::
 MasterNecky_Nut::
 	call UpdateVelocity
 	call ApplyVelocity
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BOUNCED
 	add hl, bc
 	ld a, [hl]
 	or a
 	jr nz, .continue
 	rst_farcall CollideWithTerrain
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 0, [hl]
 	jr z, .continue
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BOUNCED
 	add hl, bc
 	inc [hl]
 	ld hl, wObjects + OBJ_YVEL
@@ -1036,7 +1036,7 @@ MasterNecky_Nut::
 
 
 QueenB::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BOSS_HITS
 	add hl, bc
 	ld a, [hl]
 	add a, a
@@ -1054,7 +1054,7 @@ QueenB::
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + QUEEN_B_CORNER
 	add hl, bc
 	add a, [hl]
 	and $03
@@ -1068,15 +1068,15 @@ QueenB::
 
 
 Accel_QueenB::
-	dw $0100, $0180, $0200, $0280, $0300 ; acceleration by OBJ_VAR_2E
+	dw $0100, $0180, $0200, $0280, $0300 ; acceleration by BOSS_HITS
 
 QueenB_Fly::
 	call Obj_MoveToTarget
 	jr z, .continue
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + QUEEN_B_DIRECTION
 	add hl, bc
 	ld a, [hl]
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + QUEEN_B_CORNER
 	add hl, bc
 	add a, [hl]
 	and $03
@@ -1112,7 +1112,7 @@ QueenB_Fly::
 
 QueenB_Hit::
 	call QueenB_CycleColour
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + QUEEN_B_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .continue
@@ -1122,16 +1122,16 @@ QueenB_Hit::
 	ld [hl], LOW(QueenB_HitRise)
 	inc l
 	ld [hl], HIGH(QueenB_HitRise)
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + QUEEN_B_TIMER
 	add hl, bc
 	ld [hl], $20
 	ld de, $0086
 	call MoveTowardsY
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BOSS_HITS
 	add hl, bc
 	ld a, [hl]
 	add a, $04
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + QUEEN_B_CHARGES
 	add hl, bc
 	ld [hl], a
 	ld hl, wObjects + OBJ_COLLISION
@@ -1145,7 +1145,7 @@ QueenB_Hit::
 
 
 QueenB_HitRise::
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + QUEEN_B_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .skip
@@ -1194,13 +1194,13 @@ QueenB_Charge::
 	ld [hl], HIGH(QueenB_Wave)
 
 QueenB_Wave::
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + QUEEN_B_TIMER
 	add hl, bc
 	ld a, [hl]
 	add a, $03
 	ld [hl], a
 	jr nc, .continue
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + QUEEN_B_CHARGES
 	add hl, bc
 	dec [hl]
 	jr z, .else
@@ -1233,15 +1233,15 @@ QueenB_Wave::
 	ld [hl], LOW(QueenB)
 	inc l
 	ld [hl], HIGH(QueenB)
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + BOSS_GUARD
 	add hl, bc
 	ld [hl], $00
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + QUEEN_B_DIRECTION
 	add hl, bc
 	xor a
 	sub [hl]
 	ld [hl], a
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + QUEEN_B_CORNER
 	add hl, bc
 	rlca
 	ld [hl], $00
@@ -1254,7 +1254,7 @@ BossDefeated::
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 0, [hl]
 	jr z, .continue
@@ -1367,7 +1367,7 @@ Cycle_QueenB_CycleColour::
 	dw $03ff, $02ff, $01fe, $00fe, $001d, $00fe, $01fe, $02ff ; by [$c336] & $0e (QueenB_CycleColour)
 
 DumbDrum::
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + DUMB_DRUM_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .jp_NextObject
@@ -1381,11 +1381,11 @@ DumbDrum::
 
 
 DumbDrum_BeginRound::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + DUMB_DRUM_ROUND
 	add hl, bc
 	ld a, [hl]
 	inc a
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + DUMB_DRUM_COUNT
 	add hl, bc
 	ld [hl], a
 	ld hl, ObjInit_DumbDrum_AimAtPlayer
@@ -1424,25 +1424,25 @@ DumbDrum_AimAtPlayer::
 ObjInit_DumbDrum_Hover::
 	obj_byte OBJ_BANK, BANK(DumbDrum_Hover)
 	obj_word OBJ_HANDLER, DumbDrum_Hover
-	obj_byte OBJ_VAR_2F, $0f
+	obj_byte DUMB_DRUM_TIMER, $0f
 	obj_byte OBJ_YSUB, $00
 	obj_word OBJ_Y, $fff8
 	obj_word OBJ_YVEL, $0200
 	obj_end
 
 DumbDrum_Hover::
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + DUMB_DRUM_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .continue
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + DUMB_DRUM_ROUND
 	add hl, bc
 	ld e, [hl]
 	ld d, $00
 	ld hl, Timers_DumbDrum_Hover
 	add hl, de
 	ld a, [hl]
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + DUMB_DRUM_TIMER
 	add hl, bc
 	ld [hl], a
 	ld hl, wObjects + OBJ_HANDLER
@@ -1457,10 +1457,10 @@ DumbDrum_Hover::
 
 
 Timers_DumbDrum_Hover::
-	db 30, 25, 20, 15, 10, 5 ; OBJ_VAR_2F by index
+	db 30, 25, 20, 15, 10, 5 ; DUMB_DRUM_TIMER by DUMB_DRUM_ROUND
 
 DumbDrum_Pause::
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + DUMB_DRUM_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .skip
@@ -1478,7 +1478,7 @@ DumbDrum_Drop::
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 0, [hl]
 	jr z, .continue
@@ -1504,7 +1504,7 @@ DumbDrum_Rise::
 	ld a, [hl]
 	rlca
 	jr nc, .continue
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + DUMB_DRUM_COUNT
 	add hl, bc
 	dec [hl]
 	ld de, $48bb
@@ -1530,7 +1530,7 @@ DumbDrum_BeginSpawn::
 ObjInit_DumbDrum_Descend::
 	obj_byte OBJ_BANK, BANK(DumbDrum_Descend)
 	obj_word OBJ_HANDLER, DumbDrum_Descend
-	obj_byte OBJ_VAR_30, $14
+	obj_byte DUMB_DRUM_COUNT, $14
 	obj_byte OBJ_XSUB, $00
 	obj_word OBJ_X, $0070
 	obj_byte OBJ_YSUB, $00
@@ -1542,7 +1542,7 @@ ObjInit_DumbDrum_Descend::
 	obj_end
 
 DumbDrum_Descend::
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + DUMB_DRUM_COUNT
 	add hl, bc
 	dec [hl]
 	jr nz, .continue
@@ -1551,7 +1551,7 @@ DumbDrum_Descend::
 	ld [hl], LOW(DumbDrum_SpawnEnemies)
 	inc l
 	ld [hl], HIGH(DumbDrum_SpawnEnemies)
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + DUMB_DRUM_TIMER
 	add hl, bc
 	ld [hl], $20
 	inc l
@@ -1563,7 +1563,7 @@ DumbDrum_Descend::
 
 
 DumbDrum_SpawnEnemies::
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + DUMB_DRUM_TIMER
 	add hl, bc
 	dec [hl]
 	ld a, [hl]
@@ -1572,11 +1572,11 @@ DumbDrum_SpawnEnemies::
 	ld a, $66
 	ld [wSFXQueue + 3], a
 	rst_farcall SaveObjectPosition
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + DUMB_DRUM_ROUND
 	add hl, bc
 	ld a, [hl]
 	add a, a
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + DUMB_DRUM_COUNT
 	add hl, bc
 	dec [hl]
 	jr z, .else
@@ -1643,7 +1643,7 @@ ObjInit_DumbDrum_Leave::
 	obj_byte OBJ_BANK, BANK(DumbDrum_Leave)
 	obj_word OBJ_HANDLER, DumbDrum_Leave
 	obj_word OBJ_YVEL, $fe00
-	obj_byte OBJ_VAR_30, $14
+	obj_byte DUMB_DRUM_COUNT, $14
 	obj_end
 
 ObjInitTable_DumbDrum_SpawnEnemies::
@@ -1707,7 +1707,7 @@ ObjInit_DroppedEnemy_9::
 	obj_byte OBJ_BANK, BANK(DroppedEnemy)
 	obj_word OBJ_HANDLER, DroppedEnemy
 	obj_word OBJ_TOUCH_HANDLER, Touch_Enemy
-	obj_byte OBJ_VAR_2C, $02
+	obj_byte OBJ_KIND, $02
 	obj_word OBJ_ANIM, Anim_RunKritterScript_1
 	obj_word OBJ_XACCEL, $0020
 	obj_word OBJ_PALETTE, $000e
@@ -1718,7 +1718,7 @@ ObjInit_DroppedEnemy_10::
 	obj_byte OBJ_BANK, BANK(DroppedEnemy)
 	obj_word OBJ_HANDLER, DroppedEnemy
 	obj_word OBJ_TOUCH_HANDLER, Touch_Enemy
-	obj_byte OBJ_VAR_2C, $03
+	obj_byte OBJ_KIND, $03
 	obj_byte OBJ_HITBOX, $39
 	obj_byte OBJ_PALETTE, $0f
 	obj_word OBJ_ANIM, Anim_Gnawty_3
@@ -1730,7 +1730,7 @@ ObjInit_DroppedEnemy_11::
 	obj_byte OBJ_BANK, BANK(DroppedEnemy)
 	obj_word OBJ_HANDLER, DroppedEnemy
 	obj_word OBJ_TOUCH_HANDLER, Klump_Touch
-	obj_byte OBJ_VAR_2C, $04
+	obj_byte OBJ_KIND, $04
 	obj_byte OBJ_HITBOX, $43
 	obj_byte OBJ_PALETTE, $09
 	obj_word OBJ_ANIM, Anim_Klump_1
@@ -1742,7 +1742,7 @@ ObjInit_DroppedEnemy_12::
 	obj_byte OBJ_BANK, BANK(DroppedEnemy)
 	obj_word OBJ_HANDLER, DroppedEnemy
 	obj_word OBJ_TOUCH_HANDLER, Klaptrap_Touch
-	obj_byte OBJ_VAR_2C, $05
+	obj_byte OBJ_KIND, $05
 	obj_byte OBJ_HITBOX, $39
 	obj_word OBJ_ANIM, Anim_StompBonus_Klaptrap_Walk_1
 	obj_word OBJ_XACCEL, $0020
@@ -1757,9 +1757,9 @@ ObjInit_Army_1::
 	obj_word OBJ_ANIM, Anim_Army_1
 	obj_word OBJ_PALETTE, $0000
 	obj_word OBJ_XACCEL, $0020
-	obj_byte OBJ_VAR_2E, $28
-	obj_byte OBJ_VAR_2F, $c8
-	obj_byte OBJ_VAR_30, $64
+	obj_byte ARMY_IDLE_TIME, $28
+	obj_byte ARMY_ROLL_TIME, $c8
+	obj_byte ARMY_TIMER, $64
 	obj_end
 
 ObjInit_Gnawty_Common_1::
@@ -1772,7 +1772,7 @@ ObjInit_Gnawty_Common_1::
 	obj_end
 
 DumbDrum_Leave::
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + DUMB_DRUM_COUNT
 	add hl, bc
 	dec [hl]
 	jr nz, .skip
@@ -1794,7 +1794,7 @@ DumbDrum_WaitForEnemies::
 	ld a, [hl]
 	or a
 	jp nz, NextObject
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + DUMB_DRUM_ROUND
 	add hl, bc
 	ld a, [hl]
 	inc a
@@ -1831,7 +1831,7 @@ ObjInit_BossDefeated_5::
 	obj_end
 
 KingKRool::
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	ld a, [hl]
 	rrca
@@ -1841,7 +1841,7 @@ KingKRool::
 	jp .set_anim
 
 .else:
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + K_ROOL_TIMER
 	add hl, bc
 	ld a, [hl]
 	dec [hl]
@@ -1867,12 +1867,12 @@ KingKRool::
 	ld [hl], LOW(KingKRool_Wait)
 	inc l
 	ld [hl], HIGH(KingKRool_Wait)
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + K_ROOL_TIMER
 	add hl, bc
 	ld [hl], $28
 
 KingKRool_Wait::
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + K_ROOL_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .continue
@@ -1908,7 +1908,7 @@ KingKRool_Throw::
 	ld [hl], LOW(KingKRool_WaitForCrown)
 	inc l
 	ld [hl], HIGH(KingKRool_WaitForCrown)
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + BOSS_GUARD
 	add hl, bc
 	ld [hl], $00
 	ld hl, wObjects + OBJ_SPAWN_INDEX
@@ -1919,7 +1919,7 @@ KingKRool_Throw::
 	ld h, $af
 	inc [hl]
 	rst_farcall SaveObjectPosition
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BOSS_HITS
 	add hl, bc
 	ld a, [hl]
 	add a, a
@@ -1987,7 +1987,7 @@ KingKRool_Throw::
 	ld [hl], b
 	pop bc
 .continue:
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + K_ROOL_CROWN
 	add hl, bc
 	ldh a, [hTempY]
 	ld [hli], a
@@ -2007,11 +2007,11 @@ ObjInit_Crownerang::
 	obj_word OBJ_ANIM, Anim_Crownerang_1
 	obj_byte OBJ_HITBOX, $01
 	obj_byte OBJ_COLLISION, $40
-	obj_byte OBJ_VAR_2E, $96
+	obj_byte CROWN_TIMER, $96
 	obj_end
 
 ObjWordTable_KingKRool_Throw::
-	dw $0200, $0220, $0240, $0280, $02a0, $02c0, $0300, $0320, $0340, $0400 ; by OBJ_VAR_2E
+	dw $0200, $0220, $0240, $0280, $02a0, $02c0, $0300, $0320, $0340, $0400 ; by BOSS_HITS
 
 KingKRool_WaitForCrown::
 	ld hl, wObjects + OBJ_SPAWN_INDEX
@@ -2035,7 +2035,7 @@ ObjInit_KingKRool_Animate::
 	obj_word OBJ_ANIM, Anim_KingKRool_Animate
 	obj_byte OBJ_ANIM_TIMER, $00
 	obj_byte OBJ_ANIM_FLAGS, $80
-	obj_byte OBJ_VAR_2F, $01
+	obj_byte BOSS_GUARD, $01
 	obj_end
 
 KingKRool_Animate::
@@ -2059,13 +2059,13 @@ KingKRool_BeginRuns::
 	add hl, bc
 	ld [hl], $04
 	xor a
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + K_ROOL_STEP
 	add hl, bc
 	ld [hl], a
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BOSS_HITS
 	add hl, bc
 	ld a, [hl]
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + K_ROOL_MOVES
 	add hl, bc
 	cp $04
 	jr c, .else_4d32
@@ -2085,7 +2085,7 @@ KingKRool_BeginRuns::
 .else_4d35:
 	sub $03
 	ld [hl], a
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + K_ROOL_TIMER
 	add hl, bc
 	ld [hl], $03
 	xor a
@@ -2101,7 +2101,7 @@ KingKRool_BeginRuns::
 	jp KingKRool_StartThrowPause
 
 .next_run:
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + K_ROOL_TIMER
 	add hl, bc
 	ld [hl], $1e
 	ld hl, wObjects + OBJ_ANIM
@@ -2116,7 +2116,7 @@ KingKRool_BeginRuns::
 	ld [hl], HIGH(KingKRool_RunPause)
 
 KingKRool_RunPause::
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + K_ROOL_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .continue
@@ -2137,7 +2137,7 @@ KingKRool_RunPause::
 
 
 KingKRool_Run::
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + K_ROOL_STEP
 	add hl, bc
 	ld a, [hl]
 	add a, a
@@ -2206,10 +2206,10 @@ KingKRool_Run::
 	ld a, [hl]
 	xor $20
 	ld [hl], a
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + K_ROOL_STEP
 	add hl, bc
 	inc [hl]
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + K_ROOL_MOVES
 	add hl, bc
 	dec [hl]
 	jp z, KingKRool.set_anim
@@ -2227,7 +2227,7 @@ KingKRool_Hop::
 	ld [hl], LOW(Anim_KingKRool_Hop_1)
 	inc l
 	ld [hl], HIGH(Anim_KingKRool_Hop_1)
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + K_ROOL_TIMER
 	add hl, bc
 	dec [hl]
 	ld a, [hl]
@@ -2242,7 +2242,7 @@ KingKRool_Hop::
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + K_ROOL_TIMER
 	add hl, bc
 	ld a, [hl]
 	or a
@@ -2281,12 +2281,12 @@ KingKRool_HopInAir::
 
 
 KingKRool_Hopping::
-	ld hl, wObjects + OBJ_VAR_0C
+	ld hl, wObjects + OBJ_GROUND_DIST + 1
 	add hl, bc
 	ld a, [hl]
 	rlca
 	jr c, .else_4e83
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + K_ROOL_TIMER
 	add hl, bc
 	ld a, [hl]
 	or a
@@ -2362,7 +2362,7 @@ KingKRool_Hopping::
 	inc l
 	ld [hl], $08
 .hop:
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + K_ROOL_TIMER
 	add hl, bc
 	ld [hl], $28
 	ld hl, wObjects + OBJ_ANIM_WORD
@@ -2390,7 +2390,7 @@ KingKRool_Hopping::
 	ld a, $00
 	sbc a, [hl]
 	ld [hl], a
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + K_ROOL_MOVES
 	add hl, bc
 	dec [hl]
 	jr nz, .skip_4f2e
@@ -2403,7 +2403,7 @@ KingKRool_Hopping::
 	call KingKRool_SpawnProjectile
 
 KingKRool_HopPause::
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + K_ROOL_TIMER
 	add hl, bc
 	dec [hl]
 	jr z, KingKRool_Hopping.hop
@@ -2475,16 +2475,16 @@ KingKRool_StartThrowPause::
 	add hl, bc
 	ld [hli], a
 	ld [hl], a
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + K_ROOL_TIMER
 	add hl, bc
 	ld [hl], $0a
 
 KingKRool_ThrowPause::
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + K_ROOL_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .continue
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + K_ROOL_STEP
 	add hl, bc
 	ld a, [hl]
 	add a, a
@@ -2562,7 +2562,7 @@ KingKRool_TurnAtEdge::
 	jr .else_504c
 
 .else_5030:
-	ld hl, wObjects + OBJ_VAR_0C
+	ld hl, wObjects + OBJ_GROUND_DIST + 1
 	add hl, bc
 	ld a, [hl]
 	rlca
@@ -2585,7 +2585,7 @@ KingKRool_TurnAtEdge::
 	ld a, [hl]
 	xor $20
 	ld [hl], a
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + BOSS_GUARD
 	add hl, bc
 	ld [hl], $01
 	ld hl, wObjects + OBJ_HANDLER
@@ -2595,12 +2595,12 @@ KingKRool_TurnAtEdge::
 	ld [hl], HIGH(KingKRool_RunAcross)
 
 KingKRool_RunAcross::
-	ld hl, wObjects + OBJ_VAR_0C
+	ld hl, wObjects + OBJ_GROUND_DIST + 1
 	add hl, bc
 	ld a, [hl]
 	rlca
 	jr c, .else
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + K_ROOL_MOVES
 	add hl, bc
 	dec [hl]
 	jp z, KingKRool.set_anim
@@ -2645,7 +2645,7 @@ KingKRool_FakeDefeat::
 	add hl, bc
 	ldh a, [hSavedSlot]
 	ld [hl], a
-	ld hl, wObjects + OBJ_VAR_36
+	ld hl, wObjects + KREDITS_K_ROOL
 	add hl, bc
 	ldh a, [hScratch]
 	ld [hli], a
@@ -2668,10 +2668,10 @@ ObjInit_KingKRool_AfterKredits::
 	obj_byte OBJ_FLAGS, $0f
 	obj_byte OBJ_BANK, BANK(KingKRool_AfterKredits)
 	obj_word OBJ_HANDLER, KingKRool_AfterKredits
-	obj_word OBJ_VAR_2E, $00ac
-	obj_word OBJ_VAR_30, $071a
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_34, $01
+	obj_word KREDITS_Y, $00ac
+	obj_word KREDITS_TIMER, $071a
+	obj_byte KREDITS_FIRST, $00
+	obj_byte KREDITS_SCROLL_TIMER, $01
 	obj_byte OBJ_PALETTE, $03
 	obj_end
 
@@ -2679,7 +2679,7 @@ KingKRool_Defeated::
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
-	ld a, [wPlayer + OBJ_VAR_0A]
+	ld a, [wPlayer + OBJ_CONTACT]
 	rrca
 	jr nc, .continue
 	push bc
@@ -2760,11 +2760,11 @@ ObjInit_KingKRool_BeginRuns_2::
 	obj_word OBJ_HANDLER, KingKRool_BeginRuns
 	obj_word OBJ_ANIM, Anim_KingKRool_BeginRuns_2
 	obj_byte OBJ_ANIM_FLAGS, $80
-	obj_word OBJ_VAR_30, $001e
+	obj_word K_ROOL_TIMER, $001e
 	obj_end
 
 Crownerang::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + CROWN_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .skip
@@ -2781,7 +2781,7 @@ Crownerang::
 
 
 Crownerang_Return::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + CROWN_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .skip
@@ -2793,18 +2793,18 @@ Crownerang_Return::
 
 
 Cannonball::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BOUNCED
 	add hl, bc
 	bit 0, [hl]
 	jr nz, .continue
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	ld a, [hl]
 	rrca
 	jr nc, .continue
 	ld a, $54
 	ld [wSFXQueue + 3], a
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BOUNCED
 	add hl, bc
 	inc [hl]
 	ld hl, wObjects + OBJ_YVEL
@@ -2815,7 +2815,7 @@ Cannonball::
 .continue:
 	call UpdateVelocity
 	call ApplyVelocity
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BOUNCED
 	add hl, bc
 	bit 0, [hl]
 	jr nz, .skip
@@ -2963,7 +2963,7 @@ KingKRool_AfterKredits::
 	ld a, [wPlayer + OBJ_FLAGS]
 	and $ee
 	ld [wPlayer + OBJ_FLAGS], a
-	ld hl, wObjects + OBJ_VAR_36
+	ld hl, wObjects + KREDITS_K_ROOL
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
@@ -2983,7 +2983,7 @@ KingKRool_AfterKredits::
 	ld hl, hCameraX
 	ld a, [hli]
 	ld d, [hl]
-	ld hl, wObjects + OBJ_VAR_36
+	ld hl, wObjects + KREDITS_K_ROOL
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
@@ -2992,7 +2992,7 @@ KingKRool_AfterKredits::
 
 
 KingKRool_KreditsRoll::
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + KREDITS_TIMER
 	add hl, bc
 	ld a, [hl]
 	sub $01
@@ -3004,13 +3004,13 @@ KingKRool_KreditsRoll::
 	ld d, a
 	or e
 	jr z, .else
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + KREDITS_Y
 	add hl, bc
 	ld a, [hli]
 	ld e, a
 	ld a, [hl]
 	ld d, a
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + KREDITS_SCROLL_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .continue_5340
@@ -3019,7 +3019,7 @@ KingKRool_KreditsRoll::
 	ld a, d
 	rlca
 	jr nc, .continue_5339
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + KREDITS_FIRST
 	add hl, bc
 	inc [hl]
 	ld hl, $0026
@@ -3028,7 +3028,7 @@ KingKRool_KreditsRoll::
 	ld e, l
 .continue_5339:
 	ld a, e
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + KREDITS_Y
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
@@ -3037,7 +3037,7 @@ KingKRool_KreditsRoll::
 	add hl, de
 	ld d, h
 	ld e, l
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + KREDITS_FIRST
 	add hl, bc
 	ld a, [hli]
 	ld [hl], a
@@ -3076,7 +3076,7 @@ KingKRool_KreditsDrawCaption::
 	add hl, de
 	ld d, h
 	ld e, l
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + KREDITS_CAPTION
 	add hl, bc
 	ld a, [hl]
 	inc [hl]
@@ -3144,7 +3144,7 @@ KingKRool_KreditsScrollBack::
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld hl, wObjects + OBJ_VAR_36
+	ld hl, wObjects + KREDITS_K_ROOL
 	add hl, bc
 	ld a, [hli]
 	ld h, [hl]
@@ -3226,7 +3226,7 @@ HUD_Bananas_SlideIn::
 
 HUD_Bananas_Shown::
 	call HUD_DrawBananas
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + HUD_TIMER
 	add hl, bc
 	ld a, [wHUDFlags]
 	bit 1, a
@@ -3310,7 +3310,7 @@ HUD_Lives_SlideIn::
 
 HUD_Lives_Shown::
 	call HUD_DrawLives
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + HUD_TIMER
 	add hl, bc
 	ld a, [wHUDFlags]
 	bit 0, a
@@ -3391,7 +3391,7 @@ HUD_Items_Hidden::
 	inc l
 	ld [hl], a
 	ld a, [wHUDFlags]
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + HUD_SHOW
 	add hl, bc
 	ld [hl], a
 	swap a
@@ -3484,7 +3484,7 @@ HUD_Items_SlideIn::
 HUD_Items_Shown::
 	call HUD_Items_Draw
 	call HUD_DrawItems
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + HUD_TIMER
 	add hl, bc
 	ld a, [wHUDFlags]
 	bit 2, a
@@ -3495,14 +3495,14 @@ HUD_Items_Shown::
 .skip:
 	dec [hl]
 	jr nz, .jp_NextObject
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + HUD_SHOW
 	add hl, bc
 	ld a, [hl]
 	swap a
 	and $0f
 	cp $04
 	jr c, .else_5650
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + HUD_COUNT
 	add hl, bc
 	ld a, [hl]
 	cp $0f
@@ -3526,7 +3526,7 @@ HUD_Items_Shown::
 	ld [hl], LOW(HUD_Items_Reward)
 	inc l
 	ld [hl], HIGH(HUD_Items_Reward)
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + HUD_REWARD
 	add hl, bc
 	push bc
 	push hl
@@ -3536,7 +3536,7 @@ HUD_Items_Shown::
 	inc l
 	ld [hl], b
 	pop bc
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + HUD_TIMER
 	add hl, bc
 	ld [hl], $01
 	jr .jp_NextObject
@@ -3563,7 +3563,7 @@ HUD_Items_SlideOut::
 
 
 HUD_Items_Draw::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + HUD_SHOW
 	add hl, bc
 	ld a, [hl]
 	swap a
@@ -3588,7 +3588,7 @@ HUD_Items_Draw::
 	ld h, $d4
 	ld a, [hl]
 	and $0f
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + HUD_COUNT
 	add hl, bc
 	ld [hl], a
 	ret
@@ -3598,7 +3598,7 @@ HUD_Items_Draw::
 	add a, l
 	ld l, a
 	ld a, [hl]
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + HUD_COUNT
 	add hl, bc
 	ld [hl], a
 	ret
@@ -3611,13 +3611,13 @@ HUD_Items_Draw::
 	ld l, a
 	ld h, $b0
 	ld a, [hl]
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + HUD_COUNT
 	add hl, bc
 	ld [hl], a
 	ret
 
 .done:
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + HUD_COUNT
 	add hl, bc
 	ld a, [wStickers]
 	ld [hl], a
@@ -3628,11 +3628,11 @@ HUD_Items_Reward::
 	ld hl, wHUDFlags
 	set 0, [hl]
 	call HUD_DrawItems
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + HUD_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .jp_NextObject
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + HUD_COUNT
 	add hl, bc
 	ld a, [hl]
 	cp $0f
@@ -3647,7 +3647,7 @@ HUD_Items_Reward::
 	dec [hl]
 	rst_farcall GiveExtraLife
 	push bc
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + HUD_REWARD
 	add hl, bc
 	ld a, [hli]
 	ld b, [hl]
@@ -3666,10 +3666,10 @@ HUD_Items_Reward::
 	res 0, [hl]
 	ld a, $01
 	ld [wSFXQueue + 1], a
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + HUD_TIMER
 	add hl, bc
 	ld [hl], $20
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + HUD_REWARD
 	add hl, bc
 	push bc
 	ld a, [hli]
@@ -3685,7 +3685,7 @@ HUD_Items_Reward::
 	ld de, $000c
 	call MoveTowardsY
 	pop bc
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + HUD_TIMER
 	add hl, bc
 	ld [hl], $20
 	jp NextObject
@@ -3694,7 +3694,7 @@ HUD_Items_Reward::
 	res 1, [hl]
 	ld a, $03
 	ld [wSFXQueue + 1], a
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + HUD_REWARD
 	add hl, bc
 	push bc
 	ld a, [hli]
@@ -3708,7 +3708,7 @@ HUD_Items_Reward::
 	res 2, [hl]
 	ld a, $05
 	ld [wSFXQueue + 1], a
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + HUD_REWARD
 	add hl, bc
 	push bc
 	ld a, [hli]
@@ -3722,7 +3722,7 @@ HUD_Items_Reward::
 	res 3, [hl]
 	ld a, $07
 	ld [wSFXQueue + 1], a
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + HUD_REWARD
 	add hl, bc
 	push bc
 	ld a, [hli]
@@ -3774,7 +3774,7 @@ KongLetter::
 	ld e, a
 	ld d, $d4
 	ld a, [de]
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + LETTER_BIT
 	add hl, bc
 	and [hl]
 	jr nz, .else
@@ -3798,7 +3798,7 @@ KongLetter::
 
 KongLetter_FlyUp::
 	call ApplyVelocity
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + FLY_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .jp_NextObject
@@ -3817,7 +3817,7 @@ KongLetter_Collected::
 	jr nz, .jp_NextObject
 	ld hl, wItemsInFlight
 	dec [hl]
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + LETTER_BIT
 	add hl, bc
 	ld e, [hl]
 	ld a, $04
@@ -3843,7 +3843,7 @@ KongLetter_Collected::
 
 AnimalToken_FlyToHUD::
 	call ApplyVelocity
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + TOKEN_FLY_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .skip
@@ -3863,14 +3863,14 @@ AnimalToken_Count::
 	jr nz, .jp_NextObject
 	ld hl, wItemsInFlight
 	dec [hl]
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + TOKEN_ANIMAL
 	add hl, bc
 	ld a, [hl]
 	ld hl, wAnimalTokensPending
 	add a, l
 	ld l, a
 	dec [hl]
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + TOKEN_ANIMAL
 	add hl, bc
 	ld a, [hl]
 	ld hl, wAnimalTokens
@@ -3885,7 +3885,7 @@ AnimalToken_Count::
 	ld [hl], a
 	ld hl, wLevelFlags
 	set 7, [hl]
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + TOKEN_ANIMAL
 	add hl, bc
 	ld a, [hl]
 	add a, a
@@ -3909,7 +3909,7 @@ AnimalToken_Count::
 
 
 AnimalBonusEntrances::
-	dw LevelEntrance_RambiBonus_0, LevelEntrance_ExpressoBonus_0, LevelEntrance_EnguardeBonus_0, LevelEntrance_WinkyBonus_0 ; wLevelEntrance by OBJ_VAR_2F
+	dw LevelEntrance_RambiBonus_0, LevelEntrance_ExpressoBonus_0, LevelEntrance_EnguardeBonus_0, LevelEntrance_WinkyBonus_0 ; wLevelEntrance by TOKEN_ANIMAL
 
 Bananas::
 	call GetObjectScreenPos_Camera
@@ -4025,7 +4025,7 @@ Bananas::
 
 StarBarrel_Sparkle::
 	call AnimateObject
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + SPARKLE_TIMER
 	add hl, bc
 	dec [hl]
 	jp nz, NextObject
@@ -4051,7 +4051,7 @@ DKBarrel_Wait::
 	ld a, [wKongs]
 	bit 1, a
 	jr nz, .skip
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + DK_BARREL_CALL
 	add hl, bc
 	ld a, [hl]
 	dec [hl]
@@ -4101,7 +4101,7 @@ BarrelSupply::
 	ld [hl], LOW(BarrelSupply_Wait)
 	inc l
 	ld [hl], HIGH(BarrelSupply_Wait)
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BARREL_TIMER
 	add hl, bc
 	ld [hl], $64
 	ld hl, wObjects + OBJ_SPAWN_INDEX
@@ -4135,9 +4135,9 @@ ObjInit_Barrel_6::
 	obj_byte OBJ_LAYER, $02
 	obj_byte OBJ_COLLISION, $08
 	obj_byte OBJ_HITBOX, $07
-	obj_byte OBJ_VAR_2E, $01
-	obj_byte OBJ_VAR_2F, $01
-	obj_byte OBJ_VAR_2C, $0c
+	obj_byte BARREL_TYPE, $01
+	obj_byte BARREL_FRAGILE, $01
+	obj_byte OBJ_KIND, $0c
 	obj_end
 
 BarrelSupply_Wait::
@@ -4148,7 +4148,7 @@ BarrelSupply_Wait::
 	ld a, [hl]
 	or a
 	jr nz, .jp_NextObject
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BARREL_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .jp_NextObject
@@ -4178,7 +4178,7 @@ DKBarrel_Open::
 	ldh [hSpriteAttr], a
 	call DrawIcon16
 	call ApplyVelocity
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BARREL_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .jp_NextObject
@@ -4226,13 +4226,13 @@ Barrel_Dropped::
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 0, [hl]
 	jr z, .continue_5b38
 	bit 2, [hl]
 	jr nz, .else_5af6
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BARREL_TYPE
 	add hl, bc
 	ld a, [hl]
 	or a
@@ -4276,7 +4276,7 @@ Barrel_Dropped::
 	ld [hl], LOW(Barrel_BreakAfterDelay)
 	inc l
 	ld [hl], HIGH(Barrel_BreakAfterDelay)
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + BARREL_FUSE
 	add hl, bc
 	ld [hl], $3c
 	jr .continue_5b32
@@ -4309,7 +4309,7 @@ ObjInit_Barrel_7::
 	obj_end
 
 RunKritterScript::
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + KRITTER_SCRIPT
 	add hl, bc
 .loop_5b5a:
 	ld a, [hli]
@@ -4336,7 +4336,7 @@ RunKritterScript::
 .else_5b74:
 	ld a, [hli]
 	push hl
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + KRITTER_TIMER
 	add hl, bc
 	ld [hl], a
 	ld hl, wObjects + OBJ_HANDLER
@@ -4356,7 +4356,7 @@ RunKritterScript::
 .else_5b8f:
 	ld a, [hli]
 	push hl
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + KRITTER_TIMER
 	add hl, bc
 	ld [hl], a
 	ld hl, wObjects + OBJ_HANDLER
@@ -4386,7 +4386,7 @@ RunKritterScript::
 	ld a, [hli]
 	ld d, a
 	push hl
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + KRITTER_TIMER
 	add hl, bc
 	ld a, e
 	ld [hli], a
@@ -4401,7 +4401,7 @@ RunKritterScript::
 
 .else_5bd2:
 	push hl
-	ld hl, wObjects + OBJ_VAR_36
+	ld hl, wObjects + KRITTER_SAVED_X
 	add hl, bc
 	ld d, h
 	ld e, l
@@ -4425,7 +4425,7 @@ RunKritterScript::
 
 .else_5bf0:
 	push hl
-	ld hl, wObjects + OBJ_VAR_36
+	ld hl, wObjects + KRITTER_SAVED_X
 	add hl, bc
 	ld d, h
 	ld e, l
@@ -4450,7 +4450,7 @@ RunKritterScript::
 .done:
 	ld a, l
 	ld d, h
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + KRITTER_SCRIPT
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
@@ -4466,7 +4466,7 @@ Kritter_Walk::
 
 
 Kritter_Scripted::
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + KRITTER_TIMER
 	add hl, bc
 	dec [hl]
 	call z, RunKritterScript
@@ -4476,7 +4476,7 @@ Kritter_Scripted::
 
 
 Kritter_WalkTimed::
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + KRITTER_TIMER
 	add hl, bc
 	dec [hl]
 	call z, RunKritterScript
@@ -4490,7 +4490,7 @@ Kritter_JumpStart::
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 0, [hl]
 	jr nz, .else
@@ -4510,7 +4510,7 @@ Kritter_JumpStart::
 	ld [hl], LOW(Anim_Kritter_JumpStart_1)
 	inc l
 	ld [hl], HIGH(Anim_Kritter_JumpStart_1)
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + KRITTER_TIMER
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
@@ -4550,7 +4550,7 @@ Kritter_Jumping::
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 1, [hl]
 	call nz, Player_ReverseX
@@ -4574,7 +4574,7 @@ Kritter_Jumping::
 .else_5cda:
 	set 5, [hl]
 .continue:
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 0, [hl]
 	jr nz, .else_5ced
@@ -4605,7 +4605,7 @@ Kritter_Jump::
 	ld [hl], LOW(Kritter_Jump_Loop)
 	inc l
 	ld [hl], HIGH(Kritter_Jump_Loop)
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + KRITTER_JUMP_SPEED
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
@@ -4649,7 +4649,7 @@ Kritter_Jump_Loop::
 	ld [hld], a
 	xor a
 	ld [hl], a
-	ld hl, wPlayer + OBJ_XVEL
+	ld hl, wObjects + OBJ_XVEL
 	call NegateObjectWord
 	ld hl, wObjects + OBJ_HANDLER
 	add hl, bc
@@ -4663,9 +4663,9 @@ Kritter_Jump_Loop::
 
 
 Player_ReverseX::
-	ld hl, wPlayer + OBJ_XVEL
+	ld hl, wObjects + OBJ_XVEL
 	call NegateObjectWord
-	ld hl, wPlayer + OBJ_TARGET_XVEL
+	ld hl, wObjects + OBJ_TARGET_XVEL
 	call NegateObjectWord
 	ret
 
@@ -4756,7 +4756,7 @@ Zinger_Move2_Loop::
 	and $f0
 	bit 7, d
 	jr nz, .else
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + ZINGER_ANGLE_A
 	add hl, bc
 	cp [hl]
 	ld hl, wPlayer + OBJ_TARGET_YVEL
@@ -4764,7 +4764,7 @@ Zinger_Move2_Loop::
 	jr .continue
 
 .else:
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + ZINGER_ANGLE_B
 	add hl, bc
 	cp [hl]
 	ld hl, wPlayer + OBJ_TARGET_YVEL
@@ -4785,7 +4785,7 @@ Zinger_Patrol::
 
 
 Klump_Recoil::
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + KLUMP_RECOIL_TIMER
 	add hl, bc
 	dec [hl]
 	jr z, .else_5e37
@@ -4829,7 +4829,7 @@ Klump_Recoil::
 
 
 RunNeckyScript::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + NECKY_SCRIPT
 	add hl, bc
 .loop_5e69:
 	ld a, [hli]
@@ -4850,7 +4850,7 @@ RunNeckyScript::
 .else_5e7a:
 	ld a, [hli]
 	push hl
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + NECKY_TIMER
 	add hl, bc
 	ld [hl], a
 	ld hl, wObjects + OBJ_BANK
@@ -4879,7 +4879,7 @@ RunNeckyScript::
 	ld a, [hli]
 	ld d, a
 	push hl
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + NECKY_TIMER
 	add hl, bc
 	ld a, e
 	ld [hli], a
@@ -4905,7 +4905,7 @@ RunNeckyScript::
 .done:
 	ld a, l
 	ld d, h
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + NECKY_SCRIPT
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
@@ -4917,7 +4917,7 @@ Necky_ThrowNuts::
 	ld hl, $ff9c
 	add hl, de
 	jr c, .skip
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + NECKY_TIMER
 	add hl, bc
 	ld a, [hl]
 	dec [hl]
@@ -4941,7 +4941,7 @@ Necky_Throw::
 
 .else:
 	rst_farcall SaveObjectPosition
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + NECKY_TIMER
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
@@ -4994,7 +4994,7 @@ BouncingCoconut_Bounce::
 ObjInit_BouncingCoconut_Fall::
 	obj_byte OBJ_BANK, BANK(BouncingCoconut_Fall)
 	obj_word OBJ_HANDLER, BouncingCoconut_Fall
-	obj_byte OBJ_VAR_2E, $14
+	obj_byte COCONUT_TIMER, $14
 	obj_word OBJ_TARGET_YVEL, $07ff
 	obj_word OBJ_YVEL, $fb00
 	obj_end
@@ -5002,7 +5002,7 @@ ObjInit_BouncingCoconut_Fall::
 BouncingCoconut_Fall::
 	call UpdateVelocity
 	call ApplyVelocity
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + COCONUT_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .continue
@@ -5072,10 +5072,10 @@ Rope::
 	ld a, [wPlayer + OBJ_COLLISION]
 	and $01
 	jp z, .else_6054
-	ld a, [wPlayer + OBJ_VAR_35]
+	ld a, [wPlayer + PLAYER_ANIMAL]
 	or a
 	jp nz, .else_6054
-	ld a, [wPlayer + OBJ_VAR_37]
+	ld a, [wPlayer + PLAYER_HOLD_KIND]
 	or a
 	jp nz, .else_6054
 	ld hl, wPlayer + OBJ_X
@@ -5116,7 +5116,7 @@ Rope::
 	ld d, a
 	rlca
 	jr c, .else_6054
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + ROPE_BOTTOM
 	add hl, bc
 	ld a, [hli]
 	sub e
@@ -5152,7 +5152,7 @@ Rope_Slide::
 	add hl, bc
 	bit 2, [hl]
 	jr nz, .done
-	ld hl, wPlayer + OBJ_TARGET_XVEL
+	ld hl, wObjects + OBJ_TARGET_XVEL
 	call NegateObjectWord
 .skip:
 	call UpdateVelocity
@@ -5196,7 +5196,7 @@ Rope_Released::
 
 
 SwingingRope_SetFrame::
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + SWING_POSITION + 1
 	add hl, bc
 	ld a, [hl]
 	bit 5, a
@@ -5267,7 +5267,7 @@ FrameTable_SwingingRope_SetFrame::
 	dw Frame_SwingingRope_SetFrame_50, $433c, Frame_SwingingRope_SetFrame_34, Frame_SwingingRope_SetFrame_17
 
 SwingingRope::
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + SWING_MOVING
 	add hl, bc
 	bit 0, [hl]
 	call nz, SwingingRope_Advance
@@ -5329,7 +5329,7 @@ SwingingRope_Held::
 SwingingRope_Released::
 	call SwingingRope_Advance
 	call SwingingRope_SetFrame
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + SWING_RELEASE_TIMER
 	add hl, bc
 	dec [hl]
 	jp nz, NextObject
@@ -5352,7 +5352,7 @@ SwingingRope_Advance::
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + SWING_POSITION
 	add hl, bc
 	ld a, [hl]
 	add a, e
@@ -5369,7 +5369,7 @@ Army::
 	ld a, [hl]
 	rlca
 	jr c, .continue_62e7
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + ARMY_TIMER
 	add hl, bc
 	ld a, [hl]
 	dec [hl]
@@ -5384,7 +5384,7 @@ Army::
 	jr .continue_62dd
 
 .else_6299:
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + ARMY_UNCURLED
 	add hl, bc
 	ld [hl], $00
 	ld hl, wObjects + OBJ_X
@@ -5445,10 +5445,10 @@ Army_Idle::
 	ld a, [hl]
 	rlca
 	jr c, .continue
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + ARMY_UNCURLED
 	add hl, bc
 	ld [hl], $01
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + ARMY_TIMER
 	add hl, bc
 	ld a, [hl]
 	dec [hl]
@@ -5472,10 +5472,10 @@ Army_Idle::
 	ld [hl], LOW(Army)
 	inc hl
 	ld [hl], HIGH(Army)
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + ARMY_ROLL_TIME
 	add hl, bc
 	ld a, [hl]
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + ARMY_TIMER
 	add hl, bc
 	ld [hl], a
 .continue:
@@ -5488,7 +5488,7 @@ Army_Idle::
 
 
 Army_Roll::
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + ARMY_RECOIL_TIMER
 	add hl, bc
 	dec [hl]
 	jr z, .else
@@ -5511,10 +5511,10 @@ Army_StopRolling::
 	ld [hl], LOW(Army_Idle)
 	inc hl
 	ld [hl], HIGH(Army_Idle)
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + ARMY_IDLE_TIME
 	add hl, bc
 	ld a, [hl]
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + ARMY_TIMER
 	add hl, bc
 	ld [hl], a
 	ld hl, wObjects + OBJ_ANIM_FLAGS
@@ -5534,7 +5534,7 @@ Bitesize_SaveBaseY::
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + BITESIZE_BASE_Y
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
@@ -5572,7 +5572,7 @@ Bitesize_Swim::
 	ld [hl], HIGH(Anim_Bitesize_Swim)
 
 Bitesize_Wave_Loop::
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + BITESIZE_ANGLE
 	add hl, bc
 	inc [hl]
 	inc [hl]
@@ -5581,7 +5581,7 @@ Bitesize_Wave_Loop::
 	sra e
 	sra e
 	sra e
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + BITESIZE_BASE_Y
 	add hl, bc
 	ld a, [hli]
 	add a, e
@@ -5695,7 +5695,7 @@ Squidge::
 	jp NextObject
 
 .else:
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + SQUIDGE_SPEED
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
@@ -5728,7 +5728,7 @@ Squidge::
 
 
 RunClamboScript::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + CLAMBO_SCRIPT
 	add hl, bc
 .loop_64be:
 	ld a, [hli]
@@ -5751,7 +5751,7 @@ RunClamboScript::
 .else_64d2:
 	ld a, [hli]
 	push hl
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + CLAMBO_TIMER
 	add hl, bc
 	ld [hl], a
 	ld hl, wObjects + OBJ_HANDLER
@@ -5821,7 +5821,7 @@ RunClamboScript::
 .done:
 	ld a, l
 	ld d, h
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + CLAMBO_SCRIPT
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
@@ -5840,7 +5840,7 @@ ObjInit_ClamboPearl::
 	obj_end
 
 Clambo::
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + CLAMBO_TIMER
 	add hl, bc
 	ld a, [hl]
 	dec [hl]
@@ -5887,14 +5887,14 @@ Klaptrap::
 
 Klaptrap_Walk::
 	rst_farcall Obj_PatrolOnTerrain
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + KLAPTRAP_JUMPS
 	add hl, bc
 	bit 0, [hl]
 	jr z, .skip
 	ldh a, [hJoyPressed]
 	bit 0, a
 	jr z, .skip
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 0, [hl]
 	jr z, .skip
@@ -5922,7 +5922,7 @@ LoopElevator::
 	ldh a, [hObjectRunMask]
 	and $01
 	call nz, ApplyVelocity
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + ELEVATOR_SPACING
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
@@ -5984,7 +5984,7 @@ LoopElevator::
 .loop_6633:
 	call DrawObject
 	call Platform_Register
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + ELEVATOR_SPACING
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
@@ -6034,7 +6034,7 @@ LoopElevator::
 	push bc
 .loop_6678:
 	call DeleteObject
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + ELEVATOR_NEXT
 	add hl, bc
 	ld a, [hli]
 	ld b, [hl]
@@ -6046,7 +6046,7 @@ LoopElevator::
 
 
 Platform_RunScript::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + PLATFORM_SCRIPT
 	add hl, bc
 .loop_668d:
 	ld a, [hli]
@@ -6136,7 +6136,7 @@ Platform_RunScript::
 .done:
 	ld a, l
 	ld d, h
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + PLATFORM_SCRIPT
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
@@ -6153,7 +6153,7 @@ ObjInit_ArrowPlatform_Fall_2::
 	obj_end
 
 TrackPlatform_Wait::
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + PLATFORM_FLAGS
 	add hl, bc
 	bit 0, [hl]
 	jr z, .skip
@@ -6170,13 +6170,13 @@ TrackPlatform_Wait::
 
 
 TrackPlatform_Move::
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + PLATFORM_CAMERA
 	add hl, bc
 	ld a, [hl]
 	or a
 	jr z, .skip
 	dec [hl]
-	ld hl, wPlayer + OBJ_VAR_2E
+	ld hl, wPlayer + PLAYER_STATE
 	set 1, [hl]
 .skip:
 	call Obj_MoveToTarget
@@ -6187,12 +6187,12 @@ TrackPlatform_Move::
 
 
 FuelPlatform_Wait::
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + PLATFORM_FLAGS
 	add hl, bc
 	bit 0, [hl]
 	jr z, .continue
 	call Platform_RunScript
-	ld hl, wObjects + OBJ_VAR_36
+	ld hl, wObjects + FUEL_GAUGE
 	add hl, bc
 	ld [hl], $ff
 	ld hl, wObjects + OBJ_HANDLER
@@ -6212,7 +6212,7 @@ FuelPlatform_Move::
 	ld e, a
 	or d
 	jr z, .else_6785
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + FUEL_TO_ADD
 	add hl, bc
 	ld [hl], e
 	inc l
@@ -6229,7 +6229,7 @@ FuelPlatform_Move::
 	jr .else_67ba
 
 .else_6785:
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + FUEL_LEFT
 	add hl, bc
 	ld a, [hli]
 	or a
@@ -6248,7 +6248,7 @@ FuelPlatform_Move::
 	ld a, $24
 	ld [wSFXQueue + 1], a
 .skip:
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + FUEL_LEFT
 	add hl, bc
 	ld a, [hl]
 	sub $01
@@ -6279,7 +6279,7 @@ ObjInit_ArrowPlatform_Fall_3::
 	obj_end
 
 FuelPlatform_Refuel::
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + FUEL_TO_ADD
 	add hl, bc
 	ld a, [hl]
 	sub $80
@@ -6289,7 +6289,7 @@ FuelPlatform_Refuel::
 	ld [hl], a
 	rlca
 	jr c, .else
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + FUEL_LEFT
 	add hl, bc
 	ld a, [hl]
 	add a, $80
@@ -6310,7 +6310,7 @@ FuelPlatform_Refuel::
 
 .else:
 	xor a
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + FUEL_TO_ADD
 	add hl, bc
 	ld [hli], a
 	ld [hl], a
@@ -6325,16 +6325,16 @@ FuelPlatform_Refuel::
 FuelPlatform_Travel::
 	call Obj_MoveToTarget
 	call nz, Platform_RunScript
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + PLATFORM_CAMERA
 	add hl, bc
 	ld a, [hl]
 	or a
 	jr z, .skip_6827
 	dec [hl]
-	ld hl, wPlayer + OBJ_VAR_2E
+	ld hl, wPlayer + PLAYER_STATE
 	set 1, [hl]
 .skip_6827:
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + FUEL_LEFT
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
@@ -6366,13 +6366,13 @@ FuelPlatform_Travel::
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + FUEL_LEFT
 	add hl, bc
 	ld a, [hli]
 	rla
 	ld a, [hl]
 	rla
-	ld hl, wObjects + OBJ_VAR_36
+	ld hl, wObjects + FUEL_GAUGE
 	add hl, bc
 	cp [hl]
 	jr z, .continue_688b
@@ -6418,7 +6418,7 @@ FrameTable_FuelPlatform_Travel::
 	dw Frame_FuelPlatform_Travel_2, Frame_FuelPlatform_Travel_1
 
 ArrowPlatform_Wait::
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + PLATFORM_FLAGS
 	add hl, bc
 	bit 0, [hl]
 	jr z, .continue
@@ -6429,7 +6429,7 @@ ArrowPlatform_Wait::
 	ld [hl], LOW(ArrowPlatform_Move)
 	inc l
 	ld [hl], HIGH(ArrowPlatform_Move)
-	ld hl, wObjects + OBJ_VAR_36
+	ld hl, wObjects + ARROW_XVEL
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
@@ -6533,7 +6533,7 @@ Krusha_Walk::
 
 Krusha2::
 	rst_farcall Obj_MoveOnTerrain
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + KRUSHA_LAUGH_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .continue
@@ -6559,7 +6559,7 @@ Krusha2::
 
 
 MiniNecky_RunScript::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + MINI_NECKY_SCRIPT
 	add hl, bc
 .loop:
 	ld a, [hli]
@@ -6579,7 +6579,7 @@ MiniNecky_RunScript::
 .else_69a7:
 	ld a, [hli]
 	push hl
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + MINI_NECKY_TIMER
 	add hl, bc
 	ld [hl], a
 	ld hl, wObjects + OBJ_HANDLER
@@ -6593,7 +6593,7 @@ MiniNecky_RunScript::
 .else_69ba:
 	ld a, [hli]
 	push hl
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + MINI_NECKY_TIMER
 	add hl, bc
 	ld [hl], a
 	ld hl, wObjects + OBJ_HANDLER
@@ -6626,7 +6626,7 @@ MiniNecky_RunScript::
 .done:
 	ld a, l
 	ld d, h
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + MINI_NECKY_SCRIPT
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
@@ -6638,7 +6638,7 @@ MiniNecky::
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + MINI_NECKY_BASE_Y
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
@@ -6649,7 +6649,7 @@ MiniNecky::
 
 MiniNecky_Hover::
 	call Obj_FacePlayer
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + MINI_NECKY_TIMER
 	add hl, bc
 	ld a, [hl]
 	dec [hl]
@@ -6722,10 +6722,10 @@ ObjInit_Nut::
 
 MiniNecky_Swoop::
 	call Obj_FacePlayer
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + MINI_NECKY_TIMER
 	add hl, bc
 	ld e, [hl]
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + MINI_NECKY_BASE_Y
 	add hl, bc
 	ld a, [hli]
 	sub e
@@ -6793,7 +6793,7 @@ Obj_FacePlayer::
 
 
 RunMankyKongScript::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + MANKY_SCRIPT
 	add hl, bc
 .loop:
 	ld a, [hli]
@@ -6811,7 +6811,7 @@ RunMankyKongScript::
 .else_6afe:
 	ld a, [hli]
 	push hl
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + MANKY_TIMER
 	add hl, bc
 	ld [hl], a
 	ld hl, wObjects + OBJ_HANDLER
@@ -6830,14 +6830,14 @@ RunMankyKongScript::
 	push hl
 	ld a, $38
 	ld [wSFXQueue + 3], a
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + MANKY_TIMER
 	add hl, bc
 	ld a, e
 	ld [hli], a
 	ld [hl], d
 	ld hl, ObjInit_Mincer
 	call ApplyObjInit
-	ld hl, wObjects + OBJ_VAR_36
+	ld hl, wObjects + MANKY_OPTIONS
 	add hl, bc
 	bit 0, [hl]
 	jr nz, .skip
@@ -6860,7 +6860,7 @@ RunMankyKongScript::
 	jr nc, .skip
 	set 5, [hl]
 .skip:
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + MANKY_BARREL
 	add hl, bc
 	ld d, h
 	ld e, l
@@ -6883,7 +6883,7 @@ RunMankyKongScript::
 .done:
 	ld a, l
 	ld d, h
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + MANKY_SCRIPT
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
@@ -6901,8 +6901,8 @@ ObjInit_MankyBarrel::
 	obj_word OBJ_YACCEL, $0050
 	obj_byte OBJ_HITBOX, $07
 	obj_byte OBJ_PALETTE, $01
-	obj_byte OBJ_VAR_2E, $01
-	obj_byte OBJ_VAR_2C, $0c
+	obj_byte BARREL_TYPE, $01
+	obj_byte OBJ_KIND, $0c
 	obj_end
 
 ObjInit_Mincer::
@@ -6933,7 +6933,7 @@ Mincer::
 .else_6bc0:
 	ld a, $6a
 	ld [wSFXQueue + 1], a
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + MANKY_BARREL
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
@@ -6963,7 +6963,7 @@ Mincer::
 	ld hl, wObjects + OBJ_OAM_ATTR
 	add hl, bc
 	bit 5, [hl]
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + MANKY_TIMER
 	add hl, bc
 	jr nz, .else_6c03
 	ld a, [hli]
@@ -6990,7 +6990,7 @@ Mincer::
 
 
 MankyKong_Throw::
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + MANKY_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .skip
@@ -7003,7 +7003,7 @@ MankyKong_Throw::
 
 
 MankyKong_RemoveBarrel::
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + MANKY_BARREL
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
@@ -7022,7 +7022,7 @@ Mincer_Fall::
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 1, [hl]
 	jr nz, .else
@@ -7037,7 +7037,7 @@ Mincer_Fall::
 
 
 RunCroctopusScript::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + CROCTOPUS_SCRIPT
 	add hl, bc
 .loop_6c64:
 	ld a, [hli]
@@ -7125,7 +7125,7 @@ RunCroctopusScript::
 .done:
 	ld a, l
 	ld d, h
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + CROCTOPUS_SCRIPT
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
@@ -7198,7 +7198,7 @@ Croctopus_WaitForPlayer::
 	rl d
 	add a, a
 	rl d
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + CROCTOPUS_LEFT
 	add hl, bc
 	ld a, [hli]
 	cp d
@@ -7215,7 +7215,7 @@ Croctopus_WaitForPlayer::
 	rl d
 	add a, a
 	rl d
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + CROCTOPUS_ABOVE
 	add hl, bc
 	ld a, [hli]
 	cp d
@@ -7231,7 +7231,7 @@ Croctopus_WaitForPlayer::
 
 
 StopGoBarrel::
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + SWITCH_PAUSE
 	add hl, bc
 	ld a, [hl]
 	dec [hl]
@@ -7296,7 +7296,7 @@ StopGoBarrel::
 
 
 OnOffBarrel::
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + SWITCH_PAUSE
 	add hl, bc
 	ld a, [hl]
 	dec [hl]
@@ -7355,7 +7355,7 @@ StopGoTimer::
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + TIMER_LAST
 	add hl, bc
 	ld a, [hl]
 	sub e
@@ -7416,7 +7416,7 @@ LightsTimer::
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + TIMER_LAST
 	add hl, bc
 	ld a, [hl]
 	sub e
@@ -7474,7 +7474,7 @@ LightsTimer::
 
 
 SetBrightness::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + FADE_BRIGHTNESS
 	add hl, bc
 	ld a, [hli]
 	ld [wPaletteBrightness], a
@@ -7486,7 +7486,7 @@ SetBrightness::
 
 LevelFadeIn::
 	call LevelFadeIn_SetBrightness
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + FADE_BRIGHTNESS
 	add hl, bc
 	ld a, [hl]
 	cp $80
@@ -7508,7 +7508,7 @@ LevelFadeIn::
 
 Player_ExitFade::
 	call LevelFadeIn_SetBrightness
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + FADE_BRIGHTNESS
 	add hl, bc
 	ld a, [hl]
 	or a
@@ -7528,7 +7528,7 @@ Player_ExitFade::
 
 
 LevelFadeIn_SetBrightness::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + FADE_BRIGHTNESS
 	add hl, bc
 	ld a, [hl]
 	ld [wPaletteBrightness], a
@@ -7550,7 +7550,7 @@ Millstone::
 	ld e, c
 	push bc
 	call AllocObject
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + MILLSTONE_RIDER
 	add hl, de
 	ld [hl], c
 	inc l
@@ -7592,7 +7592,7 @@ Millstone_UpdateRider::
 	ld h, $a8
 	bit 0, [hl]
 	push bc
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + MILLSTONE_RIDER
 	add hl, bc
 	ld a, [hli]
 	ld b, [hl]
@@ -7623,7 +7623,7 @@ Millstone_UpdateRider::
 
 
 RunMillstoneScript::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + MILLSTONE_SCRIPT
 	add hl, bc
 .loop_6fc9:
 	ld a, [hli]
@@ -7744,7 +7744,7 @@ RunMillstoneScript::
 .done:
 	ld a, l
 	ld d, h
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + MILLSTONE_SCRIPT
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
@@ -7915,7 +7915,7 @@ Snowflakes::
 
 
 RunBlackDrumScript::
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + DRUM_SCRIPT
 	add hl, bc
 .loop_7140:
 	ld a, [hli]
@@ -7934,7 +7934,7 @@ RunBlackDrumScript::
 .else_714e:
 	ld a, [hli]
 	push hl
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + DRUM_TIMER
 	add hl, bc
 	ld [hl], a
 	pop hl
@@ -7997,7 +7997,7 @@ RunBlackDrumScript::
 .done:
 	ld a, l
 	ld d, h
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + DRUM_SCRIPT
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
@@ -8022,7 +8022,7 @@ BlackDrum_Wait::
 	ld l, [hl]
 	ld h, $af
 	ld a, [hl]
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + DRUM_LIMIT
 	add hl, bc
 	cp [hl]
 	jp z, NextObject
@@ -8030,7 +8030,7 @@ BlackDrum_Wait::
 	ld hl, $ffe0
 	add hl, de
 	jp nc, NextObject
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + DRUM_TIMER
 	add hl, bc
 	dec [hl]
 	call z, RunBlackDrumScript
@@ -8039,7 +8039,7 @@ BlackDrum_Wait::
 
 
 OilDrum_RunScript::
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + DRUM_SCRIPT
 	add hl, bc
 .loop_71ef:
 	ld a, [hli]
@@ -8080,7 +8080,7 @@ OilDrum_RunScript::
 
 .else_721e:
 	push hl
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + DRUM_OPTIONS
 	add hl, bc
 	set 7, [hl]
 	pop hl
@@ -8088,7 +8088,7 @@ OilDrum_RunScript::
 
 .else_7228:
 	push hl
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + DRUM_OPTIONS
 	add hl, bc
 	res 7, [hl]
 	pop hl
@@ -8111,7 +8111,7 @@ OilDrum_RunScript::
 .else_7246:
 	ld a, [hli]
 	push hl
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + OIL_DRUM_TIMER
 	add hl, bc
 	ld [hl], a
 	ld hl, ObjInit_OilDrum_Wait_1
@@ -8122,7 +8122,7 @@ OilDrum_RunScript::
 .else_7256:
 	ld a, [hli]
 	push hl
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + OIL_DRUM_TIMER
 	add hl, bc
 	ld [hl], a
 	ld hl, ObjInit_OilDrum_Wait_2
@@ -8133,7 +8133,7 @@ OilDrum_RunScript::
 .done:
 	ld a, l
 	ld d, h
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + DRUM_SCRIPT
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
@@ -8172,7 +8172,7 @@ OilDrum::
 	call OilDrum_RunScript
 
 OilDrum_Wait::
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + OIL_DRUM_TIMER
 	add hl, bc
 	dec [hl]
 	call z, OilDrum_RunScript
@@ -8192,7 +8192,7 @@ OilDrum_Burn::
 
 
 ExtraLifeBalloon::
-	ld hl, wObjects + OBJ_VAR_35
+	ld hl, wObjects + BALLOON_FLAG
 	add hl, bc
 	ld a, [hl]
 	or a
@@ -8212,7 +8212,7 @@ ExtraLifeBalloon::
 	and d
 	jr nz, .else_7302
 .continue:
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + FLY_TIMER
 	add hl, bc
 	ld a, [hl]
 	or a
@@ -8240,7 +8240,7 @@ ExtraLifeBalloon::
 ExtraLifeBalloon_FlyUp::
 	call ApplyVelocity
 	call AnimateObject
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + FLY_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .jp_NextObject
@@ -8255,7 +8255,7 @@ ObjInit_ExtraLifeBalloon_Count::
 	obj_word OBJ_HANDLER, ExtraLifeBalloon_Count
 	obj_word OBJ_X, $0081
 	obj_word OBJ_Y, $000c
-	obj_byte OBJ_VAR_2F, $14
+	obj_byte FLY_TIMER, $14
 	obj_end
 
 ExtraLifeBalloon_Count::
@@ -8263,7 +8263,7 @@ ExtraLifeBalloon_Count::
 	ld hl, wHUDFlags
 	bit 0, [hl]
 	jr nz, .jp_NextObject
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + FLY_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .jp_NextObject
@@ -8271,7 +8271,7 @@ ExtraLifeBalloon_Count::
 	rst_farcall GiveExtraLife
 	ld hl, wLivesPending
 	dec [hl]
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BALLOON_LIVES
 	add hl, bc
 	dec [hl]
 	jr nz, .jp_NextObject
@@ -9204,7 +9204,7 @@ ObjInit_DroppedEnemy_13::
 	obj_byte OBJ_BANK, BANK(DroppedEnemy)
 	obj_word OBJ_HANDLER, DroppedEnemy
 	obj_word OBJ_TOUCH_HANDLER, Touch_Enemy
-	obj_byte OBJ_VAR_2C, $01
+	obj_byte OBJ_KIND, $01
 	obj_byte OBJ_HITBOX, $42
 	obj_word OBJ_ANIM, Anim_Gnawty_1
 	obj_byte OBJ_PALETTE, $08
@@ -9228,7 +9228,7 @@ ObjInit_DroppedEnemy_16::
 	obj_byte OBJ_BANK, BANK(DroppedEnemy)
 	obj_word OBJ_HANDLER, DroppedEnemy
 	obj_word OBJ_TOUCH_HANDLER, Touch_Enemy
-	obj_byte OBJ_VAR_2C, $03
+	obj_byte OBJ_KIND, $03
 	obj_byte OBJ_HITBOX, $39
 	obj_byte OBJ_PALETTE, $0f
 	obj_word OBJ_ANIM, Anim_Gnawty_3
@@ -9252,7 +9252,7 @@ ObjInit_DroppedEnemy_19::
 	obj_byte OBJ_BANK, BANK(DroppedEnemy)
 	obj_word OBJ_HANDLER, DroppedEnemy
 	obj_word OBJ_TOUCH_HANDLER, Klaptrap_Touch
-	obj_byte OBJ_VAR_2C, $05
+	obj_byte OBJ_KIND, $05
 	obj_byte OBJ_HITBOX, $39
 	obj_word OBJ_ANIM, Anim_StompBonus_Klaptrap_Walk_1
 	obj_word OBJ_XACCEL, $0020
@@ -9273,15 +9273,15 @@ ObjInit_Army_2::
 	obj_word OBJ_ANIM, Anim_Army_1
 	obj_word OBJ_PALETTE, $0000
 	obj_word OBJ_XACCEL, $0020
-	obj_byte OBJ_VAR_2E, $28
-	obj_byte OBJ_VAR_2F, $c8
-	obj_byte OBJ_VAR_30, $64
+	obj_byte ARMY_IDLE_TIME, $28
+	obj_byte ARMY_ROLL_TIME, $c8
+	obj_byte ARMY_TIMER, $64
 	obj_end
 
 ObjScript_OilDrum_1_Sub::
-	db $06 ; set OBJ_VAR_2E bit 7 -- OilDrum_RunScript
+	db $06 ; set DRUM_OPTIONS bit 7 -- OilDrum_RunScript
 	db $04, $49 ; animation (ObjInit_0a_7285)
-	db $07 ; clear OBJ_VAR_2E bit 7
+	db $07 ; clear DRUM_OPTIONS bit 7
 	db $03 ; animation (ObjInit_0a_726f)
 	db $05, $49 ; animation (ObjInit_0a_7290)
 	db $08 ; sound $94
@@ -9292,13 +9292,13 @@ ObjScript_OilDrum_1_Sub::
 ObjScript_OilDrum_2_Sub::
 	db $09 ; sound $9a -- OilDrum_RunScript
 	db $02 ; animation (ObjInit_0a_727a)
-	db $06 ; set OBJ_VAR_2E bit 7
+	db $06 ; set DRUM_OPTIONS bit 7
 	db $03 ; animation (ObjInit_0a_726f)
 	db $02 ; animation (ObjInit_0a_727a)
 	db $03 ; animation (ObjInit_0a_726f)
 	db $02 ; animation (ObjInit_0a_727a)
 	db $04, $27 ; animation (ObjInit_0a_7285)
-	db $07 ; clear OBJ_VAR_2E bit 7
+	db $07 ; clear DRUM_OPTIONS bit 7
 	db $03 ; animation (ObjInit_0a_726f)
 	db $05, $40 ; animation (ObjInit_0a_7290)
 	db $00 ; jump
@@ -9307,12 +9307,12 @@ ObjScript_OilDrum_2_Sub::
 ObjScript_OilDrum_4_Sub::
 	db $02 ; animation (ObjInit_0a_727a) -- OilDrum_RunScript
 	db $04, $27 ; animation (ObjInit_0a_7285)
-	db $07 ; clear OBJ_VAR_2E bit 7
+	db $07 ; clear DRUM_OPTIONS bit 7
 	db $03 ; animation (ObjInit_0a_726f)
 	db $05, $40 ; animation (ObjInit_0a_7290)
 	db $09 ; sound $9a
 	db $02 ; animation (ObjInit_0a_727a)
-	db $06 ; set OBJ_VAR_2E bit 7
+	db $06 ; set DRUM_OPTIONS bit 7
 	db $03 ; animation (ObjInit_0a_726f)
 	db $02 ; animation (ObjInit_0a_727a)
 	db $03 ; animation (ObjInit_0a_726f)

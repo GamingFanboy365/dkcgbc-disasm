@@ -134,8 +134,7 @@ OBJ_LISTS = [(0x09, 0x4934), (0x0A, 0x50E4), (0x09, 0x485E), (0x0A, 0x460F), (0x
 
 # Object slot layout. Objects are $40-byte slots at wObjects ($c800) + bc;
 # slot 0 is the player (wPlayer). offset -> (name, size, description).
-# Offsets not listed here are written as OBJ_VAR_xx: per-object-type
-# variables whose meaning depends on the handler.
+# Offsets not listed here depend on the object type: see tools/objfields.py.
 OBJ_FIELD_TABLE = {
     0x00: ("OBJ_FLAGS", 1, "bit 2: counted in a spawn group (see OBJ_SPAWN_GROUP); bit 5: flicker"),
     0x01: ("OBJ_BANK", 1, "ROM bank of OBJ_HANDLER"),
@@ -144,6 +143,8 @@ OBJ_FIELD_TABLE = {
     0x06: ("OBJ_GROUND_Y", 2, "height of the terrain under the object (GetTerrainUnderObject)"),
     0x08: ("OBJ_TERRAIN_A", 1, "attribute of the tile under the object (GetTerrainUnderObject)"),
     0x09: ("OBJ_TERRAIN_B", 1, "second attribute of that tile (GetTerrainUnderObject)"),
+    0x0A: ("OBJ_CONTACT", 1, "what CollideWithTerrain found: bit 0 on the ground, bit 1 blocked by a wall or ceiling, bit 2 the ground is a platform object; bit 3 (player): bounced off a tire"),
+    0x0B: ("OBJ_GROUND_DIST", 2, "Y position minus OBJ_GROUND_Y, set by CollideWithTerrain; negative in the air"),
     0x0D: ("OBJ_TARGET_XVEL", 2, "X velocity that OBJ_XVEL accelerates towards"),
     0x0F: ("OBJ_XACCEL", 2, "per-frame step from OBJ_XVEL towards OBJ_TARGET_XVEL"),
     0x11: ("OBJ_XVEL", 2, "X velocity, 1/256 pixel per frame"),
@@ -165,14 +166,15 @@ OBJ_FIELD_TABLE = {
     0x29: ("OBJ_COLLISION", 1, "contact classes: CheckPlayerContact only considers objects that share a bit with its mask (hContactMask; the player checks $5e, the hand slap $84); 0 = never touched"),
     0x2A: ("OBJ_PALETTE", 1, "object palette slot, allocated by InitObject"),
     0x2B: ("OBJ_LAYER", 1, "sprite layer used when drawing (DrawObject)"),
+    0x2C: ("OBJ_KIND", 1, "kind of object, for others that touch it: 1-$0a enemies (picks their turning and defeated animations), $0c barrel, $0d DK barrel being opened, $0e explosion; 0 none"),
     0x2D: ("OBJ_SPAWN_GROUP", 1, "group the object counts in (OBJ_FLAGS bit 2): DeleteObject decrements its counter at $af00 + group"),
     0x38: ("OBJ_ANIM_WORD", 2, "word the animation command anim_var38 sets; what it holds depends on the handler (a direction, an offset pair...)"),
 }
 
 # Bytes of the object slot whose meaning depends on the object type: the
-# engine never reads them, and each handler uses them for its own purposes,
-# so they stay OBJ_VAR_xx (see the README's Objects section).
-TYPE_SPECIFIC_FIELDS = [0x0A, 0x0B, 0x0C, 0x2C, 0x2E, 0x2F, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37,
+# engine never reads them, and each handler uses them for its own purposes.
+# tools/objfields.py names them type by type.
+TYPE_SPECIFIC_FIELDS = [0x2E, 0x2F, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37,
                         0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F]
 
 # Banks of the separate program that has its own memory map (stack at

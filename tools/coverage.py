@@ -107,6 +107,7 @@ def naming():
     import glob
     import re
     import hints
+    import objfields
     import names as name_list
     import ramnames
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -152,7 +153,8 @@ def naming():
          "%d by hand, the others structural (.loop, .skip, .done...)" % local_named),
         ("Object fields with a fixed meaning, named (bytes of the $40-byte slot)", fields,
          0x40 - len(hints.TYPE_SPECIFIC_FIELDS),
-         "%d more bytes are OBJ_VAR_xx, whose use depends on the object type" % len(hints.TYPE_SPECIFIC_FIELDS)),
+         "the other %d bytes belong to each object type: %d names for %d types in tools/objfields.py"
+         % (len(hints.TYPE_SPECIFIC_FIELDS), sum(len(r) for _, _, r in objfields.constants()), len(objfields.TYPES))),
         ("Names not marked tentative", all_names - tentative, all_names,
          "%d tentative: %d routines, %d RAM variables, %d object fields"
          % (tentative, tentative_routines, ram_tentative, field_tentative)),

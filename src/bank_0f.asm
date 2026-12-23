@@ -220,7 +220,7 @@ ObjInit_FunkysPlane_Bob::
 	obj_byte OBJ_PALETTE, $37
 	obj_word OBJ_FRAME, Frame_FunkysPlane_Bob
 	obj_word OBJ_X, $0030
-	obj_byte OBJ_VAR_2E, $3c
+	obj_byte PLANE_BASE_Y, $3c
 	obj_end
 
 ObjInit_Shop_Input_3::
@@ -332,13 +332,13 @@ ObjInit_Shop_KongReactTimer::
 	obj_byte OBJ_PALETTE, $33
 	obj_word OBJ_ANIM, Anim_Shop_KongReactTimer_2
 	obj_word OBJ_XVEL, $fe80
-	obj_byte OBJ_VAR_2E, $2d
+	obj_byte SHOP_TIMER, $2d
 	obj_word OBJ_X, $0074
 	obj_word OBJ_Y, $0050
 	obj_end
 
 Shop_KongReactTimer::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + SHOP_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .continue
@@ -379,7 +379,7 @@ Shop_KongCelebrate::
 
 
 FunkysPlane_Bob::
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + PLANE_ANGLE
 	add hl, bc
 	ld a, [hl]
 	inc a
@@ -389,7 +389,7 @@ FunkysPlane_Bob::
 	sra e
 	sra e
 	sra e
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + PLANE_BASE_Y
 	add hl, bc
 	ld a, [hl]
 	add a, e
@@ -410,7 +410,7 @@ Shop_Input::
 	jp NextObject
 
 .else_42f4:
-	ld a, [wPlayer + OBJ_VAR_2F]
+	ld a, [wPlayer + SHOP_BUSY]
 	or a
 	jr nz, .loop
 	ld a, [wLevel]
@@ -468,13 +468,13 @@ ObjInit_Shop_FlyAwayTimer_1::
 ObjInit_Shop_FlyAwayTimer_2::
 	obj_include ObjInit_Shop_FlyAwayTimer_1
 	obj_word OBJ_XVEL, $00cc
-	obj_byte OBJ_VAR_2E, $23
+	obj_byte SHOP_TIMER, $23
 	obj_end
 
 ObjInit_Shop_FlyAwayTimer_3::
 	obj_include ObjInit_Shop_FlyAwayTimer_1
 	obj_word OBJ_XVEL, $01cb
-	obj_byte OBJ_VAR_2E, $27
+	obj_byte SHOP_TIMER, $27
 	obj_end
 
 ObjInit_Shop_SetKongAnim::
@@ -510,12 +510,12 @@ ObjInit_Shop_LeaveTimer::
 	obj_word OBJ_HANDLER, Shop_LeaveTimer
 	obj_byte OBJ_ANIM_FLAGS, $81
 	obj_word OBJ_XVEL, $fecd
-	obj_byte OBJ_VAR_2E, $40
+	obj_byte SHOP_TIMER, $40
 	obj_byte OBJ_ANIM_TIMER, $00
 	obj_end
 
 Shop_LeaveTimer::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + SHOP_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .skip
@@ -529,7 +529,7 @@ Shop_LeaveTimer::
 
 
 Shop_FlyAwayTimer::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + SHOP_TIMER
 	add hl, bc
 	dec [hl]
 	jr z, .else
@@ -563,7 +563,7 @@ Shop_Update::
 	cp $04
 	jp z, .else_4561
 	ld a, $01
-	ld [wPlayer + OBJ_VAR_2F], a
+	ld [wPlayer + SHOP_BUSY], a
 	ld a, [wShopExit]
 	or a
 	jr z, .else_4456
@@ -572,7 +572,7 @@ Shop_Update::
 	dec a
 	jp z, .else_4495
 	xor a
-	ld [wPlayer + OBJ_VAR_2F], a
+	ld [wPlayer + SHOP_BUSY], a
 	ret
 
 .else_4417:
@@ -665,7 +665,7 @@ Shop_Update::
 	cp $03
 	jr nz, .skip_44a4
 	xor a
-	ld [wPlayer + OBJ_VAR_2F], a
+	ld [wPlayer + SHOP_BUSY], a
 .skip_44a4:
 	ldh a, [hJoyPressed]
 	and $01

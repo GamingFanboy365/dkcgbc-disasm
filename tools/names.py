@@ -240,7 +240,7 @@ NAMES = {
     (0x09, 0x60EC): "BouncePlayerOffBoss",
     (0x0A, 0x42B9): "VeryGnawty_Recoil",
     (0x0A, 0x45E9): "MasterNecky_Recoil",
-    (0x08, 0x5168): "BarrelCannon",              # 16 directions (OBJ_ANIM_WORD); OBJ_VAR_3C bit 3: blast barrel frames
+    (0x08, 0x5168): "BarrelCannon",              # 16 directions (OBJ_ANIM_WORD); CANNON_OPTIONS bit 3: blast barrel frames
     (0x08, 0x5183): "BarrelCannon_Idle",
     (0x08, 0x54FE): "BarrelCannon_SetFrame",     # FrameTable_08_5522
     (0x08, 0x5562): "BarrelCannon_Move",
@@ -277,13 +277,13 @@ NAMES = {
     (0x0A, 0x5090): "KingKRool_FakeDefeat",  # starts the fake "KREDITS"
     (0x0A, 0x5141): "KingKRool_FakeKredits",  # waits for them to end, then plays the boss song again
     (0x08, 0x5195): "BarrelCannon_Loaded",  # the player is inside: count down, then pick the next state by type
-    (0x08, 0x51C8): "BarrelCannon_TurnToAim",  # towards the direction in OBJ_VAR_32's low nibble
+    (0x08, 0x51C8): "BarrelCannon_TurnToAim",  # towards the direction in CANNON_AIM's low nibble
     (0x08, 0x5227): "BarrelCannon_Fire",
     (0x08, 0x5375): "BarrelCannon_AfterFire",
     (0x08, 0x53A1): "BarrelCannon_Cooldown",
-    (0x08, 0x53C1): "BarrelCannon_TurnBack",  # to the rest direction (OBJ_VAR_32's high nibble)
-    (0x08, 0x5400): "BarrelCannon_AutoRotate",  # OBJ_VAR_3C bit 5: keeps turning with the player inside
-    (0x08, 0x5458): "BarrelCannon_SwingForward",  # OBJ_VAR_3C bit 6: swings until A is pressed
+    (0x08, 0x53C1): "BarrelCannon_TurnBack",  # to the rest direction (CANNON_AIM's high nibble)
+    (0x08, 0x5400): "BarrelCannon_AutoRotate",  # CANNON_OPTIONS bit 5: keeps turning with the player inside
+    (0x08, 0x5458): "BarrelCannon_SwingForward",  # CANNON_OPTIONS bit 6: swings until A is pressed
     (0x08, 0x5499): "BarrelCannon_SwingBack",
     (0x09, 0x760F): "Rockkroc_Run",  # while the Stop/Go timer runs, curls up
     (0x09, 0x763C): "Rockkroc_CurledUp",
@@ -311,10 +311,10 @@ NAMES = {
     (0x09, 0x4CFF): "Player_InAir",
     (0x09, 0x4E29): "Player_Roll",  # B; keeps rolling while B and a direction are held
     (0x09, 0x4EF8): "Player_Crawl",  # on terrain with OBJ_TERRAIN_B bit 4 (a low ceiling): walk on hands and knees (animation $1c)
-    (0x09, 0x4F5F): "Player_RollPause",  # a roll that ends within the roll cooldown (OBJ_VAR_36) stops the Kong for 10 frames
+    (0x09, 0x4F5F): "Player_RollPause",  # a roll that ends within the roll cooldown (PLAYER_ROLL_PAUSE) stops the Kong for 10 frames
     (0x09, 0x4FAB): "Player_Swim",
     (0x09, 0x56C3): "Player_Launched",  # shot from a barrel cannon; levels also start in this state
-    (0x09, 0x5BCC): "Player_InBarrelCannon",  # follows the cannon object in OBJ_VAR_33
+    (0x09, 0x5BCC): "Player_InBarrelCannon",  # follows the cannon in PLAYER_HELD_OBJECT
     (0x09, 0x59B0): "Player_OnRope",
     (0x09, 0x63E6): "Player_InMineCart",
     (0x09, 0x64A6): "Player_MineCartJump",
@@ -365,10 +365,10 @@ NAMES = {
     (0x08, 0x4C6C): "BonusCoin_Count",
     (0x09, 0x46DA): "BonusCoin_Touch",
     # --- walls, entrances and exits
-    (0x08, 0x556C): "OpenedWall",  # applies its map patch when the level flag in OBJ_VAR_35 is set
+    (0x08, 0x556C): "OpenedWall",  # applies its map patch when the level flag in ENTRANCE_FLAG is set
     (0x08, 0x55A0): "BreakableWall",  # opened by a thrown barrel; then an Entrance
     (0x09, 0x746E): "BreakableWall_Touch",
-    (0x08, 0x55FA): "Entrance",  # doorway to another area (OBJ_VAR_2E-31: entrance to use)
+    (0x08, 0x55FA): "Entrance",  # doorway to another area (ENTRANCE_TO)
     (0x08, 0x5648): "Entrance_WaitForSound",
     (0x08, 0x5665): "Entrance_BananaHoard",  # doorway at the start of Jungle Hijinxs: once Gang-Plank Galleon (level $29) is cleared, it leads to DK's banana hoard (LevelEntrance_BananaHoard)
     (0x09, 0x74C6): "Entrance_Touch",
@@ -482,7 +482,7 @@ NAMES = {
     (0x0A, 0x4774): "QueenB_Wave",
     (0x0A, 0x5F4A): "BouncingCoconut_Bounce",
     (0x0A, 0x5F6D): "BouncingCoconut_Fall",
-    (0x0A, 0x5A9A): "StarBarrel",  # one per level; a DK barrel when OBJ_VAR_2E is 0
+    (0x0A, 0x5A9A): "StarBarrel",  # one per level; its BARREL_TYPE is 4, a DK barrel's 0
     (0x0A, 0x5978): "StarBarrel_Sparkle",
     (0x0A, 0x59F0): "BarrelSupply",  # puts a new barrel down a while after the last was used (boss rooms)
     (0x0A, 0x5A43): "BarrelSupply_Wait",
@@ -516,7 +516,7 @@ NAMES = {
     (0x08, 0x44BC): "SpellBonus_Item_Spread",  # letters and bananas move out from the centre
     (0x08, 0x4581): "MatchBonus",  # a row of items that each cycle through pictures (MatchPattern_08_...); stop them all on the same one
     (0x08, 0x4617): "MatchBonus_Main",
-    (0x09, 0x6EF8): "FuelBarrel_Touch",  # Tanked Up Trouble: adds OBJ_VAR_2E to the fuel count
+    (0x09, 0x6EF8): "FuelBarrel_Touch",  # Tanked Up Trouble: adds FUEL_AMOUNT to the fuel count
     (0x0A, 0x6744): "FuelPlatform_Wait",  # Tanked Up Trouble
     (0x0A, 0x6764): "FuelPlatform_Move",
     (0x0A, 0x67D5): "FuelPlatform_Refuel",
@@ -2000,7 +2000,7 @@ NAMES = {
     (0x09, 0x55A5): "PlayerWinky_Jump",
     (0x09, 0x5BF5): "Player_ResetAnim",
     (0x09, 0x5F72): "Player_HurtExitToEntrance",
-    (0x09, 0x5F8F): "Player_LetGoWhenHurt",  # by what the player holds (OBJ_VAR_37): barrel, rope, cart...
+    (0x09, 0x5F8F): "Player_LetGoWhenHurt",  # by what the player holds (PLAYER_HOLD_KIND): barrel, rope, cart...
     (0x09, 0x611E): "Player_Recoil",  # pushed back from the facing direction
     (0x09, 0x6341): "SwapKongs_Partner",  # the Kong that steps aside when the two swap
     (0x09, 0x638E): "Player_ApplySlope",  # by the terrain under the player (TerrainTable_09_63c6/63d6)
@@ -2020,7 +2020,7 @@ NAMES = {
     (0x0D, 0x4292): "RareLogo_StartHDMA",
     (0x0A, 0x4001): "Obj_GetFacingOffset",  # (OBJ_ANIM_WORD, OBJ_ANIM_WORD + 1), x mirrored when the object faces left
     (0x0A, 0x43CB): "VeryGnawty_TurnAtEdge",
-    (0x0A, 0x455C): "MasterNecky_Bob",  # sine bob around OBJ_VAR_31
+    (0x0A, 0x455C): "MasterNecky_Bob",  # sine bob around NECKY_BOSS_BASE_Y
     (0x0A, 0x48B8): "Obj_DoNothing_0A",
     (0x0A, 0x4E0A): "KingKRool_Hop",
     (0x0A, 0x4E5C): "KingKRool_HopInAir",

@@ -61,7 +61,7 @@ Obj_FallThenIdle::
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 0, [hl]
 	jr z, .jp_Obj_Idle
@@ -80,7 +80,7 @@ Obj_FallThenAnimate::
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 0, [hl]
 	jr z, .jp_Obj_AnimateAndDespawn
@@ -154,7 +154,7 @@ Obj_SetIdle::
 
 CollideWithTerrain::
 	xor a
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	ld [hl], a
 	ldh [hScratch + 4], a
@@ -182,7 +182,7 @@ CollideWithTerrain::
 	ld a, [hl]
 	sbc a, d
 	ld d, a
-	ld hl, wObjects + OBJ_VAR_0B
+	ld hl, wObjects + OBJ_GROUND_DIST
 	add hl, bc
 	ld a, e
 	ld [hli], a
@@ -264,7 +264,7 @@ CollideWithTerrain::
 	add hl, bc
 	ld [hli], a
 	ld [hl], a
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	set 1, [hl]
 .continue_4194:
@@ -286,7 +286,7 @@ CollideWithTerrain::
 	ld [hli], a
 	ld [hl], a
 .done:
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	set 0, [hl]
 	ret
@@ -307,7 +307,7 @@ CollideWithTerrain::
 	bit 7, [hl]
 	jp nz, .else_4259
 .continue_41cb:
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	set 1, [hl]
 	ld hl, hScratch + 5
@@ -566,7 +566,7 @@ CollideWithTerrain::
 	ld [hli], a
 	ldh a, [hScratch + 7]
 	ld [hli], a
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	set 0, [hl]
 	set 2, [hl]
@@ -575,7 +575,7 @@ CollideWithTerrain::
 
 SpellBonus::
 	xor a
-	ld hl, wObjects + OBJ_VAR_37
+	ld hl, wObjects + SPELL_NEXT_LETTER
 	add hl, bc
 	ld [hli], a
 	ld [hli], a
@@ -588,7 +588,7 @@ SpellBonus::
 	ld [hl], LOW(SpellBonus_Main)
 	inc l
 	ld [hl], HIGH(SpellBonus_Main)
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + SPELL_ITEMS_LEFT
 	add hl, bc
 	ld a, [hli]
 	ldh [hSpriteAttr], a
@@ -608,14 +608,14 @@ SpellBonus::
 	ldh [hTempY], a
 	ld a, [hli]
 	ldh [hTempY + 1], a
-	ld hl, wObjects + OBJ_VAR_3A
+	ld hl, wObjects + SPELL_LETTERS_LEFT
 	add hl, bc
 	ld [hl], $00
 	ld hl, hSavedSlot
 	ld a, c
 	ld [hli], a
 	ld [hl], b
-	ld hl, wObjects + OBJ_VAR_35
+	ld hl, wObjects + SPELL_WORD
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
@@ -631,7 +631,7 @@ SpellBonus::
 	jr z, .else_43c1
 	cp $81
 	jr z, .else_43cb
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + SPELL_ITEM_LETTER
 	add hl, bc
 	ld [hl], a
 	ld hl, wObjects + OBJ_FRAME
@@ -647,7 +647,7 @@ SpellBonus::
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld hl, wObjects + OBJ_VAR_3A
+	ld hl, wObjects + SPELL_LETTERS_LEFT
 	add hl, de
 	inc [hl]
 	ld hl, ObjInit_SpellBonus_Letter
@@ -668,7 +668,7 @@ SpellBonus::
 	call InitObject
 	pop de
 .continue:
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_GAME
 	add hl, bc
 	ldh a, [hSavedSlot]
 	ld [hli], a
@@ -687,7 +687,7 @@ SpellBonus::
 	ld [hli], a
 	ldh a, [hTempY + 1]
 	ld [hl], a
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + SPELL_ITEM_ANGLE
 	add hl, bc
 	ldh a, [hScratch + 2]
 	ld [hl], a
@@ -719,7 +719,7 @@ ObjInit_SpellBonus_BlueBanana::
 	obj_include ObjInit_SpellBonus_Item_Spread
 	obj_word OBJ_TOUCH_HANDLER, SpellBonus_BlueBanana_Touch
 	obj_byte OBJ_PALETTE, $05
-	obj_byte OBJ_VAR_33, $ff
+	obj_byte SPELL_ITEM_LETTER, $ff
 	obj_word OBJ_FRAME, Frame_SpellBonus_BlueBanana
 	obj_end
 
@@ -727,24 +727,24 @@ ObjInit_SpellBonus_GreenBanana::
 	obj_include ObjInit_SpellBonus_Item_Spread
 	obj_word OBJ_TOUCH_HANDLER, SpellBonus_GreenBanana_Touch
 	obj_byte OBJ_PALETTE, $06
-	obj_byte OBJ_VAR_33, $ff
+	obj_byte SPELL_ITEM_LETTER, $ff
 	obj_word OBJ_FRAME, Frame_SpellBonus_BlueBanana
 	obj_end
 
 SpellBonus_Main::
-	ld a, [wPlayer + OBJ_VAR_0A]
+	ld a, [wPlayer + OBJ_CONTACT]
 	rrca
 	jr nc, .skip_4445
 	ld hl, wObjects + OBJ_ANIM_WORD
 	add hl, bc
 	ld [hl], $00
 .skip_4445:
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + SPELL_SPEED
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + SPELL_ANGLE
 	add hl, bc
 	ld a, [hl]
 	add a, e
@@ -752,12 +752,12 @@ SpellBonus_Main::
 	ld a, [hl]
 	adc a, d
 	ld [hli], a
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + SPELL_ITEMS_LEFT
 	add hl, bc
 	ld a, [hl]
 	or a
 	jp nz, .jp_NextObject
-	ld a, [wPlayer + OBJ_VAR_0A]
+	ld a, [wPlayer + OBJ_CONTACT]
 	rrca
 	jr nc, .jp_NextObject
 	ld hl, wObjects + OBJ_ANIM_WORD + 1
@@ -782,12 +782,12 @@ SpellBonus_Main::
 	jp NextObject
 
 .run:
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + SPELL_ITEM_LETTER
 	add hl, bc
 	ld a, [hl]
 	cp $ff
 	jr z, .continue
-	ld hl, wObjects + OBJ_VAR_37
+	ld hl, wObjects + SPELL_NEXT_LETTER
 	add hl, de
 	cp [hl]
 	jr c, .skip_44a1
@@ -801,10 +801,10 @@ SpellBonus_Main::
 .skip_44a3:
 	call SetObjectPalette
 .continue:
-	ld hl, wObjects + OBJ_VAR_35
+	ld hl, wObjects + SPELL_ANGLE + 1
 	add hl, de
 	ld a, [hl]
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + SPELL_ITEM_ANGLE
 	add hl, bc
 	add a, [hl]
 	ld hl, wObjects + OBJ_TARGET_XVEL + 1
@@ -815,12 +815,12 @@ SpellBonus_Main::
 
 
 SpellBonus_Item_Spread::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_GAME
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + SPELL_RADIUS
 	add hl, de
 	ld a, [hl]
 	ld hl, wObjects + OBJ_XACCEL
@@ -837,7 +837,7 @@ SpellBonus_Item_Spread::
 	jp NextObject
 
 .else:
-	ld hl, wObjects + OBJ_VAR_35
+	ld hl, wObjects + SPELL_ITEM_FRACTION
 	add hl, bc
 	ld a, [hl]
 	add a, $3c
@@ -851,7 +851,7 @@ SpellBonus_Item_Spread::
 
 
 SpellBonus_Item_Circle::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_GAME
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
@@ -883,7 +883,7 @@ SpellBonus_Item_Circle::
 	ld [hl], LOW(SpellBonus_Item_WinPause)
 	inc l
 	ld [hl], HIGH(SpellBonus_Item_WinPause)
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + SPELL_ITEM_LETTER
 	add hl, bc
 	ld a, [hl]
 	cp $ff
@@ -892,19 +892,19 @@ SpellBonus_Item_Circle::
 .skip:
 	inc a
 	swap a
-	ld hl, wObjects + OBJ_VAR_37
+	ld hl, wObjects + SPELL_ITEM_PAUSE
 	add hl, bc
 	ld [hl], a
 	jp NextObject
 
 
 SpellBonus_Item_WinPause::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_GAME
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld hl, wObjects + OBJ_VAR_37
+	ld hl, wObjects + SPELL_ITEM_PAUSE
 	add hl, bc
 	dec [hl]
 	jp nz, SpellBonus_Main.run
@@ -919,7 +919,7 @@ SpellBonus_Item_WinPause::
 
 
 SpellBonus_Item_Gather::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_GAME
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
@@ -929,14 +929,14 @@ SpellBonus_Item_Gather::
 	ld a, [hl]
 	or a
 	jr nz, .else
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + SPELL_ITEMS_LEFT
 	add hl, de
 	dec [hl]
 	call DeleteObject
 	jp NextObject
 
 .else:
-	ld hl, wObjects + OBJ_VAR_35
+	ld hl, wObjects + SPELL_ITEM_FRACTION
 	add hl, bc
 	ld a, [hl]
 	add a, $3c
@@ -957,7 +957,7 @@ MatchBonus::
 	ld [hl], LOW(MatchBonus_Main)
 	inc l
 	ld [hl], HIGH(MatchBonus_Main)
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + MATCH_COUNT
 	add hl, bc
 	ld a, [hli]
 	ldh [hSpriteAttr], a
@@ -986,7 +986,7 @@ MatchBonus::
 	call AllocObject
 	ld hl, ObjInit_MatchBonus_Item_Cycle
 	call ApplyObjInit
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_GAME
 	add hl, bc
 	ldh a, [hSavedSlot]
 	ld [hli], a
@@ -995,11 +995,11 @@ MatchBonus::
 	ld hl, hScratch + 2
 	inc [hl]
 	ld a, [hl]
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + MATCH_ITEM_NUMBER
 	add hl, bc
 	ld [hl], a
 	add a, a
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + MATCH_ITEM_STEP
 	add hl, bc
 	ld [hl], a
 	ldh a, [hScratch]
@@ -1039,17 +1039,17 @@ ObjInit_MatchBonus_Item_Cycle::
 	obj_byte OBJ_HITBOX, $01
 	obj_byte OBJ_LAYER, $02
 	obj_byte OBJ_OAM_ATTR, $00
-	obj_byte OBJ_VAR_31, $01
+	obj_byte MATCH_ITEM_TIMER, $01
 	obj_end
 
 MatchBonus_Main::
-	ld a, [wPlayer + OBJ_VAR_0A]
+	ld a, [wPlayer + OBJ_CONTACT]
 	rrca
 	jr nc, .jp_NextObject
-	ld hl, wObjects + OBJ_VAR_35
+	ld hl, wObjects + MATCH_TOUCHED
 	add hl, bc
 	ld [hl], $00
-	ld hl, wObjects + OBJ_VAR_36
+	ld hl, wObjects + MATCH_RESULT
 	add hl, bc
 	ld a, [hl]
 	cp $03
@@ -1078,35 +1078,35 @@ MatchBonus_Main::
 
 
 MatchBonus_Item_Cycle::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_GAME
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld hl, wObjects + OBJ_VAR_36
+	ld hl, wObjects + MATCH_RESULT
 	add hl, de
 	ld a, [hl]
 	or a
 	jp nz, MatchBonus_Item_Stopped.stop
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + MATCH_ITEM_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .jp_NextObject
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + MATCH_ITEM_STEP
 	add hl, bc
 	ld a, [hl]
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + MATCH_LENGTH
 	add hl, de
 	cp [hl]
 	jr nz, .skip
 	xor a
 .skip:
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + MATCH_ITEM_STEP
 	add hl, bc
 	ld [hl], a
 	inc [hl]
 	add a, a
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + MATCH_PATTERN
 	add hl, de
 	add a, [hl]
 	ld e, a
@@ -1115,7 +1115,7 @@ MatchBonus_Item_Cycle::
 	sub e
 	ld d, a
 	ld a, [de]
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + MATCH_ITEM_TIMER
 	add hl, bc
 	ld [hli], a
 	inc de
@@ -1165,12 +1165,12 @@ MatchBonus_Item_Cycle::
 
 
 MatchBonus_Item_Stopped::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_GAME
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld hl, wObjects + OBJ_VAR_36
+	ld hl, wObjects + MATCH_RESULT
 	add hl, de
 	ld a, [hl]
 	or a
@@ -1211,20 +1211,20 @@ ObjInit_MatchBonus_Item_FlyTogether::
 	obj_byte OBJ_FLAGS, $13
 	obj_byte OBJ_BANK, BANK(MatchBonus_Item_FlyTogether)
 	obj_word OBJ_HANDLER, MatchBonus_Item_FlyTogether
-	obj_byte OBJ_VAR_31, $20
+	obj_byte MATCH_ITEM_TIMER, $20
 	obj_end
 
 MatchBonus_Item_FlyTogether::
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + MATCH_ITEM_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .else
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_GAME
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld hl, wObjects + OBJ_VAR_36
+	ld hl, wObjects + MATCH_RESULT
 	add hl, de
 	ld [hl], $03
 	call DeleteObject
@@ -1244,10 +1244,10 @@ ShuffleBonus::
 	ld [hl], LOW(ShuffleBonus_Shuffle)
 	inc l
 	ld [hl], HIGH(ShuffleBonus_Shuffle)
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + SHUFFLE_MOVES_LEFT
 	add hl, bc
 	ld [hl], $14
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_PRIZE
 	add hl, bc
 	ld a, [hl]
 	add a, a
@@ -1297,7 +1297,7 @@ ShuffleBonus::
 	call AllocObject
 	ld hl, ObjInit_ShuffleBonus_Spot
 	call ApplyObjInit
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_GAME
 	add hl, bc
 	ldh a, [hSavedSlot]
 	ld [hli], a
@@ -1314,7 +1314,7 @@ ShuffleBonus::
 	ld hl, hScratch + 2
 	ld a, [hl]
 	inc [hl]
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + SHUFFLE_ITEM_NUMBER
 	add hl, bc
 	ld [hl], a
 	ld hl, wObjects + OBJ_XSUB
@@ -1356,7 +1356,7 @@ ObjInit_ShuffleBonus_Spot::
 	obj_end
 
 ShuffleBonus_Shuffle::
-	ld hl, wObjects + OBJ_VAR_35
+	ld hl, wObjects + SHUFFLE_DELAY
 	add hl, bc
 	ld a, [hl]
 	dec [hl]
@@ -1374,7 +1374,7 @@ ShuffleBonus_Shuffle::
 .loop:
 	call Random
 	and $03
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + SHUFFLE_SPOT
 	add hl, bc
 	cp [hl]
 	jr z, .loop
@@ -1392,10 +1392,10 @@ ShuffleBonus_Shuffle::
 
 
 ShuffleBonus_WaitForChoice::
-	ld a, [wPlayer + OBJ_VAR_0A]
+	ld a, [wPlayer + OBJ_CONTACT]
 	rrca
 	jr nc, .jp_NextObject
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + BONUS_RESULT
 	add hl, bc
 	ld a, [hl]
 	cp $01
@@ -1410,7 +1410,7 @@ ShuffleBonus_WaitForChoice::
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + SHUFFLE_SPOT
 	add hl, bc
 	ld a, [hl]
 	or a
@@ -1442,20 +1442,20 @@ ShuffleBonus_WaitForChoice::
 
 
 ShuffleBonus_Spot::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_GAME
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + SHUFFLE_MOVES_LEFT
 	add hl, de
 	ld a, [hl]
 	or a
 	jr z, .else_48a2
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + SHUFFLE_SPOT
 	add hl, de
 	ld a, [hl]
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + SHUFFLE_ITEM_NUMBER
 	add hl, bc
 	cp [hl]
 	jr nz, .else_4897
@@ -1476,10 +1476,10 @@ ShuffleBonus_Spot::
 	jp NextObject
 
 .else_48a2:
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + SHUFFLE_SPOT
 	add hl, de
 	ld a, [hl]
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + SHUFFLE_ITEM_NUMBER
 	add hl, bc
 	cp [hl]
 	jr nz, .else_48b9
@@ -1509,12 +1509,12 @@ ShuffleBonus_Spot::
 
 
 ShuffleBonus_Spot_Reveal::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_GAME
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + BONUS_RESULT
 	add hl, de
 	ld a, [hl]
 	cp $01
@@ -1557,7 +1557,7 @@ StompBonus::
 	ld [hl], LOW(StompBonus_Main)
 	inc l
 	ld [hl], HIGH(StompBonus_Main)
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + STOMP_COUNT
 	add hl, bc
 	ld a, [hli]
 	ldh [hSpriteAttr], a
@@ -1582,7 +1582,7 @@ StompBonus::
 	push bc
 .loop:
 	call AllocObject
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_GAME
 	add hl, bc
 	ldh a, [hSavedSlot]
 	ld [hli], a
@@ -1590,7 +1590,7 @@ StompBonus::
 	ldh a, [hSavedSlot + 1]
 	ld [hl], a
 	ld d, a
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + STOMP_COLOUR
 	add hl, de
 	ld a, [hl]
 	or a
@@ -1631,7 +1631,7 @@ ObjInit_StompBonus_Klaptrap_Walk::
 	obj_byte OBJ_BANK, BANK(StompBonus_Klaptrap_Walk)
 	obj_word OBJ_HANDLER, StompBonus_Klaptrap_Walk
 	obj_word OBJ_TOUCH_HANDLER, StompBonus_Klaptrap_Touch
-	obj_byte OBJ_VAR_2C, $05
+	obj_byte OBJ_KIND, $05
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_HITBOX, $39
 	obj_word OBJ_ANIM, Anim_StompBonus_Klaptrap_Walk_1
@@ -1646,7 +1646,7 @@ StompBonus_Main::
 	ld a, [wItemsInFlight]
 	or a
 	jr nz, .jp_NextObject
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + BONUS_RESULT
 	add hl, bc
 	ld a, [hl]
 	cp $01
@@ -1683,12 +1683,12 @@ StompBonus_Main::
 
 
 StompBonus_Klaptrap_Walk::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_GAME
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + BONUS_RESULT
 	add hl, de
 	ld a, [hl]
 	or a
@@ -1700,7 +1700,7 @@ StompBonus_Klaptrap_Walk::
 	jr .continue
 
 .else:
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + STOMP_PAUSE
 	add hl, bc
 	ld a, [hl]
 	dec [hl]
@@ -1708,13 +1708,13 @@ StompBonus_Klaptrap_Walk::
 	jr nz, .skip_4a45
 	ld [hl], a
 	rst_farcall Obj_MoveOnTerrain
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 1, [hl]
 	jr z, .skip_4a31
-	ld hl, wPlayer + OBJ_XVEL
+	ld hl, wObjects + OBJ_XVEL
 	call NegateObjectWord
-	ld hl, wPlayer + OBJ_TARGET_XVEL
+	ld hl, wObjects + OBJ_TARGET_XVEL
 	call NegateObjectWord
 .skip_4a31:
 	ld hl, wObjects + OBJ_TARGET_XVEL + 1
@@ -1729,7 +1729,7 @@ StompBonus_Klaptrap_Walk::
 	jr z, .skip_4a45
 	rst_farcall Obj_TurnAround
 .skip_4a45:
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + STOMP_TIMER
 	add hl, bc
 	ld a, [hl]
 	dec [hl]
@@ -1799,7 +1799,7 @@ StompBonus_Klaptrap_Stomped::
 	xor [hl]
 	and $20
 	jr z, .continue_4abd
-	ld hl, wPlayer + OBJ_TARGET_XVEL
+	ld hl, wObjects + OBJ_TARGET_XVEL
 	call NegateObjectWord
 	xor a
 	ld hl, wObjects + OBJ_XVEL
@@ -1828,7 +1828,7 @@ StompBonus_Klaptrap_Stomped::
 	sbc a, $00
 	ld [hl], a
 .continue_4ad7:
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_GAME
 	add hl, bc
 	ld a, [hli]
 	ldh [hSavedSlot], a
@@ -1839,7 +1839,7 @@ StompBonus_Klaptrap_Stomped::
 	call AllocObject
 	ld hl, ObjInit_StompBonus_Bananas
 	call ApplyObjInit
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_GAME
 	add hl, bc
 	ldh a, [hSavedSlot]
 	ld [hli], a
@@ -1877,21 +1877,21 @@ ObjInit_StompBonus_Bananas::
 	obj_word OBJ_YVEL, $fb80
 	obj_word OBJ_TARGET_XVEL, $0000
 	obj_word OBJ_TARGET_YVEL, $07ff
-	obj_byte OBJ_VAR_30, $96
+	obj_byte STOMP_TIMER, $96
 	obj_end
 
 StompBonus_Bananas::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_GAME
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + BONUS_RESULT
 	add hl, de
 	ld a, [hl]
 	or a
 	jr nz, .else
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + STOMP_TIMER
 	add hl, bc
 	dec [hl]
 	jr z, .else
@@ -1916,7 +1916,7 @@ BonusPrize_WaitCollected::
 	ldh a, [hObjectRunMask]
 	and $01
 	jr z, .skip
-	ld a, [wPlayer + OBJ_VAR_0A]
+	ld a, [wPlayer + OBJ_CONTACT]
 	rrca
 	jr nc, .skip
 	ld hl, wObjects + OBJ_SPAWN_INDEX
@@ -1926,7 +1926,7 @@ BonusPrize_WaitCollected::
 	ld a, [hl]
 	or a
 	jr nz, .skip
-	ld hl, wObjects + OBJ_VAR_3B
+	ld hl, wObjects + BONUS_NEXT_INIT
 	add hl, bc
 	ld a, [hli]
 	or [hl]
@@ -2002,7 +2002,7 @@ Bonus_ShowPrize::
 	ld h, $af
 	inc [hl]
 	rst_farcall SaveObjectPosition
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BONUS_PRIZE
 	add hl, bc
 	ld a, [hl]
 	add a, a
@@ -2058,7 +2058,7 @@ Bonus_ShowPrize::
 BonusCoin_FlyToHUD::
 	call ApplyVelocity
 	call AnimateObject
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + FLY_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .jp_NextObject
@@ -2176,19 +2176,19 @@ ObjInit_ExtraLifeBalloon_1::
 ObjInit_ExtraLifeBalloon_2::
 	obj_include ObjInit_ExtraLifeBalloon_1
 	obj_byte OBJ_PALETTE, $04
-	obj_byte OBJ_VAR_2E, $01
+	obj_byte BALLOON_LIVES, $01
 	obj_end
 
 ObjInit_ExtraLifeBalloon_3::
 	obj_include ObjInit_ExtraLifeBalloon_1
 	obj_byte OBJ_PALETTE, $06
-	obj_byte OBJ_VAR_2E, $02
+	obj_byte BALLOON_LIVES, $02
 	obj_end
 
 ObjInit_ExtraLifeBalloon_4::
 	obj_include ObjInit_ExtraLifeBalloon_1
 	obj_byte OBJ_PALETTE, $05
-	obj_byte OBJ_VAR_2E, $03
+	obj_byte BALLOON_LIVES, $03
 	obj_end
 
 ObjInit_AnimalToken_1::
@@ -2198,7 +2198,7 @@ ObjInit_AnimalToken_1::
 	obj_word OBJ_TOUCH_HANDLER, AnimalToken_Touch
 	obj_byte OBJ_COLLISION, $02
 	obj_byte OBJ_HITBOX, $01
-	obj_byte OBJ_VAR_2E, $08
+	obj_byte TOKEN_UNREAD, $08
 	obj_byte OBJ_LAYER, $02
 	obj_word OBJ_TARGET_YVEL, $07ff
 	obj_word OBJ_YACCEL, $0050
@@ -2208,32 +2208,32 @@ ObjInit_AnimalToken_2::
 	obj_include ObjInit_AnimalToken_1
 	obj_word OBJ_FRAME, Frame_AnimalToken_7
 	obj_word OBJ_ANIM, Anim_AnimalToken_5
-	obj_byte OBJ_VAR_2F, $03
-	obj_byte OBJ_VAR_30, $20
+	obj_byte TOKEN_ANIMAL, $03
+	obj_byte TOKEN_BIT, $20
 	obj_end
 
 ObjInit_AnimalToken_3::
 	obj_include ObjInit_AnimalToken_1
 	obj_word OBJ_FRAME, Frame_AnimalToken_5
 	obj_word OBJ_ANIM, Anim_AnimalToken_3
-	obj_byte OBJ_VAR_2F, $01
-	obj_byte OBJ_VAR_30, $08
+	obj_byte TOKEN_ANIMAL, $01
+	obj_byte TOKEN_BIT, $08
 	obj_end
 
 ObjInit_AnimalToken_4::
 	obj_include ObjInit_AnimalToken_1
 	obj_word OBJ_FRAME, Frame_AnimalToken_6
 	obj_word OBJ_ANIM, Anim_AnimalToken_7
-	obj_byte OBJ_VAR_2F, $00
-	obj_byte OBJ_VAR_30, $04
+	obj_byte TOKEN_ANIMAL, $00
+	obj_byte TOKEN_BIT, $04
 	obj_end
 
 ObjInit_AnimalToken_5::
 	obj_include ObjInit_AnimalToken_1
 	obj_word OBJ_FRAME, Frame_AnimalToken_4
 	obj_word OBJ_ANIM, Anim_AnimalToken_1
-	obj_byte OBJ_VAR_2F, $02
-	obj_byte OBJ_VAR_30, $10
+	obj_byte TOKEN_ANIMAL, $02
+	obj_byte TOKEN_BIT, $10
 	obj_end
 
 ObjInit_KongLetter_1::
@@ -2251,25 +2251,25 @@ ObjInit_KongLetter_1::
 ObjInit_KongLetter_2::
 	obj_include ObjInit_KongLetter_1
 	obj_word OBJ_FRAME, Frame_Letter_K
-	obj_byte OBJ_VAR_2E, $10
+	obj_byte LETTER_BIT, $10
 	obj_end
 
 ObjInit_KongLetter_3::
 	obj_include ObjInit_KongLetter_1
 	obj_word OBJ_FRAME, Frame_Letter_O
-	obj_byte OBJ_VAR_2E, $20
+	obj_byte LETTER_BIT, $20
 	obj_end
 
 ObjInit_KongLetter_4::
 	obj_include ObjInit_KongLetter_1
 	obj_word OBJ_FRAME, Frame_Letter_N
-	obj_byte OBJ_VAR_2E, $40
+	obj_byte LETTER_BIT, $40
 	obj_end
 
 ObjInit_KongLetter_5::
 	obj_include ObjInit_KongLetter_1
 	obj_word OBJ_FRAME, Frame_Letter_G
-	obj_byte OBJ_VAR_2E, $80
+	obj_byte LETTER_BIT, $80
 	obj_end
 
 ObjInit_BananaBunch_1::
@@ -2287,7 +2287,7 @@ ObjInit_BananaBunch_2::
 	obj_byte OBJ_BANK, BANK(Obj_FallThenIdle)
 	obj_word OBJ_HANDLER, Obj_FallThenIdle
 	obj_word OBJ_FRAME, Frame_CarrierObjectTable
-	obj_byte OBJ_VAR_2E, $01
+	obj_byte BUNCH_COUNT, $01
 	obj_end
 
 ObjInit_BananaBunch_3::
@@ -2295,7 +2295,7 @@ ObjInit_BananaBunch_3::
 	obj_byte OBJ_BANK, BANK(Obj_FallThenAnimate)
 	obj_word OBJ_HANDLER, Obj_FallThenAnimate
 	obj_word OBJ_ANIM, Anim_StompBonus_Bananas_1
-	obj_byte OBJ_VAR_2E, $0a
+	obj_byte BUNCH_COUNT, $0a
 	obj_end
 
 ObjInit_Barrel_1::
@@ -2310,8 +2310,8 @@ ObjInit_Barrel_1::
 	obj_byte OBJ_HITBOX, $07
 	obj_word OBJ_FRAME, Frame_SpawnCollectedBanana_28
 	obj_byte OBJ_PALETTE, $01
-	obj_byte OBJ_VAR_2E, $01
-	obj_byte OBJ_VAR_2C, $0c
+	obj_byte BARREL_TYPE, $01
+	obj_byte OBJ_KIND, $0c
 	obj_end
 
 ObjInit_BonusCoin_1::
@@ -2670,98 +2670,98 @@ ObjInit_SpellBonus_1::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(SpellBonus)
 	obj_word OBJ_HANDLER, SpellBonus
-	obj_byte OBJ_VAR_2E, $0c
-	obj_byte OBJ_VAR_30, $14
-	obj_word OBJ_VAR_31, $0100
-	obj_byte OBJ_VAR_33, $05
-	obj_byte OBJ_VAR_34, $33
-	obj_word OBJ_VAR_35, SpellWord_Rambi
-	obj_word OBJ_VAR_3B, ObjInit_SpellBonus_2
+	obj_byte BONUS_PRIZE, $0c
+	obj_byte SPELL_RADIUS, $14
+	obj_word SPELL_SPEED, $0100
+	obj_byte SPELL_ITEMS_LEFT, $05
+	obj_byte SPELL_STEP, $33
+	obj_word SPELL_WORD, SpellWord_Rambi
+	obj_word BONUS_NEXT_INIT, ObjInit_SpellBonus_2
 	obj_end
 
 ObjInit_SpellBonus_2::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(SpellBonus)
 	obj_word OBJ_HANDLER, SpellBonus
-	obj_byte OBJ_VAR_2E, $0d
-	obj_byte OBJ_VAR_30, $14
-	obj_word OBJ_VAR_31, $0100
-	obj_byte OBJ_VAR_33, $08
-	obj_byte OBJ_VAR_34, $20
-	obj_word OBJ_VAR_35, SpellWord_Enguarde
-	obj_word OBJ_VAR_3B, ObjInit_SpellBonus_3
+	obj_byte BONUS_PRIZE, $0d
+	obj_byte SPELL_RADIUS, $14
+	obj_word SPELL_SPEED, $0100
+	obj_byte SPELL_ITEMS_LEFT, $08
+	obj_byte SPELL_STEP, $20
+	obj_word SPELL_WORD, SpellWord_Enguarde
+	obj_word BONUS_NEXT_INIT, ObjInit_SpellBonus_3
 	obj_end
 
 ObjInit_SpellBonus_3::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(SpellBonus)
 	obj_word OBJ_HANDLER, SpellBonus
-	obj_byte OBJ_VAR_2E, $0b
-	obj_byte OBJ_VAR_30, $14
-	obj_word OBJ_VAR_31, $0100
-	obj_byte OBJ_VAR_33, $08
-	obj_byte OBJ_VAR_34, $20
-	obj_word OBJ_VAR_35, SpellWord_Expresso
-	obj_word OBJ_VAR_3B, $0000
+	obj_byte BONUS_PRIZE, $0b
+	obj_byte SPELL_RADIUS, $14
+	obj_word SPELL_SPEED, $0100
+	obj_byte SPELL_ITEMS_LEFT, $08
+	obj_byte SPELL_STEP, $20
+	obj_word SPELL_WORD, SpellWord_Expresso
+	obj_word BONUS_NEXT_INIT, $0000
 	obj_end
 
 ObjInit_SpellBonus_4::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(SpellBonus)
 	obj_word OBJ_HANDLER, SpellBonus
-	obj_byte OBJ_VAR_2E, $06
-	obj_byte OBJ_VAR_30, $14
-	obj_word OBJ_VAR_31, $0100
-	obj_byte OBJ_VAR_33, $04
-	obj_byte OBJ_VAR_34, $40
-	obj_word OBJ_VAR_35, SpellWord_Kong_1
-	obj_word OBJ_VAR_3B, ObjInit_SpellBonus_5
+	obj_byte BONUS_PRIZE, $06
+	obj_byte SPELL_RADIUS, $14
+	obj_word SPELL_SPEED, $0100
+	obj_byte SPELL_ITEMS_LEFT, $04
+	obj_byte SPELL_STEP, $40
+	obj_word SPELL_WORD, SpellWord_Kong_1
+	obj_word BONUS_NEXT_INIT, ObjInit_SpellBonus_5
 	obj_end
 
 ObjInit_SpellBonus_5::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(SpellBonus)
 	obj_word OBJ_HANDLER, SpellBonus
-	obj_byte OBJ_VAR_2E, $07
-	obj_byte OBJ_VAR_30, $14
-	obj_word OBJ_VAR_31, $0100
-	obj_byte OBJ_VAR_33, $07
-	obj_byte OBJ_VAR_34, $24
-	obj_word OBJ_VAR_35, SpellWord_Country
-	obj_word OBJ_VAR_3B, $0000
+	obj_byte BONUS_PRIZE, $07
+	obj_byte SPELL_RADIUS, $14
+	obj_word SPELL_SPEED, $0100
+	obj_byte SPELL_ITEMS_LEFT, $07
+	obj_byte SPELL_STEP, $24
+	obj_word SPELL_WORD, SpellWord_Country
+	obj_word BONUS_NEXT_INIT, $0000
 	obj_end
 
 ObjInit_SpellBonus_6::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(SpellBonus)
 	obj_word OBJ_HANDLER, SpellBonus
-	obj_byte OBJ_VAR_2E, $06
-	obj_byte OBJ_VAR_30, $16
-	obj_word OBJ_VAR_31, $0200
-	obj_byte OBJ_VAR_33, $08
-	obj_byte OBJ_VAR_34, $20
-	obj_word OBJ_VAR_35, SpellWord_Funky
-	obj_word OBJ_VAR_3B, ObjInit_SpellBonus_7
+	obj_byte BONUS_PRIZE, $06
+	obj_byte SPELL_RADIUS, $16
+	obj_word SPELL_SPEED, $0200
+	obj_byte SPELL_ITEMS_LEFT, $08
+	obj_byte SPELL_STEP, $20
+	obj_word SPELL_WORD, SpellWord_Funky
+	obj_word BONUS_NEXT_INIT, ObjInit_SpellBonus_7
 	obj_end
 
 ObjInit_SpellBonus_7::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(SpellBonus)
 	obj_word OBJ_HANDLER, SpellBonus
-	obj_byte OBJ_VAR_2E, $0f
-	obj_byte OBJ_VAR_30, $16
-	obj_word OBJ_VAR_31, $0280
-	obj_byte OBJ_VAR_33, $0c
-	obj_byte OBJ_VAR_34, $15
-	obj_word OBJ_VAR_35, SpellWord_Cranky
-	obj_word OBJ_VAR_3B, $0000
+	obj_byte BONUS_PRIZE, $0f
+	obj_byte SPELL_RADIUS, $16
+	obj_word SPELL_SPEED, $0280
+	obj_byte SPELL_ITEMS_LEFT, $0c
+	obj_byte SPELL_STEP, $15
+	obj_word SPELL_WORD, SpellWord_Cranky
+	obj_word BONUS_NEXT_INIT, $0000
 	obj_end
 
 Tire::
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 1, [hl]
 	jr z, .skip_50f7
@@ -2800,7 +2800,7 @@ Tire::
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + TIRE_ROLL
 	add hl, bc
 	add a, [hl]
 	ld [hli], a
@@ -2847,7 +2847,7 @@ BarrelCannon::
 	ld [hl], LOW(BarrelCannon_Idle)
 	inc l
 	ld [hl], HIGH(BarrelCannon_Idle)
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + CANNON_AIM
 	add hl, bc
 	ld a, [hl]
 	and $f0
@@ -2859,7 +2859,7 @@ BarrelCannon::
 
 
 BarrelCannon_Idle::
-	ld hl, wObjects + OBJ_VAR_3C
+	ld hl, wObjects + CANNON_OPTIONS
 	add hl, bc
 	bit 0, [hl]
 	call nz, BarrelCannon_Move
@@ -2869,7 +2869,7 @@ BarrelCannon_Idle::
 
 
 BarrelCannon_Loaded::
-	ld hl, wObjects + OBJ_VAR_3C
+	ld hl, wObjects + CANNON_OPTIONS
 	add hl, bc
 	bit 1, [hl]
 	call nz, BarrelCannon_Move
@@ -2879,7 +2879,7 @@ BarrelCannon_Loaded::
 	dec [hl]
 	jp nz, NextObject
 	ld de, $51c8
-	ld hl, wObjects + OBJ_VAR_3C
+	ld hl, wObjects + CANNON_OPTIONS
 	add hl, bc
 	bit 5, [hl]
 	jr z, .skip_51b7
@@ -2898,12 +2898,12 @@ BarrelCannon_Loaded::
 
 
 BarrelCannon_TurnToAim::
-	ld hl, wObjects + OBJ_VAR_3C
+	ld hl, wObjects + CANNON_OPTIONS
 	add hl, bc
 	bit 1, [hl]
 	call nz, BarrelCannon_Move
 	call BarrelCannon_SetFrame
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + CANNON_AIM
 	add hl, bc
 	ld a, [hl]
 	and $0f
@@ -2918,7 +2918,7 @@ BarrelCannon_TurnToAim::
 	jr z, .else_5209
 	bit 7, a
 	jr z, .else_51fb
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + CANNON_TURN_SPEED
 	add hl, bc
 	ld a, d
 	add a, [hl]
@@ -2928,7 +2928,7 @@ BarrelCannon_TurnToAim::
 	jp NextObject
 
 .else_51fb:
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + CANNON_TURN_SPEED
 	add hl, bc
 	ld a, d
 	sub [hl]
@@ -2942,7 +2942,7 @@ BarrelCannon_TurnToAim::
 	add hl, bc
 	ld [hl], $05
 	ld de, $5227
-	ld hl, wObjects + OBJ_VAR_3C
+	ld hl, wObjects + CANNON_OPTIONS
 	add hl, bc
 	bit 3, [hl]
 	jr nz, .skip
@@ -2957,7 +2957,7 @@ BarrelCannon_TurnToAim::
 
 
 BarrelCannon_Fire::
-	ld hl, wObjects + OBJ_VAR_3C
+	ld hl, wObjects + CANNON_OPTIONS
 	add hl, bc
 	bit 1, [hl]
 	call nz, BarrelCannon_Move
@@ -2985,17 +2985,17 @@ BarrelCannon_Fire::
 	ld [wPlayer + OBJ_Y], a
 	ld a, [hli]
 	ld [wPlayer + OBJ_Y + 1], a
-	ld hl, wObjects + OBJ_VAR_36
+	ld hl, wObjects + CANNON_COAST_TIME
 	add hl, bc
 	ld a, [hl]
-	ld hl, wPlayer + OBJ_VAR_32
+	ld hl, wPlayer + PLAYER_COAST_TIMER
 	ld [hl], a
-	ld hl, wObjects + OBJ_VAR_37
+	ld hl, wObjects + CANNON_LOCK_TIME
 	add hl, bc
 	ld a, [hl]
-	ld hl, wPlayer + OBJ_VAR_31
+	ld hl, wPlayer + PLAYER_LOCK_TIMER
 	ld [hl], a
-	ld hl, wPlayer + OBJ_VAR_2E
+	ld hl, wPlayer + PLAYER_STATE
 	res 0, [hl]
 	res 2, [hl]
 	ld hl, wObjects + OBJ_ANIM_WORD
@@ -3011,7 +3011,7 @@ BarrelCannon_Fire::
 	bit 7, [hl]
 	jr z, .skip_52b0
 	push hl
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + CANNON_LAUNCH_SPEED
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
@@ -3041,7 +3041,7 @@ BarrelCannon_Fire::
 	bit 3, [hl]
 	jr z, .skip_52db
 	push hl
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + CANNON_LAUNCH_SPEED
 	add hl, bc
 	ld a, [hli]
 	ld d, [hl]
@@ -3082,8 +3082,8 @@ BarrelCannon_Fire::
 	inc l
 	ld [hl], $00
 	xor a
-	ld [wPlayer + OBJ_VAR_0A], a
-	ld [wPlayer + OBJ_VAR_37], a
+	ld [wPlayer + OBJ_CONTACT], a
+	ld [wPlayer + PLAYER_HOLD_KIND], a
 	ld a, $55
 	ld [wCameraPlayerY], a
 	ld hl, wPlayer + OBJ_OAM_ATTR
@@ -3097,7 +3097,7 @@ BarrelCannon_Fire::
 	ld [hl], LOW(Player_Launched)
 	inc l
 	ld [hl], HIGH(Player_Launched)
-	ld a, [wPlayer + OBJ_VAR_35]
+	ld a, [wPlayer + PLAYER_ANIMAL]
 	or a
 	jr nz, .else
 	rst_farcall Player_ResetAnim
@@ -3128,7 +3128,7 @@ BarrelCannon_Fire::
 	ld [hl], LOW(BarrelCannon_AfterFire)
 	inc l
 	ld [hl], HIGH(BarrelCannon_AfterFire)
-	ld hl, wObjects + OBJ_VAR_3C
+	ld hl, wObjects + CANNON_OPTIONS
 	add hl, bc
 	bit 7, [hl]
 	call nz, DeleteObjectForGood
@@ -3140,7 +3140,7 @@ Flags_BarrelCannon_Fire::
 	db %00001000, %11101000, %11001000, %11001010, %11000000, %11001110, %11001100, %11101100
 
 BarrelCannon_AfterFire::
-	ld hl, wObjects + OBJ_VAR_3C
+	ld hl, wObjects + CANNON_OPTIONS
 	add hl, bc
 	bit 1, [hl]
 	call nz, BarrelCannon_Move
@@ -3164,7 +3164,7 @@ BarrelCannon_AfterFire::
 
 
 BarrelCannon_Cooldown::
-	ld hl, wObjects + OBJ_VAR_3C
+	ld hl, wObjects + CANNON_OPTIONS
 	add hl, bc
 	bit 1, [hl]
 	call nz, BarrelCannon_Move
@@ -3182,12 +3182,12 @@ BarrelCannon_Cooldown::
 
 
 BarrelCannon_TurnBack::
-	ld hl, wObjects + OBJ_VAR_3C
+	ld hl, wObjects + CANNON_OPTIONS
 	add hl, bc
 	bit 1, [hl]
 	call nz, BarrelCannon_Move
 	call BarrelCannon_SetFrame
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + CANNON_AIM
 	add hl, bc
 	ld a, [hl]
 	and $f0
@@ -3200,7 +3200,7 @@ BarrelCannon_TurnBack::
 	sub e
 	jr z, .else
 	bit 7, a
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + CANNON_TURN_SPEED
 	add hl, bc
 	ld a, [hl]
 	jr nz, .skip
@@ -3223,15 +3223,15 @@ BarrelCannon_TurnBack::
 
 
 BarrelCannon_AutoRotate::
-	ld hl, wObjects + OBJ_VAR_3C
+	ld hl, wObjects + CANNON_OPTIONS
 	add hl, bc
 	bit 1, [hl]
 	call nz, BarrelCannon_Move
-	ld hl, wObjects + OBJ_VAR_3C
+	ld hl, wObjects + CANNON_OPTIONS
 	add hl, bc
 	bit 5, [hl]
 	jr z, .continue
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + CANNON_TURN_SPEED
 	add hl, bc
 	ld a, [hl]
 	ld hl, wObjects + OBJ_ANIM_WORD
@@ -3267,7 +3267,7 @@ BarrelCannon_AutoRotate::
 	ld [hl], LOW(BarrelCannon_Fire)
 	inc l
 	ld [hl], HIGH(BarrelCannon_Fire)
-	ld hl, wObjects + OBJ_VAR_3C
+	ld hl, wObjects + CANNON_OPTIONS
 	add hl, bc
 	bit 5, [hl]
 	call nz, BarrelCannon_SnapAngle
@@ -3276,7 +3276,7 @@ BarrelCannon_AutoRotate::
 
 
 BarrelCannon_SwingForward::
-	ld hl, wObjects + OBJ_VAR_3C
+	ld hl, wObjects + CANNON_OPTIONS
 	add hl, bc
 	bit 1, [hl]
 	call nz, BarrelCannon_Move
@@ -3286,7 +3286,7 @@ BarrelCannon_SwingForward::
 	ld hl, wObjects + OBJ_ANIM_WORD
 	add hl, bc
 	ld a, [hl]
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + CANNON_TURN_SPEED
 	add hl, bc
 	add a, [hl]
 	ld hl, wObjects + OBJ_ANIM_WORD
@@ -3295,7 +3295,7 @@ BarrelCannon_SwingForward::
 	sub $07
 	and $e0
 	ld d, a
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + CANNON_AIM
 	add hl, bc
 	ld a, [hl]
 	swap a
@@ -3317,7 +3317,7 @@ BarrelCannon_SwingForward::
 
 
 BarrelCannon_SwingBack::
-	ld hl, wObjects + OBJ_VAR_3C
+	ld hl, wObjects + CANNON_OPTIONS
 	add hl, bc
 	bit 1, [hl]
 	call nz, BarrelCannon_Move
@@ -3328,7 +3328,7 @@ BarrelCannon_SwingBack::
 	ld hl, wObjects + OBJ_ANIM_WORD
 	add hl, bc
 	ld a, [hl]
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + CANNON_TURN_SPEED
 	add hl, bc
 	sub [hl]
 	ld hl, wObjects + OBJ_ANIM_WORD
@@ -3337,7 +3337,7 @@ BarrelCannon_SwingBack::
 	add a, $1f
 	and $e0
 	ld d, a
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + CANNON_AIM
 	add hl, bc
 	ld a, [hl]
 	and $f0
@@ -3387,7 +3387,7 @@ BarrelCannon_SetFrame::
 	and $f0
 	swap a
 	add a, a
-	ld hl, wObjects + OBJ_VAR_3C
+	ld hl, wObjects + CANNON_OPTIONS
 	add hl, bc
 	bit 3, [hl]
 	jr z, .skip
@@ -3424,7 +3424,7 @@ BarrelCannon_Move::
 
 
 OpenedWall::
-	ld hl, wObjects + OBJ_VAR_35
+	ld hl, wObjects + ENTRANCE_FLAG
 	add hl, bc
 	ld a, [hl]
 	or a
@@ -3447,7 +3447,7 @@ OpenedWall::
 
 .else:
 	push bc
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + ENTRANCE_PATCH
 	add hl, bc
 	ld a, [hli]
 	ld h, [hl]
@@ -3461,7 +3461,7 @@ OpenedWall::
 
 
 BreakableWall::
-	ld hl, wObjects + OBJ_VAR_35
+	ld hl, wObjects + ENTRANCE_FLAG
 	add hl, bc
 	ld a, [hl]
 	or a
@@ -3493,7 +3493,7 @@ BreakableWall::
 	jr nz, .continue_55e0
 	set 2, [hl]
 	push bc
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + ENTRANCE_PATCH
 	add hl, bc
 	ld a, [hli]
 	ld h, [hl]
@@ -3502,7 +3502,7 @@ BreakableWall::
 	call nz, ApplyMapPatch
 	pop bc
 .continue_55e0:
-	ld hl, wObjects + OBJ_VAR_35
+	ld hl, wObjects + ENTRANCE_FLAG
 	add hl, bc
 	inc [hl]
 	ld hl, ObjInit_Entrance_1
@@ -3519,13 +3519,13 @@ ObjInit_Entrance_1::
 	obj_end
 
 Entrance::
-	ld hl, wObjects + OBJ_VAR_35
+	ld hl, wObjects + ENTRANCE_FLAG
 	add hl, bc
 	ld a, [hl]
 	or a
 	jr z, .continue_5622
 	call GetBitMask
-	ld hl, wObjects + OBJ_VAR_36
+	ld hl, wObjects + ENTRANCE_OPTIONS
 	add hl, bc
 	ld a, [hl]
 	and $01
@@ -3557,7 +3557,7 @@ Entrance::
 	jr nz, .continue_5643
 	set 2, [hl]
 	push bc
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + ENTRANCE_PATCH
 	add hl, bc
 	ld a, [hli]
 	ld h, [hl]
@@ -3571,7 +3571,7 @@ Entrance::
 
 
 Entrance_WaitForSound::
-	ld hl, wObjects + OBJ_VAR_37
+	ld hl, wObjects + ENTRANCE_SOUND
 	add hl, bc
 	ld a, [hl]
 	ld [hl], $01
@@ -3597,7 +3597,7 @@ Entrance_BananaHoard::
 	ld a, [hl]
 	and $07
 	jr z, .skip
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + ENTRANCE_TO
 	add hl, bc
 	ld [hl], $14
 	inc l
@@ -3642,7 +3642,7 @@ LoseLine::
 
 
 StickerBananaBunch::
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + STICKER_BUNCH_NUMBER
 	add hl, bc
 	ld a, [hl]
 	call IsStickerAvailable
@@ -3668,7 +3668,7 @@ StickerBananaBunch::
 
 
 StickerPad::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + STICKER_NUMBER
 	add hl, bc
 	ld a, [hl]
 	call IsStickerAvailable
@@ -3686,7 +3686,7 @@ StickerPad::
 
 
 Sticker_Appear::
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + FLY_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .skip
@@ -3706,7 +3706,7 @@ ObjInit_Obj_AnimateAndDespawn_1::
 Sticker_FlyToHUD::
 	call ApplyVelocity
 	call AnimateObject
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + FLY_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .jp_NextObject
@@ -3738,7 +3738,7 @@ Sticker_Count::
 	daa
 	ld [wStickers], a
 	push bc
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + STICKER_NUMBER
 	add hl, bc
 	ld a, [hl]
 	dec a
@@ -3812,7 +3812,7 @@ IsStickerAvailable::
 
 
 SetLevelFlag::
-	ld hl, wObjects + OBJ_VAR_35
+	ld hl, wObjects + ENTRANCE_FLAG
 	add hl, bc
 	ld a, [hl]
 	or a
@@ -3930,7 +3930,7 @@ ObjInit_Barrel_2::
 	obj_word OBJ_TOUCH_HANDLER, Barrel_Touch
 	obj_byte OBJ_COLLISION, $08
 	obj_byte OBJ_HITBOX, $07
-	obj_byte OBJ_VAR_2C, $0c
+	obj_byte OBJ_KIND, $0c
 	obj_end
 
 ObjInit_Barrel_3::
@@ -3939,7 +3939,7 @@ ObjInit_Barrel_3::
 	obj_word OBJ_HANDLER, Obj_FallThenIdle
 	obj_word OBJ_FRAME, Frame_SpawnCollectedBanana_17
 	obj_byte OBJ_PALETTE, $03
-	obj_byte OBJ_VAR_2E, $02
+	obj_byte BARREL_TYPE, $02
 	obj_end
 
 ObjInit_DKBarrel_Wait::
@@ -3948,8 +3948,8 @@ ObjInit_DKBarrel_Wait::
 	obj_word OBJ_HANDLER, DKBarrel_Wait
 	obj_byte OBJ_PALETTE, $02
 	obj_word OBJ_ANIM, Anim_SpawnCollectedBanana_13
-	obj_byte OBJ_VAR_2E, $00
-	obj_byte OBJ_VAR_2F, $01
+	obj_byte BARREL_TYPE, $00
+	obj_byte BARREL_FRAGILE, $01
 	obj_end
 
 ObjInit_Barrel_4::
@@ -3958,8 +3958,8 @@ ObjInit_Barrel_4::
 	obj_word OBJ_HANDLER, Obj_FallThenIdle
 	obj_byte OBJ_PALETTE, $01
 	obj_word OBJ_FRAME, Frame_SpawnCollectedBanana_29
-	obj_byte OBJ_VAR_2E, $03
-	obj_byte OBJ_VAR_2F, $01
+	obj_byte BARREL_TYPE, $03
+	obj_byte BARREL_FRAGILE, $01
 	obj_end
 
 ObjInit_Barrel_5::
@@ -3968,7 +3968,7 @@ ObjInit_Barrel_5::
 	obj_word OBJ_HANDLER, Obj_FallThenIdle
 	obj_word OBJ_FRAME, Frame_SpawnCollectedBanana_28
 	obj_byte OBJ_PALETTE, $01
-	obj_byte OBJ_VAR_2E, $01
+	obj_byte BARREL_TYPE, $01
 	obj_end
 
 ObjInit_BananaBunch_4::
@@ -3980,7 +3980,7 @@ ObjInit_BananaBunch_4::
 	obj_byte OBJ_PALETTE, $00
 	obj_byte OBJ_COLLISION, $02
 	obj_byte OBJ_HITBOX, $01
-	obj_byte OBJ_VAR_2E, $0a
+	obj_byte BUNCH_COUNT, $0a
 	obj_end
 
 ObjInit_Tire_1::
@@ -4002,23 +4002,23 @@ ObjInit_AnimalToken_6::
 	obj_word OBJ_TOUCH_HANDLER, AnimalToken_Touch
 	obj_byte OBJ_COLLISION, $02
 	obj_byte OBJ_HITBOX, $01
-	obj_byte OBJ_VAR_2E, $08
+	obj_byte TOKEN_UNREAD, $08
 	obj_end
 
 ObjInit_AnimalToken_7::
 	obj_include ObjInit_AnimalToken_6
 	obj_word OBJ_FRAME, Frame_AnimalToken_7
 	obj_word OBJ_ANIM, Anim_AnimalToken_5
-	obj_byte OBJ_VAR_2F, $03
-	obj_byte OBJ_VAR_30, $20
+	obj_byte TOKEN_ANIMAL, $03
+	obj_byte TOKEN_BIT, $20
 	obj_end
 
 ObjInit_AnimalToken_8::
 	obj_include ObjInit_AnimalToken_6
 	obj_word OBJ_FRAME, Frame_AnimalToken_4
 	obj_word OBJ_ANIM, Anim_AnimalToken_1
-	obj_byte OBJ_VAR_2F, $02
-	obj_byte OBJ_VAR_30, $10
+	obj_byte TOKEN_ANIMAL, $02
+	obj_byte TOKEN_BIT, $10
 	obj_end
 
 ObjInit_KongLetter_6::
@@ -4033,25 +4033,25 @@ ObjInit_KongLetter_6::
 ObjInit_KongLetter_7::
 	obj_include ObjInit_KongLetter_6
 	obj_word OBJ_FRAME, Frame_Letter_K
-	obj_byte OBJ_VAR_2E, $01
+	obj_byte LETTER_BIT, $01
 	obj_end
 
 ObjInit_KongLetter_8::
 	obj_include ObjInit_KongLetter_6
 	obj_word OBJ_FRAME, Frame_Letter_O
-	obj_byte OBJ_VAR_2E, $02
+	obj_byte LETTER_BIT, $02
 	obj_end
 
 ObjInit_KongLetter_9::
 	obj_include ObjInit_KongLetter_6
 	obj_word OBJ_FRAME, Frame_Letter_N
-	obj_byte OBJ_VAR_2E, $04
+	obj_byte LETTER_BIT, $04
 	obj_end
 
 ObjInit_KongLetter_10::
 	obj_include ObjInit_KongLetter_6
 	obj_word OBJ_FRAME, Frame_Letter_G
-	obj_byte OBJ_VAR_2E, $08
+	obj_byte LETTER_BIT, $08
 	obj_end
 
 ObjInit_BonusCoin_3::
@@ -4079,7 +4079,7 @@ MineCartKrash_Parked::
 	ld e, c
 	push bc
 	call AllocObject
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + CART_RIDER
 	add hl, de
 	ld [hl], c
 	inc l
@@ -4094,7 +4094,7 @@ ObjInit_MineCartKrash_Parked_1::
 	obj_byte OBJ_OAM_ATTR, $20
 	obj_byte OBJ_LAYER, $00
 	obj_byte OBJ_PALETTE, $0e
-	obj_byte OBJ_VAR_2C, $02
+	obj_byte OBJ_KIND, $02
 	obj_word OBJ_FRAME, Frame_MineCartKrash_SetSlopeFrame_1
 	obj_end
 
@@ -4110,7 +4110,7 @@ MineCartKrash::
 	ld e, c
 	push bc
 	call AllocObject
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + CART_RIDER
 	add hl, de
 	ld [hl], c
 	inc l
@@ -4131,7 +4131,7 @@ MineCart::
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 0, [hl]
 	jr z, .jp_NextObject
@@ -4146,23 +4146,23 @@ MineCart_Ridden::
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 0, [hl]
 	jr z, .skip
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + CART_SPEED
 	add hl, bc
 	ld e, [hl]
 	call MineCart_SetSlopeVelocity
 	call MineCart_SetSlopeAnim
 .skip:
-	ld a, [wPlayer + OBJ_VAR_37]
+	ld a, [wPlayer + PLAYER_HOLD_KIND]
 	or a
 	jr nz, .else
-	ld a, [wPlayer + OBJ_VAR_0A]
+	ld a, [wPlayer + OBJ_CONTACT]
 	bit 3, a
 	jr nz, .else
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 0, [hl]
 	jr nz, .continue
@@ -4187,7 +4187,7 @@ MineCart_Ridden::
 	ld [wPlayer + OBJ_X], a
 	ld a, [hli]
 	ld [wPlayer + OBJ_X + 1], a
-	ld hl, wPlayer + OBJ_VAR_2E
+	ld hl, wPlayer + PLAYER_STATE
 	set 1, [hl]
 .loop:
 	call AnimateObject
@@ -4206,11 +4206,11 @@ MineCart_RollAway::
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 0, [hl]
 	jr z, .skip
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + CART_SPEED
 	add hl, bc
 	ld e, [hl]
 	call MineCart_SetSlopeVelocity
@@ -4224,11 +4224,11 @@ MineCartKrash_Main::
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
-	ld hl, wObjects + OBJ_VAR_0A
+	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 0, [hl]
 	jr z, .skip
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + CART_SPEED
 	add hl, bc
 	ld e, [hl]
 	call MineCart_SetSlopeVelocity
@@ -4236,7 +4236,7 @@ MineCartKrash_Main::
 	call MineCart_SetSlopeAnim
 	rst_farcall SaveObjectPosition
 	push bc
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + CART_RIDER
 	add hl, bc
 	ld a, [hli]
 	ld b, [hl]
@@ -4253,7 +4253,7 @@ MineCartKrash_Main::
 MineCartKrash_Parked_Main::
 	rst_farcall SaveObjectPosition
 	push bc
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + CART_RIDER
 	add hl, bc
 	ld a, [hli]
 	ld b, [hl]
@@ -4355,7 +4355,7 @@ MineCart_SetSlopeAnim::
 	add hl, bc
 	ld a, [hl]
 	and $0f
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + CART_SLOPE
 	add hl, bc
 	cp [hl]
 	ret z
@@ -4424,7 +4424,7 @@ AnimalCrate::
 	ld h, $a8
 	bit 2, [hl]
 	jr z, .continue
-	ld a, [wPlayer + OBJ_VAR_35]
+	ld a, [wPlayer + PLAYER_ANIMAL]
 	or a
 	jr nz, .else
 	res 2, [hl]
@@ -4445,7 +4445,7 @@ AnimalCrate::
 
 
 SquawksCrate::
-	ld hl, wPlayer + OBJ_VAR_2E
+	ld hl, wPlayer + PLAYER_STATE
 	bit 3, [hl]
 	jr nz, .else
 	ld hl, wObjects + OBJ_COLLISION
@@ -4589,7 +4589,7 @@ Squawks::
 
 
 AnimalBonus_LoadMask::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + ANIMAL_BONUS_KIND
 	add hl, bc
 	ld a, [hl]
 	add a, a
@@ -4640,7 +4640,7 @@ AnimalBonus_LoadMask::
 ObjInit_TileAnimator::
 	obj_byte OBJ_BANK, BANK(TileAnimator)
 	obj_word OBJ_HANDLER, TileAnimator
-	obj_word OBJ_VAR_2F, $9928
+	obj_word ANIMAL_BONUS_TIMER, $9928
 	obj_end
 
 AnimalMaskTable::
@@ -4742,7 +4742,7 @@ AnimalMask_3::
 TileAnimator::
 	ld a, $01
 	ldh [rVBK], a
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + ANIMAL_BONUS_KIND
 	add hl, bc
 	ld a, [hl]
 	add a, a
@@ -4771,7 +4771,7 @@ TileAnimator::
 	call HDMACopy
 	pop bc
 	push bc
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + ANIMAL_BONUS_KIND
 	add hl, bc
 	ld a, [hl]
 	add a, a
@@ -4928,7 +4928,7 @@ TileAnimator::
 	ld [wSFXQueue + 1], a
 .continue_610c:
 	pop bc
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + ANIMAL_BONUS_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .continue_6148
@@ -4954,7 +4954,7 @@ TileAnimator::
 	ld [hl], LOW(AnimalBonus_CountTokens)
 	inc l
 	ld [hl], HIGH(AnimalBonus_CountTokens)
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + ANIMAL_BONUS_HUNDRED
 	add hl, bc
 	ld [hl], $00
 	ld hl, wHUDFlags
@@ -4973,7 +4973,7 @@ ObjInit_MiniAnimalToken_Collected_1::
 	obj_byte OBJ_FLAGS, $0b
 	obj_byte OBJ_BANK, BANK(MiniAnimalToken_Collected)
 	obj_word OBJ_HANDLER, MiniAnimalToken_Collected
-	obj_byte OBJ_VAR_2E, $20
+	obj_byte MINI_TOKEN_TIMER, $20
 	obj_end
 
 AnimalYOffsets::
@@ -4998,7 +4998,7 @@ AnimalBonus_CountTokens::
 	sbc a, $00
 	daa
 	ld [hl], a
-	ld hl, wObjects + OBJ_VAR_32
+	ld hl, wObjects + ANIMAL_BONUS_HUNDRED
 	add hl, bc
 	inc [hl]
 	ld a, [hl]
@@ -5022,7 +5022,7 @@ MiniAnimalToken_Collected::
 	call ApplyVelocity
 	call GetObjectScreenPos_Fixed
 	call MiniAnimalToken_Draw
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + MINI_TOKEN_TIMER
 	add hl, bc
 	dec [hl]
 	jr nz, .jp_NextObject
@@ -5043,7 +5043,7 @@ MiniAnimalToken_Collected::
 
 
 BigAnimalToken_Count::
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + BIG_TOKEN_LEFT
 	add hl, bc
 	ld a, [hli]
 	ld e, a
@@ -5320,7 +5320,7 @@ AnimalBonus_DrawCount::
 	ld [hli], a
 	ld a, l
 	ldh [hSpriteLayerFill], a
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + ANIMAL_BONUS_TIME
 	add hl, bc
 	ld a, [hld]
 	ld e, a

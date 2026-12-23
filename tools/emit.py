@@ -12,12 +12,14 @@ Bytes that are not traced as code are INCBIN'd from baserom.gbc, so no ROM
 data needs to be committed. Hand-edited files listed in hints.KEEP are never
 overwritten.
 """
+import bisect
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import hints  # noqa: E402
+import objfields  # noqa: E402
 import ramnames  # noqa: E402
 from run_trace import make  # noqa: E402
 from tracer import BANK_SIZE, off  # noqa: E402
@@ -30,9 +32,12 @@ WOBJECTS = 0xC800
 OBJ_SIZE = 0x40
 
 
-def obj_field(f):
-    """Symbolic name for an object field offset (see include/objects.inc)."""
+def obj_field(f, typ=None):
+    """Symbolic name for an object field offset (see include/objects.inc);
+    typ is the object's type in tools/objfields.py, if known."""
     t = hints.OBJ_FIELD_TABLE
+    if f in hints.TYPE_SPECIFIC_FIELDS:
+        return objfields.field_name(typ, f) or "OBJ_VAR_%02X" % f
     if f in t:
         return t[f][0]
     if f - 1 in t and t[f - 1][1] == 2:
@@ -50,8 +55,8 @@ def write_objects_inc(path):
              "; Every frame RunObjects maps OBJ_BANK and jumps to OBJ_HANDLER for each\n",
              "; active object, with bc = slot offset. Fields are reached with\n",
              ";     ld hl, wObjects + OBJ_FIELD\n;     add hl, bc\n",
-             "; Fields named OBJ_VAR_xx belong to the object type: their meaning\n",
-             "; depends on the handler.\n\n",
+             "; Offsets $2e-$37 and $3a-$3f belong to the object type: each type has its\n",
+             "; own names for them, further down. OBJ_VAR_xx is one that no type explains.\n\n",
              "IF !DEF(OBJECTS_INC)\nDEF OBJECTS_INC EQU 1\n\n",
              "DEF wObjects EQU $%04x\nDEF wPlayer  EQU wObjects\nDEF OBJ_SIZE EQU $%02x\n\n" % (WOBJECTS, OBJ_SIZE)]
     for o in range(OBJ_SIZE):
@@ -60,6 +65,13 @@ def write_objects_inc(path):
             lines.append("DEF %-17s EQU $%02x ; %s%s\n" % (n, o, "(word) " if sz == 2 else "", d))
         elif o not in covered:
             lines.append("DEF %-17s EQU $%02x\n" % ("OBJ_VAR_%02X" % o, o))
+    lines.append("\n; Fields of each object type (generated from tools/objfields.py)\n")
+    for typ, what, rows in objfields.constants():
+        bases = objfields.TYPES[typ][1]
+        also = "; also the fields of " + ", ".join(bases) if bases else ""
+        lines.append("\n; %s: %s%s\n" % (typ, what, also))
+        for n, o, sz, d in rows:
+            lines.append("DEF %-20s EQU $%02x ; %s%s\n" % (n, o, "(word) " if sz == 2 else "", d))
     lines.append("\n; Front-end routines copied to RAM (FE_RAM_NAMES in tools/hints.py)\n")
     for a, n in sorted(hints.FE_RAM_NAMES.items()):
         lines.append("DEF %-17s EQU $%04x\n" % (n, a))
@@ -106,6 +118,8 @@ class Emitter:
             self.lohi_map[lo] = ("LOW", tb, target)
             self.lohi_map[hi] = ("HIGH", tb, target)
         self._name_labels()
+        self.code_labels = sorted(o for o in self.names if o in self.t.insns)
+        self.negate_word = next(o for o, n in self.names.items() if n == "NegateObjectWord")
 
     # ---------------------------------------------------------------- labels
     def _name_labels(self):
@@ -257,6 +271,36 @@ class Emitter:
                 return True
         return False
 
+    def routine_at(self, o):
+        """Name of the global code label at or before a file offset."""
+        k = bisect.bisect_right(self.code_labels, o) - 1
+        n = self.code_labels[k] if k >= 0 else None
+        return self.names[n] if n is not None and n // BANK_SIZE == o // BANK_SIZE else ""
+
+    def object_type(self, o, f, indexed, nxt):
+        """Type (tools/objfields.py) of the object an instruction addresses."""
+        name = self.routine_at(o)
+        if not indexed:
+            return "SHOP_KONG" if name.startswith("Shop_") else "PLAYER"
+        if nxt.op == 0x19:
+            return objfields.lookup(objfields.OTHER_OBJECT, name)
+        if (name, f) in objfields.EXCEPTIONS:
+            return objfields.EXCEPTIONS[(name, f)]
+        for (routine, label), typ in objfields.PARTS.items():
+            if routine == name and any(a <= o and n == label and self.names.get(scope) == name
+                                       for a, (scope, n) in self.locals.items()):
+                return typ
+        return objfields.lookup(objfields.ROUTINES, name)
+
+    def list_type(self, handler, o):
+        """Type of the object an initialiser list sets up: its handler says,
+        or its own name when the handler is a general one or not set here."""
+        name = self.names.get(o, "").replace("ObjInit_", "", 1)
+        typ = objfields.lookup(objfields.ROUTINES, name)
+        if handler and not handler.startswith("Obj_"):
+            typ = objfields.lookup(objfields.ROUTINES, handler) or typ
+        return "SPELL_LIST" if typ == "SPELL" else typ
+
     def fmt(self, i, o):
         t = i.text
         bank = o // BANK_SIZE
@@ -307,8 +351,11 @@ class Emitter:
                   and bank != 0x0D  # the Rare logo uses this RAM as a buffer
                   and (t.startswith("ld hl,") or t.startswith("ld de,") or "[{n16}]" in t)):
                 nxt = self.t.insns.get(o + i.length)
-                indexed = t.startswith("ld hl,") and nxt is not None and nxt.op in (0x09, 0x19)
-                txt = "%s + %s" % ("wObjects" if indexed else "wPlayer", obj_field(v - WOBJECTS))
+                # NegateObjectWord starts with add hl, bc
+                indexed = t.startswith("ld hl,") and nxt is not None and (
+                    nxt.op in (0x09, 0x19) or (nxt.op == 0xCD and nxt.imm == self.negate_word))
+                typ = self.object_type(o, v - WOBJECTS, indexed, nxt)
+                txt = "%s + %s" % ("wObjects" if indexed else "wPlayer", obj_field(v - WOBJECTS, typ))
             elif t.startswith("ld [") or t.startswith("ld a, ["):
                 if v >= 0xFF00 and v in HW_REGS:
                     txt = HW_REGS[v]
@@ -738,6 +785,7 @@ class Emitter:
         leads = (merged.get(1), merged.get(2, 0) | merged.get(3, 0) << 8) in levelnames.ENTRANCE_HANDLERS
         e0, e1 = hints.LEVELS["entrances"]
         lines = []
+        typ = self.list_type(handler, o)
         for e in entries:
             if e[0] == "byte":
                 f, v = e[1], e[2]
@@ -745,7 +793,7 @@ class Emitter:
                     val = "BANK(%s)" % handler
                 else:
                     val = hexb(v)
-                lines.append("obj_byte %s, %s" % (obj_field(f), val))
+                lines.append("obj_byte %s, %s" % (obj_field(f, typ), val))
             elif e[0] == "word":
                 f, v = e[1], e[2]
                 val = handler if (f == 2 and handler) else None
@@ -762,7 +810,7 @@ class Emitter:
                 elif f == 0x3B and bank in (8, 0x0E) and 0x502F <= v < 0x50DE:
                     val = self.qref(8, v)  # next initialiser in a chain (SpellBonus)
                 val = val or hexw(v)
-                lines.append("obj_word %s, %s" % (obj_field(f), val))
+                lines.append("obj_word %s, %s" % (obj_field(f, typ), val))
             elif e[0] == "include":
                 lab = self.qref(0 if e[1] < 0x4000 else bank, e[1])
                 lines.append("obj_include %s" % (lab or hexw(e[1])))

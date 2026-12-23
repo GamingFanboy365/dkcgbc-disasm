@@ -56,9 +56,25 @@ The slot layout is in `include/objects.inc`, which `tools/emit.py` generates fro
 | `$20`–`$26` | `OBJ_FRAME`, `OBJ_ANIM`, `OBJ_ANIM_SPEED`, `OBJ_ANIM_TIMER`, `OBJ_ANIM_FLAGS` | animation state |
 | `$27` | `OBJ_SPAWN_INDEX` | entry in the level's object tables at `$A8xx`–`$AFxx` |
 | `$28`, `$29` | `OBJ_HITBOX`, `OBJ_COLLISION` | hitbox number (index into `Hitboxes`); contact classes, matched against the mask of each contact check |
+| `$0A`, `$0B` | `OBJ_CONTACT`, `OBJ_GROUND_DIST` | what the last terrain check found (ground, wall, platform), and the distance to the ground |
 | `$2A`, `$2B` | `OBJ_PALETTE`, `OBJ_LAYER` | palette slot and sprite layer |
+| `$2C` | `OBJ_KIND` | kind of enemy, or barrel or explosion, for other objects that touch it |
 
-Positions are 24-bit fixed point (a fraction byte plus a pixel word), and velocities are in 1/256 pixel per frame. Each frame `UpdateVelocity` moves each velocity towards its target by the matching acceleration. The init lists show how that's used: falling objects start with `OBJ_TARGET_YVEL = $07FF` as their top fall speed and `OBJ_YACCEL = $0050` as gravity. The remaining offsets (`OBJ_VAR_0A`–`$0C` and `OBJ_VAR_2C`–`$3F`) belong to each object type, and what they mean depends on the handler.
+Positions are 24-bit fixed point (a fraction byte plus a pixel word), and velocities are in 1/256 pixel per frame. Each frame `UpdateVelocity` moves each velocity towards its target by the matching acceleration. The init lists show how that's used: falling objects start with `OBJ_TARGET_YVEL = $07FF` as their top fall speed and `OBJ_YACCEL = $0050` as gravity. The remaining 16 bytes (`$2E`–`$37` and `$3A`–`$3F`) belong to each object type, so the same byte has a different name in each: `$33` is `PLAYER_HELD_OBJECT` for the player, `CANNON_TURN_SPEED` for a barrel cannon and `KRUSHA_GRAY` for a Krusha. `tools/objfields.py` holds these names, type by type, and says which routine handles which type; `include/objects.inc` lists them with their meanings. The player's are:
+
+| Offset | Name | Meaning |
+|---|---|---|
+| `$2E` | `PLAYER_STATE` | flags: camera mode, inside a cannon, Squawks along, roll extended, just hurt |
+| `$2F` | `PLAYER_LOOK_AHEAD` | how far the camera looks ahead |
+| `$30`, `$31`, `$32` | `PLAYER_BLINK_TIMER`, `PLAYER_LOCK_TIMER`, `PLAYER_COAST_TIMER` | frames of safety after a hit, frames before the joypad steers again, frames before the speed changes again |
+| `$33` | `PLAYER_HELD_OBJECT` | slot of the barrel, rope, cart or cannon in use |
+| `$35` | `PLAYER_ANIMAL` | animal friend ridden |
+| `$36` | `PLAYER_ROLL_PAUSE` | frames before the next roll |
+| `$37` | `PLAYER_HOLD_KIND` | what `PLAYER_HELD_OBJECT` is |
+| `$3A` | `PLAYER_ENTRY` | how the area is entered |
+| `$3B` | `PLAYER_BOUNCES` | enemies bounced on in a row |
+
+Two uses keep the plain name `OBJ_VAR_xx`: `OBJ_VAR_36`, which the seven bosses' lists set and nothing reads, and `OBJ_VAR_31` in `SpellBonus_Letter_Touch`, a small bug (see [`docs/unused.md`](docs/unused.md)).
 
 Objects are set up from initialiser lists, which `ApplyObjInit` (and `InitObject`, which calls it) applies to the object in `bc`. A list is a run of entries ending in a byte of `$81` or above:
 
@@ -191,15 +207,15 @@ Where songs are played, so far: levels take theirs from byte 10 of the level des
 
 **Level object lists (banks `$0B`/`$0C`).** The second pointer of each level descriptor names its object list (`LevelObjects_…`, named after the level), read by `LoadLevelObjects`. The list is 8-byte records (id, flags, x, y, pointer) ending in a 0 byte. `LoadLevelObjects` copies each record into the tables at `$A8xx`–`$AExx`, indexed by its id, and `SpawnLevelObjects` creates the object when it comes into range. Bits 4–5 of the flags say what the pointer is and so what the record becomes: `$00` a banana string, drawn from a 16-byte block of bits in bank `$03` (`BananaString_…`, shared between levels; `SpawnBananaString`), `$10` a group of objects, a zero-terminated list of record ids in the same bank (`LevelObjString_…`; `SpawnObjectGroup`), both copied to WRAM at `$D800` + 16 × id when the level loads, or `$20`/`$30` an object initialiser list in bank `$0E`, whose handler makes the object what it is (a Gnawty, a barrel, a KONG letter).
 
-**Object data in banks `$04`, `$08` and `$0A`.** Several object types carry a pointer to data of their own in an `OBJ_VAR_xx` field, set by their initialiser list in bank `$0E`. The sources now use labels for these pointers.
+**Object data in banks `$04`, `$08` and `$0A`.** Several object types carry a pointer to data of their own in a field of their own type, set by their initialiser list in bank `$0E`. The sources now use labels for these pointers.
 
 | Data | Where | Format and user |
 |---|---|---|
-| `MapPatch_…` (92) | `$04:6CB4`–`$705A` | block x, block y (bit 7: the second map layer), width, height, then width × height cells of block number, block attribute and terrain byte. `ApplyMapPatch` (`$0D74`) writes the patch into the level map in WRAM, so an object can open a wall or change the ground. Pointed to by `OBJ_VAR_2F`, `$30` or `$32` |
-| `ObjScript_…` | `$0A:7358`–`$7AF5` | small byte-code scripts, read by eleven handlers through ten interpreters (`tools/objscripts.py` lists the command sets). Command 0 jumps; the others wait, set speeds and accelerations, change the animation, throw or spawn objects. Pointed to by `OBJ_VAR_2E`, `$31` or `$32` |
-| `CarrierObjectTable` | `$08:4CA0` | 17 × 8 bytes, by `OBJ_VAR_2E`: sprite frame and palette of an object, and the y offset and initialiser of the object it releases (`MatchBonus_Item_Cycle at $4652` and nearby) |
-| `SpellWord_…` | `$08:4E6F` | words in letter blocks for `SpellBonus` (`OBJ_VAR_35`, count in `OBJ_VAR_33`): `$80` or `$81` for two kinds of plain block, or a position byte and a letter frame (`Frame_Letter_A` + 6 × n is letter n). The words are DONKEY, KONG, COUNTRY, RAREWARE, NINTENDO, RARE, EXPRESSO, ENGUARDE, RAMBI, WINKY, DIDDY, CANDY, FUNKY and CRANKY |
-| `MatchPattern_…` | `$08:4F8F` | pairs of (frames, `CarrierObjectTable` index) that each part of a `MatchBonus` row steps through (`OBJ_VAR_33`, length in `OBJ_VAR_32`) |
+| `MapPatch_…` (92) | `$04:6CB4`–`$705A` | block x, block y (bit 7: the second map layer), width, height, then width × height cells of block number, block attribute and terrain byte. `ApplyMapPatch` (`$0D74`) writes the patch into the level map in WRAM, so an object can open a wall or change the ground. Pointed to by `DRUM_PATCH`, `BURIED_PATCH` or `ENTRANCE_PATCH` |
+| `ObjScript_…` | `$0A:7358`–`$7AF5` | small byte-code scripts, read by eleven handlers through ten interpreters (`tools/objscripts.py` lists the command sets). Command 0 jumps; the others wait, set speeds and accelerations, change the animation, throw or spawn objects. Pointed to by the types' `…_SCRIPT` fields |
+| `CarrierObjectTable` | `$08:4CA0` | 17 × 8 bytes, by `BONUS_PRIZE`: sprite frame and palette of an object, and the y offset and initialiser of the object it releases (`MatchBonus_Item_Cycle at $4652` and nearby) |
+| `SpellWord_…` | `$08:4E6F` | words in letter blocks for `SpellBonus` (`SPELL_WORD`, count in `SPELL_ITEMS_LEFT`): `$80` or `$81` for two kinds of plain block, or a position byte and a letter frame (`Frame_Letter_A` + 6 × n is letter n). The words are DONKEY, KONG, COUNTRY, RAREWARE, NINTENDO, RARE, EXPRESSO, ENGUARDE, RAMBI, WINKY, DIDDY, CANDY, FUNKY and CRANKY |
+| `MatchPattern_…` | `$08:4F8F` | pairs of (frames, `CarrierObjectTable` index) that each part of a `MatchBonus` row steps through (`MATCH_PATTERN`, length in `MATCH_LENGTH`) |
 | `AnimalMaskTable` | `$08:5D93` | four 1-bit masks, one per animal buddy (`[$c445]` bits 4–6), copied to WRAM bank 4 at `$D800`, 16 bytes a row. `TileAnimator` tests the player's position against them |
 | `ObjectDigits` | `$08:62B6` | "×", "1", "2" and "3" as 8 × 5 bitmaps, drawn with one object per set bit (`SpawnObjectDigits`) |
 | `SlopeVelocities` | `$08:5AE3` | x and y speeds by the slope under an object (`OBJ_TERRAIN_B`, `MineCart_SetSlopeVelocity`) |
@@ -304,10 +320,10 @@ The remaining 1.4 MB is empty padding and isn't counted.
 | RAM variables the code reaches by address, named | all | 100% | 522 names |
 | Data labels with a descriptive name | 11,739 of 11,739 | 100% | most named by `tools/autodatanames.py` from what uses them |
 | Local labels with a name | 3,255 of 3,255 | 100% | 165 by hand, the others structural (`.loop`, `.skip`, `.done`…) |
-| Object fields with a fixed meaning, named | 44 of 44 bytes | 100% | 20 more bytes are `OBJ_VAR_xx`, whose use depends on the object type |
-| Names not marked tentative | 2,547 of 2,547 | 100% | each name once marked tentative was checked against the code |
+| Object fields with a fixed meaning, named | 48 of 48 bytes | 100% | the other 16 bytes are named per object type: 203 names for 76 types in `tools/objfields.py` |
+| Names not marked tentative | 2,550 of 2,550 | 100% | each name once marked tentative was checked against the code |
 
-What the rows count, and what they leave out: a local label counts as named when it has a structural name, since a prose name for every loop is not the goal. Of the object slot, the bytes the engine gives a fixed meaning are named, while the 20 bytes each handler uses for its own purposes stay `OBJ_VAR_xx` (listed in `hints.TYPE_SPECIFIC_FIELDS`). A name counts as confirmed once the code that uses it has been read for it; some of the code it rests on (link play, entering a new high score) has still not been run. These are the limits of the measure, and the to-do list below picks them up.
+What the rows count, and what they leave out: a local label counts as named when it has a structural name, since a prose name for every loop is not the goal. Of the object slot, the bytes the engine gives a fixed meaning are named, and the 16 bytes each handler uses for its own purposes are named per type in `tools/objfields.py`, from reading the code (they are not in the "tentative" count). A name counts as confirmed once the code that uses it has been read for it; some of the code it rests on (link play, entering a new high score) has still not been run. These are the limits of the measure, and the to-do list below picks them up.
 
 **Names of data.** Data that used to be named by kind and address (`ObjInit_0e_4397`, `Frame_20_4f60`, `Text_10_4244`) is now named after what uses it, by `tools/autodatanames.py`, which writes `tools/datanames.py`: an object list after the object's handler (`ObjInit_Zinger_Patrol_3`), an animation after the routine or object that starts it (the player's after the move: `Anim_DK_Roll`), a sprite frame and its tiles after the animation that shows it, a level's map, map header, camera regions and object list after the level (`MapHeader_JungleHijinxs`, `LevelObjects_ElevatorAntics`), music after its song and channel (`Mus_Song20_Ch1_Sub_4`), an entry of a big table by its position (`PictureMap_041`), and text after its English words with the language added (`Text_SoYouFoundMe_German`). Data nothing uses is called so (`Frame_Unused_…`, `MusUnused_…`). Where the generator has no user to go by it falls back on the label before the data, which can mislead, so such data is named by hand in `tools/names.py` after reading what uses it (the flow scripts, tilesets by kind of level, the Sticker Book and option tables, Crosshair Cranky's tables by game…). Names in `tools/names.py` take precedence; `dkc.sym` still maps every label to its address. To refresh the names after a change, run `python3 tools/autodatanames.py`, then `make generate`, and repeat until the tool reports nothing new.
 
@@ -378,7 +394,7 @@ This repository covers the retail ROM only. The goal is a complete (100%) disass
 **To do.** The plan's three steps are done; what is left deepens them, roughly in order:
 
 1. ~~Run the code no emulator session had reached yet, to confirm what was read from it.~~ The listed items are done: a drawn link game of Funky's Fishing, a one-player game of it played through to level 9, printing, sending stickers over the infrared port, link play in Funky's Fishing and Crosshair Cranky, the end of a fishing session and entering a new high score have been run since, with two linked consoles and a printer emulated by mGBA (see [`docs/versions.md`](docs/versions.md)).
-2. Name the type-specific object fields (`OBJ_VAR_xx`) per object type, starting with the player.
+2. ~~Name the type-specific object fields (`OBJ_VAR_xx`) per object type, starting with the player.~~ Done: `tools/objfields.py` names them for the player and every other type; only two uses are left as `OBJ_VAR_xx` (see Objects above).
 3. Give descriptive local labels to the most-used routines (the engine in bank `$00`, the player code in bank `$09`), where the structural names say little. The player's animations are named after the move now (`Anim_DK_Walk`, `Frame_Diddy_Swim_2`; the 30 animation numbers are listed in `hints.PLAYER_ANIMATIONS`); other tables of animations are still named after the routine that reads them (`Anim_SpawnCollectedBanana_…`, `Anim_Enemy_HandleContact_…`).
 4. Write high bytes of RAM pointers symbolically (`ld h, $b0` as `HIGH(sSaveFile0)`) and the remaining HRAM buffers loaded into `hl` as their names.
 5. Settle the open questions in [`docs/unused.md`](docs/unused.md): the 256 tiles at `$F2:5760` and the four at `$F7:7F60` with no known loader, and the other items listed there.

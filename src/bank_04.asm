@@ -3554,7 +3554,7 @@ Diddy_ThrowCap::
 	ld d, b
 	ld a, c
 	pop bc
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + PLAYER_HELD_OBJECT
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
@@ -3579,7 +3579,7 @@ Diddy_ThrowCapHigh::
 	ld d, b
 	ld a, c
 	pop bc
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + PLAYER_HELD_OBJECT
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
@@ -3595,7 +3595,7 @@ ObjInit_Coconut_2::
 	obj_end
 
 Diddy_RemoveCap::
-	ld hl, wObjects + OBJ_VAR_33
+	ld hl, wObjects + PLAYER_HELD_OBJECT
 	add hl, bc
 	ld a, [hli]
 	push bc

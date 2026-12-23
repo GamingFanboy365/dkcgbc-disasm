@@ -25,10 +25,10 @@ NAME_GROUP = (0x10, 0x41CE)
 # them the group holds the six world names, the Kongs' places and the names
 # of Candy's challenges.
 TEXT_INDEX = {0x22: 0x38, 0x23: 0x28, 0x24: 0x29, 0x25: 0x2A, 0x26: 0x2B, 0x27: 0x2C, 0x28: 0x2D, 0x29: 0x2E}
-# handlers of the objects whose OBJ_VAR_2E-31 hold the entrance to go to and
+# handlers of the objects whose ENTRANCE_TO and ENTRANCE_BACK hold the entrance to go to and
 # the entrance to come back to (Entrance, BreakableWall, Entrance_BananaHoard)
 ENTRANCE_HANDLERS = {(0x08, 0x55FA), (0x08, 0x55A0), (0x08, 0x5665)}
-# animal bonus levels (Entrances_0a_58c0), by OBJ_VAR_2F of the token
+# animal bonus levels (Entrances_0a_58c0), by TOKEN_ANIMAL
 ANIMAL_TABLE = (0x0A, 0x58C0, ("Rambi", "Expresso", "Enguarde", "Winky"))
 
 

@@ -38,7 +38,7 @@ INTERPRETERS = {
     0x713C: (0x31, {1: ("b", "wait"), 2: ("o", "spawn")}),
     0x71EB: (0x31, {2: ("", "animation (ObjInit_0a_727a)"), 3: ("", "animation (ObjInit_0a_726f)"),
                     4: ("b", "animation (ObjInit_0a_7285)"), 5: ("b", "animation (ObjInit_0a_7290)"),
-                    6: ("", "set OBJ_VAR_2E bit 7"), 7: ("", "clear OBJ_VAR_2E bit 7"),
+                    6: ("", "set DRUM_OPTIONS bit 7"), 7: ("", "clear DRUM_OPTIONS bit 7"),
                     8: ("", "sound $94"), 9: ("", "sound $9a")}),
 }
 # the handler an object starts with -> the interpreter it calls

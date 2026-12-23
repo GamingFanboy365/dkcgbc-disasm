@@ -7,303 +7,303 @@ ObjInit_SpellBonus_8::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(SpellBonus)
 	obj_word OBJ_HANDLER, SpellBonus
-	obj_byte OBJ_VAR_2E, $05
-	obj_byte OBJ_VAR_30, $14
-	obj_word OBJ_VAR_31, $0100
-	obj_byte OBJ_VAR_33, $06
-	obj_byte OBJ_VAR_34, $2a
-	obj_word OBJ_VAR_35, SpellWord_Donkey
-	obj_word OBJ_VAR_3B, ObjInit_SpellBonus_4
+	obj_byte BONUS_PRIZE, $05
+	obj_byte SPELL_RADIUS, $14
+	obj_word SPELL_SPEED, $0100
+	obj_byte SPELL_ITEMS_LEFT, $06
+	obj_byte SPELL_STEP, $2a
+	obj_word SPELL_WORD, SpellWord_Donkey
+	obj_word BONUS_NEXT_INIT, ObjInit_SpellBonus_4
 	obj_end
 
 ObjInit_SpellBonus_9::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(SpellBonus)
 	obj_word OBJ_HANDLER, SpellBonus
-	obj_byte OBJ_VAR_2E, $0b
-	obj_byte OBJ_VAR_30, $14
-	obj_word OBJ_VAR_31, $0100
-	obj_byte OBJ_VAR_33, $08
-	obj_byte OBJ_VAR_34, $20
-	obj_word OBJ_VAR_35, SpellWord_Kong_2
+	obj_byte BONUS_PRIZE, $0b
+	obj_byte SPELL_RADIUS, $14
+	obj_word SPELL_SPEED, $0100
+	obj_byte SPELL_ITEMS_LEFT, $08
+	obj_byte SPELL_STEP, $20
+	obj_word SPELL_WORD, SpellWord_Kong_2
 	obj_end
 
 ObjInit_SpellBonus_10::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(SpellBonus)
 	obj_word OBJ_HANDLER, SpellBonus
-	obj_byte OBJ_VAR_2E, $05
-	obj_byte OBJ_VAR_30, $14
-	obj_word OBJ_VAR_31, $0100
-	obj_byte OBJ_VAR_33, $08
-	obj_byte OBJ_VAR_34, $20
-	obj_word OBJ_VAR_35, SpellWord_Nintendo
+	obj_byte BONUS_PRIZE, $05
+	obj_byte SPELL_RADIUS, $14
+	obj_word SPELL_SPEED, $0100
+	obj_byte SPELL_ITEMS_LEFT, $08
+	obj_byte SPELL_STEP, $20
+	obj_word SPELL_WORD, SpellWord_Nintendo
 	obj_end
 
 ObjInit_SpellBonus_11::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(SpellBonus)
 	obj_word OBJ_HANDLER, SpellBonus
-	obj_byte OBJ_VAR_2E, $05
-	obj_byte OBJ_VAR_30, $16
-	obj_word OBJ_VAR_31, $0180
-	obj_byte OBJ_VAR_33, $07
-	obj_byte OBJ_VAR_34, $24
-	obj_word OBJ_VAR_35, SpellWord_Candy
-	obj_word OBJ_VAR_3B, ObjInit_SpellBonus_6
+	obj_byte BONUS_PRIZE, $05
+	obj_byte SPELL_RADIUS, $16
+	obj_word SPELL_SPEED, $0180
+	obj_byte SPELL_ITEMS_LEFT, $07
+	obj_byte SPELL_STEP, $24
+	obj_word SPELL_WORD, SpellWord_Candy
+	obj_word BONUS_NEXT_INIT, ObjInit_SpellBonus_6
 	obj_end
 
 ObjInit_MatchBonus_1::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(MatchBonus)
 	obj_word OBJ_HANDLER, MatchBonus
-	obj_byte OBJ_VAR_30, $03
-	obj_byte OBJ_VAR_31, $28
-	obj_byte OBJ_VAR_32, $08
-	obj_word OBJ_VAR_33, MatchPattern_MatchBonus_1
+	obj_byte MATCH_COUNT, $03
+	obj_byte MATCH_SPACING, $28
+	obj_byte MATCH_LENGTH, $08
+	obj_word MATCH_PATTERN, MatchPattern_MatchBonus_1
 	obj_end
 
 ObjInit_MatchBonus_2::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(MatchBonus)
 	obj_word OBJ_HANDLER, MatchBonus
-	obj_byte OBJ_VAR_2E, $05
-	obj_byte OBJ_VAR_2F, $01
-	obj_byte OBJ_VAR_30, $04
-	obj_byte OBJ_VAR_31, $28
-	obj_byte OBJ_VAR_32, $0a
-	obj_word OBJ_VAR_33, MatchPattern_MatchBonus_2
+	obj_byte BONUS_PRIZE, $05
+	obj_byte MATCH_ORDERED, $01
+	obj_byte MATCH_COUNT, $04
+	obj_byte MATCH_SPACING, $28
+	obj_byte MATCH_LENGTH, $0a
+	obj_word MATCH_PATTERN, MatchPattern_MatchBonus_2
 	obj_end
 
 ObjInit_MatchBonus_3::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(MatchBonus)
 	obj_word OBJ_HANDLER, MatchBonus
-	obj_byte OBJ_VAR_30, $03
-	obj_byte OBJ_VAR_31, $28
-	obj_byte OBJ_VAR_32, $0c
-	obj_word OBJ_VAR_33, MatchPattern_MatchBonus_3
+	obj_byte MATCH_COUNT, $03
+	obj_byte MATCH_SPACING, $28
+	obj_byte MATCH_LENGTH, $0c
+	obj_word MATCH_PATTERN, MatchPattern_MatchBonus_3
 	obj_end
 
 ObjInit_SpellBonus_12::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(SpellBonus)
 	obj_word OBJ_HANDLER, SpellBonus
-	obj_byte OBJ_VAR_2E, $0d
-	obj_byte OBJ_VAR_30, $14
-	obj_word OBJ_VAR_31, $0100
-	obj_byte OBJ_VAR_33, $08
-	obj_byte OBJ_VAR_34, $20
-	obj_word OBJ_VAR_35, SpellWord_Rare
+	obj_byte BONUS_PRIZE, $0d
+	obj_byte SPELL_RADIUS, $14
+	obj_word SPELL_SPEED, $0100
+	obj_byte SPELL_ITEMS_LEFT, $08
+	obj_byte SPELL_STEP, $20
+	obj_word SPELL_WORD, SpellWord_Rare
 	obj_end
 
 ObjInit_MatchBonus_4::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(MatchBonus)
 	obj_word OBJ_HANDLER, MatchBonus
-	obj_byte OBJ_VAR_30, $03
-	obj_byte OBJ_VAR_31, $38
-	obj_byte OBJ_VAR_32, $0c
-	obj_word OBJ_VAR_33, MatchPattern_MatchBonus_4
+	obj_byte MATCH_COUNT, $03
+	obj_byte MATCH_SPACING, $38
+	obj_byte MATCH_LENGTH, $0c
+	obj_word MATCH_PATTERN, MatchPattern_MatchBonus_4
 	obj_end
 
 ObjInit_MatchBonus_5::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(MatchBonus)
 	obj_word OBJ_HANDLER, MatchBonus
-	obj_byte OBJ_VAR_30, $03
-	obj_byte OBJ_VAR_31, $38
-	obj_byte OBJ_VAR_32, $08
-	obj_word OBJ_VAR_33, MatchPattern_MatchBonus_1
+	obj_byte MATCH_COUNT, $03
+	obj_byte MATCH_SPACING, $38
+	obj_byte MATCH_LENGTH, $08
+	obj_word MATCH_PATTERN, MatchPattern_MatchBonus_1
 	obj_end
 
 ObjInit_MatchBonus_6::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(MatchBonus)
 	obj_word OBJ_HANDLER, MatchBonus
-	obj_byte OBJ_VAR_30, $03
-	obj_byte OBJ_VAR_31, $28
-	obj_byte OBJ_VAR_32, $0c
-	obj_word OBJ_VAR_33, MatchPattern_MatchBonus_6
+	obj_byte MATCH_COUNT, $03
+	obj_byte MATCH_SPACING, $28
+	obj_byte MATCH_LENGTH, $0c
+	obj_word MATCH_PATTERN, MatchPattern_MatchBonus_6
 	obj_end
 
 ObjInit_MatchBonus_7::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(MatchBonus)
 	obj_word OBJ_HANDLER, MatchBonus
-	obj_byte OBJ_VAR_30, $03
-	obj_byte OBJ_VAR_31, $28
-	obj_byte OBJ_VAR_32, $0c
-	obj_word OBJ_VAR_33, MatchPattern_MatchBonus_7
+	obj_byte MATCH_COUNT, $03
+	obj_byte MATCH_SPACING, $28
+	obj_byte MATCH_LENGTH, $0c
+	obj_word MATCH_PATTERN, MatchPattern_MatchBonus_7
 	obj_end
 
 ObjInit_MatchBonus_8::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(MatchBonus)
 	obj_word OBJ_HANDLER, MatchBonus
-	obj_byte OBJ_VAR_30, $03
-	obj_byte OBJ_VAR_31, $28
-	obj_byte OBJ_VAR_32, $08
-	obj_word OBJ_VAR_33, MatchPattern_MatchBonus_1
+	obj_byte MATCH_COUNT, $03
+	obj_byte MATCH_SPACING, $28
+	obj_byte MATCH_LENGTH, $08
+	obj_word MATCH_PATTERN, MatchPattern_MatchBonus_1
 	obj_end
 
 ObjInit_SpellBonus_13::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(SpellBonus)
 	obj_word OBJ_HANDLER, SpellBonus
-	obj_byte OBJ_VAR_2E, $0a
-	obj_byte OBJ_VAR_30, $14
-	obj_word OBJ_VAR_31, $0100
-	obj_byte OBJ_VAR_33, $05
-	obj_byte OBJ_VAR_34, $33
-	obj_word OBJ_VAR_35, SpellWord_Winky
-	obj_word OBJ_VAR_3B, ObjInit_SpellBonus_1
+	obj_byte BONUS_PRIZE, $0a
+	obj_byte SPELL_RADIUS, $14
+	obj_word SPELL_SPEED, $0100
+	obj_byte SPELL_ITEMS_LEFT, $05
+	obj_byte SPELL_STEP, $33
+	obj_word SPELL_WORD, SpellWord_Winky
+	obj_word BONUS_NEXT_INIT, ObjInit_SpellBonus_1
 	obj_end
 
 ObjInit_MatchBonus_9::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(MatchBonus)
 	obj_word OBJ_HANDLER, MatchBonus
-	obj_byte OBJ_VAR_30, $03
-	obj_byte OBJ_VAR_31, $28
-	obj_byte OBJ_VAR_32, $0c
-	obj_word OBJ_VAR_33, MatchPattern_MatchBonus_4
+	obj_byte MATCH_COUNT, $03
+	obj_byte MATCH_SPACING, $28
+	obj_byte MATCH_LENGTH, $0c
+	obj_word MATCH_PATTERN, MatchPattern_MatchBonus_4
 	obj_end
 
 ObjInit_MatchBonus_10::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(MatchBonus)
 	obj_word OBJ_HANDLER, MatchBonus
-	obj_byte OBJ_VAR_30, $03
-	obj_byte OBJ_VAR_31, $30
-	obj_byte OBJ_VAR_32, $08
-	obj_word OBJ_VAR_33, MatchPattern_MatchBonus_1
+	obj_byte MATCH_COUNT, $03
+	obj_byte MATCH_SPACING, $30
+	obj_byte MATCH_LENGTH, $08
+	obj_word MATCH_PATTERN, MatchPattern_MatchBonus_1
 	obj_end
 
 ObjInit_ShuffleBonus_1::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(ShuffleBonus)
 	obj_word OBJ_HANDLER, ShuffleBonus
-	obj_byte OBJ_VAR_2E, $05
+	obj_byte BONUS_PRIZE, $05
 	obj_end
 
 ObjInit_ShuffleBonus_2::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(ShuffleBonus)
 	obj_word OBJ_HANDLER, ShuffleBonus
-	obj_byte OBJ_VAR_2E, $05
+	obj_byte BONUS_PRIZE, $05
 	obj_end
 
 ObjInit_ShuffleBonus_3::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(ShuffleBonus)
 	obj_word OBJ_HANDLER, ShuffleBonus
-	obj_byte OBJ_VAR_2E, $0c
+	obj_byte BONUS_PRIZE, $0c
 	obj_end
 
 ObjInit_ShuffleBonus_4::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(ShuffleBonus)
 	obj_word OBJ_HANDLER, ShuffleBonus
-	obj_byte OBJ_VAR_2E, $06
+	obj_byte BONUS_PRIZE, $06
 	obj_end
 
 ObjInit_MatchBonus_11::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(MatchBonus)
 	obj_word OBJ_HANDLER, MatchBonus
-	obj_byte OBJ_VAR_30, $04
-	obj_byte OBJ_VAR_31, $28
-	obj_byte OBJ_VAR_32, $08
-	obj_word OBJ_VAR_33, MatchPattern_MatchBonus_11
+	obj_byte MATCH_COUNT, $04
+	obj_byte MATCH_SPACING, $28
+	obj_byte MATCH_LENGTH, $08
+	obj_word MATCH_PATTERN, MatchPattern_MatchBonus_11
 	obj_end
 
 ObjInit_ShuffleBonus_5::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(ShuffleBonus)
 	obj_word OBJ_HANDLER, ShuffleBonus
-	obj_byte OBJ_VAR_2E, $05
+	obj_byte BONUS_PRIZE, $05
 	obj_end
 
 ObjInit_ShuffleBonus_6::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(ShuffleBonus)
 	obj_word OBJ_HANDLER, ShuffleBonus
-	obj_byte OBJ_VAR_2E, $0d
+	obj_byte BONUS_PRIZE, $0d
 	obj_end
 
 ObjInit_ShuffleBonus_7::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(ShuffleBonus)
 	obj_word OBJ_HANDLER, ShuffleBonus
-	obj_byte OBJ_VAR_2E, $05
+	obj_byte BONUS_PRIZE, $05
 	obj_end
 
 ObjInit_ShuffleBonus_8::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(ShuffleBonus)
 	obj_word OBJ_HANDLER, ShuffleBonus
-	obj_byte OBJ_VAR_2E, $0a
+	obj_byte BONUS_PRIZE, $0a
 	obj_end
 
 ObjInit_ShuffleBonus_9::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(ShuffleBonus)
 	obj_word OBJ_HANDLER, ShuffleBonus
-	obj_byte OBJ_VAR_2E, $0f
+	obj_byte BONUS_PRIZE, $0f
 	obj_end
 
 ObjInit_StompBonus_1::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(StompBonus)
 	obj_word OBJ_HANDLER, StompBonus
-	obj_byte OBJ_VAR_2E, $05
-	obj_byte OBJ_VAR_33, $03
+	obj_byte BONUS_PRIZE, $05
+	obj_byte STOMP_COUNT, $03
 	obj_end
 
 ObjInit_SpellBonus_14::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(SpellBonus)
 	obj_word OBJ_HANDLER, SpellBonus
-	obj_byte OBJ_VAR_2E, $07
-	obj_byte OBJ_VAR_30, $14
-	obj_word OBJ_VAR_31, $0200
-	obj_byte OBJ_VAR_33, $0a
-	obj_byte OBJ_VAR_34, $19
-	obj_word OBJ_VAR_35, SpellWord_Diddy
+	obj_byte BONUS_PRIZE, $07
+	obj_byte SPELL_RADIUS, $14
+	obj_word SPELL_SPEED, $0200
+	obj_byte SPELL_ITEMS_LEFT, $0a
+	obj_byte SPELL_STEP, $19
+	obj_word SPELL_WORD, SpellWord_Diddy
 	obj_end
 
 ObjInit_StompBonus_2::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(StompBonus)
 	obj_word OBJ_HANDLER, StompBonus
-	obj_byte OBJ_VAR_2E, $05
-	obj_byte OBJ_VAR_33, $02
+	obj_byte BONUS_PRIZE, $05
+	obj_byte STOMP_COUNT, $02
 	obj_end
 
 ObjInit_StompBonus_3::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(StompBonus)
 	obj_word OBJ_HANDLER, StompBonus
-	obj_byte OBJ_VAR_2E, $0c
-	obj_byte OBJ_VAR_33, $01
+	obj_byte BONUS_PRIZE, $0c
+	obj_byte STOMP_COUNT, $01
 	obj_end
 
 ObjInit_StompBonus_4::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(StompBonus)
 	obj_word OBJ_HANDLER, StompBonus
-	obj_byte OBJ_VAR_2E, $0c
-	obj_byte OBJ_VAR_33, $01
+	obj_byte BONUS_PRIZE, $0c
+	obj_byte STOMP_COUNT, $01
 	obj_end
 
 ObjInit_StompBonus_5::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(StompBonus)
 	obj_word OBJ_HANDLER, StompBonus
-	obj_byte OBJ_VAR_2E, $05
-	obj_byte OBJ_VAR_33, $01
-	obj_byte OBJ_VAR_34, $01
+	obj_byte BONUS_PRIZE, $05
+	obj_byte STOMP_COUNT, $01
+	obj_byte STOMP_COLOUR, $01
 	obj_end
 
 ObjInit_Rope_1::
@@ -324,7 +324,7 @@ ObjInit_BarrelCannon_1::
 	obj_byte OBJ_HITBOX, $45
 	obj_word OBJ_XACCEL, $0073
 	obj_word OBJ_YACCEL, $0073
-	obj_byte OBJ_VAR_32, $0a
+	obj_byte CANNON_AIM, $0a
 	obj_end
 
 ObjInit_Entrance_2::
@@ -357,7 +357,7 @@ ObjInit_AnimalToken_9::
 	obj_word OBJ_TOUCH_HANDLER, AnimalToken_Touch
 	obj_byte OBJ_BANK, BANK(Obj_Idle)
 	obj_word OBJ_HANDLER, Obj_Idle
-	obj_byte OBJ_VAR_2E, $08
+	obj_byte TOKEN_UNREAD, $08
 	obj_byte OBJ_COLLISION, $02
 	obj_end
 
@@ -415,7 +415,7 @@ ObjInit_GroundEnemy_1::
 	obj_byte OBJ_BANK, BANK(GroundEnemy)
 	obj_word OBJ_HANDLER, GroundEnemy
 	obj_word OBJ_TOUCH_HANDLER, Touch_Enemy
-	obj_byte OBJ_VAR_2C, $01
+	obj_byte OBJ_KIND, $01
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_HITBOX, $42
 	obj_word OBJ_ANIM, Anim_Gnawty_1
@@ -440,7 +440,7 @@ ObjInit_Kritter_Walk_1::
 	obj_byte OBJ_BANK, BANK(Kritter_Walk)
 	obj_word OBJ_HANDLER, Kritter_Walk
 	obj_word OBJ_TOUCH_HANDLER, Touch_Enemy
-	obj_byte OBJ_VAR_2C, $02
+	obj_byte OBJ_KIND, $02
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_OAM_ATTR, $20
 	obj_word OBJ_ANIM, Anim_RunKritterScript_1
@@ -481,7 +481,7 @@ ObjInit_Kritter_Jump_1::
 	obj_byte OBJ_BANK, BANK(Kritter_Jump)
 	obj_word OBJ_HANDLER, Kritter_Jump
 	obj_word OBJ_TOUCH_HANDLER, Touch_Enemy
-	obj_byte OBJ_VAR_2C, $02
+	obj_byte OBJ_KIND, $02
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_OAM_ATTR, $20
 	obj_word OBJ_ANIM, Anim_Kritter_JumpStart_1
@@ -495,7 +495,7 @@ ObjInit_GroundEnemy_4::
 	obj_byte OBJ_BANK, BANK(GroundEnemy)
 	obj_word OBJ_HANDLER, GroundEnemy
 	obj_word OBJ_TOUCH_HANDLER, Klump_Touch
-	obj_byte OBJ_VAR_2C, $04
+	obj_byte OBJ_KIND, $04
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_HITBOX, $43
 	obj_byte OBJ_PALETTE, $09
@@ -511,7 +511,7 @@ ObjInit_Krusha_1::
 	obj_byte OBJ_BANK, BANK(Krusha)
 	obj_word OBJ_HANDLER, Krusha
 	obj_word OBJ_TOUCH_HANDLER, Krusha_Touch
-	obj_byte OBJ_VAR_2C, $07
+	obj_byte OBJ_KIND, $07
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_HITBOX, $47
 	obj_byte OBJ_PALETTE, $09
@@ -527,7 +527,7 @@ ObjInit_GroundEnemy_5::
 	obj_byte OBJ_BANK, BANK(GroundEnemy)
 	obj_word OBJ_HANDLER, GroundEnemy
 	obj_word OBJ_TOUCH_HANDLER, Touch_Enemy
-	obj_byte OBJ_VAR_2C, $03
+	obj_byte OBJ_KIND, $03
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_HITBOX, $39
 	obj_byte OBJ_PALETTE, $0f
@@ -653,7 +653,7 @@ ObjInit_ChompsJr_1::
 ObjInit_Touch_Enemy::
 	obj_byte OBJ_FLAGS, $11
 	obj_word OBJ_TOUCH_HANDLER, Touch_Enemy
-	obj_byte OBJ_VAR_2C, $08
+	obj_byte OBJ_KIND, $08
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_HITBOX, $38
 	obj_byte OBJ_PALETTE, $07
@@ -681,7 +681,7 @@ ObjInit_Klaptrap_1::
 	obj_byte OBJ_BANK, BANK(Klaptrap)
 	obj_word OBJ_HANDLER, Klaptrap
 	obj_word OBJ_TOUCH_HANDLER, Klaptrap_Touch
-	obj_byte OBJ_VAR_2C, $05
+	obj_byte OBJ_KIND, $05
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_HITBOX, $39
 	obj_word OBJ_ANIM, Anim_StompBonus_Klaptrap_Walk_1
@@ -698,7 +698,7 @@ ObjInit_Klaptrap_2::
 
 ObjInit_Klaptrap_3::
 	obj_include ObjInit_Klaptrap_1
-	obj_byte OBJ_VAR_32, $01
+	obj_byte KLAPTRAP_JUMPS, $01
 	obj_byte OBJ_PALETTE, $0c
 	obj_end
 
@@ -707,7 +707,7 @@ ObjInit_Rockkroc_1::
 	obj_byte OBJ_BANK, BANK(Rockkroc)
 	obj_word OBJ_HANDLER, Rockkroc
 	obj_word OBJ_TOUCH_HANDLER, Touch_Hurt
-	obj_byte OBJ_VAR_2C, $06
+	obj_byte OBJ_KIND, $06
 	obj_byte OBJ_COLLISION, $40
 	obj_byte OBJ_HITBOX, $39
 	obj_byte OBJ_PALETTE, $11
@@ -773,7 +773,7 @@ ObjInit_MiniNecky_1::
 	obj_byte OBJ_BANK, BANK(MiniNecky)
 	obj_word OBJ_HANDLER, MiniNecky
 	obj_word OBJ_TOUCH_HANDLER, Touch_Enemy
-	obj_byte OBJ_VAR_2C, $09
+	obj_byte OBJ_KIND, $09
 	obj_word OBJ_ANIM, Anim_MiniNecky_1
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_HITBOX, $34
@@ -786,7 +786,7 @@ ObjInit_MankyKong_1::
 	obj_byte OBJ_BANK, BANK(MankyKong)
 	obj_word OBJ_HANDLER, MankyKong
 	obj_word OBJ_TOUCH_HANDLER, MankyKong_Touch
-	obj_byte OBJ_VAR_2C, $0a
+	obj_byte OBJ_KIND, $0a
 	obj_word OBJ_ANIM, Anim_MankyKong_1
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_HITBOX, $4d
@@ -800,7 +800,7 @@ ObjInit_Necky_ThrowNuts_1::
 	obj_byte OBJ_BANK, BANK(Necky_ThrowNuts)
 	obj_word OBJ_HANDLER, Necky_ThrowNuts
 	obj_word OBJ_TOUCH_HANDLER, Touch_Enemy
-	obj_byte OBJ_VAR_2C, $08
+	obj_byte OBJ_KIND, $08
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_HITBOX, $37
 	obj_byte OBJ_PALETTE, $07
@@ -854,7 +854,7 @@ ObjInit_SpawnMineCart::
 	obj_word OBJ_YACCEL, $0080
 	obj_word OBJ_TARGET_YVEL, $07ff
 	obj_byte OBJ_LAYER, $02
-	obj_byte OBJ_VAR_2F, $ff
+	obj_byte CART_SLOPE, $ff
 	obj_end
 
 ObjInit_AnimalCrate_1::
@@ -935,7 +935,7 @@ ObjInit_BananaBunch_5::
 	obj_word OBJ_ANIM, Anim_StompBonus_Bananas_1
 	obj_byte OBJ_COLLISION, $02
 	obj_byte OBJ_HITBOX, $01
-	obj_byte OBJ_VAR_2E, $0a
+	obj_byte BUNCH_COUNT, $0a
 	obj_end
 
 ObjInit_StickerBananaBunch_1::
@@ -954,8 +954,8 @@ ObjInit_DKBarrel2::
 	obj_byte OBJ_LAYER, $02
 	obj_byte OBJ_COLLISION, $02
 	obj_byte OBJ_HITBOX, $07
-	obj_byte OBJ_VAR_2E, $00
-	obj_byte OBJ_VAR_2C, $0c
+	obj_byte BARREL_TYPE, $00
+	obj_byte OBJ_KIND, $0c
 	obj_end
 
 ObjInit_BarrelSupply::
@@ -1017,7 +1017,7 @@ ObjInit_BuriedItem_2::
 	obj_word OBJ_TOUCH_HANDLER, BuriedItem_Touch
 	obj_byte OBJ_COLLISION, $08
 	obj_byte OBJ_HITBOX, $11
-	obj_byte OBJ_VAR_2F, $01
+	obj_byte BURIED_SLAP, $01
 	obj_end
 
 ObjInit_StickerPad_1::
@@ -1042,23 +1042,23 @@ ObjInit_VeryGnawty::
 	obj_byte OBJ_LAYER, $02
 	obj_word OBJ_TARGET_YVEL, $07ff
 	obj_word OBJ_YACCEL, $0050
-	obj_byte OBJ_VAR_35, $00
+	obj_byte BOSS_KIND, $00
 	obj_end
 
 VeryGnawty_Init::
 	obj_include ObjInit_VeryGnawty
 	obj_byte OBJ_PALETTE, $20
-	obj_byte OBJ_VAR_2E, $00
+	obj_byte BOSS_HITS, $00
 	obj_byte OBJ_VAR_36, $2b
-	obj_byte OBJ_VAR_37, $00
+	obj_byte BOSS_NUMBER, $00
 	obj_end
 
 ReallyGnawty_Init::
 	obj_include ObjInit_VeryGnawty
 	obj_byte OBJ_PALETTE, $24
-	obj_byte OBJ_VAR_2E, $05
+	obj_byte BOSS_HITS, $05
 	obj_byte OBJ_VAR_36, $2e
-	obj_byte OBJ_VAR_37, $03
+	obj_byte BOSS_NUMBER, $03
 	obj_end
 
 QueenB_Init::
@@ -1072,9 +1072,9 @@ QueenB_Init::
 	obj_byte OBJ_PALETTE, $2c
 	obj_word OBJ_ANIM, Anim_QueenB_Init_1
 	obj_byte OBJ_LAYER, $02
-	obj_byte OBJ_VAR_32, $01
+	obj_byte QUEEN_B_DIRECTION, $01
 	obj_byte OBJ_VAR_36, $2d
-	obj_byte OBJ_VAR_37, $02
+	obj_byte BOSS_NUMBER, $02
 	obj_end
 
 ObjInit_MasterNecky::
@@ -1087,23 +1087,23 @@ ObjInit_MasterNecky::
 	obj_byte OBJ_HITBOX, $4e
 	obj_word OBJ_ANIM, Anim_MasterNecky_1
 	obj_byte OBJ_LAYER, $02
-	obj_byte OBJ_VAR_35, $01
+	obj_byte BOSS_KIND, $01
 	obj_end
 
 MasterNecky_Init::
 	obj_include ObjInit_MasterNecky
 	obj_byte OBJ_PALETTE, $22
 	obj_byte OBJ_VAR_36, $2c
-	obj_byte OBJ_VAR_37, $01
-	obj_byte OBJ_VAR_2E, $00
+	obj_byte BOSS_NUMBER, $01
+	obj_byte BOSS_HITS, $00
 	obj_end
 
 MasterNeckySnr_Init::
 	obj_include ObjInit_MasterNecky
 	obj_byte OBJ_PALETTE, $28
 	obj_byte OBJ_VAR_36, $3c
-	obj_byte OBJ_VAR_37, $05
-	obj_byte OBJ_VAR_2E, $05
+	obj_byte BOSS_NUMBER, $05
+	obj_byte BOSS_HITS, $05
 	obj_end
 
 DumbDrum_Init::
@@ -1120,8 +1120,8 @@ DumbDrum_Init::
 	obj_word OBJ_TARGET_YVEL, $07ff
 	obj_word OBJ_YACCEL, $0050
 	obj_byte OBJ_VAR_36, $2f
-	obj_byte OBJ_VAR_37, $04
-	obj_byte OBJ_VAR_2F, $32
+	obj_byte BOSS_NUMBER, $04
+	obj_byte DUMB_DRUM_TIMER, $32
 	obj_end
 
 KingKRool_Init::
@@ -1137,10 +1137,10 @@ KingKRool_Init::
 	obj_byte OBJ_LAYER, $02
 	obj_word OBJ_TARGET_YVEL, $07ff
 	obj_word OBJ_YACCEL, $0050
-	obj_byte OBJ_VAR_2F, $01
-	obj_byte OBJ_VAR_30, $3c
+	obj_byte BOSS_GUARD, $01
+	obj_byte K_ROOL_TIMER, $3c
 	obj_byte OBJ_VAR_36, $3c
-	obj_byte OBJ_VAR_37, $06
+	obj_byte BOSS_NUMBER, $06
 	obj_end
 
 ObjInit_BlackDrum_4::
@@ -1163,7 +1163,7 @@ ObjInit_BlackDrum_5::
 	obj_word OBJ_ANIM, Anim_OilDrum_Wait_1
 	obj_byte OBJ_LAYER, $02
 	obj_byte OBJ_PALETTE, $1b
-	obj_byte OBJ_VAR_2E, $84
+	obj_byte DRUM_OPTIONS, $84
 	obj_end
 
 ObjInit_TrackPlatform_Wait_1::
@@ -1176,7 +1176,7 @@ ObjInit_TrackPlatform_Wait_1::
 	obj_byte OBJ_HITBOX, $06
 	obj_byte OBJ_PALETTE, $03
 	obj_byte OBJ_LAYER, $02
-	obj_byte OBJ_VAR_32, $02
+	obj_byte PLATFORM_FLAGS, $02
 	obj_end
 
 ObjInit_FuelPlatform_Wait_1::
@@ -1190,8 +1190,8 @@ ObjInit_FuelPlatform_Wait_1::
 	obj_byte OBJ_HITBOX, $06
 	obj_byte OBJ_PALETTE, $1f
 	obj_byte OBJ_LAYER, $02
-	obj_word OBJ_VAR_30, $04ff
-	obj_byte OBJ_VAR_32, $02
+	obj_word FUEL_LEFT, $04ff
+	obj_byte PLATFORM_FLAGS, $02
 	obj_end
 
 ObjInit_BigAnimalToken_1::
@@ -1208,12 +1208,12 @@ ObjInit_DKBarrel_1::
 	obj_byte OBJ_FLAGS, $11
 	obj_byte OBJ_BANK, BANK(DKBarrel)
 	obj_word OBJ_HANDLER, DKBarrel
-	obj_byte OBJ_VAR_2C, $0c
+	obj_byte OBJ_KIND, $0c
 	obj_byte OBJ_PALETTE, $02
 	obj_word OBJ_ANIM, Anim_SpawnCollectedBanana_13
 	obj_byte OBJ_LAYER, $02
 	obj_byte OBJ_HITBOX, $07
-	obj_byte OBJ_VAR_2E, $00
+	obj_byte BARREL_TYPE, $00
 	obj_end
 
 ObjInit_Barrel_8::
@@ -1221,7 +1221,7 @@ ObjInit_Barrel_8::
 	obj_byte OBJ_BANK, BANK(Obj_Idle)
 	obj_word OBJ_HANDLER, Obj_Idle
 	obj_word OBJ_TOUCH_HANDLER, Barrel_Touch
-	obj_byte OBJ_VAR_2C, $0c
+	obj_byte OBJ_KIND, $0c
 	obj_byte OBJ_LAYER, $02
 	obj_byte OBJ_COLLISION, $08
 	obj_byte OBJ_HITBOX, $07
@@ -1257,53 +1257,53 @@ ObjInit_LoopElevator_1::
 ObjInit_KongLetter_12::
 	obj_include ObjInit_KongLetter_11
 	obj_word OBJ_FRAME, Frame_Letter_K
-	obj_byte OBJ_VAR_2E, $01
+	obj_byte LETTER_BIT, $01
 	obj_end
 
 ObjInit_KongLetter_13::
 	obj_include ObjInit_KongLetter_11
 	obj_word OBJ_FRAME, Frame_Letter_O
-	obj_byte OBJ_VAR_2E, $02
+	obj_byte LETTER_BIT, $02
 	obj_end
 
 ObjInit_KongLetter_14::
 	obj_include ObjInit_KongLetter_11
 	obj_word OBJ_FRAME, Frame_Letter_N
-	obj_byte OBJ_VAR_2E, $04
+	obj_byte LETTER_BIT, $04
 	obj_end
 
 ObjInit_KongLetter_15::
 	obj_include ObjInit_KongLetter_11
 	obj_word OBJ_FRAME, Frame_Letter_G
-	obj_byte OBJ_VAR_2E, $08
+	obj_byte LETTER_BIT, $08
 	obj_end
 
 ObjInit_AnimalCrate_2::
 	obj_include ObjInit_AnimalCrate_1
 	obj_word OBJ_FRAME, Frame_AnimalCrate_5
 	obj_word OBJ_ANIM, Anim_AnimalCrate_1
-	obj_word OBJ_VAR_2E, $0000
+	obj_word CRATE_ANIMAL, $0000
 	obj_end
 
 ObjInit_AnimalCrate_3::
 	obj_include ObjInit_AnimalCrate_1
 	obj_word OBJ_FRAME, Frame_AnimalCrate_3
 	obj_word OBJ_ANIM, Anim_AnimalCrate_3
-	obj_word OBJ_VAR_2E, $0001
+	obj_word CRATE_ANIMAL, $0001
 	obj_end
 
 ObjInit_AnimalCrate_4::
 	obj_include ObjInit_AnimalCrate_1
 	obj_word OBJ_FRAME, Frame_AnimalCrate_9
 	obj_word OBJ_ANIM, Anim_AnimalCrate_7
-	obj_word OBJ_VAR_2E, $0002
+	obj_word CRATE_ANIMAL, $0002
 	obj_end
 
 ObjInit_AnimalCrate_5::
 	obj_include ObjInit_AnimalCrate_1
 	obj_word OBJ_FRAME, Frame_AnimalCrate_1
 	obj_word OBJ_ANIM, Anim_AnimalCrate_5
-	obj_word OBJ_VAR_2E, $0003
+	obj_word CRATE_ANIMAL, $0003
 	obj_end
 
 ObjInit_SquawksCrate::
@@ -1323,33 +1323,33 @@ ObjInit_AnimalToken_10::
 	obj_include ObjInit_AnimalToken_9
 	obj_word OBJ_FRAME, Frame_AnimalToken_6
 	obj_word OBJ_ANIM, Anim_AnimalToken_7
-	obj_byte OBJ_VAR_2F, $00
-	obj_byte OBJ_VAR_30, $04
+	obj_byte TOKEN_ANIMAL, $00
+	obj_byte TOKEN_BIT, $04
 	obj_end
 
 ObjInit_AnimalToken_11::
 	obj_include ObjInit_AnimalToken_9
 	obj_word OBJ_FRAME, Frame_AnimalToken_5
 	obj_word OBJ_ANIM, Anim_AnimalToken_3
-	obj_byte OBJ_VAR_2E, $08
-	obj_byte OBJ_VAR_2F, $01
-	obj_byte OBJ_VAR_30, $08
+	obj_byte TOKEN_UNREAD, $08
+	obj_byte TOKEN_ANIMAL, $01
+	obj_byte TOKEN_BIT, $08
 	obj_end
 
 ObjInit_AnimalToken_12::
 	obj_include ObjInit_AnimalToken_9
 	obj_word OBJ_FRAME, Frame_AnimalToken_4
 	obj_word OBJ_ANIM, Anim_AnimalToken_1
-	obj_byte OBJ_VAR_2F, $02
-	obj_byte OBJ_VAR_30, $10
+	obj_byte TOKEN_ANIMAL, $02
+	obj_byte TOKEN_BIT, $10
 	obj_end
 
 ObjInit_AnimalToken_13::
 	obj_include ObjInit_AnimalToken_9
 	obj_word OBJ_FRAME, Frame_AnimalToken_7
 	obj_word OBJ_ANIM, Anim_AnimalToken_5
-	obj_byte OBJ_VAR_2F, $03
-	obj_byte OBJ_VAR_30, $20
+	obj_byte TOKEN_ANIMAL, $03
+	obj_byte TOKEN_BIT, $20
 	obj_end
 
 ObjInit_BigAnimalToken_2::
@@ -1374,317 +1374,317 @@ ObjInit_BigAnimalToken_5::
 
 ObjInit_Kritter_Walk_5::
 	obj_word OBJ_TARGET_XVEL, $fee0
-	obj_word OBJ_VAR_2E, $0017
-	obj_word OBJ_VAR_30, $0097
+	obj_word RANGE_PLUS, $0017
+	obj_word RANGE_MINUS, $0097
 	obj_include ObjInit_Kritter_Walk_2
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_5_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_5_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_6::
 	obj_word OBJ_TARGET_XVEL, $0112
-	obj_word OBJ_VAR_2E, $0007
-	obj_word OBJ_VAR_30, $007e
+	obj_word RANGE_PLUS, $0007
+	obj_word RANGE_MINUS, $007e
 	obj_include ObjInit_Kritter_Walk_2
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_5_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_5_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_7::
 	obj_word OBJ_TARGET_XVEL, $ff00
-	obj_word OBJ_VAR_2E, $0017
-	obj_word OBJ_VAR_30, $0097
+	obj_word RANGE_PLUS, $0017
+	obj_word RANGE_MINUS, $0097
 	obj_include ObjInit_Kritter_Walk_3
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_7_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_7_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_8::
 	obj_word OBJ_TARGET_XVEL, $0100
-	obj_word OBJ_VAR_2E, $0007
-	obj_word OBJ_VAR_30, $007e
+	obj_word RANGE_PLUS, $0007
+	obj_word RANGE_MINUS, $007e
 	obj_include ObjInit_Kritter_Walk_2
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_5_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_5_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_9::
 	obj_word OBJ_TARGET_XVEL, $fee0
-	obj_word OBJ_VAR_2E, $0024
-	obj_word OBJ_VAR_30, $00ff
+	obj_word RANGE_PLUS, $0024
+	obj_word RANGE_MINUS, $00ff
 	obj_include ObjInit_Kritter_Walk_2
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_5_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_5_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_10::
 	obj_word OBJ_TARGET_XVEL, $fee0
-	obj_word OBJ_VAR_2E, $000e
-	obj_word OBJ_VAR_30, $0008
+	obj_word RANGE_PLUS, $000e
+	obj_word RANGE_MINUS, $0008
 	obj_include ObjInit_Kritter_Walk_2
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_5_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_5_Sub
 	obj_end
 
 ObjInit_Kritter_Jump_2::
 	obj_include ObjInit_Kritter_Jump_1
-	obj_word OBJ_VAR_2E, $fc80
+	obj_word KRITTER_JUMP_SPEED, $fc80
 	obj_word OBJ_XVEL, $fe79
 	obj_byte OBJ_PALETTE, $01
 	obj_end
 
 ObjInit_Kritter_Walk_11::
 	obj_word OBJ_TARGET_XVEL, $ff6c
-	obj_word OBJ_VAR_2E, $000d
-	obj_word OBJ_VAR_30, $00c6
+	obj_word RANGE_PLUS, $000d
+	obj_word RANGE_MINUS, $00c6
 	obj_include ObjInit_Kritter_Walk_2
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_11_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_11_Sub
 	obj_end
 
 ObjInit_Kritter_Jump_3::
 	obj_include ObjInit_Kritter_Jump_1
 	obj_word OBJ_XVEL, $fe70
-	obj_word OBJ_VAR_2E, $fba0
+	obj_word KRITTER_JUMP_SPEED, $fba0
 	obj_byte OBJ_PALETTE, $0e
 	obj_end
 
 ObjInit_Kritter_Jump_4::
 	obj_include ObjInit_Kritter_Jump_1
 	obj_word OBJ_XVEL, $0190
-	obj_word OBJ_VAR_2E, $fba0
+	obj_word KRITTER_JUMP_SPEED, $fba0
 	obj_byte OBJ_PALETTE, $0e
 	obj_end
 
 ObjInit_Kritter_Jump_5::
 	obj_include ObjInit_Kritter_Jump_1
 	obj_word OBJ_XVEL, $fe00
-	obj_word OBJ_VAR_2E, $fb00
+	obj_word KRITTER_JUMP_SPEED, $fb00
 	obj_byte OBJ_PALETTE, $0e
 	obj_end
 
 ObjInit_Kritter_Jump_6::
 	obj_include ObjInit_Kritter_Jump_1
 	obj_word OBJ_XVEL, $feb0
-	obj_word OBJ_VAR_2E, $fcb0
+	obj_word KRITTER_JUMP_SPEED, $fcb0
 	obj_byte OBJ_PALETTE, $01
 	obj_end
 
 ObjInit_Kritter_Walk_12::
 	obj_word OBJ_TARGET_XVEL, $fef0
-	obj_word OBJ_VAR_2E, $006b
-	obj_word OBJ_VAR_30, $00ab
+	obj_word RANGE_PLUS, $006b
+	obj_word RANGE_MINUS, $00ab
 	obj_include ObjInit_Kritter_Walk_3
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_12_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_12_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_13::
 	obj_word OBJ_TARGET_XVEL, $ff00
-	obj_word OBJ_VAR_2E, $002c
-	obj_word OBJ_VAR_30, $00eb
+	obj_word RANGE_PLUS, $002c
+	obj_word RANGE_MINUS, $00eb
 	obj_include ObjInit_Kritter_Walk_3
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_12_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_12_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_14::
 	obj_word OBJ_TARGET_XVEL, $ff00
-	obj_word OBJ_VAR_2E, $002c
-	obj_word OBJ_VAR_30, $00eb
+	obj_word RANGE_PLUS, $002c
+	obj_word RANGE_MINUS, $00eb
 	obj_include ObjInit_Kritter_Walk_3
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_7_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_7_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_15::
 	obj_word OBJ_TARGET_XVEL, $ff00
-	obj_word OBJ_VAR_2E, $0018
-	obj_word OBJ_VAR_30, $00eb
+	obj_word RANGE_PLUS, $0018
+	obj_word RANGE_MINUS, $00eb
 	obj_include ObjInit_Kritter_Walk_3
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_12_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_12_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_16::
 	obj_word OBJ_TARGET_XVEL, $ff00
-	obj_word OBJ_VAR_2E, $002d
-	obj_word OBJ_VAR_30, $0031
+	obj_word RANGE_PLUS, $002d
+	obj_word RANGE_MINUS, $0031
 	obj_include ObjInit_Kritter_Walk_3
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_12_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_12_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_17::
 	obj_word OBJ_TARGET_XVEL, $0100
-	obj_word OBJ_VAR_2E, $002d
-	obj_word OBJ_VAR_30, $0031
+	obj_word RANGE_PLUS, $002d
+	obj_word RANGE_MINUS, $0031
 	obj_include ObjInit_Kritter_Walk_3
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_12_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_12_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_18::
 	obj_word OBJ_TARGET_XVEL, $ff00
-	obj_word OBJ_VAR_2E, $0007
-	obj_word OBJ_VAR_30, $007a
+	obj_word RANGE_PLUS, $0007
+	obj_word RANGE_MINUS, $007a
 	obj_include ObjInit_Kritter_Walk_3
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_11_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_11_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_19::
 	obj_word OBJ_TARGET_XVEL, $ff00
-	obj_word OBJ_VAR_2E, $0007
-	obj_word OBJ_VAR_30, $00af
+	obj_word RANGE_PLUS, $0007
+	obj_word RANGE_MINUS, $00af
 	obj_include ObjInit_Kritter_Walk_3
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_11_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_11_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_20::
 	obj_word OBJ_TARGET_XVEL, $fef0
-	obj_word OBJ_VAR_2E, $002b
-	obj_word OBJ_VAR_30, $0024
+	obj_word RANGE_PLUS, $002b
+	obj_word RANGE_MINUS, $0024
 	obj_include ObjInit_Kritter_Walk_3
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_7_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_7_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_21::
 	obj_include ObjInit_Kritter_Walk_3
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_12_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_12_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_22::
 	obj_word OBJ_TARGET_XVEL, $ff70
-	obj_word OBJ_VAR_2E, $0005
-	obj_word OBJ_VAR_30, $00ba
+	obj_word RANGE_PLUS, $0005
+	obj_word RANGE_MINUS, $00ba
 	obj_include ObjInit_Kritter_Walk_3
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_7_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_7_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_23::
 	obj_word OBJ_TARGET_XVEL, $ff6b
-	obj_word OBJ_VAR_2E, $0005
-	obj_word OBJ_VAR_30, $00e3
+	obj_word RANGE_PLUS, $0005
+	obj_word RANGE_MINUS, $00e3
 	obj_include ObjInit_Kritter_Walk_3
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_7_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_7_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_24::
 	obj_word OBJ_TARGET_XVEL, $0095
-	obj_word OBJ_VAR_2E, $00e3
-	obj_word OBJ_VAR_30, $0005
+	obj_word RANGE_PLUS, $00e3
+	obj_word RANGE_MINUS, $0005
 	obj_include ObjInit_Kritter_Walk_3
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_7_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_7_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_25::
 	obj_word OBJ_TARGET_XVEL, $feb0
-	obj_word OBJ_VAR_2E, $001e
-	obj_word OBJ_VAR_30, $001e
+	obj_word RANGE_PLUS, $001e
+	obj_word RANGE_MINUS, $001e
 	obj_include ObjInit_Kritter_Walk_3
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_12_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_12_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_26::
 	obj_word OBJ_TARGET_XVEL, $feb0
-	obj_word OBJ_VAR_2E, $0028
-	obj_word OBJ_VAR_30, $0028
+	obj_word RANGE_PLUS, $0028
+	obj_word RANGE_MINUS, $0028
 	obj_include ObjInit_Kritter_Walk_3
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_12_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_12_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_27::
 	obj_word OBJ_TARGET_XVEL, $feb0
-	obj_word OBJ_VAR_2E, $0046
-	obj_word OBJ_VAR_30, $0046
+	obj_word RANGE_PLUS, $0046
+	obj_word RANGE_MINUS, $0046
 	obj_include ObjInit_Kritter_Walk_3
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_12_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_12_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_28::
 	obj_word OBJ_TARGET_XVEL, $fed0
-	obj_word OBJ_VAR_2E, $0019
-	obj_word OBJ_VAR_30, $0019
+	obj_word RANGE_PLUS, $0019
+	obj_word RANGE_MINUS, $0019
 	obj_include ObjInit_Kritter_Walk_3
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_12_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_12_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_29::
 	obj_word OBJ_TARGET_XVEL, $fee0
-	obj_word OBJ_VAR_2E, $0017
-	obj_word OBJ_VAR_30, $00a9
+	obj_word RANGE_PLUS, $0017
+	obj_word RANGE_MINUS, $00a9
 	obj_include ObjInit_Kritter_Walk_4
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_11_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_11_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_30::
 	obj_include ObjInit_Kritter_Walk_4
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_30_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_30_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_31::
 	obj_include ObjInit_Kritter_Walk_4
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_30_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_30_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_32::
 	obj_include ObjInit_Kritter_Walk_4
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_30_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_30_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_33::
 	obj_word OBJ_TARGET_XVEL, $fee0
-	obj_word OBJ_VAR_2E, $000b
-	obj_word OBJ_VAR_30, $000c
+	obj_word RANGE_PLUS, $000b
+	obj_word RANGE_MINUS, $000c
 	obj_include ObjInit_Kritter_Walk_4
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_30_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_30_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_34::
 	obj_word OBJ_TARGET_XVEL, $fee0
-	obj_word OBJ_VAR_2E, $0017
-	obj_word OBJ_VAR_30, $0097
+	obj_word RANGE_PLUS, $0017
+	obj_word RANGE_MINUS, $0097
 	obj_include ObjInit_Kritter_Walk_2
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_5_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_5_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_35::
 	obj_word OBJ_TARGET_XVEL, $fef0
-	obj_word OBJ_VAR_2E, $000c
-	obj_word OBJ_VAR_30, $000a
+	obj_word RANGE_PLUS, $000c
+	obj_word RANGE_MINUS, $000a
 	obj_include ObjInit_Kritter_Walk_2
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_5_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_5_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_36::
 	obj_word OBJ_TARGET_XVEL, $0110
-	obj_word OBJ_VAR_2E, $0010
-	obj_word OBJ_VAR_30, $0076
+	obj_word RANGE_PLUS, $0010
+	obj_word RANGE_MINUS, $0076
 	obj_include ObjInit_Kritter_Walk_2
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_5_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_5_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_37::
 	obj_word OBJ_TARGET_XVEL, $ff00
-	obj_word OBJ_VAR_2E, $0010
-	obj_word OBJ_VAR_30, $0047
+	obj_word RANGE_PLUS, $0010
+	obj_word RANGE_MINUS, $0047
 	obj_include ObjInit_Kritter_Walk_2
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_5_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_5_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_38::
 	obj_word OBJ_TARGET_XVEL, $fef0
-	obj_word OBJ_VAR_2E, $0012
-	obj_word OBJ_VAR_30, $0017
+	obj_word RANGE_PLUS, $0012
+	obj_word RANGE_MINUS, $0017
 	obj_include ObjInit_Kritter_Walk_2
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_5_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_5_Sub
 	obj_end
 
 ObjInit_Kritter_Walk_39::
 	obj_word OBJ_TARGET_XVEL, $ff00
-	obj_word OBJ_VAR_2E, $0047
-	obj_word OBJ_VAR_30, $004a
+	obj_word RANGE_PLUS, $0047
+	obj_word RANGE_MINUS, $004a
 	obj_include ObjInit_Kritter_Walk_2
-	obj_word OBJ_VAR_32, ObjScript_Kritter_Walk_5_Sub
+	obj_word KRITTER_SCRIPT, ObjScript_Kritter_Walk_5_Sub
 	obj_end
 
 ObjInit_GroundEnemy_6::
 	obj_word OBJ_TARGET_XVEL, $ff80
-	obj_word OBJ_VAR_2E, $001e
-	obj_word OBJ_VAR_30, $006f
+	obj_word RANGE_PLUS, $001e
+	obj_word RANGE_MINUS, $006f
 	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
 ObjInit_GroundEnemy_7::
-	obj_word OBJ_VAR_2E, $0001
-	obj_word OBJ_VAR_30, $0001
+	obj_word RANGE_PLUS, $0001
+	obj_word RANGE_MINUS, $0001
 	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
@@ -1695,280 +1695,280 @@ ObjInit_GroundEnemy_8::
 
 ObjInit_GroundEnemy_9::
 	obj_word OBJ_TARGET_XVEL, $ff80
-	obj_word OBJ_VAR_2E, $001e
-	obj_word OBJ_VAR_30, $0083
+	obj_word RANGE_PLUS, $001e
+	obj_word RANGE_MINUS, $0083
 	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
 ObjInit_GroundEnemy_10::
 	obj_word OBJ_TARGET_XVEL, $ff80
-	obj_word OBJ_VAR_2E, $001e
-	obj_word OBJ_VAR_30, $0026
+	obj_word RANGE_PLUS, $001e
+	obj_word RANGE_MINUS, $0026
 	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
 ObjInit_GroundEnemy_11::
 	obj_word OBJ_TARGET_XVEL, $0080
-	obj_word OBJ_VAR_2E, $0148
-	obj_word OBJ_VAR_30, $0009
+	obj_word RANGE_PLUS, $0148
+	obj_word RANGE_MINUS, $0009
 	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
 ObjInit_GroundEnemy_12::
 	obj_word OBJ_TARGET_XVEL, $0080
-	obj_word OBJ_VAR_2E, $0083
-	obj_word OBJ_VAR_30, $001e
+	obj_word RANGE_PLUS, $0083
+	obj_word RANGE_MINUS, $001e
 	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
 ObjInit_GroundEnemy_13::
 	obj_word OBJ_TARGET_XVEL, $fedb
-	obj_word OBJ_VAR_2E, $000f
-	obj_word OBJ_VAR_30, $0011
+	obj_word RANGE_PLUS, $000f
+	obj_word RANGE_MINUS, $0011
 	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
 ObjInit_GroundEnemy_14::
 	obj_word OBJ_TARGET_XVEL, $ff80
-	obj_word OBJ_VAR_2E, $00b3
-	obj_word OBJ_VAR_30, $0036
+	obj_word RANGE_PLUS, $00b3
+	obj_word RANGE_MINUS, $0036
 	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
 ObjInit_GroundEnemy_15::
 	obj_word OBJ_TARGET_XVEL, $ff90
-	obj_word OBJ_VAR_2E, $000c
-	obj_word OBJ_VAR_30, $00d6
+	obj_word RANGE_PLUS, $000c
+	obj_word RANGE_MINUS, $00d6
 	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
 ObjInit_GroundEnemy_16::
 	obj_word OBJ_TARGET_XVEL, $fef9
-	obj_word OBJ_VAR_2E, $000c
-	obj_word OBJ_VAR_30, $00d6
+	obj_word RANGE_PLUS, $000c
+	obj_word RANGE_MINUS, $00d6
 	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
 ObjInit_GroundEnemy_17::
 	obj_word OBJ_TARGET_XVEL, $0107
-	obj_word OBJ_VAR_2E, $001f
-	obj_word OBJ_VAR_30, $007a
+	obj_word RANGE_PLUS, $001f
+	obj_word RANGE_MINUS, $007a
 	obj_include ObjInit_GroundEnemy_4
 	obj_end
 
 ObjInit_Krusha_2::
 	obj_word OBJ_TARGET_XVEL, $ff70
-	obj_word OBJ_VAR_2E, $001b
-	obj_word OBJ_VAR_30, $005d
+	obj_word RANGE_PLUS, $001b
+	obj_word RANGE_MINUS, $005d
 	obj_include ObjInit_Krusha_1
 	obj_end
 
 ObjInit_Krusha_3::
 	obj_word OBJ_TARGET_XVEL, $ff70
-	obj_word OBJ_VAR_2E, $001b
-	obj_word OBJ_VAR_30, $005d
+	obj_word RANGE_PLUS, $001b
+	obj_word RANGE_MINUS, $005d
 	obj_include ObjInit_Krusha_1
 	obj_byte OBJ_PALETTE, $19
-	obj_byte OBJ_VAR_33, $01
+	obj_byte KRUSHA_GRAY, $01
 	obj_end
 
 ObjInit_Krusha_4::
 	obj_word OBJ_TARGET_XVEL, $ff70
-	obj_word OBJ_VAR_2E, $0025
-	obj_word OBJ_VAR_30, $004b
+	obj_word RANGE_PLUS, $0025
+	obj_word RANGE_MINUS, $004b
 	obj_include ObjInit_Krusha_1
 	obj_byte OBJ_PALETTE, $19
-	obj_byte OBJ_VAR_33, $01
+	obj_byte KRUSHA_GRAY, $01
 	obj_end
 
 ObjInit_Krusha_5::
 	obj_include ObjInit_Krusha_1
 	obj_byte OBJ_OAM_ATTR, $20
 	obj_byte OBJ_PALETTE, $19
-	obj_byte OBJ_VAR_33, $01
+	obj_byte KRUSHA_GRAY, $01
 	obj_end
 
 ObjInit_Krusha_6::
 	obj_word OBJ_TARGET_XVEL, $ff70
-	obj_word OBJ_VAR_2E, $0016
-	obj_word OBJ_VAR_30, $0037
+	obj_word RANGE_PLUS, $0016
+	obj_word RANGE_MINUS, $0037
 	obj_include ObjInit_Krusha_1
 	obj_byte OBJ_PALETTE, $19
-	obj_byte OBJ_VAR_33, $01
+	obj_byte KRUSHA_GRAY, $01
 	obj_end
 
 ObjInit_Krusha_7::
 	obj_word OBJ_TARGET_XVEL, $0070
-	obj_word OBJ_VAR_2E, $000e
-	obj_word OBJ_VAR_30, $000d
+	obj_word RANGE_PLUS, $000e
+	obj_word RANGE_MINUS, $000d
 	obj_include ObjInit_Krusha_1
 	obj_end
 
 ObjInit_Krusha_8::
 	obj_word OBJ_TARGET_XVEL, $0090
-	obj_word OBJ_VAR_2E, $005d
-	obj_word OBJ_VAR_30, $001b
+	obj_word RANGE_PLUS, $005d
+	obj_word RANGE_MINUS, $001b
 	obj_include ObjInit_Krusha_1
 	obj_end
 
 ObjInit_Krusha_9::
 	obj_word OBJ_TARGET_XVEL, $0070
-	obj_word OBJ_VAR_2E, $000e
-	obj_word OBJ_VAR_30, $00a9
+	obj_word RANGE_PLUS, $000e
+	obj_word RANGE_MINUS, $00a9
 	obj_include ObjInit_Krusha_1
 	obj_end
 
 ObjInit_Krusha_10::
 	obj_word OBJ_TARGET_XVEL, $0070
-	obj_word OBJ_VAR_2E, $000e
-	obj_word OBJ_VAR_30, $00dc
+	obj_word RANGE_PLUS, $000e
+	obj_word RANGE_MINUS, $00dc
 	obj_include ObjInit_Krusha_1
 	obj_end
 
 ObjInit_Krusha_11::
 	obj_word OBJ_TARGET_XVEL, $0070
-	obj_word OBJ_VAR_2E, $000d
-	obj_word OBJ_VAR_30, $004c
+	obj_word RANGE_PLUS, $000d
+	obj_word RANGE_MINUS, $004c
 	obj_include ObjInit_Krusha_1
 	obj_end
 
 ObjInit_Krusha_12::
 	obj_word OBJ_TARGET_XVEL, $ff90
-	obj_word OBJ_VAR_2E, $0044
-	obj_word OBJ_VAR_30, $008e
+	obj_word RANGE_PLUS, $0044
+	obj_word RANGE_MINUS, $008e
 	obj_include ObjInit_Krusha_1
 	obj_end
 
 ObjInit_Krusha_13::
 	obj_word OBJ_TARGET_XVEL, $ff80
-	obj_word OBJ_VAR_2E, $000e
-	obj_word OBJ_VAR_30, $00a9
+	obj_word RANGE_PLUS, $000e
+	obj_word RANGE_MINUS, $00a9
 	obj_include ObjInit_Krusha_1
 	obj_end
 
 ObjInit_Krusha_14::
 	obj_word OBJ_TARGET_XVEL, $ff70
-	obj_word OBJ_VAR_2E, $002c
-	obj_word OBJ_VAR_30, $0070
+	obj_word RANGE_PLUS, $002c
+	obj_word RANGE_MINUS, $0070
 	obj_include ObjInit_Krusha_1
 	obj_end
 
 ObjInit_Klaptrap_4::
 	obj_word OBJ_TARGET_XVEL, $00c0
-	obj_word OBJ_VAR_2E, $0010
-	obj_word OBJ_VAR_30, $004b
+	obj_word RANGE_PLUS, $0010
+	obj_word RANGE_MINUS, $004b
 	obj_include ObjInit_Klaptrap_2
 	obj_end
 
 ObjInit_Klaptrap_5::
 	obj_word OBJ_TARGET_XVEL, $0130
-	obj_word OBJ_VAR_2E, $0010
-	obj_word OBJ_VAR_30, $007b
+	obj_word RANGE_PLUS, $0010
+	obj_word RANGE_MINUS, $007b
 	obj_include ObjInit_Klaptrap_2
 	obj_end
 
 ObjInit_Klaptrap_6::
 	obj_word OBJ_TARGET_XVEL, $0138
-	obj_word OBJ_VAR_2E, $0010
-	obj_word OBJ_VAR_30, $007b
+	obj_word RANGE_PLUS, $0010
+	obj_word RANGE_MINUS, $007b
 	obj_include ObjInit_Klaptrap_2
 	obj_end
 
 ObjInit_Klaptrap_7::
 	obj_word OBJ_TARGET_XVEL, $fecb
-	obj_word OBJ_VAR_2E, $0010
-	obj_word OBJ_VAR_30, $007b
+	obj_word RANGE_PLUS, $0010
+	obj_word RANGE_MINUS, $007b
 	obj_include ObjInit_Klaptrap_2
 	obj_end
 
 ObjInit_Klaptrap_8::
 	obj_word OBJ_TARGET_XVEL, $ff40
-	obj_word OBJ_VAR_2E, $0011
-	obj_word OBJ_VAR_30, $000e
+	obj_word RANGE_PLUS, $0011
+	obj_word RANGE_MINUS, $000e
 	obj_include ObjInit_Klaptrap_2
 	obj_end
 
 ObjInit_Klaptrap_9::
 	obj_word OBJ_TARGET_XVEL, $fec8
-	obj_word OBJ_VAR_2E, $0011
-	obj_word OBJ_VAR_30, $000e
+	obj_word RANGE_PLUS, $0011
+	obj_word RANGE_MINUS, $000e
 	obj_include ObjInit_Klaptrap_2
 	obj_end
 
 ObjInit_Klaptrap_10::
 	obj_word OBJ_TARGET_XVEL, $00c0
-	obj_word OBJ_VAR_2E, $0010
-	obj_word OBJ_VAR_30, $00ff
+	obj_word RANGE_PLUS, $0010
+	obj_word RANGE_MINUS, $00ff
 	obj_include ObjInit_Klaptrap_2
 	obj_end
 
 ObjInit_Klaptrap_11::
 	obj_word OBJ_TARGET_XVEL, $00c0
-	obj_word OBJ_VAR_2E, $0010
-	obj_word OBJ_VAR_30, $0032
+	obj_word RANGE_PLUS, $0010
+	obj_word RANGE_MINUS, $0032
 	obj_include ObjInit_Klaptrap_2
 	obj_end
 
 ObjInit_Klaptrap_12::
 	obj_word OBJ_TARGET_XVEL, $00c0
-	obj_word OBJ_VAR_2E, $0008
-	obj_word OBJ_VAR_30, $0029
+	obj_word RANGE_PLUS, $0008
+	obj_word RANGE_MINUS, $0029
 	obj_include ObjInit_Klaptrap_2
 	obj_end
 
 ObjInit_Klaptrap_13::
 	obj_word OBJ_TARGET_XVEL, $0138
-	obj_word OBJ_VAR_2E, $0010
-	obj_word OBJ_VAR_30, $0049
+	obj_word RANGE_PLUS, $0010
+	obj_word RANGE_MINUS, $0049
 	obj_include ObjInit_Klaptrap_2
 	obj_end
 
 ObjInit_Klaptrap_14::
 	obj_word OBJ_TARGET_XVEL, $0138
-	obj_word OBJ_VAR_2E, $0010
-	obj_word OBJ_VAR_30, $002f
+	obj_word RANGE_PLUS, $0010
+	obj_word RANGE_MINUS, $002f
 	obj_include ObjInit_Klaptrap_2
 	obj_end
 
 ObjInit_Klaptrap_15::
 	obj_word OBJ_TARGET_XVEL, $fec8
-	obj_word OBJ_VAR_2E, $0010
-	obj_word OBJ_VAR_30, $0017
+	obj_word RANGE_PLUS, $0010
+	obj_word RANGE_MINUS, $0017
 	obj_include ObjInit_Klaptrap_2
 	obj_end
 
 ObjInit_Klaptrap_16::
 	obj_word OBJ_TARGET_XVEL, $0145
-	obj_word OBJ_VAR_2E, $0010
-	obj_word OBJ_VAR_30, $004b
+	obj_word RANGE_PLUS, $0010
+	obj_word RANGE_MINUS, $004b
 	obj_include ObjInit_Klaptrap_2
 	obj_end
 
 ObjInit_Klaptrap_17::
 	obj_word OBJ_TARGET_XVEL, $0145
-	obj_word OBJ_VAR_2E, $00c8
-	obj_word OBJ_VAR_30, $0005
+	obj_word RANGE_PLUS, $00c8
+	obj_word RANGE_MINUS, $0005
 	obj_include ObjInit_Klaptrap_2
 	obj_end
 
 ObjInit_Klaptrap_18::
 	obj_word OBJ_TARGET_XVEL, $fec8
-	obj_word OBJ_VAR_2E, $0010
-	obj_word OBJ_VAR_30, $000d
+	obj_word RANGE_PLUS, $0010
+	obj_word RANGE_MINUS, $000d
 	obj_include ObjInit_Klaptrap_2
 	obj_end
 
 ObjInit_Klaptrap_19::
 	obj_word OBJ_TARGET_XVEL, $ff40
-	obj_word OBJ_VAR_2E, $0006
-	obj_word OBJ_VAR_30, $0004
+	obj_word RANGE_PLUS, $0006
+	obj_word RANGE_MINUS, $0004
 	obj_include ObjInit_Klaptrap_2
 	obj_end
 
 ObjInit_Klaptrap_20::
 	obj_word OBJ_TARGET_XVEL, $0100
-	obj_word OBJ_VAR_2E, $0010
-	obj_word OBJ_VAR_30, $004b
+	obj_word RANGE_PLUS, $0010
+	obj_word RANGE_MINUS, $004b
 	obj_include ObjInit_Klaptrap_2
 	obj_end
 
@@ -1979,29 +1979,29 @@ ObjInit_Klaptrap_21::
 
 ObjInit_Klaptrap_22::
 	obj_word OBJ_TARGET_XVEL, $ff40
-	obj_word OBJ_VAR_2E, $000f
-	obj_word OBJ_VAR_30, $009d
+	obj_word RANGE_PLUS, $000f
+	obj_word RANGE_MINUS, $009d
 	obj_include ObjInit_Klaptrap_3
 	obj_end
 
 ObjInit_Klaptrap_23::
 	obj_word OBJ_TARGET_XVEL, $00c0
-	obj_word OBJ_VAR_2E, $003f
-	obj_word OBJ_VAR_30, $000d
+	obj_word RANGE_PLUS, $003f
+	obj_word RANGE_MINUS, $000d
 	obj_include ObjInit_Klaptrap_3
 	obj_end
 
 ObjInit_Klaptrap_24::
 	obj_word OBJ_TARGET_XVEL, $ff40
-	obj_word OBJ_VAR_2E, $000f
-	obj_word OBJ_VAR_30, $003f
+	obj_word RANGE_PLUS, $000f
+	obj_word RANGE_MINUS, $003f
 	obj_include ObjInit_Klaptrap_3
 	obj_end
 
 ObjInit_Rockkroc_2::
 	obj_word OBJ_TARGET_XVEL, $fdd0
-	obj_word OBJ_VAR_2E, $001a
-	obj_word OBJ_VAR_30, $0018
+	obj_word RANGE_PLUS, $001a
+	obj_word RANGE_MINUS, $0018
 	obj_include ObjInit_Rockkroc_1
 	obj_end
 
@@ -2012,36 +2012,36 @@ ObjInit_Rockkroc_3::
 
 ObjInit_Rockkroc_4::
 	obj_word OBJ_TARGET_XVEL, $0230
-	obj_word OBJ_VAR_2E, $0085
-	obj_word OBJ_VAR_30, $0017
+	obj_word RANGE_PLUS, $0085
+	obj_word RANGE_MINUS, $0017
 	obj_include ObjInit_Rockkroc_1
 	obj_end
 
 ObjInit_Rockkroc_5::
 	obj_word OBJ_TARGET_XVEL, $fdd0
-	obj_word OBJ_VAR_2E, $0017
-	obj_word OBJ_VAR_30, $0085
+	obj_word RANGE_PLUS, $0017
+	obj_word RANGE_MINUS, $0085
 	obj_include ObjInit_Rockkroc_1
 	obj_end
 
 ObjInit_Rockkroc_6::
 	obj_word OBJ_TARGET_XVEL, $fdd0
-	obj_word OBJ_VAR_2E, $000f
-	obj_word OBJ_VAR_30, $000d
+	obj_word RANGE_PLUS, $000f
+	obj_word RANGE_MINUS, $000d
 	obj_include ObjInit_Rockkroc_1
 	obj_end
 
 ObjInit_Rockkroc_7::
 	obj_word OBJ_TARGET_XVEL, $fdd0
-	obj_word OBJ_VAR_2E, $0005
-	obj_word OBJ_VAR_30, $0070
+	obj_word RANGE_PLUS, $0005
+	obj_word RANGE_MINUS, $0070
 	obj_include ObjInit_Rockkroc_1
 	obj_end
 
 ObjInit_Rockkroc_8::
 	obj_word OBJ_TARGET_XVEL, $fdd0
-	obj_word OBJ_VAR_2E, $0005
-	obj_word OBJ_VAR_30, $0059
+	obj_word RANGE_PLUS, $0005
+	obj_word RANGE_MINUS, $0059
 	obj_include ObjInit_Rockkroc_1
 	obj_end
 
@@ -2071,57 +2071,57 @@ ObjInit_Necky_Fly_6::
 
 ObjInit_Necky_FlyPatrol_2::
 	obj_word OBJ_TARGET_YVEL, $0120
-	obj_word OBJ_VAR_2E, $000c
-	obj_word OBJ_VAR_30, $0028
+	obj_word RANGE_PLUS, $000c
+	obj_word RANGE_MINUS, $0028
 	obj_include ObjInit_Necky_FlyPatrol_1
 	obj_end
 
 ObjInit_Necky_FlyPatrol_3::
 	obj_word OBJ_TARGET_YVEL, $0120
-	obj_word OBJ_VAR_2E, $001e
-	obj_word OBJ_VAR_30, $0028
+	obj_word RANGE_PLUS, $001e
+	obj_word RANGE_MINUS, $0028
 	obj_include ObjInit_Necky_FlyPatrol_1
 	obj_end
 
 ObjInit_Necky_FlyPatrol_4::
 	obj_word OBJ_TARGET_YVEL, $ff00
-	obj_word OBJ_VAR_2E, $001e
-	obj_word OBJ_VAR_30, $0028
+	obj_word RANGE_PLUS, $001e
+	obj_word RANGE_MINUS, $0028
 	obj_include ObjInit_Necky_FlyPatrol_1
 	obj_end
 
 ObjInit_Necky_FlyPatrol_5::
 	obj_word OBJ_TARGET_XVEL, $0150
-	obj_word OBJ_VAR_2E, $003c
-	obj_word OBJ_VAR_30, $000a
+	obj_word RANGE_PLUS, $003c
+	obj_word RANGE_MINUS, $000a
 	obj_include ObjInit_Necky_FlyPatrol_1
 	obj_end
 
 ObjInit_Necky_FlyPatrol_6::
 	obj_word OBJ_TARGET_XVEL, $0110
-	obj_word OBJ_VAR_2E, $003c
-	obj_word OBJ_VAR_30, $000a
+	obj_word RANGE_PLUS, $003c
+	obj_word RANGE_MINUS, $000a
 	obj_include ObjInit_Necky_FlyPatrol_1
 	obj_end
 
 ObjInit_Necky_FlyPatrol_7::
 	obj_word OBJ_TARGET_XVEL, $0095
-	obj_word OBJ_VAR_2E, $001d
-	obj_word OBJ_VAR_30, $000a
+	obj_word RANGE_PLUS, $001d
+	obj_word RANGE_MINUS, $000a
 	obj_include ObjInit_Necky_FlyPatrol_1
 	obj_end
 
 ObjInit_Necky_FlyPatrol_8::
 	obj_word OBJ_TARGET_YVEL, $fee0
-	obj_word OBJ_VAR_2E, $000c
-	obj_word OBJ_VAR_30, $0028
+	obj_word RANGE_PLUS, $000c
+	obj_word RANGE_MINUS, $0028
 	obj_include ObjInit_Necky_FlyPatrol_1
 	obj_end
 
 ObjInit_Necky_FlyPatrol_9::
 	obj_word OBJ_TARGET_YVEL, $fee0
-	obj_word OBJ_VAR_2E, $000c
-	obj_word OBJ_VAR_30, $0037
+	obj_word RANGE_PLUS, $000c
+	obj_word RANGE_MINUS, $0037
 	obj_include ObjInit_Necky_FlyPatrol_1
 	obj_end
 
@@ -2165,45 +2165,45 @@ ObjInit_Zinger_Move_4::
 
 ObjInit_MiniNecky_2::
 	obj_include ObjInit_MiniNecky_1
-	obj_word OBJ_VAR_2E, ObjScript_MiniNecky_2_Sub
+	obj_word MINI_NECKY_SCRIPT, ObjScript_MiniNecky_2_Sub
 	obj_end
 
 ObjInit_MiniNecky_3::
 	obj_include ObjInit_MiniNecky_1
-	obj_word OBJ_VAR_2E, ObjScript_MiniNecky_3_Sub
+	obj_word MINI_NECKY_SCRIPT, ObjScript_MiniNecky_3_Sub
 	obj_end
 
 ObjInit_MiniNecky_4::
 	obj_include ObjInit_MiniNecky_1
-	obj_word OBJ_VAR_2E, ObjScript_MiniNecky_4_Sub
+	obj_word MINI_NECKY_SCRIPT, ObjScript_MiniNecky_4_Sub
 	obj_end
 
 ObjInit_MiniNecky_5::
 	obj_include ObjInit_MiniNecky_1
-	obj_word OBJ_VAR_2E, ObjScript_MiniNecky_5_Sub
+	obj_word MINI_NECKY_SCRIPT, ObjScript_MiniNecky_5_Sub
 	obj_end
 
 ObjInit_Necky_ThrowNuts_2::
 	obj_include ObjInit_Necky_ThrowNuts_1
-	obj_word OBJ_VAR_2E, ObjScript_Necky_ThrowNuts_2_Sub
+	obj_word NECKY_SCRIPT, ObjScript_Necky_ThrowNuts_2_Sub
 	obj_end
 
 ObjInit_Necky_ThrowNuts_3::
 	obj_include ObjInit_Necky_ThrowNuts_1
-	obj_word OBJ_VAR_2E, ObjScript_Necky_ThrowNuts_3_Sub
+	obj_word NECKY_SCRIPT, ObjScript_Necky_ThrowNuts_3_Sub
 	obj_end
 
 ObjInit_Necky_ThrowNuts_4::
 	obj_include ObjInit_Necky_ThrowNuts_1
-	obj_word OBJ_VAR_2E, ObjScript_Necky_ThrowNuts_4_Sub
+	obj_word NECKY_SCRIPT, ObjScript_Necky_ThrowNuts_4_Sub
 	obj_end
 
 ObjInit_MiniNecky_6::
 	obj_word OBJ_TARGET_XVEL, $ff80
-	obj_word OBJ_VAR_2E, $0004
-	obj_word OBJ_VAR_30, $0021
+	obj_word MINI_NECKY_SCRIPT, $0004
+	obj_word MINI_NECKY_TIMER, $0021
 	obj_include ObjInit_MiniNecky_1
-	obj_word OBJ_VAR_2E, ObjScript_MiniNecky_3_Sub
+	obj_word MINI_NECKY_SCRIPT, ObjScript_MiniNecky_3_Sub
 	obj_end
 
 ObjInit_Zinger_2::
@@ -2214,8 +2214,8 @@ ObjInit_Zinger_2::
 
 ObjInit_Zinger_Patrol_3::
 	obj_word OBJ_TARGET_XVEL, $ff80
-	obj_word OBJ_VAR_2E, $0004
-	obj_word OBJ_VAR_30, $0002
+	obj_word RANGE_PLUS, $0004
+	obj_word RANGE_MINUS, $0002
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
@@ -2326,8 +2326,8 @@ ObjInit_Zinger_Move_19::
 
 ObjInit_Zinger_Patrol_4::
 	obj_word OBJ_TARGET_XVEL, $0112
-	obj_word OBJ_VAR_2E, $0021
-	obj_word OBJ_VAR_30, $0011
+	obj_word RANGE_PLUS, $0021
+	obj_word RANGE_MINUS, $0011
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
@@ -2347,22 +2347,22 @@ ObjInit_Zinger_Move_21::
 
 ObjInit_Zinger_Patrol_5::
 	obj_word OBJ_TARGET_YVEL, $0120
-	obj_word OBJ_VAR_2E, $0026
-	obj_word OBJ_VAR_30, $002e
+	obj_word RANGE_PLUS, $0026
+	obj_word RANGE_MINUS, $002e
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_6::
 	obj_word OBJ_TARGET_YVEL, $0115
-	obj_word OBJ_VAR_2E, $002e
-	obj_word OBJ_VAR_30, $0031
+	obj_word RANGE_PLUS, $002e
+	obj_word RANGE_MINUS, $0031
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_7::
 	obj_word OBJ_TARGET_YVEL, $0155
-	obj_word OBJ_VAR_2E, $0032
-	obj_word OBJ_VAR_30, $0033
+	obj_word RANGE_PLUS, $0032
+	obj_word RANGE_MINUS, $0033
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
@@ -2371,8 +2371,8 @@ ObjInit_Zinger_Move2_3::
 	obj_word OBJ_TARGET_XVEL, $0000
 	obj_word OBJ_TARGET_YVEL, $feb0
 	obj_byte OBJ_XACCEL, $1e
-	obj_byte OBJ_VAR_2E, $00
-	obj_byte OBJ_VAR_2F, $80
+	obj_byte ZINGER_ANGLE_A, $00
+	obj_byte ZINGER_ANGLE_B, $80
 	obj_end
 
 ObjInit_Zinger_Move2_4::
@@ -2380,8 +2380,8 @@ ObjInit_Zinger_Move2_4::
 	obj_word OBJ_TARGET_XVEL, $0000
 	obj_word OBJ_TARGET_YVEL, $0175
 	obj_byte OBJ_XACCEL, $1e
-	obj_byte OBJ_VAR_2E, $80
-	obj_byte OBJ_VAR_2F, $00
+	obj_byte ZINGER_ANGLE_A, $80
+	obj_byte ZINGER_ANGLE_B, $00
 	obj_end
 
 ObjInit_Zinger_Move_22::
@@ -2400,64 +2400,64 @@ ObjInit_Zinger_Move_23::
 
 ObjInit_Zinger_Patrol_8::
 	obj_word OBJ_TARGET_XVEL, $fdb0
-	obj_word OBJ_VAR_2E, $003e
-	obj_word OBJ_VAR_30, $0030
+	obj_word RANGE_PLUS, $003e
+	obj_word RANGE_MINUS, $0030
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_9::
 	obj_word OBJ_TARGET_XVEL, $fe00
-	obj_word OBJ_VAR_2E, $0032
-	obj_word OBJ_VAR_30, $0032
+	obj_word RANGE_PLUS, $0032
+	obj_word RANGE_MINUS, $0032
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_10::
 	obj_word OBJ_TARGET_YVEL, $fe70
-	obj_word OBJ_VAR_2E, $0032
-	obj_word OBJ_VAR_30, $0028
+	obj_word RANGE_PLUS, $0032
+	obj_word RANGE_MINUS, $0028
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_11::
 	obj_word OBJ_TARGET_YVEL, $fe70
-	obj_word OBJ_VAR_2E, $001e
-	obj_word OBJ_VAR_30, $001e
+	obj_word RANGE_PLUS, $001e
+	obj_word RANGE_MINUS, $001e
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_12::
 	obj_word OBJ_TARGET_YVEL, $fee0
-	obj_word OBJ_VAR_2E, $0002
-	obj_word OBJ_VAR_30, $003f
+	obj_word RANGE_PLUS, $0002
+	obj_word RANGE_MINUS, $003f
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_13::
 	obj_word OBJ_TARGET_YVEL, $0199
-	obj_word OBJ_VAR_2E, $0045
-	obj_word OBJ_VAR_30, $003f
+	obj_word RANGE_PLUS, $0045
+	obj_word RANGE_MINUS, $003f
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_14::
 	obj_word OBJ_TARGET_YVEL, $fe67
-	obj_word OBJ_VAR_2E, $0045
-	obj_word OBJ_VAR_30, $003f
+	obj_word RANGE_PLUS, $0045
+	obj_word RANGE_MINUS, $003f
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_15::
 	obj_word OBJ_TARGET_YVEL, $0110
-	obj_word OBJ_VAR_2E, $003f
-	obj_word OBJ_VAR_30, $0002
+	obj_word RANGE_PLUS, $003f
+	obj_word RANGE_MINUS, $0002
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_16::
 	obj_word OBJ_TARGET_XVEL, $0120
-	obj_word OBJ_VAR_2E, $0003
-	obj_word OBJ_VAR_30, $0005
+	obj_word RANGE_PLUS, $0003
+	obj_word RANGE_MINUS, $0005
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
@@ -2465,8 +2465,8 @@ ObjInit_Zinger_Move2_5::
 	obj_word OBJ_TARGET_XVEL, $0000
 	obj_word OBJ_TARGET_YVEL, $fe80
 	obj_byte OBJ_XACCEL, $20
-	obj_byte OBJ_VAR_2E, $40
-	obj_byte OBJ_VAR_2F, $c0
+	obj_byte ZINGER_ANGLE_A, $40
+	obj_byte ZINGER_ANGLE_B, $c0
 	obj_include ObjInit_Zinger_Move2_1
 	obj_end
 
@@ -2474,8 +2474,8 @@ ObjInit_Zinger_Move2_6::
 	obj_word OBJ_TARGET_XVEL, $0000
 	obj_word OBJ_TARGET_YVEL, $fef0
 	obj_byte OBJ_XACCEL, $28
-	obj_byte OBJ_VAR_2E, $50
-	obj_byte OBJ_VAR_2F, $b0
+	obj_byte ZINGER_ANGLE_A, $50
+	obj_byte ZINGER_ANGLE_B, $b0
 	obj_include ObjInit_Zinger_Move2_1
 	obj_end
 
@@ -2483,8 +2483,8 @@ ObjInit_Zinger_Move2_7::
 	obj_word OBJ_TARGET_XVEL, $0000
 	obj_word OBJ_TARGET_YVEL, $fe80
 	obj_byte OBJ_XACCEL, $28
-	obj_byte OBJ_VAR_2E, $40
-	obj_byte OBJ_VAR_2F, $c0
+	obj_byte ZINGER_ANGLE_A, $40
+	obj_byte ZINGER_ANGLE_B, $c0
 	obj_include ObjInit_Zinger_Move2_1
 	obj_end
 
@@ -2492,8 +2492,8 @@ ObjInit_Zinger_Move2_8::
 	obj_word OBJ_TARGET_XVEL, $0000
 	obj_word OBJ_TARGET_YVEL, $fea0
 	obj_byte OBJ_XACCEL, $28
-	obj_byte OBJ_VAR_2E, $c0
-	obj_byte OBJ_VAR_2F, $40
+	obj_byte ZINGER_ANGLE_A, $c0
+	obj_byte ZINGER_ANGLE_B, $40
 	obj_include ObjInit_Zinger_Move2_1
 	obj_end
 
@@ -2501,8 +2501,8 @@ ObjInit_Zinger_Move2_9::
 	obj_word OBJ_TARGET_XVEL, $0000
 	obj_word OBJ_TARGET_YVEL, $fef0
 	obj_byte OBJ_XACCEL, $19
-	obj_byte OBJ_VAR_2E, $40
-	obj_byte OBJ_VAR_2F, $c0
+	obj_byte ZINGER_ANGLE_A, $40
+	obj_byte ZINGER_ANGLE_B, $c0
 	obj_include ObjInit_Zinger_Move2_1
 	obj_end
 
@@ -2510,8 +2510,8 @@ ObjInit_Zinger_Move2_10::
 	obj_word OBJ_TARGET_XVEL, $0000
 	obj_word OBJ_TARGET_YVEL, $ff00
 	obj_byte OBJ_XACCEL, $19
-	obj_byte OBJ_VAR_2E, $60
-	obj_byte OBJ_VAR_2F, $a0
+	obj_byte ZINGER_ANGLE_A, $60
+	obj_byte ZINGER_ANGLE_B, $a0
 	obj_include ObjInit_Zinger_Move2_1
 	obj_end
 
@@ -2519,8 +2519,8 @@ ObjInit_Zinger_Move2_11::
 	obj_word OBJ_TARGET_XVEL, $0000
 	obj_word OBJ_TARGET_YVEL, $fe9d
 	obj_byte OBJ_XACCEL, $19
-	obj_byte OBJ_VAR_2E, $60
-	obj_byte OBJ_VAR_2F, $a0
+	obj_byte ZINGER_ANGLE_A, $60
+	obj_byte ZINGER_ANGLE_B, $a0
 	obj_include ObjInit_Zinger_Move2_1
 	obj_end
 
@@ -2528,178 +2528,178 @@ ObjInit_Zinger_Move2_12::
 	obj_word OBJ_TARGET_XVEL, $0000
 	obj_word OBJ_TARGET_YVEL, $fe80
 	obj_byte OBJ_XACCEL, $14
-	obj_byte OBJ_VAR_2E, $40
-	obj_byte OBJ_VAR_2F, $c0
+	obj_byte ZINGER_ANGLE_A, $40
+	obj_byte ZINGER_ANGLE_B, $c0
 	obj_include ObjInit_Zinger_Move2_1
 	obj_end
 
 ObjInit_Zinger_Patrol_17::
 	obj_word OBJ_TARGET_YVEL, $0100
-	obj_word OBJ_VAR_2E, $0013
-	obj_word OBJ_VAR_30, $001e
+	obj_word RANGE_PLUS, $0013
+	obj_word RANGE_MINUS, $001e
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_18::
 	obj_word OBJ_TARGET_YVEL, $ff00
-	obj_word OBJ_VAR_2E, $0013
-	obj_word OBJ_VAR_30, $001e
+	obj_word RANGE_PLUS, $0013
+	obj_word RANGE_MINUS, $001e
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_19::
 	obj_word OBJ_TARGET_YVEL, $0125
-	obj_word OBJ_VAR_2E, $0023
-	obj_word OBJ_VAR_30, $0022
+	obj_word RANGE_PLUS, $0023
+	obj_word RANGE_MINUS, $0022
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_20::
 	obj_word OBJ_TARGET_YVEL, $0125
-	obj_word OBJ_VAR_2E, $0012
-	obj_word OBJ_VAR_30, $0033
+	obj_word RANGE_PLUS, $0012
+	obj_word RANGE_MINUS, $0033
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_21::
 	obj_word OBJ_TARGET_XVEL, $0140
-	obj_word OBJ_VAR_2E, $002a
-	obj_word OBJ_VAR_30, $002c
+	obj_word RANGE_PLUS, $002a
+	obj_word RANGE_MINUS, $002c
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_22::
 	obj_word OBJ_TARGET_XVEL, $0105
-	obj_word OBJ_VAR_2E, $0026
-	obj_word OBJ_VAR_30, $0026
+	obj_word RANGE_PLUS, $0026
+	obj_word RANGE_MINUS, $0026
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_23::
 	obj_word OBJ_TARGET_XVEL, $0105
-	obj_word OBJ_VAR_2E, $0026
-	obj_word OBJ_VAR_30, $0026
+	obj_word RANGE_PLUS, $0026
+	obj_word RANGE_MINUS, $0026
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_24::
 	obj_word OBJ_TARGET_XVEL, $0105
-	obj_word OBJ_VAR_2E, $0024
-	obj_word OBJ_VAR_30, $0027
+	obj_word RANGE_PLUS, $0024
+	obj_word RANGE_MINUS, $0027
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_25::
 	obj_word OBJ_TARGET_XVEL, $fefb
-	obj_word OBJ_VAR_2E, $0024
-	obj_word OBJ_VAR_30, $0024
+	obj_word RANGE_PLUS, $0024
+	obj_word RANGE_MINUS, $0024
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_26::
 	obj_word OBJ_TARGET_XVEL, $0088
-	obj_word OBJ_VAR_2E, $001e
-	obj_word OBJ_VAR_30, $001e
+	obj_word RANGE_PLUS, $001e
+	obj_word RANGE_MINUS, $001e
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_27::
 	obj_word OBJ_TARGET_XVEL, $fee0
-	obj_word OBJ_VAR_2E, $002a
-	obj_word OBJ_VAR_30, $002c
+	obj_word RANGE_PLUS, $002a
+	obj_word RANGE_MINUS, $002c
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_28::
 	obj_word OBJ_TARGET_XVEL, $fe90
-	obj_word OBJ_VAR_2E, $002a
-	obj_word OBJ_VAR_30, $002c
+	obj_word RANGE_PLUS, $002a
+	obj_word RANGE_MINUS, $002c
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_29::
 	obj_word OBJ_TARGET_XVEL, $fea0
-	obj_word OBJ_VAR_2E, $006b
-	obj_word OBJ_VAR_30, $006b
+	obj_word RANGE_PLUS, $006b
+	obj_word RANGE_MINUS, $006b
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_30::
 	obj_word OBJ_TARGET_XVEL, $fdf0
-	obj_word OBJ_VAR_2E, $006b
-	obj_word OBJ_VAR_30, $006b
+	obj_word RANGE_PLUS, $006b
+	obj_word RANGE_MINUS, $006b
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_31::
 	obj_word OBJ_TARGET_XVEL, $0160
-	obj_word OBJ_VAR_2E, $006b
-	obj_word OBJ_VAR_30, $006b
+	obj_word RANGE_PLUS, $006b
+	obj_word RANGE_MINUS, $006b
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_32::
 	obj_word OBJ_TARGET_YVEL, $0190
-	obj_word OBJ_VAR_2E, $0031
-	obj_word OBJ_VAR_30, $002b
+	obj_word RANGE_PLUS, $0031
+	obj_word RANGE_MINUS, $002b
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_33::
 	obj_word OBJ_TARGET_XVEL, $fecb
-	obj_word OBJ_VAR_2E, $0042
-	obj_word OBJ_VAR_30, $0032
+	obj_word RANGE_PLUS, $0042
+	obj_word RANGE_MINUS, $0032
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_34::
 	obj_word OBJ_TARGET_XVEL, $0144
-	obj_word OBJ_VAR_2E, $004c
-	obj_word OBJ_VAR_30, $0036
+	obj_word RANGE_PLUS, $004c
+	obj_word RANGE_MINUS, $0036
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_35::
 	obj_word OBJ_TARGET_YVEL, $ff00
-	obj_word OBJ_VAR_2E, $0056
-	obj_word OBJ_VAR_30, $001a
+	obj_word RANGE_PLUS, $0056
+	obj_word RANGE_MINUS, $001a
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_36::
 	obj_word OBJ_TARGET_YVEL, $0120
-	obj_word OBJ_VAR_2E, $0026
-	obj_word OBJ_VAR_30, $0037
+	obj_word RANGE_PLUS, $0026
+	obj_word RANGE_MINUS, $0037
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_37::
 	obj_word OBJ_TARGET_YVEL, $ff00
-	obj_word OBJ_VAR_2E, $0028
-	obj_word OBJ_VAR_30, $0028
+	obj_word RANGE_PLUS, $0028
+	obj_word RANGE_MINUS, $0028
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_Zinger_Patrol_38::
 	obj_word OBJ_TARGET_XVEL, $ff80
-	obj_word OBJ_VAR_2E, $002a
-	obj_word OBJ_VAR_30, $002c
+	obj_word RANGE_PLUS, $002a
+	obj_word RANGE_MINUS, $002c
 	obj_include ObjInit_Zinger_Patrol_1
 	obj_end
 
 ObjInit_MankyKong_2::
 	obj_include ObjInit_MankyKong_1
-	obj_word OBJ_VAR_2E, ObjScript_MankyKong_2_Sub
+	obj_word MANKY_SCRIPT, ObjScript_MankyKong_2_Sub
 	obj_end
 
 ObjInit_MankyKong_3::
 	obj_include ObjInit_MankyKong_1
-	obj_word OBJ_VAR_2E, ObjScript_MankyKong_3_Sub
+	obj_word MANKY_SCRIPT, ObjScript_MankyKong_3_Sub
 	obj_end
 
 ObjInit_MankyKong_4::
 	obj_include ObjInit_MankyKong_1
-	obj_word OBJ_VAR_2E, ObjScript_MankyKong_4_Sub
+	obj_word MANKY_SCRIPT, ObjScript_MankyKong_4_Sub
 	obj_end
 
 ObjInit_Army_3::
@@ -2715,105 +2715,105 @@ ObjInit_Army_3::
 	obj_word OBJ_YACCEL, $0080
 	obj_word OBJ_XACCEL, $0020
 	obj_word OBJ_TARGET_YVEL, $07ff
-	obj_byte OBJ_VAR_2E, $28
-	obj_byte OBJ_VAR_2F, $c8
+	obj_byte ARMY_IDLE_TIME, $28
+	obj_byte ARMY_ROLL_TIME, $c8
 	obj_end
 
 ObjInit_GroundEnemy_18::
 	obj_word OBJ_TARGET_XVEL, $ff00
-	obj_word OBJ_VAR_2E, $0026
-	obj_word OBJ_VAR_30, $002e
+	obj_word RANGE_PLUS, $0026
+	obj_word RANGE_MINUS, $002e
 	obj_include ObjInit_GroundEnemy_5
 	obj_end
 
 ObjInit_GroundEnemy_19::
 	obj_word OBJ_TARGET_XVEL, $ff00
-	obj_word OBJ_VAR_2E, $000b
-	obj_word OBJ_VAR_30, $0070
+	obj_word RANGE_PLUS, $000b
+	obj_word RANGE_MINUS, $0070
 	obj_include ObjInit_GroundEnemy_5
 	obj_end
 
 ObjInit_GroundEnemy_20::
 	obj_word OBJ_TARGET_XVEL, $ff00
-	obj_word OBJ_VAR_2E, $0018
-	obj_word OBJ_VAR_30, $003c
+	obj_word RANGE_PLUS, $0018
+	obj_word RANGE_MINUS, $003c
 	obj_include ObjInit_GroundEnemy_5
 	obj_end
 
 ObjInit_GroundEnemy_21::
 	obj_word OBJ_TARGET_XVEL, $ff00
-	obj_word OBJ_VAR_2E, $000d
-	obj_word OBJ_VAR_30, $0030
+	obj_word RANGE_PLUS, $000d
+	obj_word RANGE_MINUS, $0030
 	obj_include ObjInit_GroundEnemy_5
 	obj_end
 
 ObjInit_GroundEnemy_22::
 	obj_word OBJ_TARGET_XVEL, $ff70
-	obj_word OBJ_VAR_2E, $0014
-	obj_word OBJ_VAR_30, $0013
+	obj_word RANGE_PLUS, $0014
+	obj_word RANGE_MINUS, $0013
 	obj_include ObjInit_GroundEnemy_5
 	obj_end
 
 ObjInit_GroundEnemy_23::
 	obj_word OBJ_TARGET_XVEL, $ff80
-	obj_word OBJ_VAR_2E, $0039
-	obj_word OBJ_VAR_30, $007a
+	obj_word RANGE_PLUS, $0039
+	obj_word RANGE_MINUS, $007a
 	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
 ObjInit_GroundEnemy_24::
 	obj_word OBJ_TARGET_XVEL, $ff6b
-	obj_word OBJ_VAR_2E, $000c
-	obj_word OBJ_VAR_30, $0093
+	obj_word RANGE_PLUS, $000c
+	obj_word RANGE_MINUS, $0093
 	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
 ObjInit_GroundEnemy_25::
 	obj_word OBJ_TARGET_XVEL, $ff80
-	obj_word OBJ_VAR_2E, $0089
-	obj_word OBJ_VAR_30, $001a
+	obj_word RANGE_PLUS, $0089
+	obj_word RANGE_MINUS, $001a
 	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
 ObjInit_GroundEnemy_26::
 	obj_word OBJ_TARGET_XVEL, $ff70
-	obj_word OBJ_VAR_2E, $0039
-	obj_word OBJ_VAR_30, $007a
+	obj_word RANGE_PLUS, $0039
+	obj_word RANGE_MINUS, $007a
 	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
 ObjInit_GroundEnemy_27::
 	obj_word OBJ_TARGET_XVEL, $ff70
-	obj_word OBJ_VAR_2E, $0006
-	obj_word OBJ_VAR_30, $0099
+	obj_word RANGE_PLUS, $0006
+	obj_word RANGE_MINUS, $0099
 	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
 ObjInit_GroundEnemy_28::
 	obj_word OBJ_TARGET_XVEL, $ff80
-	obj_word OBJ_VAR_2E, $002d
-	obj_word OBJ_VAR_30, $00cf
+	obj_word RANGE_PLUS, $002d
+	obj_word RANGE_MINUS, $00cf
 	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
 ObjInit_GroundEnemy_29::
 	obj_word OBJ_TARGET_XVEL, $ff80
-	obj_word OBJ_VAR_2E, $0037
-	obj_word OBJ_VAR_30, $00c5
+	obj_word RANGE_PLUS, $0037
+	obj_word RANGE_MINUS, $00c5
 	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
 ObjInit_GroundEnemy_30::
 	obj_word OBJ_TARGET_XVEL, $ff00
-	obj_word OBJ_VAR_2E, $002d
-	obj_word OBJ_VAR_30, $00cf
+	obj_word RANGE_PLUS, $002d
+	obj_word RANGE_MINUS, $00cf
 	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
 ObjInit_GroundEnemy_31::
 	obj_word OBJ_TARGET_XVEL, $ff80
-	obj_word OBJ_VAR_2E, $0041
-	obj_word OBJ_VAR_30, $0078
+	obj_word RANGE_PLUS, $0041
+	obj_word RANGE_MINUS, $0078
 	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
@@ -2824,99 +2824,99 @@ ObjInit_GroundEnemy_32::
 
 ObjInit_GroundEnemy_33::
 	obj_word OBJ_TARGET_XVEL, $0080
-	obj_word OBJ_VAR_2E, $0022
-	obj_word OBJ_VAR_30, $0024
+	obj_word RANGE_PLUS, $0022
+	obj_word RANGE_MINUS, $0024
 	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
 ObjInit_GroundEnemy_34::
 	obj_word OBJ_TARGET_XVEL, $ff80
-	obj_word OBJ_VAR_2E, $000e
-	obj_word OBJ_VAR_30, $000f
+	obj_word RANGE_PLUS, $000e
+	obj_word RANGE_MINUS, $000f
 	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
 ObjInit_GroundEnemy_35::
 	obj_word OBJ_TARGET_XVEL, $0080
-	obj_word OBJ_VAR_2E, $000e
-	obj_word OBJ_VAR_30, $000f
+	obj_word RANGE_PLUS, $000e
+	obj_word RANGE_MINUS, $000f
 	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
 ObjInit_GroundEnemy_36::
 	obj_word OBJ_TARGET_XVEL, $ff80
-	obj_word OBJ_VAR_2E, $0037
-	obj_word OBJ_VAR_30, $0037
+	obj_word RANGE_PLUS, $0037
+	obj_word RANGE_MINUS, $0037
 	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
 ObjInit_GroundEnemy_37::
 	obj_word OBJ_TARGET_XVEL, $0080
-	obj_word OBJ_VAR_2E, $0064
-	obj_word OBJ_VAR_30, $00c8
+	obj_word RANGE_PLUS, $0064
+	obj_word RANGE_MINUS, $00c8
 	obj_include ObjInit_GroundEnemy_2
 	obj_end
 
 ObjInit_Chomps_2::
 	obj_word OBJ_TARGET_XVEL, $ff80
-	obj_word OBJ_VAR_2E, $003d
-	obj_word OBJ_VAR_30, $0036
+	obj_word RANGE_PLUS, $003d
+	obj_word RANGE_MINUS, $0036
 	obj_include ObjInit_Chomps_1
 	obj_end
 
 ObjInit_Chomps_3::
 	obj_word OBJ_TARGET_XVEL, $ff6b
-	obj_word OBJ_VAR_2E, $000f
-	obj_word OBJ_VAR_30, $0032
+	obj_word RANGE_PLUS, $000f
+	obj_word RANGE_MINUS, $0032
 	obj_include ObjInit_Chomps_1
 	obj_end
 
 ObjInit_Chomps_4::
 	obj_word OBJ_TARGET_XVEL, $ff6b
-	obj_word OBJ_VAR_2E, $0032
-	obj_word OBJ_VAR_30, $000f
+	obj_word RANGE_PLUS, $0032
+	obj_word RANGE_MINUS, $000f
 	obj_include ObjInit_Chomps_1
 	obj_end
 
 ObjInit_ChompsJr_2::
 	obj_word OBJ_TARGET_XVEL, $0080
-	obj_word OBJ_VAR_2E, $0041
-	obj_word OBJ_VAR_30, $0012
+	obj_word RANGE_PLUS, $0041
+	obj_word RANGE_MINUS, $0012
 	obj_include ObjInit_ChompsJr_1
 	obj_end
 
 ObjInit_ChompsJr_3::
 	obj_word OBJ_TARGET_XVEL, $ff70
-	obj_word OBJ_VAR_2E, $0046
-	obj_word OBJ_VAR_30, $0014
+	obj_word RANGE_PLUS, $0046
+	obj_word RANGE_MINUS, $0014
 	obj_include ObjInit_ChompsJr_1
 	obj_end
 
 ObjInit_ChompsJr_4::
 	obj_word OBJ_TARGET_XVEL, $0090
-	obj_word OBJ_VAR_2E, $0046
-	obj_word OBJ_VAR_30, $0014
+	obj_word RANGE_PLUS, $0046
+	obj_word RANGE_MINUS, $0014
 	obj_include ObjInit_ChompsJr_1
 	obj_end
 
 ObjInit_ChompsJr_5::
 	obj_word OBJ_TARGET_XVEL, $0090
-	obj_word OBJ_VAR_2E, $00ca
-	obj_word OBJ_VAR_30, $0014
+	obj_word RANGE_PLUS, $00ca
+	obj_word RANGE_MINUS, $0014
 	obj_include ObjInit_ChompsJr_1
 	obj_end
 
 ObjInit_Bitesize_3::
 	obj_word OBJ_TARGET_XVEL, $ff80
-	obj_word OBJ_VAR_2E, $002c
-	obj_word OBJ_VAR_30, $0034
+	obj_word RANGE_PLUS, $002c
+	obj_word RANGE_MINUS, $0034
 	obj_include ObjInit_Bitesize_2
 	obj_end
 
 ObjInit_Bitesize_4::
 	obj_word OBJ_TARGET_XVEL, $0080
-	obj_word OBJ_VAR_2E, $002c
-	obj_word OBJ_VAR_30, $0034
+	obj_word RANGE_PLUS, $002c
+	obj_word RANGE_MINUS, $0034
 	obj_include ObjInit_Bitesize_2
 	obj_end
 
@@ -2932,2427 +2932,2427 @@ ObjInit_Bitesize_Wave_3::
 
 ObjInit_ChompsJr_6::
 	obj_word OBJ_TARGET_XVEL, $0105
-	obj_word OBJ_VAR_2E, $006a
-	obj_word OBJ_VAR_30, $0061
+	obj_word RANGE_PLUS, $006a
+	obj_word RANGE_MINUS, $0061
 	obj_include ObjInit_ChompsJr_1
 	obj_end
 
 ObjInit_ChompsJr_7::
 	obj_word OBJ_TARGET_XVEL, $fefb
-	obj_word OBJ_VAR_2E, $0081
-	obj_word OBJ_VAR_30, $0036
+	obj_word RANGE_PLUS, $0081
+	obj_word RANGE_MINUS, $0036
 	obj_include ObjInit_ChompsJr_1
 	obj_end
 
 ObjInit_ChompsJr_8::
 	obj_word OBJ_TARGET_XVEL, $fefb
-	obj_word OBJ_VAR_2E, $006a
-	obj_word OBJ_VAR_30, $0061
+	obj_word RANGE_PLUS, $006a
+	obj_word RANGE_MINUS, $0061
 	obj_include ObjInit_ChompsJr_1
 	obj_end
 
 ObjInit_ChompsJr_9::
 	obj_word OBJ_TARGET_XVEL, $0110
-	obj_word OBJ_VAR_2E, $004d
-	obj_word OBJ_VAR_30, $0033
+	obj_word RANGE_PLUS, $004d
+	obj_word RANGE_MINUS, $0033
 	obj_include ObjInit_ChompsJr_1
 	obj_end
 
 ObjInit_Clambo_2::
 	obj_include ObjInit_Clambo_1
 	obj_byte OBJ_OAM_ATTR, $20
-	obj_word OBJ_VAR_2E, ObjScript_Clambo_2_Sub
+	obj_word CLAMBO_SCRIPT, ObjScript_Clambo_2_Sub
 	obj_end
 
 ObjInit_Clambo_3::
 	obj_include ObjInit_Clambo_1
 	obj_byte OBJ_OAM_ATTR, $20
-	obj_word OBJ_VAR_2E, ObjScript_Clambo_3_Sub
+	obj_word CLAMBO_SCRIPT, ObjScript_Clambo_3_Sub
 	obj_end
 
 ObjInit_Clambo_4::
 	obj_include ObjInit_Clambo_1
 	obj_byte OBJ_OAM_ATTR, $00
-	obj_word OBJ_VAR_2E, ObjScript_Clambo_4_Sub
+	obj_word CLAMBO_SCRIPT, ObjScript_Clambo_4_Sub
 	obj_end
 
 ObjInit_Clambo_5::
 	obj_include ObjInit_Clambo_1
 	obj_byte OBJ_OAM_ATTR, $20
-	obj_word OBJ_VAR_2E, ObjScript_Clambo_5_Sub
+	obj_word CLAMBO_SCRIPT, ObjScript_Clambo_5_Sub
 	obj_end
 
 ObjInit_Clambo_6::
 	obj_include ObjInit_Clambo_1
 	obj_byte OBJ_OAM_ATTR, $20
-	obj_word OBJ_VAR_2E, ObjScript_Clambo_6_Sub
+	obj_word CLAMBO_SCRIPT, ObjScript_Clambo_6_Sub
 	obj_end
 
 ObjInit_Clambo_7::
 	obj_include ObjInit_Clambo_1
 	obj_byte OBJ_OAM_ATTR, $20
-	obj_word OBJ_VAR_2E, ObjScript_Clambo_7_Sub
+	obj_word CLAMBO_SCRIPT, ObjScript_Clambo_7_Sub
 	obj_end
 
 ObjInit_Clambo_8::
 	obj_include ObjInit_Clambo_1
 	obj_byte OBJ_OAM_ATTR, $20
-	obj_word OBJ_VAR_2E, ObjScript_Clambo_8_Sub
+	obj_word CLAMBO_SCRIPT, ObjScript_Clambo_8_Sub
 	obj_end
 
 ObjInit_Clambo_9::
 	obj_include ObjInit_Clambo_1
 	obj_byte OBJ_OAM_ATTR, $00
-	obj_word OBJ_VAR_2E, ObjScript_Clambo_9_Sub
+	obj_word CLAMBO_SCRIPT, ObjScript_Clambo_9_Sub
 	obj_end
 
 ObjInit_Clambo_10::
 	obj_include ObjInit_Clambo_1
 	obj_byte OBJ_OAM_ATTR, $20
-	obj_word OBJ_VAR_2E, ObjScript_Clambo_10_Sub
+	obj_word CLAMBO_SCRIPT, ObjScript_Clambo_10_Sub
 	obj_end
 
 ObjInit_Squidge_2::
 	obj_include ObjInit_Squidge_1
 	obj_word OBJ_YVEL, $ff80
 	obj_word OBJ_XACCEL, $0002
-	obj_word OBJ_VAR_2E, $0040
+	obj_word SQUIDGE_SPEED, $0040
 	obj_end
 
 ObjInit_Squidge_3::
 	obj_include ObjInit_Squidge_1
 	obj_word OBJ_YVEL, $0040
 	obj_word OBJ_XACCEL, $0002
-	obj_word OBJ_VAR_2E, $0040
+	obj_word SQUIDGE_SPEED, $0040
 	obj_end
 
 ObjInit_Croctopus_2::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $2c
-	obj_byte OBJ_VAR_31, $36
-	obj_byte OBJ_VAR_32, $0d
-	obj_byte OBJ_VAR_33, $16
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_2_Sub
+	obj_byte CROCTOPUS_LEFT, $2c
+	obj_byte CROCTOPUS_RIGHT, $36
+	obj_byte CROCTOPUS_ABOVE, $0d
+	obj_byte CROCTOPUS_BELOW, $16
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_2_Sub
 	obj_word OBJ_XACCEL, $0100
 	obj_word OBJ_YACCEL, $0100
 	obj_end
 
 ObjInit_Croctopus_3::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $22
-	obj_byte OBJ_VAR_31, $2f
-	obj_byte OBJ_VAR_32, $18
-	obj_byte OBJ_VAR_33, $1e
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_3_Sub
+	obj_byte CROCTOPUS_LEFT, $22
+	obj_byte CROCTOPUS_RIGHT, $2f
+	obj_byte CROCTOPUS_ABOVE, $18
+	obj_byte CROCTOPUS_BELOW, $1e
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_3_Sub
 	obj_word OBJ_XACCEL, $0100
 	obj_word OBJ_YACCEL, $0100
 	obj_end
 
 ObjInit_Croctopus_4::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $0e
-	obj_byte OBJ_VAR_31, $17
-	obj_byte OBJ_VAR_32, $13
-	obj_byte OBJ_VAR_33, $1d
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_4_Sub
+	obj_byte CROCTOPUS_LEFT, $0e
+	obj_byte CROCTOPUS_RIGHT, $17
+	obj_byte CROCTOPUS_ABOVE, $13
+	obj_byte CROCTOPUS_BELOW, $1d
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_4_Sub
 	obj_word OBJ_XACCEL, $0100
 	obj_word OBJ_YACCEL, $0100
 	obj_end
 
 ObjInit_Croctopus_5::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $29
-	obj_byte OBJ_VAR_31, $39
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $0b
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_5_Sub
+	obj_byte CROCTOPUS_LEFT, $29
+	obj_byte CROCTOPUS_RIGHT, $39
+	obj_byte CROCTOPUS_ABOVE, $04
+	obj_byte CROCTOPUS_BELOW, $0b
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_5_Sub
 	obj_word OBJ_XACCEL, $0100
 	obj_word OBJ_YACCEL, $0100
 	obj_end
 
 ObjInit_Croctopus_6::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $12
-	obj_byte OBJ_VAR_31, $14
-	obj_byte OBJ_VAR_32, $4d
-	obj_byte OBJ_VAR_33, $51
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_6_Sub
+	obj_byte CROCTOPUS_LEFT, $12
+	obj_byte CROCTOPUS_RIGHT, $14
+	obj_byte CROCTOPUS_ABOVE, $4d
+	obj_byte CROCTOPUS_BELOW, $51
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_6_Sub
 	obj_word OBJ_XACCEL, $0140
 	obj_word OBJ_YACCEL, $0140
 	obj_end
 
 ObjInit_Croctopus_7::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $20
-	obj_byte OBJ_VAR_31, $24
-	obj_byte OBJ_VAR_32, $4e
-	obj_byte OBJ_VAR_33, $51
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_7_Sub
+	obj_byte CROCTOPUS_LEFT, $20
+	obj_byte CROCTOPUS_RIGHT, $24
+	obj_byte CROCTOPUS_ABOVE, $4e
+	obj_byte CROCTOPUS_BELOW, $51
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_7_Sub
 	obj_word OBJ_XACCEL, $0140
 	obj_word OBJ_YACCEL, $01a6
 	obj_end
 
 ObjInit_Croctopus_8::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $28
-	obj_byte OBJ_VAR_31, $2c
-	obj_byte OBJ_VAR_32, $44
-	obj_byte OBJ_VAR_33, $52
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_8_Sub
+	obj_byte CROCTOPUS_LEFT, $28
+	obj_byte CROCTOPUS_RIGHT, $2c
+	obj_byte CROCTOPUS_ABOVE, $44
+	obj_byte CROCTOPUS_BELOW, $52
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_8_Sub
 	obj_word OBJ_XACCEL, $0140
 	obj_word OBJ_YACCEL, $01fa
 	obj_end
 
 ObjInit_Croctopus_9::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $18
-	obj_byte OBJ_VAR_31, $1a
-	obj_byte OBJ_VAR_32, $45
-	obj_byte OBJ_VAR_33, $48
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_9_Sub
+	obj_byte CROCTOPUS_LEFT, $18
+	obj_byte CROCTOPUS_RIGHT, $1a
+	obj_byte CROCTOPUS_ABOVE, $45
+	obj_byte CROCTOPUS_BELOW, $48
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_9_Sub
 	obj_word OBJ_XACCEL, $0140
 	obj_word OBJ_YACCEL, $01a6
 	obj_end
 
 ObjInit_Croctopus_10::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $04
-	obj_byte OBJ_VAR_31, $08
-	obj_byte OBJ_VAR_32, $44
-	obj_byte OBJ_VAR_33, $48
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_10_Sub
+	obj_byte CROCTOPUS_LEFT, $04
+	obj_byte CROCTOPUS_RIGHT, $08
+	obj_byte CROCTOPUS_ABOVE, $44
+	obj_byte CROCTOPUS_BELOW, $48
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_10_Sub
 	obj_word OBJ_XACCEL, $0190
 	obj_word OBJ_YACCEL, $016c
 	obj_end
 
 ObjInit_Croctopus_11::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $0f
-	obj_byte OBJ_VAR_31, $11
-	obj_byte OBJ_VAR_32, $2a
-	obj_byte OBJ_VAR_33, $2e
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_11_Sub
+	obj_byte CROCTOPUS_LEFT, $0f
+	obj_byte CROCTOPUS_RIGHT, $11
+	obj_byte CROCTOPUS_ABOVE, $2a
+	obj_byte CROCTOPUS_BELOW, $2e
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_11_Sub
 	obj_word OBJ_XACCEL, $0150
 	obj_word OBJ_YACCEL, $0140
 	obj_end
 
 ObjInit_Croctopus_12::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $1b
-	obj_byte OBJ_VAR_31, $1e
-	obj_byte OBJ_VAR_32, $29
-	obj_byte OBJ_VAR_33, $2c
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_12_Sub
+	obj_byte CROCTOPUS_LEFT, $1b
+	obj_byte CROCTOPUS_RIGHT, $1e
+	obj_byte CROCTOPUS_ABOVE, $29
+	obj_byte CROCTOPUS_BELOW, $2c
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_12_Sub
 	obj_word OBJ_XACCEL, $0140
 	obj_word OBJ_YACCEL, $0140
 	obj_end
 
 ObjInit_Croctopus_13::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $21
-	obj_byte OBJ_VAR_31, $23
-	obj_byte OBJ_VAR_32, $2a
-	obj_byte OBJ_VAR_33, $2d
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_13_Sub
+	obj_byte CROCTOPUS_LEFT, $21
+	obj_byte CROCTOPUS_RIGHT, $23
+	obj_byte CROCTOPUS_ABOVE, $2a
+	obj_byte CROCTOPUS_BELOW, $2d
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_13_Sub
 	obj_word OBJ_XACCEL, $0160
 	obj_word OBJ_YACCEL, $01a6
 	obj_end
 
 ObjInit_Croctopus_14::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $17
-	obj_byte OBJ_VAR_31, $19
-	obj_byte OBJ_VAR_32, $19
-	obj_byte OBJ_VAR_33, $1c
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_14_Sub
+	obj_byte CROCTOPUS_LEFT, $17
+	obj_byte CROCTOPUS_RIGHT, $19
+	obj_byte CROCTOPUS_ABOVE, $19
+	obj_byte CROCTOPUS_BELOW, $1c
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_14_Sub
 	obj_word OBJ_XACCEL, $0140
 	obj_word OBJ_YACCEL, $01a6
 	obj_end
 
 ObjInit_Croctopus_15::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $07
-	obj_byte OBJ_VAR_31, $0a
-	obj_byte OBJ_VAR_32, $21
-	obj_byte OBJ_VAR_33, $22
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_15_Sub
+	obj_byte CROCTOPUS_LEFT, $07
+	obj_byte CROCTOPUS_RIGHT, $0a
+	obj_byte CROCTOPUS_ABOVE, $21
+	obj_byte CROCTOPUS_BELOW, $22
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_15_Sub
 	obj_word OBJ_XACCEL, $0160
 	obj_word OBJ_YACCEL, $016c
 	obj_end
 
 ObjInit_Croctopus_16::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $0f
-	obj_byte OBJ_VAR_31, $10
-	obj_byte OBJ_VAR_32, $13
-	obj_byte OBJ_VAR_33, $15
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_16_Sub
+	obj_byte CROCTOPUS_LEFT, $0f
+	obj_byte CROCTOPUS_RIGHT, $10
+	obj_byte CROCTOPUS_ABOVE, $13
+	obj_byte CROCTOPUS_BELOW, $15
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_16_Sub
 	obj_word OBJ_XACCEL, $0160
 	obj_word OBJ_YACCEL, $0180
 	obj_end
 
 ObjInit_Croctopus_17::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $17
-	obj_byte OBJ_VAR_31, $1a
-	obj_byte OBJ_VAR_32, $0b
-	obj_byte OBJ_VAR_33, $0d
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_17_Sub
+	obj_byte CROCTOPUS_LEFT, $17
+	obj_byte CROCTOPUS_RIGHT, $1a
+	obj_byte CROCTOPUS_ABOVE, $0b
+	obj_byte CROCTOPUS_BELOW, $0d
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_17_Sub
 	obj_word OBJ_XACCEL, $0160
 	obj_word OBJ_YACCEL, $01a6
 	obj_end
 
 ObjInit_Croctopus_18::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $25
-	obj_byte OBJ_VAR_31, $26
-	obj_byte OBJ_VAR_32, $0e
-	obj_byte OBJ_VAR_33, $15
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_18_Sub
+	obj_byte CROCTOPUS_LEFT, $25
+	obj_byte CROCTOPUS_RIGHT, $26
+	obj_byte CROCTOPUS_ABOVE, $0e
+	obj_byte CROCTOPUS_BELOW, $15
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_18_Sub
 	obj_word OBJ_XACCEL, $0160
 	obj_word OBJ_YACCEL, $01a6
 	obj_end
 
 ObjInit_Croctopus_19::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $1f
-	obj_byte OBJ_VAR_31, $2b
-	obj_byte OBJ_VAR_32, $01
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_19_Sub
+	obj_byte CROCTOPUS_LEFT, $1f
+	obj_byte CROCTOPUS_RIGHT, $2b
+	obj_byte CROCTOPUS_ABOVE, $01
+	obj_byte CROCTOPUS_BELOW, $07
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_19_Sub
 	obj_word OBJ_XACCEL, $0100
 	obj_word OBJ_YACCEL, $0100
 	obj_end
 
 ObjInit_Croctopus_20::
 	obj_include ObjInit_Croctopus_1
-	obj_byte OBJ_VAR_30, $1f
-	obj_byte OBJ_VAR_31, $2b
-	obj_byte OBJ_VAR_32, $01
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_2E, ObjScript_Croctopus_20_Sub
+	obj_byte CROCTOPUS_LEFT, $1f
+	obj_byte CROCTOPUS_RIGHT, $2b
+	obj_byte CROCTOPUS_ABOVE, $01
+	obj_byte CROCTOPUS_BELOW, $07
+	obj_word CROCTOPUS_SCRIPT, ObjScript_Croctopus_20_Sub
 	obj_word OBJ_XACCEL, $0100
 	obj_word OBJ_YACCEL, $0100
 	obj_end
 
 ObjInit_BarrelCannon_2::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $00
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $32
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $00
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $32
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_3::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $00
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $28
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $00
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $28
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_4::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $00
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $14
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $00
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $14
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_5::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $00
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $32
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $00
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $32
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_6::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $02
-	obj_byte OBJ_VAR_33, $05
-	obj_word OBJ_VAR_34, $0450
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $02
+	obj_byte CANNON_TURN_SPEED, $05
+	obj_word CANNON_LAUNCH_SPEED, $0450
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_7::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $40
-	obj_byte OBJ_VAR_32, $46
-	obj_byte OBJ_VAR_33, $01
-	obj_word OBJ_VAR_34, $0520
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $4850
+	obj_byte CANNON_OPTIONS, $40
+	obj_byte CANNON_AIM, $46
+	obj_byte CANNON_TURN_SPEED, $01
+	obj_word CANNON_LAUNCH_SPEED, $0520
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $4850
 	obj_end
 
 ObjInit_BarrelCannon_8::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $40
-	obj_byte OBJ_VAR_32, $26
-	obj_byte OBJ_VAR_33, $01
-	obj_word OBJ_VAR_34, $0520
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $4850
+	obj_byte CANNON_OPTIONS, $40
+	obj_byte CANNON_AIM, $26
+	obj_byte CANNON_TURN_SPEED, $01
+	obj_word CANNON_LAUNCH_SPEED, $0520
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $4850
 	obj_end
 
 ObjInit_BarrelCannon_9::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $40
-	obj_byte OBJ_VAR_32, $4a
-	obj_byte OBJ_VAR_33, $01
-	obj_word OBJ_VAR_34, $0520
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $4850
+	obj_byte CANNON_OPTIONS, $40
+	obj_byte CANNON_AIM, $4a
+	obj_byte CANNON_TURN_SPEED, $01
+	obj_word CANNON_LAUNCH_SPEED, $0520
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $4850
 	obj_end
 
 ObjInit_BarrelCannon_10::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $40
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $01
-	obj_word OBJ_VAR_34, $0520
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $4850
+	obj_byte CANNON_OPTIONS, $40
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $01
+	obj_word CANNON_LAUNCH_SPEED, $0520
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $4850
 	obj_end
 
 ObjInit_BarrelCannon_11::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $40
-	obj_byte OBJ_VAR_32, $e2
-	obj_byte OBJ_VAR_33, $01
-	obj_word OBJ_VAR_34, $0520
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $4850
+	obj_byte CANNON_OPTIONS, $40
+	obj_byte CANNON_AIM, $e2
+	obj_byte CANNON_TURN_SPEED, $01
+	obj_word CANNON_LAUNCH_SPEED, $0520
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $4850
 	obj_end
 
 ObjInit_BarrelCannon_12::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $40
-	obj_byte OBJ_VAR_32, $02
-	obj_byte OBJ_VAR_33, $01
-	obj_word OBJ_VAR_34, $0520
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $4850
+	obj_byte CANNON_OPTIONS, $40
+	obj_byte CANNON_AIM, $02
+	obj_byte CANNON_TURN_SPEED, $01
+	obj_word CANNON_LAUNCH_SPEED, $0520
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $4850
 	obj_end
 
 ObjInit_BarrelCannon_13::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $02
-	obj_byte OBJ_VAR_33, $05
-	obj_word OBJ_VAR_34, $0380
-	obj_byte OBJ_VAR_36, $28
-	obj_byte OBJ_VAR_37, $28
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $02
+	obj_byte CANNON_TURN_SPEED, $05
+	obj_word CANNON_LAUNCH_SPEED, $0380
+	obj_byte CANNON_COAST_TIME, $28
+	obj_byte CANNON_LOCK_TIME, $28
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_14::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $40
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0385
-	obj_byte OBJ_VAR_36, $19
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $40
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0385
+	obj_byte CANNON_COAST_TIME, $19
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_15::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $40
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0420
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $40
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0420
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_16::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $40
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0380
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $19
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $40
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0380
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $19
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_17::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $40
-	obj_byte OBJ_VAR_32, $e2
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0450
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $40
+	obj_byte CANNON_AIM, $e2
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0450
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_18::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $40
-	obj_byte OBJ_VAR_32, $e2
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0350
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $40
+	obj_byte CANNON_AIM, $e2
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0350
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_19::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $40
-	obj_byte OBJ_VAR_32, $e2
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0350
-	obj_byte OBJ_VAR_36, $07
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $40
+	obj_byte CANNON_AIM, $e2
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0350
+	obj_byte CANNON_COAST_TIME, $07
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_20::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $40
-	obj_byte OBJ_VAR_32, $6a
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0450
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $1c1e
+	obj_byte CANNON_OPTIONS, $40
+	obj_byte CANNON_AIM, $6a
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0450
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $1c1e
 	obj_end
 
 ObjInit_BarrelCannon_21::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $40
-	obj_byte OBJ_VAR_32, $e2
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0450
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $40
+	obj_byte CANNON_AIM, $e2
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0450
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_22::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $0a
-	obj_byte OBJ_VAR_32, $03
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $27
-	obj_byte OBJ_VAR_37, $5a
-	obj_word OBJ_VAR_3A, $5f0f
+	obj_byte CANNON_OPTIONS, $0a
+	obj_byte CANNON_AIM, $03
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $27
+	obj_byte CANNON_LOCK_TIME, $5a
+	obj_word CANNON_CAMERA, $5f0f
 	obj_end
 
 ObjInit_BarrelCannon_23::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $0a
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $64
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $0a
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $64
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_24::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $0a
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $64
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $0a
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $64
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_25::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $0a
-	obj_byte OBJ_VAR_32, $c0
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $32
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $0a
+	obj_byte CANNON_AIM, $c0
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $32
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_26::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $0a
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $3c
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $0a
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $3c
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_27::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $84
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0450
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $84
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0450
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_28::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $83
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0450
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $83
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0450
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_29::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $e4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0450
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $e4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0450
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_30::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $0f
-	obj_byte OBJ_VAR_37, $28
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $0f
+	obj_byte CANNON_LOCK_TIME, $28
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_31::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0375
-	obj_byte OBJ_VAR_36, $19
-	obj_byte OBJ_VAR_37, $14
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0375
+	obj_byte CANNON_COAST_TIME, $19
+	obj_byte CANNON_LOCK_TIME, $14
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_32::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $0e
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0450
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $7381
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $0e
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0450
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $7381
 	obj_end
 
 ObjInit_BarrelCannon_33::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0300
-	obj_byte OBJ_VAR_36, $19
-	obj_byte OBJ_VAR_37, $28
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0300
+	obj_byte CANNON_COAST_TIME, $19
+	obj_byte CANNON_LOCK_TIME, $28
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_34::
 	obj_word OBJ_TARGET_XVEL, $0170
-	obj_word OBJ_VAR_2E, $0046
-	obj_word OBJ_VAR_30, $0046
+	obj_word RANGE_PLUS, $0046
+	obj_word RANGE_MINUS, $0046
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $03
-	obj_byte OBJ_VAR_32, $88
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $01
-	obj_byte OBJ_VAR_37, $01
-	obj_word OBJ_VAR_3A, $0a50
+	obj_byte CANNON_OPTIONS, $03
+	obj_byte CANNON_AIM, $88
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $01
+	obj_byte CANNON_LOCK_TIME, $01
+	obj_word CANNON_CAMERA, $0a50
 	obj_end
 
 ObjInit_BarrelCannon_35::
 	obj_word OBJ_TARGET_XVEL, $0200
-	obj_word OBJ_VAR_2E, $0078
-	obj_word OBJ_VAR_30, $0000
+	obj_word RANGE_PLUS, $0078
+	obj_word RANGE_MINUS, $0000
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $01
-	obj_byte OBJ_VAR_37, $01
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $01
+	obj_byte CANNON_LOCK_TIME, $01
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_36::
 	obj_word OBJ_TARGET_XVEL, $0110
-	obj_word OBJ_VAR_2E, $0078
-	obj_word OBJ_VAR_30, $0000
+	obj_word RANGE_PLUS, $0078
+	obj_word RANGE_MINUS, $0000
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_37::
 	obj_word OBJ_TARGET_XVEL, $0110
-	obj_word OBJ_VAR_2E, $0078
-	obj_word OBJ_VAR_30, $0000
+	obj_word RANGE_PLUS, $0078
+	obj_word RANGE_MINUS, $0000
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $88
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $01
-	obj_byte OBJ_VAR_37, $01
-	obj_word OBJ_VAR_3A, $0a50
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $88
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $01
+	obj_byte CANNON_LOCK_TIME, $01
+	obj_word CANNON_CAMERA, $0a50
 	obj_end
 
 ObjInit_BarrelCannon_38::
 	obj_word OBJ_TARGET_YVEL, $fe00
-	obj_word OBJ_VAR_2E, $0078
-	obj_word OBJ_VAR_30, $0000
+	obj_word RANGE_PLUS, $0078
+	obj_word RANGE_MINUS, $0000
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $03
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $01
-	obj_byte OBJ_VAR_37, $01
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $03
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $01
+	obj_byte CANNON_LOCK_TIME, $01
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_39::
 	obj_word OBJ_TARGET_YVEL, $fef0
-	obj_word OBJ_VAR_2E, $0000
-	obj_word OBJ_VAR_30, $0064
+	obj_word RANGE_PLUS, $0000
+	obj_word RANGE_MINUS, $0064
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $0f
-	obj_byte OBJ_VAR_37, $0f
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $0f
+	obj_byte CANNON_LOCK_TIME, $0f
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_40::
 	obj_word OBJ_TARGET_XVEL, $0110
-	obj_word OBJ_VAR_2E, $005a
-	obj_word OBJ_VAR_30, $0026
+	obj_word RANGE_PLUS, $005a
+	obj_word RANGE_MINUS, $0026
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $03
-	obj_byte OBJ_VAR_32, $c8
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $01
-	obj_byte OBJ_VAR_37, $01
-	obj_word OBJ_VAR_3A, $0a50
+	obj_byte CANNON_OPTIONS, $03
+	obj_byte CANNON_AIM, $c8
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $01
+	obj_byte CANNON_LOCK_TIME, $01
+	obj_word CANNON_CAMERA, $0a50
 	obj_end
 
 ObjInit_BarrelCannon_41::
 	obj_word OBJ_TARGET_YVEL, $ff00
 	obj_word OBJ_TARGET_XVEL, $0100
-	obj_word OBJ_VAR_2E, $003f
-	obj_word OBJ_VAR_30, $000c
+	obj_word RANGE_PLUS, $003f
+	obj_word RANGE_MINUS, $000c
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $06
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $3c
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $1c1e
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $06
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $3c
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $1c1e
 	obj_end
 
 ObjInit_BarrelCannon_42::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $00
-	obj_byte OBJ_VAR_32, $e4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $00
+	obj_byte CANNON_AIM, $e4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_43::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $00
-	obj_byte OBJ_VAR_32, $a4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $32
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $00
+	obj_byte CANNON_AIM, $a4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $32
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_44::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $00
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $32
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $00
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $32
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_45::
 	obj_word OBJ_TARGET_YVEL, $0150
-	obj_word OBJ_VAR_2E, $0076
-	obj_word OBJ_VAR_30, $0018
+	obj_word RANGE_PLUS, $0076
+	obj_word RANGE_MINUS, $0018
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $32
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $32
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_46::
 	obj_word OBJ_TARGET_YVEL, $0110
-	obj_word OBJ_VAR_2E, $0099
-	obj_word OBJ_VAR_30, $0000
+	obj_word RANGE_PLUS, $0099
+	obj_word RANGE_MINUS, $0000
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $32
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $32
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_47::
 	obj_word OBJ_TARGET_YVEL, $fe80
-	obj_word OBJ_VAR_2E, $000c
-	obj_word OBJ_VAR_30, $0055
+	obj_word RANGE_PLUS, $000c
+	obj_word RANGE_MINUS, $0055
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $0f
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $0f
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_48::
 	obj_word OBJ_TARGET_XVEL, $0250
-	obj_word OBJ_VAR_2E, $0082
-	obj_word OBJ_VAR_30, $0000
+	obj_word RANGE_PLUS, $0082
+	obj_word RANGE_MINUS, $0000
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $0f
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $0f
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_49::
 	obj_word OBJ_TARGET_XVEL, $0250
-	obj_word OBJ_VAR_2E, $0082
-	obj_word OBJ_VAR_30, $0000
+	obj_word RANGE_PLUS, $0082
+	obj_word RANGE_MINUS, $0000
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $88
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $0f
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $0a50
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $88
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $0f
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $0a50
 	obj_end
 
 ObjInit_BarrelCannon_50::
 	obj_word OBJ_TARGET_XVEL, $0250
-	obj_word OBJ_VAR_2E, $0082
-	obj_word OBJ_VAR_30, $0000
+	obj_word RANGE_PLUS, $0082
+	obj_word RANGE_MINUS, $0000
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $08
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $0f
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $0a50
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $08
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $0f
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $0a50
 	obj_end
 
 ObjInit_BarrelCannon_51::
 	obj_word OBJ_TARGET_XVEL, $0250
-	obj_word OBJ_VAR_2E, $0082
-	obj_word OBJ_VAR_30, $0000
+	obj_word RANGE_PLUS, $0082
+	obj_word RANGE_MINUS, $0000
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $80
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $0f
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $80
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $0f
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_52::
 	obj_word OBJ_TARGET_YVEL, $fe00
 	obj_word OBJ_TARGET_XVEL, $0200
-	obj_word OBJ_VAR_2E, $003c
-	obj_word OBJ_VAR_30, $0014
+	obj_word RANGE_PLUS, $003c
+	obj_word RANGE_MINUS, $0014
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $c6
-	obj_byte OBJ_VAR_33, $08
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $0f
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $1c1e
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $c6
+	obj_byte CANNON_TURN_SPEED, $08
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $0f
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $1c1e
 	obj_end
 
 ObjInit_BarrelCannon_53::
 	obj_word OBJ_TARGET_YVEL, $0200
 	obj_word OBJ_TARGET_XVEL, $0200
-	obj_word OBJ_VAR_2E, $003c
-	obj_word OBJ_VAR_30, $0014
+	obj_word RANGE_PLUS, $003c
+	obj_word RANGE_MINUS, $0014
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $e2
-	obj_byte OBJ_VAR_33, $08
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $0f
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $e2
+	obj_byte CANNON_TURN_SPEED, $08
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $0f
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_54::
 	obj_word OBJ_TARGET_YVEL, $fe00
 	obj_word OBJ_TARGET_XVEL, $0200
-	obj_word OBJ_VAR_2E, $003c
-	obj_word OBJ_VAR_30, $0014
+	obj_word RANGE_PLUS, $003c
+	obj_word RANGE_MINUS, $0014
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $a6
-	obj_byte OBJ_VAR_33, $08
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $0f
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $1c1e
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $a6
+	obj_byte CANNON_TURN_SPEED, $08
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $0f
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $1c1e
 	obj_end
 
 ObjInit_BarrelCannon_55::
 	obj_word OBJ_TARGET_XVEL, $0200
-	obj_word OBJ_VAR_2E, $002d
-	obj_word OBJ_VAR_30, $002d
+	obj_word RANGE_PLUS, $002d
+	obj_word RANGE_MINUS, $002d
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $03
-	obj_byte OBJ_VAR_32, $88
-	obj_byte OBJ_VAR_33, $08
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $0f
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $0a50
+	obj_byte CANNON_OPTIONS, $03
+	obj_byte CANNON_AIM, $88
+	obj_byte CANNON_TURN_SPEED, $08
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $0f
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $0a50
 	obj_end
 
 ObjInit_BarrelCannon_56::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $e4
-	obj_byte OBJ_VAR_33, $05
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $e4
+	obj_byte CANNON_TURN_SPEED, $05
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_57::
 	obj_word OBJ_TARGET_YVEL, $fe00
-	obj_word OBJ_VAR_2E, $0018
-	obj_word OBJ_VAR_30, $0079
+	obj_word RANGE_PLUS, $0018
+	obj_word RANGE_MINUS, $0079
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $08
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $14
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $08
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $14
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_58::
 	obj_word OBJ_TARGET_YVEL, $fe00
-	obj_word OBJ_VAR_2E, $004b
-	obj_word OBJ_VAR_30, $004b
+	obj_word RANGE_PLUS, $004b
+	obj_word RANGE_MINUS, $004b
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $08
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $14
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $08
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $14
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_59::
 	obj_word OBJ_TARGET_YVEL, $fde0
-	obj_word OBJ_VAR_2E, $0000
-	obj_word OBJ_VAR_30, $0070
+	obj_word RANGE_PLUS, $0000
+	obj_word RANGE_MINUS, $0070
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $03
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $08
-	obj_word OBJ_VAR_34, $0270
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $03
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $08
+	obj_word CANNON_LAUNCH_SPEED, $0270
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_60::
 	obj_word OBJ_TARGET_YVEL, $0220
-	obj_word OBJ_VAR_2E, $0070
-	obj_word OBJ_VAR_30, $0000
+	obj_word RANGE_PLUS, $0070
+	obj_word RANGE_MINUS, $0000
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $03
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $08
-	obj_word OBJ_VAR_34, $0270
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $03
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $08
+	obj_word CANNON_LAUNCH_SPEED, $0270
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_61::
 	obj_word OBJ_TARGET_YVEL, $0160
-	obj_word OBJ_VAR_2E, $003e
-	obj_word OBJ_VAR_30, $003e
+	obj_word RANGE_PLUS, $003e
+	obj_word RANGE_MINUS, $003e
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $03
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $08
-	obj_word OBJ_VAR_34, $0380
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $14
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $03
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $08
+	obj_word CANNON_LAUNCH_SPEED, $0380
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $14
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_62::
 	obj_word OBJ_TARGET_YVEL, $0165
-	obj_word OBJ_VAR_2E, $001e
-	obj_word OBJ_VAR_30, $001e
+	obj_word RANGE_PLUS, $001e
+	obj_word RANGE_MINUS, $001e
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $14
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $14
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_63::
 	obj_word OBJ_TARGET_YVEL, $fe87
-	obj_word OBJ_VAR_2E, $0026
-	obj_word OBJ_VAR_30, $0026
+	obj_word RANGE_PLUS, $0026
+	obj_word RANGE_MINUS, $0026
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $14
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $14
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_64::
 	obj_word OBJ_TARGET_YVEL, $0193
-	obj_word OBJ_VAR_2E, $002e
-	obj_word OBJ_VAR_30, $002e
+	obj_word RANGE_PLUS, $002e
+	obj_word RANGE_MINUS, $002e
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $14
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $14
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_65::
 	obj_word OBJ_TARGET_YVEL, $fdf9
-	obj_word OBJ_VAR_2E, $0036
-	obj_word OBJ_VAR_30, $0036
+	obj_word RANGE_PLUS, $0036
+	obj_word RANGE_MINUS, $0036
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $14
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $14
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_66::
 	obj_word OBJ_TARGET_YVEL, $0221
-	obj_word OBJ_VAR_2E, $003e
-	obj_word OBJ_VAR_30, $003e
+	obj_word RANGE_PLUS, $003e
+	obj_word RANGE_MINUS, $003e
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $14
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $14
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_67::
 	obj_word OBJ_TARGET_YVEL, $0236
-	obj_word OBJ_VAR_2E, $003e
-	obj_word OBJ_VAR_30, $003e
+	obj_word RANGE_PLUS, $003e
+	obj_word RANGE_MINUS, $003e
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0330
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $14
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0330
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $14
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_68::
 	obj_word OBJ_TARGET_YVEL, $fdca
-	obj_word OBJ_VAR_2E, $003e
-	obj_word OBJ_VAR_30, $003e
+	obj_word RANGE_PLUS, $003e
+	obj_word RANGE_MINUS, $003e
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $14
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $14
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_69::
 	obj_word OBJ_TARGET_YVEL, $0200
-	obj_word OBJ_VAR_2E, $0078
-	obj_word OBJ_VAR_30, $001e
+	obj_word RANGE_PLUS, $0078
+	obj_word RANGE_MINUS, $001e
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $08
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $14
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $08
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $14
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_70::
 	obj_word OBJ_TARGET_YVEL, $0200
-	obj_word OBJ_VAR_2E, $004b
-	obj_word OBJ_VAR_30, $004b
+	obj_word RANGE_PLUS, $004b
+	obj_word RANGE_MINUS, $004b
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $08
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $14
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $08
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $14
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_71::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $20
-	obj_byte OBJ_VAR_32, $88
-	obj_byte OBJ_VAR_33, $03
-	obj_word OBJ_VAR_34, $0540
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $2d
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $20
+	obj_byte CANNON_AIM, $88
+	obj_byte CANNON_TURN_SPEED, $03
+	obj_word CANNON_LAUNCH_SPEED, $0540
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $2d
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_72::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $20
-	obj_byte OBJ_VAR_32, $cc
-	obj_byte OBJ_VAR_33, $03
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $37
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $20
+	obj_byte CANNON_AIM, $cc
+	obj_byte CANNON_TURN_SPEED, $03
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $37
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_73::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $20
-	obj_byte OBJ_VAR_32, $88
-	obj_byte OBJ_VAR_33, $03
-	obj_word OBJ_VAR_34, $0290
-	obj_byte OBJ_VAR_36, $0a
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $20
+	obj_byte CANNON_AIM, $88
+	obj_byte CANNON_TURN_SPEED, $03
+	obj_word CANNON_LAUNCH_SPEED, $0290
+	obj_byte CANNON_COAST_TIME, $0a
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_74::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $20
-	obj_byte OBJ_VAR_32, $cc
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0440
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $46
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $20
+	obj_byte CANNON_AIM, $cc
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0440
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $46
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_75::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $20
-	obj_byte OBJ_VAR_32, $cc
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $19
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $20
+	obj_byte CANNON_AIM, $cc
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $19
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_76::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $20
-	obj_byte OBJ_VAR_32, $ee
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0440
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $46
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $20
+	obj_byte CANNON_AIM, $ee
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0440
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $46
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_77::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $20
-	obj_byte OBJ_VAR_32, $cc
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0440
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $46
-	obj_word OBJ_VAR_3A, $1c1e
+	obj_byte CANNON_OPTIONS, $20
+	obj_byte CANNON_AIM, $cc
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0440
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $46
+	obj_word CANNON_CAMERA, $1c1e
 	obj_end
 
 ObjInit_BarrelCannon_78::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $20
-	obj_byte OBJ_VAR_32, $aa
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0440
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $46
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $20
+	obj_byte CANNON_AIM, $aa
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0440
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $46
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_79::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $20
-	obj_byte OBJ_VAR_32, $aa
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0440
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $46
-	obj_word OBJ_VAR_3A, $1c1e
+	obj_byte CANNON_OPTIONS, $20
+	obj_byte CANNON_AIM, $aa
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0440
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $46
+	obj_word CANNON_CAMERA, $1c1e
 	obj_end
 
 ObjInit_BarrelCannon_80::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $20
-	obj_byte OBJ_VAR_32, $aa
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0420
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $46
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $20
+	obj_byte CANNON_AIM, $aa
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0420
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $46
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_81::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $20
-	obj_byte OBJ_VAR_32, $ee
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0440
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $46
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $20
+	obj_byte CANNON_AIM, $ee
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0440
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $46
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_82::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $20
-	obj_byte OBJ_VAR_32, $cc
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $0a50
+	obj_byte CANNON_OPTIONS, $20
+	obj_byte CANNON_AIM, $cc
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $0a50
 	obj_end
 
 ObjInit_BarrelCannon_83::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $20
-	obj_byte OBJ_VAR_32, $88
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_3A, $8650
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $32
+	obj_byte CANNON_OPTIONS, $20
+	obj_byte CANNON_AIM, $88
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_CAMERA, $8650
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $32
 	obj_end
 
 ObjInit_BarrelCannon_84::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $20
-	obj_byte OBJ_VAR_32, $88
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_3A, $0a50
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $32
+	obj_byte CANNON_OPTIONS, $20
+	obj_byte CANNON_AIM, $88
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_CAMERA, $0a50
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $32
 	obj_end
 
 ObjInit_BarrelCannon_85::
 	obj_word OBJ_TARGET_YVEL, $fea0
-	obj_word OBJ_VAR_2E, $0035
-	obj_word OBJ_VAR_30, $0037
+	obj_word RANGE_PLUS, $0035
+	obj_word RANGE_MINUS, $0037
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $22
-	obj_byte OBJ_VAR_32, $cc
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0440
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $46
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $22
+	obj_byte CANNON_AIM, $cc
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0440
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $46
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_86::
 	obj_word OBJ_TARGET_XVEL, $0200
-	obj_word OBJ_VAR_2E, $0032
-	obj_word OBJ_VAR_30, $0032
+	obj_word RANGE_PLUS, $0032
+	obj_word RANGE_MINUS, $0032
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $23
-	obj_byte OBJ_VAR_32, $cc
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $28
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $23
+	obj_byte CANNON_AIM, $cc
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $28
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_87::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $88
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $01
-	obj_byte OBJ_VAR_37, $01
-	obj_word OBJ_VAR_3A, $0a50
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $88
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $01
+	obj_byte CANNON_LOCK_TIME, $01
+	obj_word CANNON_CAMERA, $0a50
 	obj_end
 
 ObjInit_BarrelCannon_88::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $4c
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $0a50
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $4c
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $0a50
 	obj_end
 
 ObjInit_BarrelCannon_89::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $82
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $82
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_90::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $ae
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $7381
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $ae
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $7381
 	obj_end
 
 ObjInit_BarrelCannon_91::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $64
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $0a50
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $64
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $0a50
 	obj_end
 
 ObjInit_BarrelCannon_92::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $82
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $82
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_93::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $48
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $0a50
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $48
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $0a50
 	obj_end
 
 ObjInit_BarrelCannon_94::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $0a
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $1c81
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $0a
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $1c81
 	obj_end
 
 ObjInit_BarrelCannon_95::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $24
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $24
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_96::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $48
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $0a50
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $48
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $0a50
 	obj_end
 
 ObjInit_BarrelCannon_97::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $88
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0200
-	obj_byte OBJ_VAR_36, $96
-	obj_byte OBJ_VAR_37, $96
-	obj_word OBJ_VAR_3A, $0a50
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $88
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0200
+	obj_byte CANNON_COAST_TIME, $96
+	obj_byte CANNON_LOCK_TIME, $96
+	obj_word CANNON_CAMERA, $0a50
 	obj_end
 
 ObjInit_BarrelCannon_98::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $01
-	obj_byte OBJ_VAR_37, $01
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $01
+	obj_byte CANNON_LOCK_TIME, $01
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_99::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0350
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $32
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0350
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $32
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_100::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0550
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0550
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_101::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $88
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0350
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $88
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0350
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_102::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0200
-	obj_byte OBJ_VAR_36, $96
-	obj_byte OBJ_VAR_37, $96
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0200
+	obj_byte CANNON_COAST_TIME, $96
+	obj_byte CANNON_LOCK_TIME, $96
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_103::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0520
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0520
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_104::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $88
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0520
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $0a50
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $88
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0520
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $0a50
 	obj_end
 
 ObjInit_BarrelCannon_105::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0520
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0520
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_106::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $0c
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0520
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $4895
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $0c
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0520
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $4895
 	obj_end
 
 ObjInit_BarrelCannon_107::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $02
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0520
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $02
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0520
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_108::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $0e
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0520
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $7381
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $0e
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0520
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $7381
 	obj_end
 
 ObjInit_BarrelCannon_109::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_110::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $0c
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0200
-	obj_byte OBJ_VAR_36, $50
-	obj_byte OBJ_VAR_37, $2d
-	obj_word OBJ_VAR_3A, $4895
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $0c
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0200
+	obj_byte CANNON_COAST_TIME, $50
+	obj_byte CANNON_LOCK_TIME, $2d
+	obj_word CANNON_CAMERA, $4895
 	obj_end
 
 ObjInit_BarrelCannon_111::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0550
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0550
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_112::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $82
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0318
-	obj_byte OBJ_VAR_36, $09
-	obj_byte OBJ_VAR_37, $28
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $82
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0318
+	obj_byte CANNON_COAST_TIME, $09
+	obj_byte CANNON_LOCK_TIME, $28
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_113::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $82
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $3c
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $82
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $3c
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_114::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0360
-	obj_byte OBJ_VAR_36, $0c
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0360
+	obj_byte CANNON_COAST_TIME, $0c
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_115::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $02
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $3c
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $02
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $3c
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_116::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $88
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $01
-	obj_byte OBJ_VAR_37, $01
-	obj_word OBJ_VAR_3A, $0a50
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $88
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $01
+	obj_byte CANNON_LOCK_TIME, $01
+	obj_word CANNON_CAMERA, $0a50
 	obj_end
 
 ObjInit_BarrelCannon_117::
 	obj_word OBJ_TARGET_YVEL, $ff70
-	obj_word OBJ_VAR_2E, $0000
-	obj_word OBJ_VAR_30, $0064
+	obj_word RANGE_PLUS, $0000
+	obj_word RANGE_MINUS, $0064
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $c0
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $3c
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $c0
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $3c
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_118::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $84
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $64
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $84
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $64
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_119::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $84
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $4b
-	obj_byte OBJ_VAR_37, $4b
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $84
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $4b
+	obj_byte CANNON_LOCK_TIME, $4b
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_120::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $84
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $0a
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $84
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $0a
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_121::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $c8
-	obj_byte OBJ_VAR_37, $c8
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $c8
+	obj_byte CANNON_LOCK_TIME, $c8
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_122::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $c8
-	obj_byte OBJ_VAR_37, $c8
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $c8
+	obj_byte CANNON_LOCK_TIME, $c8
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_123::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $a4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0440
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $46
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $a4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0440
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $46
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_124::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $c2
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0440
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $46
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $c2
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0440
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $46
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_125::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $a8
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0440
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $46
-	obj_word OBJ_VAR_3A, $0a50
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $a8
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0440
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $46
+	obj_word CANNON_CAMERA, $0a50
 	obj_end
 
 ObjInit_BarrelCannon_126::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $82
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0340
-	obj_byte OBJ_VAR_36, $19
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $82
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0340
+	obj_byte CANNON_COAST_TIME, $19
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_127::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $a6
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0440
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $46
-	obj_word OBJ_VAR_3A, $1c1e
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $a6
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0440
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $46
+	obj_word CANNON_CAMERA, $1c1e
 	obj_end
 
 ObjInit_BarrelCannon_128::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $02
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0440
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $46
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $02
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0440
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $46
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_129::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $c2
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0380
-	obj_byte OBJ_VAR_36, $12
-	obj_byte OBJ_VAR_37, $19
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $c2
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0380
+	obj_byte CANNON_COAST_TIME, $12
+	obj_byte CANNON_LOCK_TIME, $19
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_130::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $85
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0740
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $300f
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $85
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0740
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $300f
 	obj_end
 
 ObjInit_BarrelCannon_131::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $c7
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $0e35
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $c7
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $0e35
 	obj_end
 
 ObjInit_BarrelCannon_132::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $a6
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $64
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $1c1e
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $a6
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $64
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $1c1e
 	obj_end
 
 ObjInit_BarrelCannon_133::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $e2
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $64
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $e2
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $64
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_134::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $a3
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $5f0f
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $a3
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $5f0f
 	obj_end
 
 ObjInit_BarrelCannon_135::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $c6
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $1c1e
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $c6
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $1c1e
 	obj_end
 
 ObjInit_BarrelCannon_136::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_137::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0250
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0250
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_138::
 	obj_word OBJ_TARGET_XVEL, $fef0
-	obj_word OBJ_VAR_2E, $0046
-	obj_word OBJ_VAR_30, $0046
+	obj_word RANGE_PLUS, $0046
+	obj_word RANGE_MINUS, $0046
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $0b
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $3c
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $0b
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $3c
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_139::
 	obj_word OBJ_TARGET_YVEL, $0100
-	obj_word OBJ_VAR_2E, $0064
-	obj_word OBJ_VAR_30, $0000
+	obj_word RANGE_PLUS, $0064
+	obj_word RANGE_MINUS, $0000
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $03
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $03
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_140::
 	obj_word OBJ_TARGET_YVEL, $0170
-	obj_word OBJ_VAR_2E, $0019
-	obj_word OBJ_VAR_30, $002a
+	obj_word RANGE_PLUS, $0019
+	obj_word RANGE_MINUS, $002a
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $0b
-	obj_byte OBJ_VAR_32, $c0
-	obj_byte OBJ_VAR_33, $08
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $0b
+	obj_byte CANNON_AIM, $c0
+	obj_byte CANNON_TURN_SPEED, $08
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_141::
 	obj_word OBJ_TARGET_XVEL, $0200
-	obj_word OBJ_VAR_2E, $0046
-	obj_word OBJ_VAR_30, $0046
+	obj_word RANGE_PLUS, $0046
+	obj_word RANGE_MINUS, $0046
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $0b
-	obj_byte OBJ_VAR_32, $c0
-	obj_byte OBJ_VAR_33, $08
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $78
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $0b
+	obj_byte CANNON_AIM, $c0
+	obj_byte CANNON_TURN_SPEED, $08
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $78
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_142::
 	obj_word OBJ_TARGET_XVEL, $0200
-	obj_word OBJ_VAR_2E, $0046
-	obj_word OBJ_VAR_30, $0046
+	obj_word RANGE_PLUS, $0046
+	obj_word RANGE_MINUS, $0046
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $0b
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $08
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $78
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $0b
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $08
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $78
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_143::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $01
-	obj_byte OBJ_VAR_37, $01
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $01
+	obj_byte CANNON_LOCK_TIME, $01
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_144::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $19
-	obj_byte OBJ_VAR_37, $19
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $19
+	obj_byte CANNON_LOCK_TIME, $19
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_145::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $ee
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $01
-	obj_byte OBJ_VAR_37, $01
-	obj_word OBJ_VAR_3A, $7381
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $ee
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $01
+	obj_byte CANNON_LOCK_TIME, $01
+	obj_word CANNON_CAMERA, $7381
 	obj_end
 
 ObjInit_BarrelCannon_146::
 	obj_word OBJ_TARGET_YVEL, $ff00
-	obj_word OBJ_VAR_2E, $0050
-	obj_word OBJ_VAR_30, $0000
+	obj_word RANGE_PLUS, $0050
+	obj_word RANGE_MINUS, $0000
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $c0
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $3c
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $c0
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $3c
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_147::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $00
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0400
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $0f
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $00
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0400
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $0f
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_148::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $84
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $84
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_149::
 	obj_word OBJ_TARGET_XVEL, $0160
-	obj_word OBJ_VAR_2E, $0064
-	obj_word OBJ_VAR_30, $0000
+	obj_word RANGE_PLUS, $0064
+	obj_word RANGE_MINUS, $0000
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $0b
-	obj_byte OBJ_VAR_32, $84
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $3c
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $0b
+	obj_byte CANNON_AIM, $84
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $3c
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_150::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $8c
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $3c
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $4895
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $8c
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $3c
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $4895
 	obj_end
 
 ObjInit_BarrelCannon_151::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $c8
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $01
-	obj_byte OBJ_VAR_37, $01
-	obj_word OBJ_VAR_3A, $0a50
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $c8
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $01
+	obj_byte CANNON_LOCK_TIME, $01
+	obj_word CANNON_CAMERA, $0a50
 	obj_end
 
 ObjInit_BarrelCannon_152::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $01
-	obj_byte OBJ_VAR_37, $01
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $01
+	obj_byte CANNON_LOCK_TIME, $01
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_153::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $02
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $3c
-	obj_byte OBJ_VAR_37, $3c
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $02
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $3c
+	obj_byte CANNON_LOCK_TIME, $3c
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_154::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $c6
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $3c
-	obj_byte OBJ_VAR_37, $3c
-	obj_word OBJ_VAR_3A, $1c1e
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $c6
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $3c
+	obj_byte CANNON_LOCK_TIME, $3c
+	obj_word CANNON_CAMERA, $1c1e
 	obj_end
 
 ObjInit_BarrelCannon_155::
 	obj_word OBJ_TARGET_XVEL, $0130
-	obj_word OBJ_VAR_2E, $0050
-	obj_word OBJ_VAR_30, $000b
+	obj_word RANGE_PLUS, $0050
+	obj_word RANGE_MINUS, $000b
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $c8
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $0a50
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $c8
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $0a50
 	obj_end
 
 ObjInit_BarrelCannon_156::
 	obj_word OBJ_TARGET_XVEL, $0160
-	obj_word OBJ_VAR_2E, $0032
-	obj_word OBJ_VAR_30, $0032
+	obj_word RANGE_PLUS, $0032
+	obj_word RANGE_MINUS, $0032
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $02
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $32
-	obj_byte OBJ_VAR_37, $b4
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $02
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $32
+	obj_byte CANNON_LOCK_TIME, $b4
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_157::
 	obj_word OBJ_TARGET_XVEL, $0130
-	obj_word OBJ_VAR_2E, $0034
-	obj_word OBJ_VAR_30, $0034
+	obj_word RANGE_PLUS, $0034
+	obj_word RANGE_MINUS, $0034
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $43
-	obj_byte OBJ_VAR_32, $e2
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $28
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $43
+	obj_byte CANNON_AIM, $e2
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $28
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_158::
 	obj_word OBJ_TARGET_XVEL, $0130
-	obj_word OBJ_VAR_2E, $0030
-	obj_word OBJ_VAR_30, $0030
+	obj_word RANGE_PLUS, $0030
+	obj_word RANGE_MINUS, $0030
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $43
-	obj_byte OBJ_VAR_32, $e2
-	obj_byte OBJ_VAR_33, $02
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $28
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $43
+	obj_byte CANNON_AIM, $e2
+	obj_byte CANNON_TURN_SPEED, $02
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $28
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_159::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $86
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $01
-	obj_byte OBJ_VAR_37, $01
-	obj_word OBJ_VAR_3A, $1c1e
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $86
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $01
+	obj_byte CANNON_LOCK_TIME, $01
+	obj_word CANNON_CAMERA, $1c1e
 	obj_end
 
 ObjInit_BarrelCannon_160::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $c2
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $c2
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_161::
 	obj_word OBJ_TARGET_XVEL, $0110
-	obj_word OBJ_VAR_2E, $0050
-	obj_word OBJ_VAR_30, $0050
+	obj_word RANGE_PLUS, $0050
+	obj_word RANGE_MINUS, $0050
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_162::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $c3
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $14
-	obj_word OBJ_VAR_3A, $5f0f
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $c3
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $14
+	obj_word CANNON_CAMERA, $5f0f
 	obj_end
 
 ObjInit_BarrelCannon_163::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $c3
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0480
-	obj_byte OBJ_VAR_36, $19
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $5f0f
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $c3
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0480
+	obj_byte CANNON_COAST_TIME, $19
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $5f0f
 	obj_end
 
 ObjInit_BarrelCannon_164::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $a4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $3c
-	obj_byte OBJ_VAR_37, $3c
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $a4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $3c
+	obj_byte CANNON_LOCK_TIME, $3c
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_165::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $c2
-	obj_byte OBJ_VAR_33, $04
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $01
-	obj_byte OBJ_VAR_37, $01
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $c2
+	obj_byte CANNON_TURN_SPEED, $04
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $01
+	obj_byte CANNON_LOCK_TIME, $01
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_166::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $02
-	obj_byte OBJ_VAR_33, $04
-	obj_word OBJ_VAR_34, $0240
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $02
+	obj_byte CANNON_TURN_SPEED, $04
+	obj_word CANNON_LAUNCH_SPEED, $0240
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_167::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $02
-	obj_byte OBJ_VAR_33, $04
-	obj_word OBJ_VAR_34, $0480
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $02
+	obj_byte CANNON_TURN_SPEED, $04
+	obj_word CANNON_LAUNCH_SPEED, $0480
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_168::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $04
-	obj_word OBJ_VAR_34, $0240
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $04
+	obj_word CANNON_LAUNCH_SPEED, $0240
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_169::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $44
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $01
-	obj_byte OBJ_VAR_37, $01
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $44
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $01
+	obj_byte CANNON_LOCK_TIME, $01
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_170::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $84
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $b4
-	obj_byte OBJ_VAR_37, $b4
-	obj_word OBJ_VAR_3A, $1c1e
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $84
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $b4
+	obj_byte CANNON_LOCK_TIME, $b4
+	obj_word CANNON_CAMERA, $1c1e
 	obj_end
 
 ObjInit_BarrelCannon_171::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $b4
-	obj_byte OBJ_VAR_37, $b4
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $b4
+	obj_byte CANNON_LOCK_TIME, $b4
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_172::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $c4
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0440
-	obj_byte OBJ_VAR_36, $14
-	obj_byte OBJ_VAR_37, $46
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $c4
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0440
+	obj_byte CANNON_COAST_TIME, $14
+	obj_byte CANNON_LOCK_TIME, $46
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_173::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $84
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $64
-	obj_byte OBJ_VAR_37, $64
-	obj_word OBJ_VAR_3A, $1c1e
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $84
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $64
+	obj_byte CANNON_LOCK_TIME, $64
+	obj_word CANNON_CAMERA, $1c1e
 	obj_end
 
 ObjInit_BarrelCannon_174::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0700
-	obj_byte OBJ_VAR_36, $50
-	obj_byte OBJ_VAR_37, $50
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0700
+	obj_byte CANNON_COAST_TIME, $50
+	obj_byte CANNON_LOCK_TIME, $50
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_175::
 	obj_word OBJ_TARGET_XVEL, $0110
-	obj_word OBJ_VAR_2E, $0046
-	obj_word OBJ_VAR_30, $0028
+	obj_word RANGE_PLUS, $0046
+	obj_word RANGE_MINUS, $0028
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $09
-	obj_byte OBJ_VAR_32, $04
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0500
-	obj_byte OBJ_VAR_36, $1e
-	obj_byte OBJ_VAR_37, $1e
-	obj_word OBJ_VAR_3A, $470a
+	obj_byte CANNON_OPTIONS, $09
+	obj_byte CANNON_AIM, $04
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0500
+	obj_byte CANNON_COAST_TIME, $1e
+	obj_byte CANNON_LOCK_TIME, $1e
+	obj_word CANNON_CAMERA, $470a
 	obj_end
 
 ObjInit_BarrelCannon_176::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $03
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $0c
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $5f0f
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $03
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $0c
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $5f0f
 	obj_end
 
 ObjInit_BarrelCannon_177::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $02
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $731e
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $02
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $731e
 	obj_end
 
 ObjInit_BarrelCannon_178::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $00
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $00
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_BarrelCannon_179::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $83
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $5f0f
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $83
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $5f0f
 	obj_end
 
 ObjInit_BarrelCannon_180::
 	obj_include ObjInit_BarrelCannon_1
-	obj_byte OBJ_VAR_3C, $08
-	obj_byte OBJ_VAR_32, $e0
-	obj_byte OBJ_VAR_33, $07
-	obj_word OBJ_VAR_34, $0600
-	obj_byte OBJ_VAR_36, $23
-	obj_byte OBJ_VAR_37, $23
-	obj_word OBJ_VAR_3A, $8650
+	obj_byte CANNON_OPTIONS, $08
+	obj_byte CANNON_AIM, $e0
+	obj_byte CANNON_TURN_SPEED, $07
+	obj_word CANNON_LAUNCH_SPEED, $0600
+	obj_byte CANNON_COAST_TIME, $23
+	obj_byte CANNON_LOCK_TIME, $23
+	obj_word CANNON_CAMERA, $8650
 	obj_end
 
 ObjInit_StarBarrel::
@@ -5365,14 +5365,14 @@ ObjInit_StarBarrel::
 	obj_byte OBJ_LAYER, $02
 	obj_byte OBJ_COLLISION, $02
 	obj_byte OBJ_HITBOX, $07
-	obj_byte OBJ_VAR_2E, $04
+	obj_byte BARREL_TYPE, $04
 	obj_end
 
 ObjInit_Barrel_9::
 	obj_include ObjInit_DKBarrel_1
 	obj_word OBJ_TOUCH_HANDLER, Barrel_Touch
 	obj_byte OBJ_COLLISION, $08
-	obj_byte OBJ_VAR_2F, $01
+	obj_byte BARREL_FRAGILE, $01
 	obj_end
 
 ObjInit_DKBarrel_2::
@@ -5384,100 +5384,100 @@ ObjInit_DKBarrel_2::
 ObjInit_FuelBarrel_2::
 	obj_include ObjInit_FuelBarrel_1
 	obj_word OBJ_FRAME, Frame_FuelBarrel_1
-	obj_word OBJ_VAR_2E, $0500
+	obj_word FUEL_AMOUNT, $0500
 	obj_end
 
 ObjInit_FuelBarrel_3::
 	obj_include ObjInit_FuelBarrel_1
 	obj_word OBJ_FRAME, Frame_FuelBarrel_2
-	obj_word OBJ_VAR_2E, $0400
+	obj_word FUEL_AMOUNT, $0400
 	obj_end
 
 ObjInit_FuelBarrel_4::
 	obj_include ObjInit_FuelBarrel_1
 	obj_word OBJ_FRAME, Frame_FuelBarrel_3
-	obj_word OBJ_VAR_2E, $0200
+	obj_word FUEL_AMOUNT, $0200
 	obj_end
 
 ObjInit_FuelBarrel_5::
 	obj_include ObjInit_FuelBarrel_1
 	obj_word OBJ_FRAME, Frame_FuelBarrel_4
-	obj_word OBJ_VAR_2E, $0100
+	obj_word FUEL_AMOUNT, $0100
 	obj_end
 
 ObjInit_Barrel_10::
 	obj_include ObjInit_Barrel_8
 	obj_byte OBJ_PALETTE, $01
 	obj_word OBJ_FRAME, Frame_SpawnCollectedBanana_29
-	obj_byte OBJ_VAR_2E, $03
-	obj_byte OBJ_VAR_2F, $01
+	obj_byte BARREL_TYPE, $03
+	obj_byte BARREL_FRAGILE, $01
 	obj_end
 
 ObjInit_Barrel_11::
 	obj_include ObjInit_Barrel_8
 	obj_word OBJ_FRAME, Frame_SpawnCollectedBanana_28
 	obj_byte OBJ_PALETTE, $01
-	obj_byte OBJ_VAR_2E, $01
+	obj_byte BARREL_TYPE, $01
 	obj_end
 
 ObjInit_Barrel_12::
 	obj_include ObjInit_Barrel_8
 	obj_word OBJ_FRAME, Frame_SpawnCollectedBanana_17
 	obj_byte OBJ_PALETTE, $03
-	obj_byte OBJ_VAR_2E, $02
+	obj_byte BARREL_TYPE, $02
 	obj_end
 
 ObjInit_ExtraLifeBalloon_8::
 	obj_include ObjInit_ExtraLifeBalloon_6
 	obj_byte OBJ_PALETTE, $04
-	obj_byte OBJ_VAR_2E, $01
-	obj_byte OBJ_VAR_2F, $50
+	obj_byte BALLOON_LIVES, $01
+	obj_byte FLY_TIMER, $50
 	obj_end
 
 ObjInit_ExtraLifeBalloon_9::
 	obj_include ObjInit_ExtraLifeBalloon_6
 	obj_byte OBJ_PALETTE, $04
-	obj_byte OBJ_VAR_2E, $01
-	obj_byte OBJ_VAR_2F, $5a
+	obj_byte BALLOON_LIVES, $01
+	obj_byte FLY_TIMER, $5a
 	obj_end
 
 ObjInit_ExtraLifeBalloon_10::
 	obj_include ObjInit_ExtraLifeBalloon_6
 	obj_byte OBJ_PALETTE, $06
-	obj_byte OBJ_VAR_2E, $02
-	obj_byte OBJ_VAR_2F, $46
+	obj_byte BALLOON_LIVES, $02
+	obj_byte FLY_TIMER, $46
 	obj_end
 
 ObjInit_ExtraLifeBalloon_11::
 	obj_include ObjInit_ExtraLifeBalloon_6
 	obj_byte OBJ_PALETTE, $05
-	obj_byte OBJ_VAR_2E, $03
-	obj_byte OBJ_VAR_2F, $6e
+	obj_byte BALLOON_LIVES, $03
+	obj_byte FLY_TIMER, $6e
 	obj_end
 
 ObjInit_ExtraLifeBalloon_12::
 	obj_include ObjInit_ExtraLifeBalloon_7
 	obj_byte OBJ_PALETTE, $04
-	obj_byte OBJ_VAR_2E, $01
+	obj_byte BALLOON_LIVES, $01
 	obj_end
 
 ObjInit_ExtraLifeBalloon_13::
 	obj_include ObjInit_ExtraLifeBalloon_7
 	obj_byte OBJ_PALETTE, $04
-	obj_byte OBJ_VAR_2E, $01
-	obj_byte OBJ_VAR_35, $0d
+	obj_byte BALLOON_LIVES, $01
+	obj_byte BALLOON_FLAG, $0d
 	obj_end
 
 ObjInit_ExtraLifeBalloon_14::
 	obj_include ObjInit_ExtraLifeBalloon_7
 	obj_byte OBJ_PALETTE, $06
-	obj_byte OBJ_VAR_2E, $02
+	obj_byte BALLOON_LIVES, $02
 	obj_end
 
 ObjInit_ExtraLifeBalloon_15::
 	obj_include ObjInit_ExtraLifeBalloon_7
 	obj_byte OBJ_PALETTE, $05
-	obj_byte OBJ_VAR_2E, $03
+	obj_byte BALLOON_LIVES, $03
 	obj_end
 
 ObjInit_BananaBunch_6::
@@ -5487,32 +5487,32 @@ ObjInit_BananaBunch_6::
 
 ObjInit_StickerBananaBunch_2::
 	obj_include ObjInit_StickerBananaBunch_1
-	obj_byte OBJ_VAR_2F, $01
+	obj_byte STICKER_BUNCH_NUMBER, $01
 	obj_end
 
 ObjInit_StickerBananaBunch_3::
 	obj_include ObjInit_StickerBananaBunch_1
-	obj_byte OBJ_VAR_2F, $02
+	obj_byte STICKER_BUNCH_NUMBER, $02
 	obj_end
 
 ObjInit_StickerBananaBunch_4::
 	obj_include ObjInit_StickerBananaBunch_1
-	obj_byte OBJ_VAR_2F, $03
+	obj_byte STICKER_BUNCH_NUMBER, $03
 	obj_end
 
 ObjInit_StickerPad_2::
 	obj_include ObjInit_StickerPad_1
-	obj_byte OBJ_VAR_2E, $01
+	obj_byte STICKER_NUMBER, $01
 	obj_end
 
 ObjInit_StickerPad_3::
 	obj_include ObjInit_StickerPad_1
-	obj_byte OBJ_VAR_2E, $02
+	obj_byte STICKER_NUMBER, $02
 	obj_end
 
 ObjInit_StickerPad_4::
 	obj_include ObjInit_StickerPad_1
-	obj_byte OBJ_VAR_2E, $03
+	obj_byte STICKER_NUMBER, $03
 	obj_end
 
 ObjInit_Obj_Idle_2::
@@ -5569,8 +5569,8 @@ ObjInit_Tire_2::
 
 ObjInit_Tire_Top_2::
 	obj_word OBJ_TARGET_XVEL, $ff70
-	obj_word OBJ_VAR_2E, $0017
-	obj_word OBJ_VAR_30, $0097
+	obj_word RANGE_PLUS, $0017
+	obj_word RANGE_MINUS, $0097
 	obj_include ObjInit_Tire_Top_1
 	obj_end
 
@@ -5580,149 +5580,149 @@ ObjInit_Tire_Top_3::
 
 ObjInit_Tire_Top_4::
 	obj_word OBJ_TARGET_XVEL, $ff6b
-	obj_word OBJ_VAR_2E, $002a
-	obj_word OBJ_VAR_30, $0035
+	obj_word RANGE_PLUS, $002a
+	obj_word RANGE_MINUS, $0035
 	obj_include ObjInit_Tire_Top_1
 	obj_end
 
 ObjInit_Tire_Top_5::
 	obj_word OBJ_TARGET_XVEL, $fefb
-	obj_word OBJ_VAR_2E, $0063
-	obj_word OBJ_VAR_30, $0041
+	obj_word RANGE_PLUS, $0063
+	obj_word RANGE_MINUS, $0041
 	obj_include ObjInit_Tire_Top_1
 	obj_end
 
 ObjInit_Tire_Top_6::
 	obj_word OBJ_TARGET_XVEL, $fefb
-	obj_word OBJ_VAR_2E, $006f
-	obj_word OBJ_VAR_30, $004b
+	obj_word RANGE_PLUS, $006f
+	obj_word RANGE_MINUS, $004b
 	obj_include ObjInit_Tire_Top_1
 	obj_end
 
 ObjInit_Tire_Top_7::
 	obj_word OBJ_TARGET_XVEL, $ff69
-	obj_word OBJ_VAR_2E, $0050
-	obj_word OBJ_VAR_30, $003e
+	obj_word RANGE_PLUS, $0050
+	obj_word RANGE_MINUS, $003e
 	obj_include ObjInit_Tire_Top_1
 	obj_end
 
 ObjInit_Tire_Top_8::
 	obj_word OBJ_TARGET_XVEL, $fefb
-	obj_word OBJ_VAR_2E, $0035
-	obj_word OBJ_VAR_30, $0065
+	obj_word RANGE_PLUS, $0035
+	obj_word RANGE_MINUS, $0065
 	obj_include ObjInit_Tire_Top_1
 	obj_end
 
 ObjInit_Tire_Top_9::
 	obj_word OBJ_TARGET_XVEL, $ff69
-	obj_word OBJ_VAR_2E, $005a
-	obj_word OBJ_VAR_30, $005a
+	obj_word RANGE_PLUS, $005a
+	obj_word RANGE_MINUS, $005a
 	obj_include ObjInit_Tire_Top_1
 	obj_end
 
 ObjInit_SwingingRope_2::
 	obj_include ObjInit_SwingingRope_1
 	obj_word OBJ_XVEL, $0080
-	obj_byte OBJ_VAR_31, $00
+	obj_byte SWING_MOVING, $00
 	obj_end
 
 ObjInit_SwingingRope_3::
 	obj_include ObjInit_SwingingRope_1
 	obj_word OBJ_XVEL, $0080
-	obj_byte OBJ_VAR_31, $01
-	obj_byte OBJ_VAR_2F, $0f
+	obj_byte SWING_MOVING, $01
+	obj_byte SWING_POSITION + 1, $0f
 	obj_end
 
 ObjInit_SwingingRope_4::
 	obj_include ObjInit_SwingingRope_1
 	obj_word OBJ_XVEL, $0080
-	obj_byte OBJ_VAR_31, $01
-	obj_byte OBJ_VAR_2F, $19
+	obj_byte SWING_MOVING, $01
+	obj_byte SWING_POSITION + 1, $19
 	obj_end
 
 ObjInit_StopGoBarrel_2::
 	obj_include ObjInit_StopGoBarrel_1
-	obj_word OBJ_VAR_2E, $0032
+	obj_word SWITCH_TIME, $0032
 	obj_end
 
 ObjInit_StopGoBarrel_3::
 	obj_include ObjInit_StopGoBarrel_1
-	obj_word OBJ_VAR_2E, $0064
+	obj_word SWITCH_TIME, $0064
 	obj_end
 
 ObjInit_StopGoBarrel_4::
 	obj_include ObjInit_StopGoBarrel_1
-	obj_word OBJ_VAR_2E, $0096
+	obj_word SWITCH_TIME, $0096
 	obj_end
 
 ObjInit_StopGoBarrel_5::
 	obj_include ObjInit_StopGoBarrel_1
-	obj_word OBJ_VAR_2E, $012c
+	obj_word SWITCH_TIME, $012c
 	obj_end
 
 ObjInit_StopGoBarrel_6::
 	obj_include ObjInit_StopGoBarrel_1
-	obj_word OBJ_VAR_2E, $00af
+	obj_word SWITCH_TIME, $00af
 	obj_end
 
 ObjInit_StopGoBarrel_7::
 	obj_include ObjInit_StopGoBarrel_1
-	obj_word OBJ_VAR_2E, $0190
+	obj_word SWITCH_TIME, $0190
 	obj_end
 
 ObjInit_StopGoBarrel_8::
 	obj_include ObjInit_StopGoBarrel_1
-	obj_word OBJ_VAR_2E, $004b
+	obj_word SWITCH_TIME, $004b
 	obj_end
 
 ObjInit_StopGoBarrel_9::
 	obj_include ObjInit_StopGoBarrel_1
-	obj_word OBJ_VAR_2E, $00c8
+	obj_word SWITCH_TIME, $00c8
 	obj_end
 
 ObjInit_StopGoBarrel_10::
 	obj_include ObjInit_StopGoBarrel_1
-	obj_word OBJ_VAR_2E, $00fa
+	obj_word SWITCH_TIME, $00fa
 	obj_end
 
 ObjInit_OnOffBarrel_2::
 	obj_include ObjInit_OnOffBarrel_1
-	obj_word OBJ_VAR_2E, $0078
+	obj_word SWITCH_TIME, $0078
 	obj_end
 
 ObjInit_OnOffBarrel_3::
 	obj_include ObjInit_OnOffBarrel_1
-	obj_word OBJ_VAR_2E, $00b4
+	obj_word SWITCH_TIME, $00b4
 	obj_end
 
 ObjInit_OnOffBarrel_4::
 	obj_include ObjInit_OnOffBarrel_1
-	obj_word OBJ_VAR_2E, $00a0
+	obj_word SWITCH_TIME, $00a0
 	obj_end
 
 ObjInit_OnOffBarrel_5::
 	obj_include ObjInit_OnOffBarrel_1
-	obj_word OBJ_VAR_2E, $0118
+	obj_word SWITCH_TIME, $0118
 	obj_end
 
 ObjInit_OnOffBarrel_6::
 	obj_include ObjInit_OnOffBarrel_1
-	obj_word OBJ_VAR_2E, $0154
+	obj_word SWITCH_TIME, $0154
 	obj_end
 
 ObjInit_OnOffBarrel_7::
 	obj_include ObjInit_OnOffBarrel_1
-	obj_word OBJ_VAR_2E, $01d6
+	obj_word SWITCH_TIME, $01d6
 	obj_end
 
 ObjInit_OnOffBarrel_8::
 	obj_include ObjInit_OnOffBarrel_1
-	obj_word OBJ_VAR_2E, $0276
+	obj_word SWITCH_TIME, $0276
 	obj_end
 
 ObjInit_OnOffBarrel_9::
 	obj_include ObjInit_OnOffBarrel_1
-	obj_word OBJ_VAR_2E, $00f0
+	obj_word SWITCH_TIME, $00f0
 	obj_end
 
 ObjInit_LevelExit_1::
@@ -5741,7 +5741,7 @@ ObjInit_ReturnExit::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_COLLISION, $08
 	obj_byte OBJ_HITBOX, $0e
-	obj_byte OBJ_VAR_2E, $10
+	obj_byte RETURN_BUTTONS, $10
 	obj_end
 
 ObjInit_LevelExit_2::
@@ -5755,1388 +5755,1388 @@ ObjInit_LevelExit_2::
 
 ObjInit_BreakableWall_2::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_JungleHijinxs_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_JungleHijinxs_3
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_2
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_JungleHijinxs_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_JungleHijinxs_3
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_2
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_OpenedWall_2::
 	obj_include ObjInit_OpenedWall_1
-	obj_word OBJ_VAR_32, MapPatch_OpenedWall_2
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_PATCH, MapPatch_OpenedWall_2
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_BreakableWall_3::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_JungleHijinxs_Area4_0
-	obj_word OBJ_VAR_30, LevelEntrance_JungleHijinxs_4
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_3
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $06
+	obj_word ENTRANCE_TO, LevelEntrance_JungleHijinxs_Area4_0
+	obj_word ENTRANCE_BACK, LevelEntrance_JungleHijinxs_4
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_3
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $06
 	obj_end
 
 ObjInit_Entrance_4::
 	obj_include ObjInit_Entrance_3
-	obj_word OBJ_VAR_2E, LevelEntrance_JungleHijinxs_Area3_0
-	obj_word OBJ_VAR_30, LevelEntrance_JungleHijinxs_2
-	obj_byte OBJ_VAR_34, $20
-	obj_byte OBJ_VAR_35, $08
+	obj_word ENTRANCE_TO, LevelEntrance_JungleHijinxs_Area3_0
+	obj_word ENTRANCE_BACK, LevelEntrance_JungleHijinxs_2
+	obj_byte ENTRANCE_BUTTONS, $20
+	obj_byte ENTRANCE_FLAG, $08
 	obj_end
 
 ObjInit_Entrance_BananaHoard::
 	obj_include ObjInit_Entrance_3
 	obj_byte OBJ_BANK, BANK(Entrance_BananaHoard)
 	obj_word OBJ_HANDLER, Entrance_BananaHoard
-	obj_word OBJ_VAR_2E, LevelEntrance_JungleHijinxs_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_JungleHijinxs_5
-	obj_byte OBJ_VAR_34, $20
+	obj_word ENTRANCE_TO, LevelEntrance_JungleHijinxs_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_JungleHijinxs_5
+	obj_byte ENTRANCE_BUTTONS, $20
 	obj_end
 
 ObjInit_Entrance_5::
 	obj_include ObjInit_Entrance_3
-	obj_word OBJ_VAR_2E, LevelEntrance_RopeyRampage_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_RopeyRampage_2
-	obj_word OBJ_VAR_32, MapPatch_Entrance_5
-	obj_byte OBJ_VAR_35, $04
-	obj_byte OBJ_VAR_36, $02
+	obj_word ENTRANCE_TO, LevelEntrance_RopeyRampage_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_RopeyRampage_2
+	obj_word ENTRANCE_PATCH, MapPatch_Entrance_5
+	obj_byte ENTRANCE_FLAG, $04
+	obj_byte ENTRANCE_OPTIONS, $02
 	obj_end
 
 ObjInit_Entrance_6::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_RopeyRampage_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_RopeyRampage_3
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_TO, LevelEntrance_RopeyRampage_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_RopeyRampage_3
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_Entrance_7::
 	obj_include ObjInit_Entrance_3
-	obj_word OBJ_VAR_2E, LevelEntrance_BarrelCannonCanyon_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_BarrelCannonCanyon_2
-	obj_word OBJ_VAR_32, MapPatch_Entrance_7
-	obj_byte OBJ_VAR_35, $04
-	obj_byte OBJ_VAR_36, $02
+	obj_word ENTRANCE_TO, LevelEntrance_BarrelCannonCanyon_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_BarrelCannonCanyon_2
+	obj_word ENTRANCE_PATCH, MapPatch_Entrance_7
+	obj_byte ENTRANCE_FLAG, $04
+	obj_byte ENTRANCE_OPTIONS, $02
 	obj_end
 
 ObjInit_BreakableWall_4::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_BarrelCannonCanyon_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_BarrelCannonCanyon_3
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_4
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_TO, LevelEntrance_BarrelCannonCanyon_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_BarrelCannonCanyon_3
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_4
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_BreakableWall_5::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_ReptileRumble_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_ReptileRumble_2
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_5
-	obj_byte OBJ_VAR_34, $20
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_ReptileRumble_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_ReptileRumble_2
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_5
+	obj_byte ENTRANCE_BUTTONS, $20
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_Entrance_8::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_ReptileRumble_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_ReptileRumble_3
-	obj_byte OBJ_VAR_35, $06
+	obj_word ENTRANCE_TO, LevelEntrance_ReptileRumble_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_ReptileRumble_3
+	obj_byte ENTRANCE_FLAG, $06
 	obj_end
 
 ObjInit_BreakableWall_6::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_ReptileRumble_Area3_0
-	obj_word OBJ_VAR_30, LevelEntrance_ReptileRumble_4
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_6
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $07
+	obj_word ENTRANCE_TO, LevelEntrance_ReptileRumble_Area3_0
+	obj_word ENTRANCE_BACK, LevelEntrance_ReptileRumble_4
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_6
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $07
 	obj_end
 
 ObjInit_Entrance_9::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_NeckyNutmare_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_NeckyNutmare_2
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_NeckyNutmare_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_NeckyNutmare_2
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_Entrance_10::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_BouncyBonanza_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_BouncyBonanza_4
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_BouncyBonanza_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_BouncyBonanza_4
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_BreakableWall_7::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_BouncyBonanza_Area3_0
-	obj_word OBJ_VAR_30, LevelEntrance_BouncyBonanza_2
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_7
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_TO, LevelEntrance_BouncyBonanza_Area3_0
+	obj_word ENTRANCE_BACK, LevelEntrance_BouncyBonanza_2
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_7
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_Entrance_11::
 	obj_include ObjInit_Entrance_3
-	obj_word OBJ_VAR_2E, LevelEntrance_BouncyBonanza_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_BouncyBonanza_3
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $07
-	obj_byte OBJ_VAR_36, $01
+	obj_word ENTRANCE_TO, LevelEntrance_BouncyBonanza_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_BouncyBonanza_3
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $07
+	obj_byte ENTRANCE_OPTIONS, $01
 	obj_end
 
 ObjInit_Entrance_12::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_WinkysWalkway_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_WinkysWalkway_2
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_WinkysWalkway_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_WinkysWalkway_2
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_Entrance_13::
 	obj_include ObjInit_Entrance_3
-	obj_word OBJ_VAR_2E, LevelEntrance_StopAndGoStation_3
-	obj_byte OBJ_VAR_34, $20
+	obj_word ENTRANCE_TO, LevelEntrance_StopAndGoStation_3
+	obj_byte ENTRANCE_BUTTONS, $20
 	obj_end
 
 ObjInit_Entrance_14::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_StopAndGoStation_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_StopAndGoStation_2
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_TO, LevelEntrance_StopAndGoStation_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_StopAndGoStation_2
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_BreakableWall_8::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_StopAndGoStation_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_StopAndGoStation_2
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_8
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $06
+	obj_word ENTRANCE_TO, LevelEntrance_StopAndGoStation_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_StopAndGoStation_2
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_8
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $06
 	obj_end
 
 ObjInit_Entrance_15::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_MillstoneMayhem_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_MillstoneMayhem_2
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_MillstoneMayhem_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_MillstoneMayhem_2
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_Entrance_16::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_MillstoneMayhem_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_MillstoneMayhem_3
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_TO, LevelEntrance_MillstoneMayhem_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_MillstoneMayhem_3
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_BreakableWall_9::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_MillstoneMayhem_Area3_0
-	obj_word OBJ_VAR_30, LevelEntrance_MillstoneMayhem_4
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_9
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $06
+	obj_word ENTRANCE_TO, LevelEntrance_MillstoneMayhem_Area3_0
+	obj_word ENTRANCE_BACK, LevelEntrance_MillstoneMayhem_4
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_9
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $06
 	obj_end
 
 ObjInit_BuriedItem_3::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $09
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_3
+	obj_byte BURIED_ITEM, $09
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_3
 	obj_end
 
 ObjInit_BuriedItem_4::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $09
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_4
+	obj_byte BURIED_ITEM, $09
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_4
 	obj_end
 
 ObjInit_Entrance_17::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_TreeTopTown_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_TreeTopTown_2
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_TreeTopTown_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_TreeTopTown_2
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_Entrance_18::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_TreeTopTown_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_TreeTopTown_3
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_TO, LevelEntrance_TreeTopTown_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_TreeTopTown_3
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_BuriedItem_5::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $00
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_5
+	obj_byte BURIED_ITEM, $00
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_5
 	obj_end
 
 ObjInit_Entrance_19::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_VultureCulture_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_VultureCulture_2
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_VultureCulture_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_VultureCulture_2
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_BreakableWall_10::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_VultureCulture_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_VultureCulture_4
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_10
-	obj_byte OBJ_VAR_34, $20
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_TO, LevelEntrance_VultureCulture_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_VultureCulture_4
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_10
+	obj_byte ENTRANCE_BUTTONS, $20
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_BuriedItem_6::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $08
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_6
+	obj_byte BURIED_ITEM, $08
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_6
 	obj_end
 
 ObjInit_BuriedItem_7::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $08
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_7
+	obj_byte BURIED_ITEM, $08
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_7
 	obj_end
 
 ObjInit_BreakableWall_11::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_VultureCulture_Area3_0
-	obj_word OBJ_VAR_30, LevelEntrance_VultureCulture_3
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_11
-	obj_byte OBJ_VAR_34, $20
-	obj_byte OBJ_VAR_35, $08
+	obj_word ENTRANCE_TO, LevelEntrance_VultureCulture_Area3_0
+	obj_word ENTRANCE_BACK, LevelEntrance_VultureCulture_3
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_11
+	obj_byte ENTRANCE_BUTTONS, $20
+	obj_byte ENTRANCE_FLAG, $08
 	obj_end
 
 ObjInit_Entrance_20::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_ForestFrenzy_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_ForestFrenzy_2
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_ForestFrenzy_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_ForestFrenzy_2
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_BuriedItem_8::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $06
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_8
+	obj_byte BURIED_ITEM, $06
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_8
 	obj_end
 
 ObjInit_BuriedItem_9::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $06
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_9
+	obj_byte BURIED_ITEM, $06
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_9
 	obj_end
 
 ObjInit_BreakableWall_12::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_ForestFrenzy_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_ForestFrenzy_3
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_12
-	obj_byte OBJ_VAR_34, $20
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_TO, LevelEntrance_ForestFrenzy_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_ForestFrenzy_3
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_12
+	obj_byte ENTRANCE_BUTTONS, $20
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_Entrance_21::
 	obj_include ObjInit_Entrance_3
-	obj_word OBJ_VAR_2E, LevelEntrance_OrangUtanGang_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_OrangUtanGang_2
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_OrangUtanGang_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_OrangUtanGang_2
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_BreakableWall_13::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_OrangUtanGang_Area5_0
-	obj_word OBJ_VAR_30, LevelEntrance_OrangUtanGang_3
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_13
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_TO, LevelEntrance_OrangUtanGang_Area5_0
+	obj_word ENTRANCE_BACK, LevelEntrance_OrangUtanGang_3
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_13
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_BuriedItem_10::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $0b
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_10
+	obj_byte BURIED_ITEM, $0b
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_10
 	obj_end
 
 ObjInit_BuriedItem_11::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $06
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_11
+	obj_byte BURIED_ITEM, $06
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_11
 	obj_end
 
 ObjInit_BreakableWall_14::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_OrangUtanGang_Area4_0
-	obj_word OBJ_VAR_30, LevelEntrance_OrangUtanGang_4
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_14
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $07
+	obj_word ENTRANCE_TO, LevelEntrance_OrangUtanGang_Area4_0
+	obj_word ENTRANCE_BACK, LevelEntrance_OrangUtanGang_4
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_14
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $07
 	obj_end
 
 ObjInit_BreakableWall_15::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_OrangUtanGang_Area3_0
-	obj_word OBJ_VAR_30, LevelEntrance_OrangUtanGang_5
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_15
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $09
+	obj_word ENTRANCE_TO, LevelEntrance_OrangUtanGang_Area3_0
+	obj_word ENTRANCE_BACK, LevelEntrance_OrangUtanGang_5
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_15
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $09
 	obj_end
 
 ObjInit_BreakableWall_16::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_OrangUtanGang_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_OrangUtanGang_6
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_16
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $0b
-	obj_byte OBJ_VAR_36, $01
+	obj_word ENTRANCE_TO, LevelEntrance_OrangUtanGang_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_OrangUtanGang_6
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_16
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $0b
+	obj_byte ENTRANCE_OPTIONS, $01
 	obj_end
 
 ObjInit_BreakableWall_17::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_TempleTempest_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_TempleTempest_2
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_17
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $04
-	obj_byte OBJ_VAR_36, $01
+	obj_word ENTRANCE_TO, LevelEntrance_TempleTempest_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_TempleTempest_2
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_17
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $04
+	obj_byte ENTRANCE_OPTIONS, $01
 	obj_end
 
 ObjInit_Entrance_22::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_TempleTempest_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_TempleTempest_3
-	obj_byte OBJ_VAR_35, $06
+	obj_word ENTRANCE_TO, LevelEntrance_TempleTempest_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_TempleTempest_3
+	obj_byte ENTRANCE_FLAG, $06
 	obj_end
 
 ObjInit_BuriedItem_12::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $02
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_12
+	obj_byte BURIED_ITEM, $02
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_12
 	obj_end
 
 ObjInit_BreakableWall_18::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_TorchlightTrouble_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_TorchlightTrouble_2
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_18
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_TorchlightTrouble_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_TorchlightTrouble_2
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_18
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_BreakableWall_19::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_TorchlightTrouble_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_TorchlightTrouble_3
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_19
-	obj_byte OBJ_VAR_34, $20
-	obj_byte OBJ_VAR_35, $06
+	obj_word ENTRANCE_TO, LevelEntrance_TorchlightTrouble_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_TorchlightTrouble_3
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_19
+	obj_byte ENTRANCE_BUTTONS, $20
+	obj_byte ENTRANCE_FLAG, $06
 	obj_end
 
 ObjInit_BreakableWall_20::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_ManicMincers_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_ManicMincers_2
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_20
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_ManicMincers_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_ManicMincers_2
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_20
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_Entrance_23::
 	obj_include ObjInit_Entrance_3
-	obj_word OBJ_VAR_2E, LevelEntrance_ManicMincers_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_ManicMincers_3
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $06
-	obj_byte OBJ_VAR_36, $01
+	obj_word ENTRANCE_TO, LevelEntrance_ManicMincers_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_ManicMincers_3
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $06
+	obj_byte ENTRANCE_OPTIONS, $01
 	obj_end
 
 ObjInit_BreakableWall_21::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_CaveMatchBonus
-	obj_word OBJ_VAR_30, LevelEntrance_ManicMincers_4
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_21
-	obj_byte OBJ_VAR_34, $20
-	obj_byte OBJ_VAR_35, $07
+	obj_word ENTRANCE_TO, LevelEntrance_CaveMatchBonus
+	obj_word ENTRANCE_BACK, LevelEntrance_ManicMincers_4
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_21
+	obj_byte ENTRANCE_BUTTONS, $20
+	obj_byte ENTRANCE_FLAG, $07
 	obj_end
 
 ObjInit_BreakableWall_22::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_SlipslideRide_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_SlipslideRide_2
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_22
-	obj_byte OBJ_VAR_34, $20
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_SlipslideRide_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_SlipslideRide_2
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_22
+	obj_byte ENTRANCE_BUTTONS, $20
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_Entrance_24::
 	obj_include ObjInit_Entrance_2
 	obj_byte OBJ_PALETTE, $39
-	obj_word OBJ_VAR_2E, LevelEntrance_SlipslideRide_5
-	obj_word OBJ_VAR_30, LevelEntrance_SlipslideRide_5
+	obj_word ENTRANCE_TO, LevelEntrance_SlipslideRide_5
+	obj_word ENTRANCE_BACK, LevelEntrance_SlipslideRide_5
 	obj_end
 
 ObjInit_BuriedItem_13::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $0b
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_13
+	obj_byte BURIED_ITEM, $0b
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_13
 	obj_end
 
 ObjInit_Entrance_25::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_SlipslideRide_Area3_0
-	obj_word OBJ_VAR_30, LevelEntrance_SlipslideRide_3
-	obj_byte OBJ_VAR_35, $07
-	obj_byte OBJ_VAR_36, $01
+	obj_word ENTRANCE_TO, LevelEntrance_SlipslideRide_Area3_0
+	obj_word ENTRANCE_BACK, LevelEntrance_SlipslideRide_3
+	obj_byte ENTRANCE_FLAG, $07
+	obj_byte ENTRANCE_OPTIONS, $01
 	obj_end
 
 ObjInit_BreakableWall_23::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_SlipslideRide_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_SlipslideRide_4
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_23
-	obj_byte OBJ_VAR_34, $20
-	obj_byte OBJ_VAR_35, $08
+	obj_word ENTRANCE_TO, LevelEntrance_SlipslideRide_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_SlipslideRide_4
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_23
+	obj_byte ENTRANCE_BUTTONS, $20
+	obj_byte ENTRANCE_FLAG, $08
 	obj_end
 
 ObjInit_Entrance_26::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_RopeBridgeRumble_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_RopeBridgeRumble_2
-	obj_byte OBJ_VAR_35, $04
-	obj_byte OBJ_VAR_36, $01
+	obj_word ENTRANCE_TO, LevelEntrance_RopeBridgeRumble_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_RopeBridgeRumble_2
+	obj_byte ENTRANCE_FLAG, $04
+	obj_byte ENTRANCE_OPTIONS, $01
 	obj_end
 
 ObjInit_Entrance_27::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_RopeBridgeRumble_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_RopeBridgeRumble_3
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_TO, LevelEntrance_RopeBridgeRumble_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_RopeBridgeRumble_3
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_BuriedItem_14::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $07
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_14
+	obj_byte BURIED_ITEM, $07
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_14
 	obj_end
 
 ObjInit_Entrance_28::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_OilDrumAlley_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_OilDrumAlley_2
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_OilDrumAlley_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_OilDrumAlley_2
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_BreakableWall_24::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_OilDrumAlley_Area4_0
-	obj_word OBJ_VAR_30, LevelEntrance_OilDrumAlley_3
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_24
-	obj_byte OBJ_VAR_34, $20
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_TO, LevelEntrance_OilDrumAlley_Area4_0
+	obj_word ENTRANCE_BACK, LevelEntrance_OilDrumAlley_3
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_24
+	obj_byte ENTRANCE_BUTTONS, $20
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_BuriedItem_15::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $07
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_15
+	obj_byte BURIED_ITEM, $07
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_15
 	obj_end
 
 ObjInit_BreakableWall_25::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_OilDrumAlley_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_OilDrumAlley_4
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_25
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $07
+	obj_word ENTRANCE_TO, LevelEntrance_OilDrumAlley_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_OilDrumAlley_4
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_25
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $07
 	obj_end
 
 ObjInit_BuriedItem_16::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $03
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_16
+	obj_byte BURIED_ITEM, $03
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_16
 	obj_end
 
 ObjInit_BuriedItem_17::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $06
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_17
+	obj_byte BURIED_ITEM, $06
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_17
 	obj_end
 
 ObjInit_BuriedItem_18::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $09
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_18
+	obj_byte BURIED_ITEM, $09
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_18
 	obj_end
 
 ObjInit_BuriedItem_19::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $06
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_19
+	obj_byte BURIED_ITEM, $06
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_19
 	obj_end
 
 ObjInit_BuriedItem_20::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $08
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_20
+	obj_byte BURIED_ITEM, $08
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_20
 	obj_end
 
 ObjInit_BuriedItem_21::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $01
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_21
+	obj_byte BURIED_ITEM, $01
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_21
 	obj_end
 
 ObjInit_Entrance_29::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_BlackoutBasement_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_BlackoutBasement_2
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_BlackoutBasement_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_BlackoutBasement_2
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_BuriedItem_22::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $05
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_22
+	obj_byte BURIED_ITEM, $05
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_22
 	obj_end
 
 ObjInit_BreakableWall_26::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_BlackoutBasement_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_BlackoutBasement_3
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_26
-	obj_byte OBJ_VAR_34, $20
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_TO, LevelEntrance_BlackoutBasement_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_BlackoutBasement_3
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_26
+	obj_byte ENTRANCE_BUTTONS, $20
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_BuriedItem_23::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $05
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_23
+	obj_byte BURIED_ITEM, $05
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_23
 	obj_end
 
 ObjInit_BuriedItem_24::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $08
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_24
+	obj_byte BURIED_ITEM, $08
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_24
 	obj_end
 
 ObjInit_BuriedItem_25::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $09
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_25
+	obj_byte BURIED_ITEM, $09
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_25
 	obj_end
 
 ObjInit_BuriedItem_26::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $0a
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_26
+	obj_byte BURIED_ITEM, $0a
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_26
 	obj_end
 
 ObjInit_BuriedItem_27::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $06
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_27
+	obj_byte BURIED_ITEM, $06
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_27
 	obj_end
 
 ObjInit_BuriedItem_28::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $02
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_28
+	obj_byte BURIED_ITEM, $02
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_28
 	obj_end
 
 ObjInit_BreakableWall_27::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_MistyMine_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_MistyMine_2
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_27
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_MistyMine_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_MistyMine_2
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_27
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_Entrance_30::
 	obj_include ObjInit_Entrance_3
-	obj_word OBJ_VAR_2E, LevelEntrance_MistyMine_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_MistyMine_4
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $06
-	obj_byte OBJ_VAR_36, $01
+	obj_word ENTRANCE_TO, LevelEntrance_MistyMine_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_MistyMine_4
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $06
+	obj_byte ENTRANCE_OPTIONS, $01
 	obj_end
 
 ObjInit_Entrance_31::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_LoopyLights_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_LoopyLights_2
-	obj_byte OBJ_VAR_35, $06
+	obj_word ENTRANCE_TO, LevelEntrance_LoopyLights_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_LoopyLights_2
+	obj_byte ENTRANCE_FLAG, $06
 	obj_end
 
 ObjInit_BreakableWall_28::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_LoopyLights_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_LoopyLights_3
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_28
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $07
+	obj_word ENTRANCE_TO, LevelEntrance_LoopyLights_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_LoopyLights_3
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_28
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $07
 	obj_end
 
 ObjInit_Entrance_32::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_TrickTrackTrek_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_TrickTrackTrek_2
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_TrickTrackTrek_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_TrickTrackTrek_2
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_Entrance_33::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_TrickTrackTrek_Area3_0
-	obj_word OBJ_VAR_30, LevelEntrance_TrickTrackTrek_3
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_TO, LevelEntrance_TrickTrackTrek_Area3_0
+	obj_word ENTRANCE_BACK, LevelEntrance_TrickTrackTrek_3
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_Entrance_34::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_TrickTrackTrek_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_TrickTrackTrek_4
-	obj_byte OBJ_VAR_35, $06
+	obj_word ENTRANCE_TO, LevelEntrance_TrickTrackTrek_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_TrickTrackTrek_4
+	obj_byte ENTRANCE_FLAG, $06
 	obj_end
 
 ObjInit_Entrance_35::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_PlatformPerils_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_PlatformPerils_2
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_PlatformPerils_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_PlatformPerils_2
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_Entrance_36::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_PlatformPerils_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_PlatformPerils_3
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_TO, LevelEntrance_PlatformPerils_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_PlatformPerils_3
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_Entrance_37::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_TankedUpTrouble_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_TankedUpTrouble_2
-	obj_byte OBJ_VAR_35, $06
+	obj_word ENTRANCE_TO, LevelEntrance_TankedUpTrouble_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_TankedUpTrouble_2
+	obj_byte ENTRANCE_FLAG, $06
 	obj_end
 
 ObjInit_Entrance_38::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_SnowBarrelBlast_Area3_0
-	obj_word OBJ_VAR_30, LevelEntrance_SnowBarrelBlast_2
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_SnowBarrelBlast_Area3_0
+	obj_word ENTRANCE_BACK, LevelEntrance_SnowBarrelBlast_2
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_Entrance_39::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_SnowBarrelBlast_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_SnowBarrelBlast_3
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_TO, LevelEntrance_SnowBarrelBlast_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_SnowBarrelBlast_3
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_Entrance_40::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_SnowBarrelBlast_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_SnowBarrelBlast_4
-	obj_byte OBJ_VAR_35, $06
-	obj_byte OBJ_VAR_36, $01
+	obj_word ENTRANCE_TO, LevelEntrance_SnowBarrelBlast_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_SnowBarrelBlast_4
+	obj_byte ENTRANCE_FLAG, $06
+	obj_byte ENTRANCE_OPTIONS, $01
 	obj_end
 
 ObjInit_Entrance_41::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_IceAgeAlley_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_IceAgeAlley_2
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_IceAgeAlley_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_IceAgeAlley_2
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_Entrance_42::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_IceAgeAlley_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_IceAgeAlley_3
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_TO, LevelEntrance_IceAgeAlley_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_IceAgeAlley_3
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_Entrance_43::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_MineCartMadness_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_MineCartMadness_2
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_MineCartMadness_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_MineCartMadness_2
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_Entrance_44::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_MineCartMadness_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_MineCartMadness_3
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_TO, LevelEntrance_MineCartMadness_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_MineCartMadness_3
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_Entrance_45::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_MineCartMadness_Area3_0
-	obj_word OBJ_VAR_30, LevelEntrance_MineCartMadness_4
-	obj_byte OBJ_VAR_35, $06
+	obj_word ENTRANCE_TO, LevelEntrance_MineCartMadness_Area3_0
+	obj_word ENTRANCE_BACK, LevelEntrance_MineCartMadness_4
+	obj_byte ENTRANCE_FLAG, $06
 	obj_end
 
 ObjInit_Entrance_46::
 	obj_include ObjInit_Entrance_3
-	obj_word OBJ_VAR_2E, LevelEntrance_CaveMatchBonus
-	obj_word OBJ_VAR_30, LevelEntrance_ElevatorAntics_2
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $04
+	obj_word ENTRANCE_TO, LevelEntrance_CaveMatchBonus
+	obj_word ENTRANCE_BACK, LevelEntrance_ElevatorAntics_2
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $04
 	obj_end
 
 ObjInit_Entrance_47::
 	obj_include ObjInit_Entrance_2
-	obj_word OBJ_VAR_2E, LevelEntrance_ElevatorAntics_Area2_0
-	obj_word OBJ_VAR_30, LevelEntrance_ElevatorAntics_3
-	obj_byte OBJ_VAR_35, $05
+	obj_word ENTRANCE_TO, LevelEntrance_ElevatorAntics_Area2_0
+	obj_word ENTRANCE_BACK, LevelEntrance_ElevatorAntics_3
+	obj_byte ENTRANCE_FLAG, $05
 	obj_end
 
 ObjInit_Entrance_48::
 	obj_include ObjInit_Entrance_3
-	obj_word OBJ_VAR_2E, LevelEntrance_ElevatorAntics_Area1_0
-	obj_word OBJ_VAR_30, LevelEntrance_ElevatorAntics_4
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $06
+	obj_word ENTRANCE_TO, LevelEntrance_ElevatorAntics_Area1_0
+	obj_word ENTRANCE_BACK, LevelEntrance_ElevatorAntics_4
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $06
 	obj_end
 
 ObjInit_BreakableWall_29::
 	obj_include ObjInit_BreakableWall_1
-	obj_word OBJ_VAR_2E, LevelEntrance_OilDrumAlley_Area3_0
-	obj_word OBJ_VAR_30, LevelEntrance_OilDrumAlley_3
-	obj_word OBJ_VAR_32, MapPatch_BreakableWall_29
-	obj_byte OBJ_VAR_34, $10
-	obj_byte OBJ_VAR_35, $09
+	obj_word ENTRANCE_TO, LevelEntrance_OilDrumAlley_Area3_0
+	obj_word ENTRANCE_BACK, LevelEntrance_OilDrumAlley_3
+	obj_word ENTRANCE_PATCH, MapPatch_BreakableWall_29
+	obj_byte ENTRANCE_BUTTONS, $10
+	obj_byte ENTRANCE_FLAG, $09
 	obj_end
 
 ObjInit_BuriedItem_29::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $03
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_29
+	obj_byte BURIED_ITEM, $03
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_29
 	obj_end
 
 ObjInit_BuriedItem_30::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_30
+	obj_byte BURIED_ITEM, $04
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_30
 	obj_end
 
 ObjInit_BuriedItem_31::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_31
+	obj_byte BURIED_ITEM, $04
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_31
 	obj_end
 
 ObjInit_BuriedItem_32::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $06
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_32
+	obj_byte BURIED_ITEM, $06
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_32
 	obj_end
 
 ObjInit_BuriedItem_33::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_30
+	obj_byte BURIED_ITEM, $04
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_30
 	obj_end
 
 ObjInit_BuriedItem_34::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $0c
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_31
+	obj_byte BURIED_ITEM, $0c
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_31
 	obj_end
 
 ObjInit_BuriedItem_35::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_32
+	obj_byte BURIED_ITEM, $04
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_32
 	obj_end
 
 ObjInit_BuriedItem_36::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_36
+	obj_byte BURIED_ITEM, $04
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_36
 	obj_end
 
 ObjInit_BuriedItem_37::
 	obj_include ObjInit_BuriedItem_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_30, MapPatch_BuriedItem_37
+	obj_byte BURIED_ITEM, $04
+	obj_word BURIED_PATCH, MapPatch_BuriedItem_37
 	obj_end
 
 ObjInit_BuriedItem_38::
 	obj_include ObjInit_BuriedItem_2
-	obj_byte OBJ_VAR_2E, $04
+	obj_byte BURIED_ITEM, $04
 	obj_end
 
 ObjInit_Rope_2::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00c8
-	obj_word OBJ_VAR_36, $0060
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00c8
+	obj_word ROPE_TOP, $0060
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_3::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $0096
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $0096
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $01
 	obj_end
 
 ObjInit_Rope_4::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $007a
-	obj_word OBJ_VAR_36, $0060
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $007a
+	obj_word ROPE_TOP, $0060
 	obj_byte OBJ_ANIM_WORD + 1, $01
 	obj_end
 
 ObjInit_Rope_5::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00c8
-	obj_word OBJ_VAR_36, $0048
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00c8
+	obj_word ROPE_TOP, $0048
 	obj_byte OBJ_ANIM_WORD + 1, $01
 	obj_end
 
 ObjInit_Rope_6::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00c8
-	obj_word OBJ_VAR_36, $0076
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00c8
+	obj_word ROPE_TOP, $0076
 	obj_byte OBJ_ANIM_WORD + 1, $01
 	obj_end
 
 ObjInit_Rope_7::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00c8
-	obj_word OBJ_VAR_36, $0040
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00c8
+	obj_word ROPE_TOP, $0040
 	obj_byte OBJ_ANIM_WORD + 1, $01
 	obj_end
 
 ObjInit_Rope_8::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00ff
-	obj_word OBJ_VAR_36, $0045
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00ff
+	obj_word ROPE_TOP, $0045
 	obj_byte OBJ_ANIM_WORD + 1, $01
 	obj_end
 
 ObjInit_Rope_9::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $0096
-	obj_word OBJ_VAR_36, $0036
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $0096
+	obj_word ROPE_TOP, $0036
 	obj_byte OBJ_ANIM_WORD + 1, $01
 	obj_end
 
 ObjInit_Rope_10::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00ff
-	obj_word OBJ_VAR_36, $0029
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00ff
+	obj_word ROPE_TOP, $0029
 	obj_byte OBJ_ANIM_WORD + 1, $01
 	obj_end
 
 ObjInit_Rope_11::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00a4
-	obj_word OBJ_VAR_36, $0029
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00a4
+	obj_word ROPE_TOP, $0029
 	obj_byte OBJ_ANIM_WORD + 1, $01
 	obj_end
 
 ObjInit_Rope_12::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00a5
-	obj_word OBJ_VAR_36, $0040
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00a5
+	obj_word ROPE_TOP, $0040
 	obj_byte OBJ_ANIM_WORD + 1, $01
 	obj_end
 
 ObjInit_Rope_13::
 	obj_word OBJ_TARGET_XVEL, $0100
-	obj_word OBJ_VAR_2E, $00ca
-	obj_word OBJ_VAR_30, $000a
+	obj_word RANGE_PLUS, $00ca
+	obj_word RANGE_MINUS, $000a
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00c8
-	obj_word OBJ_VAR_36, $0060
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00c8
+	obj_word ROPE_TOP, $0060
 	obj_byte OBJ_ANIM_WORD + 1, $0d
 	obj_end
 
 ObjInit_Rope_14::
 	obj_word OBJ_TARGET_XVEL, $0100
-	obj_word OBJ_VAR_2E, $00ca
-	obj_word OBJ_VAR_30, $000a
+	obj_word RANGE_PLUS, $00ca
+	obj_word RANGE_MINUS, $000a
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00aa
-	obj_word OBJ_VAR_36, $0050
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00aa
+	obj_word ROPE_TOP, $0050
 	obj_byte OBJ_ANIM_WORD + 1, $0d
 	obj_end
 
 ObjInit_Rope_15::
 	obj_word OBJ_TARGET_XVEL, $0127
-	obj_word OBJ_VAR_2E, $00ca
-	obj_word OBJ_VAR_30, $000a
+	obj_word RANGE_PLUS, $00ca
+	obj_word RANGE_MINUS, $000a
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00c8
-	obj_word OBJ_VAR_36, $0060
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00c8
+	obj_word ROPE_TOP, $0060
 	obj_byte OBJ_ANIM_WORD + 1, $0d
 	obj_end
 
 ObjInit_Rope_16::
 	obj_word OBJ_TARGET_XVEL, $0030
-	obj_word OBJ_VAR_2E, $0005
-	obj_word OBJ_VAR_30, $0005
+	obj_word RANGE_PLUS, $0005
+	obj_word RANGE_MINUS, $0005
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $0094
-	obj_word OBJ_VAR_36, $0020
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $0094
+	obj_word ROPE_TOP, $0020
 	obj_byte OBJ_ANIM_WORD + 1, $03
 	obj_end
 
 ObjInit_Rope_17::
 	obj_word OBJ_TARGET_XVEL, $0199
-	obj_word OBJ_VAR_2E, $00a0
-	obj_word OBJ_VAR_30, $0004
+	obj_word RANGE_PLUS, $00a0
+	obj_word RANGE_MINUS, $0004
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00a3
-	obj_word OBJ_VAR_36, $0020
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00a3
+	obj_word ROPE_TOP, $0020
 	obj_byte OBJ_ANIM_WORD + 1, $0d
 	obj_end
 
 ObjInit_Rope_18::
 	obj_word OBJ_TARGET_XVEL, $0199
-	obj_word OBJ_VAR_2E, $008c
-	obj_word OBJ_VAR_30, $000a
+	obj_word RANGE_PLUS, $008c
+	obj_word RANGE_MINUS, $000a
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00c8
-	obj_word OBJ_VAR_36, $0020
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00c8
+	obj_word ROPE_TOP, $0020
 	obj_byte OBJ_ANIM_WORD + 1, $0d
 	obj_end
 
 ObjInit_Rope_19::
 	obj_word OBJ_TARGET_XVEL, $0199
-	obj_word OBJ_VAR_2E, $008c
-	obj_word OBJ_VAR_30, $000c
+	obj_word RANGE_PLUS, $008c
+	obj_word RANGE_MINUS, $000c
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $0096
-	obj_word OBJ_VAR_36, $0020
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $0096
+	obj_word ROPE_TOP, $0020
 	obj_byte OBJ_ANIM_WORD + 1, $0d
 	obj_end
 
 ObjInit_Rope_20::
 	obj_word OBJ_TARGET_XVEL, $0199
-	obj_word OBJ_VAR_2E, $012f
-	obj_word OBJ_VAR_30, $000a
+	obj_word RANGE_PLUS, $012f
+	obj_word RANGE_MINUS, $000a
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00ff
-	obj_word OBJ_VAR_36, $0064
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00ff
+	obj_word ROPE_TOP, $0064
 	obj_byte OBJ_ANIM_WORD + 1, $0d
 	obj_end
 
 ObjInit_Rope_21::
 	obj_word OBJ_TARGET_XVEL, $0199
-	obj_word OBJ_VAR_2E, $00b1
-	obj_word OBJ_VAR_30, $0006
+	obj_word RANGE_PLUS, $00b1
+	obj_word RANGE_MINUS, $0006
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $0082
-	obj_word OBJ_VAR_36, $0034
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $0082
+	obj_word ROPE_TOP, $0034
 	obj_byte OBJ_ANIM_WORD + 1, $0d
 	obj_end
 
 ObjInit_Rope_22::
 	obj_word OBJ_TARGET_XVEL, $0080
-	obj_word OBJ_VAR_2E, $0000
-	obj_word OBJ_VAR_30, $0000
+	obj_word RANGE_PLUS, $0000
+	obj_word RANGE_MINUS, $0000
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00aa
-	obj_word OBJ_VAR_36, $0023
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00aa
+	obj_word ROPE_TOP, $0023
 	obj_byte OBJ_ANIM_WORD + 1, $05
 	obj_end
 
 ObjInit_Rope_23::
 	obj_word OBJ_TARGET_XVEL, $0080
-	obj_word OBJ_VAR_2E, $0000
-	obj_word OBJ_VAR_30, $0000
+	obj_word RANGE_PLUS, $0000
+	obj_word RANGE_MINUS, $0000
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $011d
-	obj_word OBJ_VAR_36, $0015
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $011d
+	obj_word ROPE_TOP, $0015
 	obj_byte OBJ_ANIM_WORD + 1, $03
 	obj_end
 
 ObjInit_Rope_24::
 	obj_word OBJ_TARGET_XVEL, $0220
-	obj_word OBJ_VAR_2E, $00eb
-	obj_word OBJ_VAR_30, $0001
+	obj_word RANGE_PLUS, $00eb
+	obj_word RANGE_MINUS, $0001
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00fa
-	obj_word OBJ_VAR_36, $0015
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00fa
+	obj_word ROPE_TOP, $0015
 	obj_byte OBJ_ANIM_WORD + 1, $03
 	obj_end
 
 ObjInit_Rope_25::
 	obj_word OBJ_TARGET_XVEL, $fee0
-	obj_word OBJ_VAR_2E, $0086
-	obj_word OBJ_VAR_30, $0030
+	obj_word RANGE_PLUS, $0086
+	obj_word RANGE_MINUS, $0030
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00c8
-	obj_word OBJ_VAR_36, $0040
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00c8
+	obj_word ROPE_TOP, $0040
 	obj_byte OBJ_ANIM_WORD + 1, $03
 	obj_end
 
 ObjInit_Rope_26::
 	obj_word OBJ_TARGET_XVEL, $0113
-	obj_word OBJ_VAR_2E, $00b6
-	obj_word OBJ_VAR_30, $000b
+	obj_word RANGE_PLUS, $00b6
+	obj_word RANGE_MINUS, $000b
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00ad
-	obj_word OBJ_VAR_36, $0028
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00ad
+	obj_word ROPE_TOP, $0028
 	obj_byte OBJ_ANIM_WORD + 1, $0d
 	obj_end
 
 ObjInit_Rope_27::
 	obj_word OBJ_TARGET_XVEL, $fee0
-	obj_word OBJ_VAR_2E, $001c
-	obj_word OBJ_VAR_30, $0081
+	obj_word RANGE_PLUS, $001c
+	obj_word RANGE_MINUS, $0081
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $0055
-	obj_word OBJ_VAR_36, $0040
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $0055
+	obj_word ROPE_TOP, $0040
 	obj_byte OBJ_ANIM_WORD + 1, $05
 	obj_end
 
 ObjInit_Rope_28::
 	obj_word OBJ_TARGET_XVEL, $fee0
-	obj_word OBJ_VAR_2E, $0024
-	obj_word OBJ_VAR_30, $0061
+	obj_word RANGE_PLUS, $0024
+	obj_word RANGE_MINUS, $0061
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00c8
-	obj_word OBJ_VAR_36, $0040
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00c8
+	obj_word ROPE_TOP, $0040
 	obj_byte OBJ_ANIM_WORD + 1, $03
 	obj_end
 
 ObjInit_Rope_29::
 	obj_word OBJ_TARGET_XVEL, $0110
-	obj_word OBJ_VAR_2E, $03b0
-	obj_word OBJ_VAR_30, $000d
+	obj_word RANGE_PLUS, $03b0
+	obj_word RANGE_MINUS, $000d
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00c8
-	obj_word OBJ_VAR_36, $0066
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00c8
+	obj_word ROPE_TOP, $0066
 	obj_byte OBJ_ANIM_WORD + 1, $05
 	obj_end
 
 ObjInit_Rope_30::
 	obj_word OBJ_TARGET_XVEL, $00e7
-	obj_word OBJ_VAR_2E, $07f9
-	obj_word OBJ_VAR_30, $000d
+	obj_word RANGE_PLUS, $07f9
+	obj_word RANGE_MINUS, $000d
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00c8
-	obj_word OBJ_VAR_36, $0040
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00c8
+	obj_word ROPE_TOP, $0040
 	obj_byte OBJ_ANIM_WORD + 1, $05
 	obj_end
 
 ObjInit_Rope_31::
 	obj_word OBJ_TARGET_XVEL, $0195
-	obj_word OBJ_VAR_2E, $03b7
-	obj_word OBJ_VAR_30, $0002
+	obj_word RANGE_PLUS, $03b7
+	obj_word RANGE_MINUS, $0002
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00aa
-	obj_word OBJ_VAR_36, $0023
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00aa
+	obj_word ROPE_TOP, $0023
 	obj_byte OBJ_ANIM_WORD + 1, $05
 	obj_end
 
 ObjInit_Rope_32::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $007d
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $007d
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $01
 	obj_end
 
 ObjInit_Rope_33::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0000
-	obj_word OBJ_VAR_34, $00b4
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $0000
+	obj_word ROPE_BOTTOM, $00b4
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $01
 	obj_end
 
 ObjInit_Rope_34::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $fe7b
-	obj_word OBJ_VAR_34, $0113
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $fe7b
+	obj_word ROPE_BOTTOM, $0113
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_35::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $fe7b
-	obj_word OBJ_VAR_34, $00fa
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $fe7b
+	obj_word ROPE_BOTTOM, $00fa
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_36::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $fe7b
-	obj_word OBJ_VAR_34, $00a5
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $fe7b
+	obj_word ROPE_BOTTOM, $00a5
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_37::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $fe70
-	obj_word OBJ_VAR_34, $0179
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $fe70
+	obj_word ROPE_BOTTOM, $0179
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_38::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $fea5
-	obj_word OBJ_VAR_34, $024f
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $fea5
+	obj_word ROPE_BOTTOM, $024f
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_39::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $0100
-	obj_word OBJ_VAR_34, $0149
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $0100
+	obj_word ROPE_BOTTOM, $0149
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_40::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $ff00
-	obj_word OBJ_VAR_34, $014a
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $ff00
+	obj_word ROPE_BOTTOM, $014a
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_41::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $fe7b
-	obj_word OBJ_VAR_34, $00ac
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $fe7b
+	obj_word ROPE_BOTTOM, $00ac
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_42::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $01c2
-	obj_word OBJ_VAR_34, $00ac
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $01c2
+	obj_word ROPE_BOTTOM, $00ac
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_43::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $fea5
-	obj_word OBJ_VAR_34, $0263
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $fea5
+	obj_word ROPE_BOTTOM, $0263
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_44::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $fe70
-	obj_word OBJ_VAR_34, $01b6
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $fe70
+	obj_word ROPE_BOTTOM, $01b6
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_45::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $fe7b
-	obj_word OBJ_VAR_34, $00e7
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $fe7b
+	obj_word ROPE_BOTTOM, $00e7
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_46::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $fe48
-	obj_word OBJ_VAR_34, $00c5
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $fe48
+	obj_word ROPE_BOTTOM, $00c5
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_47::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $fe48
-	obj_word OBJ_VAR_34, $00ad
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $fe48
+	obj_word ROPE_BOTTOM, $00ad
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_48::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $fe48
-	obj_word OBJ_VAR_34, $0173
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $fe48
+	obj_word ROPE_BOTTOM, $0173
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_49::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $fe48
-	obj_word OBJ_VAR_34, $00c8
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $fe48
+	obj_word ROPE_BOTTOM, $00c8
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_50::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $fe6e
-	obj_word OBJ_VAR_34, $018f
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $fe6e
+	obj_word ROPE_BOTTOM, $018f
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_51::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $fe6e
-	obj_word OBJ_VAR_34, $0190
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $fe6e
+	obj_word ROPE_BOTTOM, $0190
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_52::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $fe7b
-	obj_word OBJ_VAR_34, $00de
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $fe7b
+	obj_word ROPE_BOTTOM, $00de
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_53::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $01c2
-	obj_word OBJ_VAR_34, $005d
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $01c2
+	obj_word ROPE_BOTTOM, $005d
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_54::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $01c2
-	obj_word OBJ_VAR_34, $00c8
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $01c2
+	obj_word ROPE_BOTTOM, $00c8
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_55::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $01c2
-	obj_word OBJ_VAR_34, $00ac
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $01c2
+	obj_word ROPE_BOTTOM, $00ac
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_56::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $01c2
-	obj_word OBJ_VAR_34, $00ac
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $01c2
+	obj_word ROPE_BOTTOM, $00ac
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_57::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $01c2
-	obj_word OBJ_VAR_34, $006c
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $01c2
+	obj_word ROPE_BOTTOM, $006c
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_58::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $01c2
-	obj_word OBJ_VAR_34, $0085
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $01c2
+	obj_word ROPE_BOTTOM, $0085
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_59::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $01c2
-	obj_word OBJ_VAR_34, $0099
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $01c2
+	obj_word ROPE_BOTTOM, $0099
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_60::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $01c2
-	obj_word OBJ_VAR_34, $0190
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $01c2
+	obj_word ROPE_BOTTOM, $0190
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_61::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $01c2
-	obj_word OBJ_VAR_34, $01cc
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $01c2
+	obj_word ROPE_BOTTOM, $01cc
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Rope_62::
 	obj_include ObjInit_Rope_1
-	obj_word OBJ_VAR_32, $01c2
-	obj_word OBJ_VAR_34, $01cc
-	obj_word OBJ_VAR_36, $0014
+	obj_word ROPE_SPEED, $01c2
+	obj_word ROPE_BOTTOM, $01cc
+	obj_word ROPE_TOP, $0014
 	obj_byte OBJ_ANIM_WORD + 1, $00
 	obj_end
 
 ObjInit_Elevator_5::
 	obj_word OBJ_TARGET_YVEL, $0110
-	obj_word OBJ_VAR_2E, $0028
-	obj_word OBJ_VAR_30, $0056
+	obj_word RANGE_PLUS, $0028
+	obj_word RANGE_MINUS, $0056
 	obj_include ObjInit_Elevator_2
 	obj_end
 
 ObjInit_Elevator_6::
 	obj_word OBJ_TARGET_XVEL, $0100
-	obj_word OBJ_VAR_2E, $0041
-	obj_word OBJ_VAR_30, $001e
+	obj_word RANGE_PLUS, $0041
+	obj_word RANGE_MINUS, $001e
 	obj_include ObjInit_Elevator_2
 	obj_end
 
 ObjInit_Elevator_7::
 	obj_word OBJ_TARGET_XVEL, $0100
-	obj_word OBJ_VAR_2E, $001e
-	obj_word OBJ_VAR_30, $0041
+	obj_word RANGE_PLUS, $001e
+	obj_word RANGE_MINUS, $0041
 	obj_include ObjInit_Elevator_2
 	obj_end
 
 ObjInit_Elevator_8::
 	obj_word OBJ_TARGET_XVEL, $fee0
-	obj_word OBJ_VAR_2E, $0038
-	obj_word OBJ_VAR_30, $0035
+	obj_word RANGE_PLUS, $0038
+	obj_word RANGE_MINUS, $0035
 	obj_include ObjInit_Elevator_1
 	obj_byte OBJ_PALETTE, $1e
 	obj_word OBJ_FRAME, Frame_Elevator_4
@@ -7151,102 +7151,102 @@ ObjInit_Elevator_9::
 ObjInit_LoopElevator_2::
 	obj_include ObjInit_LoopElevator_1
 	obj_word OBJ_YVEL, $0105
-	obj_word OBJ_VAR_2E, $0064
+	obj_word ELEVATOR_SPACING, $0064
 	obj_end
 
 ObjInit_LoopElevator_3::
 	obj_include ObjInit_LoopElevator_1
 	obj_word OBJ_YVEL, $fefb
-	obj_word OBJ_VAR_2E, $0064
+	obj_word ELEVATOR_SPACING, $0064
 	obj_end
 
 ObjInit_LoopElevator_4::
 	obj_include ObjInit_LoopElevator_1
 	obj_word OBJ_YVEL, $0115
-	obj_word OBJ_VAR_2E, $00b4
+	obj_word ELEVATOR_SPACING, $00b4
 	obj_end
 
 ObjInit_LoopElevator_5::
 	obj_include ObjInit_LoopElevator_1
 	obj_word OBJ_YVEL, $fe80
-	obj_word OBJ_VAR_2E, $008c
+	obj_word ELEVATOR_SPACING, $008c
 	obj_end
 
 ObjInit_LoopElevator_6::
 	obj_include ObjInit_LoopElevator_1
 	obj_word OBJ_YVEL, $fef0
-	obj_word OBJ_VAR_2E, $008c
+	obj_word ELEVATOR_SPACING, $008c
 	obj_end
 
 ObjInit_LoopElevator_7::
 	obj_include ObjInit_LoopElevator_1
 	obj_word OBJ_YVEL, $0110
-	obj_word OBJ_VAR_2E, $008c
+	obj_word ELEVATOR_SPACING, $008c
 	obj_end
 
 ObjInit_LoopElevator_8::
 	obj_include ObjInit_LoopElevator_1
 	obj_word OBJ_YVEL, $feeb
-	obj_word OBJ_VAR_2E, $00b4
+	obj_word ELEVATOR_SPACING, $00b4
 	obj_end
 
 ObjInit_LoopElevator_9::
 	obj_include ObjInit_LoopElevator_1
 	obj_word OBJ_YVEL, $0115
-	obj_word OBJ_VAR_2E, $00e9
+	obj_word ELEVATOR_SPACING, $00e9
 	obj_end
 
 ObjInit_LoopElevator_10::
 	obj_include ObjInit_LoopElevator_1
 	obj_word OBJ_YVEL, $feeb
-	obj_word OBJ_VAR_2E, $00e9
+	obj_word ELEVATOR_SPACING, $00e9
 	obj_end
 
 ObjInit_LoopElevator_11::
 	obj_include ObjInit_LoopElevator_1
 	obj_word OBJ_YVEL, $0175
-	obj_word OBJ_VAR_2E, $0050
+	obj_word ELEVATOR_SPACING, $0050
 	obj_end
 
 ObjInit_Elevator_10::
 	obj_word OBJ_TARGET_XVEL, $fee0
-	obj_word OBJ_VAR_2E, $0054
-	obj_word OBJ_VAR_30, $0052
+	obj_word RANGE_PLUS, $0054
+	obj_word RANGE_MINUS, $0052
 	obj_include ObjInit_Elevator_3
 	obj_end
 
 ObjInit_Elevator_11::
 	obj_word OBJ_TARGET_YVEL, $fee0
-	obj_word OBJ_VAR_2E, $003c
-	obj_word OBJ_VAR_30, $0041
+	obj_word RANGE_PLUS, $003c
+	obj_word RANGE_MINUS, $0041
 	obj_include ObjInit_Elevator_3
 	obj_end
 
 ObjInit_Elevator_12::
 	obj_word OBJ_TARGET_YVEL, $fee0
-	obj_word OBJ_VAR_2E, $005f
-	obj_word OBJ_VAR_30, $001e
+	obj_word RANGE_PLUS, $005f
+	obj_word RANGE_MINUS, $001e
 	obj_include ObjInit_Elevator_3
 	obj_end
 
 ObjInit_Elevator_13::
 	obj_word OBJ_TARGET_YVEL, $0120
-	obj_word OBJ_VAR_2E, $003c
-	obj_word OBJ_VAR_30, $0041
+	obj_word RANGE_PLUS, $003c
+	obj_word RANGE_MINUS, $0041
 	obj_include ObjInit_Elevator_3
 	obj_end
 
 ObjInit_Elevator_14::
 	obj_word OBJ_TARGET_XVEL, $fee0
-	obj_word OBJ_VAR_2E, $0028
-	obj_word OBJ_VAR_30, $0028
+	obj_word RANGE_PLUS, $0028
+	obj_word RANGE_MINUS, $0028
 	obj_include ObjInit_Elevator_3
 	obj_end
 
 ObjInit_Elevator_15::
 	obj_word OBJ_TARGET_XVEL, $0120
-	obj_word OBJ_VAR_2E, $0028
-	obj_word OBJ_VAR_30, $0028
+	obj_word RANGE_PLUS, $0028
+	obj_word RANGE_MINUS, $0028
 	obj_include ObjInit_Elevator_3
 	obj_end
 
@@ -7256,224 +7256,224 @@ ObjInit_Elevator_16::
 
 ObjInit_Elevator_17::
 	obj_word OBJ_TARGET_YVEL, $0120
-	obj_word OBJ_VAR_2E, $0026
-	obj_word OBJ_VAR_30, $006e
+	obj_word RANGE_PLUS, $0026
+	obj_word RANGE_MINUS, $006e
 	obj_include ObjInit_Elevator_4
 	obj_end
 
 ObjInit_Elevator_18::
 	obj_word OBJ_TARGET_YVEL, $fedb
-	obj_word OBJ_VAR_2E, $0005
-	obj_word OBJ_VAR_30, $0032
+	obj_word RANGE_PLUS, $0005
+	obj_word RANGE_MINUS, $0032
 	obj_include ObjInit_Elevator_4
 	obj_end
 
 ObjInit_Elevator_19::
 	obj_word OBJ_TARGET_YVEL, $0125
-	obj_word OBJ_VAR_2E, $0007
-	obj_word OBJ_VAR_30, $0030
+	obj_word RANGE_PLUS, $0007
+	obj_word RANGE_MINUS, $0030
 	obj_include ObjInit_Elevator_4
 	obj_end
 
 ObjInit_Elevator_20::
 	obj_word OBJ_TARGET_YVEL, $0100
-	obj_word OBJ_VAR_2E, $0028
-	obj_word OBJ_VAR_30, $0034
+	obj_word RANGE_PLUS, $0028
+	obj_word RANGE_MINUS, $0034
 	obj_include ObjInit_Elevator_4
 	obj_end
 
 ObjInit_Elevator_21::
 	obj_word OBJ_TARGET_YVEL, $0100
-	obj_word OBJ_VAR_2E, $000b
-	obj_word OBJ_VAR_30, $0035
+	obj_word RANGE_PLUS, $000b
+	obj_word RANGE_MINUS, $0035
 	obj_include ObjInit_Elevator_4
 	obj_end
 
 ObjInit_Elevator_22::
 	obj_word OBJ_TARGET_YVEL, $0100
-	obj_word OBJ_VAR_2E, $000a
-	obj_word OBJ_VAR_30, $003c
+	obj_word RANGE_PLUS, $000a
+	obj_word RANGE_MINUS, $003c
 	obj_include ObjInit_Elevator_4
 	obj_end
 
 ObjInit_Elevator_23::
 	obj_word OBJ_TARGET_XVEL, $ff00
-	obj_word OBJ_VAR_2E, $0022
-	obj_word OBJ_VAR_30, $0034
+	obj_word RANGE_PLUS, $0022
+	obj_word RANGE_MINUS, $0034
 	obj_include ObjInit_Elevator_4
 	obj_end
 
 ObjInit_Elevator_24::
 	obj_word OBJ_TARGET_XVEL, $ff00
-	obj_word OBJ_VAR_2E, $0022
-	obj_word OBJ_VAR_30, $004b
+	obj_word RANGE_PLUS, $0022
+	obj_word RANGE_MINUS, $004b
 	obj_include ObjInit_Elevator_4
 	obj_end
 
 ObjInit_Elevator_25::
 	obj_word OBJ_TARGET_XVEL, $fef0
-	obj_word OBJ_VAR_2E, $0034
-	obj_word OBJ_VAR_30, $0058
+	obj_word RANGE_PLUS, $0034
+	obj_word RANGE_MINUS, $0058
 	obj_include ObjInit_Elevator_4
 	obj_end
 
 ObjInit_Elevator_26::
 	obj_word OBJ_TARGET_XVEL, $ff00
-	obj_word OBJ_VAR_2E, $0018
-	obj_word OBJ_VAR_30, $0055
+	obj_word RANGE_PLUS, $0018
+	obj_word RANGE_MINUS, $0055
 	obj_include ObjInit_Elevator_4
 	obj_end
 
 ObjInit_Elevator_27::
 	obj_word OBJ_TARGET_XVEL, $fed0
-	obj_word OBJ_VAR_2E, $0057
-	obj_word OBJ_VAR_30, $004c
+	obj_word RANGE_PLUS, $0057
+	obj_word RANGE_MINUS, $004c
 	obj_include ObjInit_Elevator_4
 	obj_end
 
 ObjInit_Elevator_28::
 	obj_word OBJ_TARGET_XVEL, $fece
-	obj_word OBJ_VAR_2E, $007f
-	obj_word OBJ_VAR_30, $005a
+	obj_word RANGE_PLUS, $007f
+	obj_word RANGE_MINUS, $005a
 	obj_include ObjInit_Elevator_4
 	obj_end
 
 ObjInit_Elevator_29::
 	obj_word OBJ_TARGET_XVEL, $ff00
-	obj_word OBJ_VAR_2E, $0037
-	obj_word OBJ_VAR_30, $004c
+	obj_word RANGE_PLUS, $0037
+	obj_word RANGE_MINUS, $004c
 	obj_include ObjInit_Elevator_4
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_2::
 	obj_include ObjInit_ArrowPlatform_Wait_1
 	obj_word OBJ_FRAME, Frame_Elevator_2
-	obj_word OBJ_VAR_2E, $0001
+	obj_word ARROW_TIMER, $0001
 	obj_byte OBJ_PALETTE, $11
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_3::
 	obj_include ObjInit_ArrowPlatform_Wait_1
-	obj_word OBJ_VAR_36, $fec0
+	obj_word ARROW_XVEL, $fec0
 	obj_word OBJ_FRAME, Frame_ArrowPlatform_Wait_1
-	obj_word OBJ_VAR_2E, $005a
+	obj_word ARROW_TIMER, $005a
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_4::
 	obj_include ObjInit_ArrowPlatform_Wait_1
 	obj_word OBJ_ANIM_WORD, $fec0
 	obj_word OBJ_FRAME, Frame_ArrowPlatform_Wait_2
-	obj_word OBJ_VAR_2E, $0014
+	obj_word ARROW_TIMER, $0014
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_5::
 	obj_include ObjInit_ArrowPlatform_Wait_1
 	obj_word OBJ_ANIM_WORD, $fec0
 	obj_word OBJ_FRAME, Frame_ArrowPlatform_Wait_2
-	obj_word OBJ_VAR_2E, $0050
+	obj_word ARROW_TIMER, $0050
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_6::
 	obj_include ObjInit_ArrowPlatform_Wait_1
 	obj_word OBJ_ANIM_WORD, $ff00
 	obj_word OBJ_FRAME, Frame_ArrowPlatform_Wait_2
-	obj_word OBJ_VAR_2E, $0082
+	obj_word ARROW_TIMER, $0082
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_7::
 	obj_include ObjInit_ArrowPlatform_Wait_1
-	obj_word OBJ_VAR_36, $0180
+	obj_word ARROW_XVEL, $0180
 	obj_word OBJ_FRAME, Frame_ArrowPlatform_Wait_3
-	obj_word OBJ_VAR_2E, $0078
+	obj_word ARROW_TIMER, $0078
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_8::
 	obj_include ObjInit_ArrowPlatform_Wait_1
-	obj_word OBJ_VAR_36, $0180
+	obj_word ARROW_XVEL, $0180
 	obj_word OBJ_FRAME, Frame_ArrowPlatform_Wait_3
-	obj_word OBJ_VAR_2E, $007d
+	obj_word ARROW_TIMER, $007d
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_9::
 	obj_include ObjInit_ArrowPlatform_Wait_1
-	obj_word OBJ_VAR_36, $0140
+	obj_word ARROW_XVEL, $0140
 	obj_word OBJ_FRAME, Frame_ArrowPlatform_Wait_3
-	obj_word OBJ_VAR_2E, $0078
+	obj_word ARROW_TIMER, $0078
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_10::
 	obj_include ObjInit_ArrowPlatform_Wait_1
-	obj_word OBJ_VAR_36, $0140
+	obj_word ARROW_XVEL, $0140
 	obj_word OBJ_FRAME, Frame_ArrowPlatform_Wait_3
-	obj_word OBJ_VAR_2E, $0060
+	obj_word ARROW_TIMER, $0060
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_11::
 	obj_include ObjInit_ArrowPlatform_Wait_1
-	obj_word OBJ_VAR_36, $0140
+	obj_word ARROW_XVEL, $0140
 	obj_word OBJ_FRAME, Frame_ArrowPlatform_Wait_3
-	obj_word OBJ_VAR_2E, $0050
+	obj_word ARROW_TIMER, $0050
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_12::
 	obj_include ObjInit_ArrowPlatform_Wait_1
-	obj_word OBJ_VAR_36, $0140
+	obj_word ARROW_XVEL, $0140
 	obj_word OBJ_FRAME, Frame_ArrowPlatform_Wait_3
-	obj_word OBJ_VAR_2E, $0050
+	obj_word ARROW_TIMER, $0050
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_13::
 	obj_include ObjInit_ArrowPlatform_Wait_1
-	obj_word OBJ_VAR_36, $0140
+	obj_word ARROW_XVEL, $0140
 	obj_word OBJ_FRAME, Frame_ArrowPlatform_Wait_3
-	obj_word OBJ_VAR_2E, $00f0
+	obj_word ARROW_TIMER, $00f0
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_14::
 	obj_include ObjInit_ArrowPlatform_Wait_1
-	obj_word OBJ_VAR_36, $0100
+	obj_word ARROW_XVEL, $0100
 	obj_word OBJ_FRAME, Frame_ArrowPlatform_Wait_3
-	obj_word OBJ_VAR_2E, $00be
+	obj_word ARROW_TIMER, $00be
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_15::
 	obj_include ObjInit_ArrowPlatform_Wait_1
-	obj_word OBJ_VAR_36, $0100
+	obj_word ARROW_XVEL, $0100
 	obj_word OBJ_FRAME, Frame_ArrowPlatform_Wait_3
-	obj_word OBJ_VAR_2E, $00fa
+	obj_word ARROW_TIMER, $00fa
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_16::
 	obj_include ObjInit_ArrowPlatform_Wait_1
 	obj_word OBJ_FRAME, Frame_ArrowPlatform_Wait_4
-	obj_word OBJ_VAR_2E, $0016
+	obj_word ARROW_TIMER, $0016
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_17::
 	obj_include ObjInit_ArrowPlatform_Wait_1
 	obj_word OBJ_ANIM_WORD, $0140
 	obj_word OBJ_FRAME, Frame_ArrowPlatform_Wait_4
-	obj_word OBJ_VAR_2E, $0016
+	obj_word ARROW_TIMER, $0016
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_18::
 	obj_include ObjInit_ArrowPlatform_Wait_1
 	obj_word OBJ_ANIM_WORD, $0100
 	obj_word OBJ_FRAME, Frame_ArrowPlatform_Wait_4
-	obj_word OBJ_VAR_2E, $0016
+	obj_word ARROW_TIMER, $0016
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_19::
 	obj_include ObjInit_ArrowPlatform_Wait_1
 	obj_word OBJ_ANIM_WORD, $0120
 	obj_word OBJ_FRAME, Frame_ArrowPlatform_Wait_4
-	obj_word OBJ_VAR_2E, $000f
+	obj_word ARROW_TIMER, $000f
 	obj_end
 
 ObjInit_ArrowPlatform_Wait_20::
 	obj_include ObjInit_ArrowPlatform_Wait_1
 	obj_word OBJ_FRAME, Frame_ArrowPlatform_Wait_4
-	obj_word OBJ_VAR_2E, $0001
+	obj_word ARROW_TIMER, $0001
 	obj_end
 
 ObjInit_MineCart_1::
@@ -7481,7 +7481,7 @@ ObjInit_MineCart_1::
 	obj_word OBJ_HANDLER, MineCart
 	obj_word OBJ_TOUCH_HANDLER, MineCart_Touch
 	obj_include ObjInit_SpawnMineCart
-	obj_byte OBJ_VAR_2E, $00
+	obj_byte CART_SPEED, $00
 	obj_end
 
 ObjInit_MineCart_2::
@@ -7489,7 +7489,7 @@ ObjInit_MineCart_2::
 	obj_word OBJ_HANDLER, MineCart
 	obj_word OBJ_TOUCH_HANDLER, MineCart_Touch
 	obj_include ObjInit_SpawnMineCart
-	obj_byte OBJ_VAR_2E, $01
+	obj_byte CART_SPEED, $01
 	obj_end
 
 ObjInit_MineCartKrash_Parked_2::
@@ -7497,7 +7497,7 @@ ObjInit_MineCartKrash_Parked_2::
 	obj_word OBJ_HANDLER, MineCartKrash_Parked
 	obj_word OBJ_TOUCH_HANDLER, MineCartKrash_Parked_Touch
 	obj_include ObjInit_SpawnMineCart
-	obj_byte OBJ_VAR_2E, $01
+	obj_byte CART_SPEED, $01
 	obj_end
 
 ObjInit_MineCartKrash_2::
@@ -7507,7 +7507,7 @@ ObjInit_MineCartKrash_2::
 	obj_word OBJ_HANDLER, MineCartKrash
 	obj_word OBJ_TOUCH_HANDLER, MineCartKrash_Touch
 	obj_byte OBJ_COLLISION, $04
-	obj_byte OBJ_VAR_2E, $02
+	obj_byte CART_SPEED, $02
 	obj_end
 
 ObjInit_MineCartKrash_3::
@@ -7521,247 +7521,247 @@ ObjInit_MineCartKrash_3::
 
 ObjInit_Millstone_2::
 	obj_word OBJ_TARGET_YVEL, $0110
-	obj_word OBJ_VAR_2E, $001e
-	obj_word OBJ_VAR_30, $000a
+	obj_word RANGE_PLUS, $001e
+	obj_word RANGE_MINUS, $000a
 	obj_include ObjInit_Millstone_1
 	obj_end
 
 ObjInit_Millstone_3::
 	obj_word OBJ_TARGET_XVEL, $fee0
-	obj_word OBJ_VAR_2E, $0031
-	obj_word OBJ_VAR_30, $001b
+	obj_word RANGE_PLUS, $0031
+	obj_word RANGE_MINUS, $001b
 	obj_include ObjInit_Millstone_1
 	obj_end
 
 ObjInit_Millstone_4::
 	obj_word OBJ_TARGET_YVEL, $0120
-	obj_word OBJ_VAR_2E, $003c
-	obj_word OBJ_VAR_30, $000a
+	obj_word RANGE_PLUS, $003c
+	obj_word RANGE_MINUS, $000a
 	obj_include ObjInit_Millstone_1
 	obj_end
 
 ObjInit_Millstone_5::
 	obj_word OBJ_TARGET_XVEL, $fee0
-	obj_word OBJ_VAR_2E, $0036
-	obj_word OBJ_VAR_30, $003f
+	obj_word RANGE_PLUS, $0036
+	obj_word RANGE_MINUS, $003f
 	obj_include ObjInit_Millstone_1
 	obj_end
 
 ObjInit_Millstone_Scripted_2::
 	obj_include ObjInit_Millstone_Scripted_1
-	obj_word OBJ_VAR_2E, ObjScript_Millstone_Scripted_2_Sub
+	obj_word MILLSTONE_SCRIPT, ObjScript_Millstone_Scripted_2_Sub
 	obj_end
 
 ObjInit_Millstone_Scripted_3::
 	obj_include ObjInit_Millstone_Scripted_1
-	obj_word OBJ_VAR_2E, ObjScript_Millstone_Scripted_3_Sub
+	obj_word MILLSTONE_SCRIPT, ObjScript_Millstone_Scripted_3_Sub
 	obj_end
 
 ObjInit_Millstone_Scripted_4::
 	obj_include ObjInit_Millstone_Scripted_1
-	obj_word OBJ_VAR_2E, ObjScript_Millstone_Scripted_4_Sub
+	obj_word MILLSTONE_SCRIPT, ObjScript_Millstone_Scripted_4_Sub
 	obj_end
 
 ObjInit_Millstone_Scripted_5::
 	obj_include ObjInit_Millstone_Scripted_1
-	obj_word OBJ_VAR_2E, ObjScript_Millstone_Scripted_5_Sub
+	obj_word MILLSTONE_SCRIPT, ObjScript_Millstone_Scripted_5_Sub
 	obj_end
 
 ObjInit_Millstone_Scripted_6::
 	obj_include ObjInit_Millstone_Scripted_1
-	obj_word OBJ_VAR_2E, ObjScript_Millstone_Scripted_6_Sub
+	obj_word MILLSTONE_SCRIPT, ObjScript_Millstone_Scripted_6_Sub
 	obj_end
 
 ObjInit_Millstone_Scripted_7::
 	obj_include ObjInit_Millstone_Scripted_1
-	obj_word OBJ_VAR_2E, ObjScript_Millstone_Scripted_7_Sub
+	obj_word MILLSTONE_SCRIPT, ObjScript_Millstone_Scripted_7_Sub
 	obj_end
 
 ObjInit_BlackDrum_6::
 	obj_include ObjInit_BlackDrum_1
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_6_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_6_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_7::
 	obj_include ObjInit_BlackDrum_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_7
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_6_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_byte DRUM_OPTIONS, $04
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_7
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_6_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_8::
 	obj_include ObjInit_BlackDrum_1
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_8_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_8_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_9::
 	obj_include ObjInit_BlackDrum_3
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_6_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_6_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_10::
 	obj_include ObjInit_BlackDrum_3
-	obj_byte OBJ_VAR_2E, $02
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_6_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_byte DRUM_OPTIONS, $02
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_6_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_11::
 	obj_include ObjInit_BlackDrum_1
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_11_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_11_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_12::
 	obj_include ObjInit_BlackDrum_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_12
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_11_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_byte DRUM_OPTIONS, $04
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_12
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_11_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_13::
 	obj_include ObjInit_BlackDrum_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_13
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_11_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_byte DRUM_OPTIONS, $04
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_13
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_11_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_14::
 	obj_include ObjInit_BlackDrum_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_14
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_11_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_byte DRUM_OPTIONS, $04
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_14
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_11_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_15::
 	obj_include ObjInit_BlackDrum_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_15
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_11_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_byte DRUM_OPTIONS, $04
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_15
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_11_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_16::
 	obj_include ObjInit_BlackDrum_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_16
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_11_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_byte DRUM_OPTIONS, $04
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_16
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_11_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_17::
 	obj_include ObjInit_BlackDrum_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_17
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_11_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_byte DRUM_OPTIONS, $04
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_17
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_11_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_18::
 	obj_include ObjInit_BlackDrum_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_18
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_11_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_byte DRUM_OPTIONS, $04
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_18
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_11_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_19::
 	obj_include ObjInit_BlackDrum_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_19
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_11_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_byte DRUM_OPTIONS, $04
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_19
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_11_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_20::
 	obj_include ObjInit_BlackDrum_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_20
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_20_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_byte DRUM_OPTIONS, $04
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_20
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_20_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_21::
 	obj_include ObjInit_BlackDrum_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_21
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_20_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_byte DRUM_OPTIONS, $04
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_21
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_20_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_22::
 	obj_include ObjInit_BlackDrum_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_22
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_22_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_byte DRUM_OPTIONS, $04
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_22
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_22_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_23::
 	obj_include ObjInit_BlackDrum_1
-	obj_byte OBJ_VAR_2E, $04
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_23
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_22_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_byte DRUM_OPTIONS, $04
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_23
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_22_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_24::
 	obj_include ObjInit_BlackDrum_1
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_24_Sub
-	obj_byte OBJ_VAR_33, $03
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_24_Sub
+	obj_byte DRUM_LIMIT, $03
 	obj_end
 
 ObjInit_BlackDrum_25::
 	obj_include ObjInit_BlackDrum_1
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_25_Sub
-	obj_byte OBJ_VAR_33, $02
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_25_Sub
+	obj_byte DRUM_LIMIT, $02
 	obj_end
 
 ObjInit_BlackDrum_26::
 	obj_include ObjInit_BlackDrum_3
-	obj_byte OBJ_VAR_2E, $02
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_22_Sub
-	obj_byte OBJ_VAR_33, $02
+	obj_byte DRUM_OPTIONS, $02
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_22_Sub
+	obj_byte DRUM_LIMIT, $02
 	obj_end
 
 ObjInit_BlackDrum_27::
 	obj_include ObjInit_BlackDrum_3
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_11_Sub
-	obj_byte OBJ_VAR_33, $02
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_11_Sub
+	obj_byte DRUM_LIMIT, $02
 	obj_end
 
 ObjInit_BlackDrum_28::
 	obj_include ObjInit_BlackDrum_3
-	obj_byte OBJ_VAR_2E, $02
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_24_Sub
-	obj_byte OBJ_VAR_33, $02
+	obj_byte DRUM_OPTIONS, $02
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_24_Sub
+	obj_byte DRUM_LIMIT, $02
 	obj_end
 
 ObjInit_BlackDrum_29::
 	obj_include ObjInit_BlackDrum_3
-	obj_byte OBJ_VAR_2E, $03
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_24_Sub
-	obj_byte OBJ_VAR_33, $02
+	obj_byte DRUM_OPTIONS, $03
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_24_Sub
+	obj_byte DRUM_LIMIT, $02
 	obj_end
 
 ObjInit_BlackDrum_30::
 	obj_include ObjInit_BlackDrum_3
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_25_Sub
-	obj_byte OBJ_VAR_33, $02
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_25_Sub
+	obj_byte DRUM_LIMIT, $02
 	obj_end
 
 ObjInit_BlackDrum_31::
 	obj_include ObjInit_BlackDrum_3
-	obj_byte OBJ_VAR_2E, $02
-	obj_word OBJ_VAR_31, ObjScript_BlackDrum_25_Sub
-	obj_byte OBJ_VAR_33, $02
+	obj_byte DRUM_OPTIONS, $02
+	obj_word DRUM_SCRIPT, ObjScript_BlackDrum_25_Sub
+	obj_byte DRUM_LIMIT, $02
 	obj_end
 
 ObjInit_Touch_Hurt_3::
@@ -7772,64 +7772,64 @@ ObjInit_Touch_Hurt_3::
 
 ObjInit_Zinger_Patrol_39::
 	obj_word OBJ_TARGET_YVEL, $0100
-	obj_word OBJ_VAR_2E, $0009
-	obj_word OBJ_VAR_30, $0014
+	obj_word RANGE_PLUS, $0009
+	obj_word RANGE_MINUS, $0014
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_40::
 	obj_word OBJ_TARGET_YVEL, $0100
-	obj_word OBJ_VAR_2E, $007b
-	obj_word OBJ_VAR_30, $009c
+	obj_word RANGE_PLUS, $007b
+	obj_word RANGE_MINUS, $009c
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_41::
 	obj_word OBJ_TARGET_XVEL, $0160
-	obj_word OBJ_VAR_2E, $0068
-	obj_word OBJ_VAR_30, $0030
+	obj_word RANGE_PLUS, $0068
+	obj_word RANGE_MINUS, $0030
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_42::
 	obj_word OBJ_TARGET_YVEL, $0180
-	obj_word OBJ_VAR_2E, $0030
-	obj_word OBJ_VAR_30, $0032
+	obj_word RANGE_PLUS, $0030
+	obj_word RANGE_MINUS, $0032
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_43::
 	obj_word OBJ_TARGET_YVEL, $0100
-	obj_word OBJ_VAR_2E, $0012
-	obj_word OBJ_VAR_30, $0028
+	obj_word RANGE_PLUS, $0012
+	obj_word RANGE_MINUS, $0028
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_44::
 	obj_word OBJ_TARGET_YVEL, $0095
-	obj_word OBJ_VAR_2E, $0003
-	obj_word OBJ_VAR_30, $0023
+	obj_word RANGE_PLUS, $0003
+	obj_word RANGE_MINUS, $0023
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_45::
 	obj_word OBJ_TARGET_YVEL, $0085
-	obj_word OBJ_VAR_2E, $0003
-	obj_word OBJ_VAR_30, $0034
+	obj_word RANGE_PLUS, $0003
+	obj_word RANGE_MINUS, $0034
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_46::
 	obj_word OBJ_TARGET_YVEL, $0105
-	obj_word OBJ_VAR_2E, $0021
-	obj_word OBJ_VAR_30, $0021
+	obj_word RANGE_PLUS, $0021
+	obj_word RANGE_MINUS, $0021
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_47::
 	obj_word OBJ_TARGET_YVEL, $0090
-	obj_word OBJ_VAR_2E, $0016
-	obj_word OBJ_VAR_30, $0016
+	obj_word RANGE_PLUS, $0016
+	obj_word RANGE_MINUS, $0016
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
@@ -7842,8 +7842,8 @@ ObjInit_Zinger_Move_24::
 
 ObjInit_Zinger_Patrol_48::
 	obj_word OBJ_TARGET_XVEL, $fdfe
-	obj_word OBJ_VAR_2E, $0059
-	obj_word OBJ_VAR_30, $001c
+	obj_word RANGE_PLUS, $0059
+	obj_word RANGE_MINUS, $001c
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
@@ -7900,99 +7900,99 @@ ObjInit_Zinger_Move2_13::
 	obj_word OBJ_TARGET_XVEL, $0000
 	obj_word OBJ_TARGET_YVEL, $fdc0
 	obj_byte OBJ_XACCEL, $23
-	obj_byte OBJ_VAR_2E, $40
-	obj_byte OBJ_VAR_2F, $c0
+	obj_byte ZINGER_ANGLE_A, $40
+	obj_byte ZINGER_ANGLE_B, $c0
 	obj_include ObjInit_Zinger_Move2_2
 	obj_end
 
 ObjInit_Zinger_Patrol_49::
 	obj_word OBJ_TARGET_YVEL, $fee0
-	obj_word OBJ_VAR_2E, $000b
-	obj_word OBJ_VAR_30, $0107
+	obj_word RANGE_PLUS, $000b
+	obj_word RANGE_MINUS, $0107
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_50::
 	obj_word OBJ_TARGET_YVEL, $0100
-	obj_word OBJ_VAR_2E, $0052
-	obj_word OBJ_VAR_30, $0030
+	obj_word RANGE_PLUS, $0052
+	obj_word RANGE_MINUS, $0030
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_51::
 	obj_word OBJ_TARGET_XVEL, $0170
-	obj_word OBJ_VAR_2E, $0008
-	obj_word OBJ_VAR_30, $00ab
+	obj_word RANGE_PLUS, $0008
+	obj_word RANGE_MINUS, $00ab
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_52::
 	obj_word OBJ_TARGET_XVEL, $fee0
-	obj_word OBJ_VAR_2E, $00ac
-	obj_word OBJ_VAR_30, $0048
+	obj_word RANGE_PLUS, $00ac
+	obj_word RANGE_MINUS, $0048
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_53::
 	obj_word OBJ_TARGET_YVEL, $feb0
-	obj_word OBJ_VAR_2E, $0026
-	obj_word OBJ_VAR_30, $0055
+	obj_word RANGE_PLUS, $0026
+	obj_word RANGE_MINUS, $0055
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_54::
 	obj_word OBJ_TARGET_XVEL, $fe80
-	obj_word OBJ_VAR_2E, $001d
-	obj_word OBJ_VAR_30, $00c3
+	obj_word RANGE_PLUS, $001d
+	obj_word RANGE_MINUS, $00c3
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_55::
 	obj_word OBJ_TARGET_XVEL, $fe00
-	obj_word OBJ_VAR_2E, $00ab
-	obj_word OBJ_VAR_30, $0008
+	obj_word RANGE_PLUS, $00ab
+	obj_word RANGE_MINUS, $0008
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_56::
 	obj_word OBJ_TARGET_XVEL, $fe00
-	obj_word OBJ_VAR_2E, $0071
-	obj_word OBJ_VAR_30, $0037
+	obj_word RANGE_PLUS, $0071
+	obj_word RANGE_MINUS, $0037
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_57::
 	obj_word OBJ_TARGET_YVEL, $0210
-	obj_word OBJ_VAR_2E, $0030
-	obj_word OBJ_VAR_30, $0032
+	obj_word RANGE_PLUS, $0030
+	obj_word RANGE_MINUS, $0032
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_58::
 	obj_word OBJ_TARGET_YVEL, $0210
-	obj_word OBJ_VAR_2E, $0020
-	obj_word OBJ_VAR_30, $0024
+	obj_word RANGE_PLUS, $0020
+	obj_word RANGE_MINUS, $0024
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_59::
 	obj_word OBJ_TARGET_XVEL, $0200
-	obj_word OBJ_VAR_2E, $0083
-	obj_word OBJ_VAR_30, $0030
+	obj_word RANGE_PLUS, $0083
+	obj_word RANGE_MINUS, $0030
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_60::
 	obj_word OBJ_TARGET_XVEL, $0200
-	obj_word OBJ_VAR_2E, $0058
-	obj_word OBJ_VAR_30, $005b
+	obj_word RANGE_PLUS, $0058
+	obj_word RANGE_MINUS, $005b
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
 ObjInit_Zinger_Patrol_61::
 	obj_word OBJ_TARGET_YVEL, $fee0
-	obj_word OBJ_VAR_2E, $009c
-	obj_word OBJ_VAR_30, $000b
+	obj_word RANGE_PLUS, $009c
+	obj_word RANGE_MINUS, $000b
 	obj_include ObjInit_Zinger_Patrol_2
 	obj_end
 
@@ -8049,8 +8049,8 @@ ObjInit_Zinger_Move2_14::
 	obj_word OBJ_TARGET_XVEL, $0000
 	obj_word OBJ_TARGET_YVEL, $ff00
 	obj_byte OBJ_XACCEL, $1e
-	obj_byte OBJ_VAR_2E, $40
-	obj_byte OBJ_VAR_2F, $c0
+	obj_byte ZINGER_ANGLE_A, $40
+	obj_byte ZINGER_ANGLE_B, $c0
 	obj_include ObjInit_Zinger_Move2_2
 	obj_end
 
@@ -8058,29 +8058,29 @@ ObjInit_BlackDrum_32::
 	obj_include ObjInit_BlackDrum_4
 	obj_byte OBJ_BANK, BANK(Obj_AnimateAndDespawn)
 	obj_word OBJ_HANDLER, Obj_AnimateAndDespawn
-	obj_byte OBJ_VAR_2E, $80
+	obj_byte DRUM_OPTIONS, $80
 	obj_end
 
 ObjInit_OilDrum_1::
 	obj_include ObjInit_BlackDrum_4
 	obj_byte OBJ_BANK, BANK(OilDrum)
 	obj_word OBJ_HANDLER, OilDrum
-	obj_word OBJ_VAR_31, ObjScript_OilDrum_1_Sub
+	obj_word DRUM_SCRIPT, ObjScript_OilDrum_1_Sub
 	obj_end
 
 ObjInit_OilDrum_2::
 	obj_include ObjInit_BlackDrum_4
 	obj_byte OBJ_BANK, BANK(OilDrum)
 	obj_word OBJ_HANDLER, OilDrum
-	obj_word OBJ_VAR_31, ObjScript_OilDrum_2_Sub
+	obj_word DRUM_SCRIPT, ObjScript_OilDrum_2_Sub
 	obj_end
 
 ObjInit_OilDrum_3::
 	obj_include ObjInit_BlackDrum_4
 	obj_byte OBJ_BANK, BANK(OilDrum)
 	obj_word OBJ_HANDLER, OilDrum
-	obj_byte OBJ_VAR_2E, $01
-	obj_word OBJ_VAR_31, ObjScript_OilDrum_1_Sub
+	obj_byte DRUM_OPTIONS, $01
+	obj_word DRUM_SCRIPT, ObjScript_OilDrum_1_Sub
 	obj_end
 
 ObjInit_BlackDrum_33::
@@ -8088,80 +8088,80 @@ ObjInit_BlackDrum_33::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(Obj_Idle)
 	obj_word OBJ_HANDLER, Obj_Idle
-	obj_byte OBJ_VAR_2E, $00
+	obj_byte DRUM_OPTIONS, $00
 	obj_end
 
 ObjInit_BlackDrum_34::
 	obj_include ObjInit_BlackDrum_5
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_34
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_34
 	obj_byte OBJ_HITBOX, $0c
 	obj_end
 
 ObjInit_BlackDrum_35::
 	obj_include ObjInit_BlackDrum_5
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_35
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_35
 	obj_end
 
 ObjInit_BlackDrum_36::
 	obj_include ObjInit_BlackDrum_5
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_36
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_36
 	obj_end
 
 ObjInit_BlackDrum_37::
 	obj_include ObjInit_BlackDrum_5
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_37
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_37
 	obj_end
 
 ObjInit_BlackDrum_38::
 	obj_include ObjInit_BlackDrum_5
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_38
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_38
 	obj_end
 
 ObjInit_BlackDrum_39::
 	obj_include ObjInit_BlackDrum_5
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_39
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_39
 	obj_end
 
 ObjInit_BlackDrum_40::
 	obj_include ObjInit_BlackDrum_5
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_40
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_40
 	obj_end
 
 ObjInit_BlackDrum_41::
 	obj_include ObjInit_BlackDrum_5
-	obj_word OBJ_VAR_2F, MapPatch_BlackDrum_41
+	obj_word DRUM_PATCH, MapPatch_BlackDrum_41
 	obj_end
 
 ObjInit_OilDrum_4::
 	obj_include ObjInit_BlackDrum_4
 	obj_byte OBJ_BANK, BANK(OilDrum)
 	obj_word OBJ_HANDLER, OilDrum
-	obj_word OBJ_VAR_31, ObjScript_OilDrum_4_Sub
+	obj_word DRUM_SCRIPT, ObjScript_OilDrum_4_Sub
 	obj_end
 
 ObjInit_TrackPlatform_Wait_2::
 	obj_include ObjInit_TrackPlatform_Wait_1
-	obj_word OBJ_VAR_2E, ObjScript_TrackPlatform_Wait_2_Sub
+	obj_word PLATFORM_SCRIPT, ObjScript_TrackPlatform_Wait_2_Sub
 	obj_end
 
 ObjInit_TrackPlatform_Wait_3::
 	obj_include ObjInit_TrackPlatform_Wait_1
-	obj_word OBJ_VAR_2E, ObjScript_TrackPlatform_Wait_3_Sub
+	obj_word PLATFORM_SCRIPT, ObjScript_TrackPlatform_Wait_3_Sub
 	obj_end
 
 ObjInit_TrackPlatform_Wait_4::
 	obj_include ObjInit_TrackPlatform_Wait_1
-	obj_word OBJ_VAR_2E, ObjScript_TrackPlatform_Wait_4_Sub
+	obj_word PLATFORM_SCRIPT, ObjScript_TrackPlatform_Wait_4_Sub
 	obj_end
 
 ObjInit_FuelPlatform_Wait_2::
 	obj_include ObjInit_FuelPlatform_Wait_1
-	obj_word OBJ_VAR_2E, ObjScript_FuelPlatform_Wait_2_Sub
+	obj_word PLATFORM_SCRIPT, ObjScript_FuelPlatform_Wait_2_Sub
 	obj_end
 
 ObjInit_FuelPlatform_Wait_3::
 	obj_include ObjInit_FuelPlatform_Wait_1
-	obj_word OBJ_VAR_2E, ObjScript_FuelPlatform_Wait_3_Sub
+	obj_word PLATFORM_SCRIPT, ObjScript_FuelPlatform_Wait_3_Sub
 	obj_end
 
 ObjInit_BonusCoin_4::
@@ -8196,56 +8196,56 @@ ObjInit_BlackDrum_42::
 
 ObjInit_SetBrightness_2::
 	obj_include ObjInit_SetBrightness_1
-	obj_byte OBJ_VAR_2E, $80
-	obj_byte OBJ_VAR_2F, $07
+	obj_byte FADE_BRIGHTNESS, $80
+	obj_byte FADE_UPDATE, $07
 	obj_end
 
 ObjInit_SetBrightness_3::
 	obj_include ObjInit_SetBrightness_1
-	obj_byte OBJ_VAR_2E, $7f
-	obj_byte OBJ_VAR_2F, $07
+	obj_byte FADE_BRIGHTNESS, $7f
+	obj_byte FADE_UPDATE, $07
 	obj_end
 
 ObjInit_SetBrightness_4::
 	obj_include ObjInit_SetBrightness_1
-	obj_byte OBJ_VAR_2E, $70
-	obj_byte OBJ_VAR_2F, $07
+	obj_byte FADE_BRIGHTNESS, $70
+	obj_byte FADE_UPDATE, $07
 	obj_end
 
 ObjInit_SetBrightness_5::
 	obj_include ObjInit_SetBrightness_1
-	obj_byte OBJ_VAR_2E, $60
-	obj_byte OBJ_VAR_2F, $07
+	obj_byte FADE_BRIGHTNESS, $60
+	obj_byte FADE_UPDATE, $07
 	obj_end
 
 ObjInit_SetBrightness_6::
 	obj_include ObjInit_SetBrightness_1
-	obj_byte OBJ_VAR_2E, $50
-	obj_byte OBJ_VAR_2F, $07
+	obj_byte FADE_BRIGHTNESS, $50
+	obj_byte FADE_UPDATE, $07
 	obj_end
 
 ObjInit_SetBrightness_7::
 	obj_include ObjInit_SetBrightness_1
-	obj_byte OBJ_VAR_2E, $40
-	obj_byte OBJ_VAR_2F, $07
+	obj_byte FADE_BRIGHTNESS, $40
+	obj_byte FADE_UPDATE, $07
 	obj_end
 
 ObjInit_SetBrightness_8::
 	obj_include ObjInit_SetBrightness_1
-	obj_byte OBJ_VAR_2E, $30
-	obj_byte OBJ_VAR_2F, $07
+	obj_byte FADE_BRIGHTNESS, $30
+	obj_byte FADE_UPDATE, $07
 	obj_end
 
 ObjInit_SetBrightness_9::
 	obj_include ObjInit_SetBrightness_1
-	obj_byte OBJ_VAR_2E, $20
-	obj_byte OBJ_VAR_2F, $07
+	obj_byte FADE_BRIGHTNESS, $20
+	obj_byte FADE_UPDATE, $07
 	obj_end
 
 ObjInit_SetBrightness_10::
 	obj_include ObjInit_SetBrightness_1
-	obj_byte OBJ_VAR_2E, $10
-	obj_byte OBJ_VAR_2F, $07
+	obj_byte FADE_BRIGHTNESS, $10
+	obj_byte FADE_UPDATE, $07
 	obj_end
 
 ObjInit_Empty::

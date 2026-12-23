@@ -223,6 +223,8 @@ A few more pieces of code in the main game's banks can't be reached:
 | `$00:03F5`, `$00:1DB5` | a `jr` and a `ret` that nothing reaches, at the end of other code |
 | `$F2:4A38`, `$F2:4A4D`, `$F2:6F25`, `$FE:4E37`, `$FE:6E52` | a `ret` (or `add a, $18`) right after a `ret`, `jr` or `jp`, in the front-end program |
 
+**A reversal that never happens.** In the spelling bonus game, a blue banana makes the ring of letters turn the other way. Touching a wrong letter was apparently meant to do the same before the game is lost: `SpellBonus_Letter_Touch` negates the word at offset `$31`, which is the ring's speed (`SPELL_SPEED`). But it does so in the letter's own object slot instead of the ring's, where that word is spare, so nothing visible happens. Tested in the emulator with the game placed in Jungle Hijinxs and the Kong moved onto the items: a blue banana turned the ring's speed from `$0180` to `$FE80`, while a wrong letter left it at `$0100` and negated a marker value put in the letter's word.
+
 ## Front-end data
 
 Funky's Fishing's sprite animations 10 and 11 each have one more frame's data after their last frame: a 9-sprite layout and its tiles (`FishingLayoutUnused_10` (`$52:54F0`) with `FishingTilesUnused_10` (`$52:5528`), and `FishingLayoutUnused_11` (`$52:58A8`) with `FishingTilesUnused_11` (`$52:58E0`)). The animation headers stop one frame short, and no pointer anywhere reaches them (the two byte matches in banks `$50` and `$55` are an instruction and unrelated data). Put together, each looks like the animation's regular 3-sprite figure stacked three times.

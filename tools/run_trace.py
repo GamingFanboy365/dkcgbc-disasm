@@ -703,10 +703,10 @@ def parse_banks(t, rom):
     def words(b, a, n):
         return [rom[off(b, a + 2 * k)] | rom[off(b, a + 2 * k) + 1] << 8 for k in range(n)]
     t._claim(0x0A, 0x4248, 40, "rows", [("dw", ["$%04x" % w for w in words(0x0A, 0x4248, 20)[k:k + 4]],
-                                         "Y velocity by OBJ_VAR_2E" if k == 0 else None) for k in range(0, 20, 4)], "ObjYVelTable")
+                                         "Y velocity by BOSS_HITS" if k == 0 else None) for k in range(0, 20, 4)], "ObjYVelTable")
     t._claim(0x0A, 0x481D, 16, "rows", [("dw", ["$%04x" % w for w in words(0x0A, 0x481D + 4 * k, 2)],
                                          "target X velocity, ?" if k == 0 else None) for k in range(4)], "ObjXVelTable")  # QueenB_SetSpeed
-    t._claim(0x0A, 0x4CB1, 20, "rows", [("dw", ["$%04x" % w for w in words(0x0A, 0x4CB1, 10)], "by OBJ_VAR_2E")], "ObjWordTable")
+    t._claim(0x0A, 0x4CB1, 20, "rows", [("dw", ["$%04x" % w for w in words(0x0A, 0x4CB1, 10)], "by BOSS_HITS")], "ObjWordTable")
     for a in (0x63C6, 0x63D6):  # chosen by [$c445] (Player_ApplySlope at $6390 area), indexed by the terrain attribute
         t._claim(0x09, a, 16, "rows", hexrow("db", rom[off(9, a):off(9, a) + 16]), "TerrainTable")
     t._claim(0x09, 0x7F01, 0x8000 - 0x7F01, "rows", hexrow("db", rom[off(9, 0x7F01):off(9, 0x8000)]), "=RampTable_09_7f01")
@@ -803,7 +803,7 @@ def parse_banks(t, rom):
     t._claim(0, 0x1EFA, 16, "rows", [("dw", ["$%04x" % (rom[0x1EFA + 2 * k] | rom[0x1EFB + 2 * k] << 8) for k in range(8)], None)],
              "=WordTable_00_1efa")
     t._claim(0, 0x20B5, 6, "rows", [("db", ["%d" % v for v in rom[0x20B5:0x20BB]], None)], "=ByteTable_00_20b5")
-    # map patches in bank $04: objects keep a pointer in OBJ_VAR_2F/30/32 and
+    # map patches in bank $04: objects keep a pointer in DRUM_PATCH, BURIED_PATCH or ENTRANCE_PATCH and
     # pass it to ApplyMapPatch (ApplyMapPatch), which writes a block of the level
     # map (block number, block attribute, terrain byte per cell) at block x, y
     a = 0x6CB4
@@ -820,7 +820,7 @@ def parse_banks(t, rom):
             t.obj_ptr_refs[(f, a)] = 4
         a += 4 + 3 * w * h
     # bank $08 objects that carry a second object (MatchBonus_Item_Cycle at $4652 area): indexed
-    # by OBJ_VAR_2E, 8 bytes each: sprite frame and palette for the carrier,
+    # by BONUS_PRIZE, 8 bytes each: sprite frame and palette for the carrier,
     # then a y offset and an initialiser list for the object it spawns
     rows = []
     for k in range(17):
@@ -833,9 +833,9 @@ def parse_banks(t, rom):
         rows.append(("db", ["$%02x" % r[2], "$%02x" % r[3]], "palette, unused"))
         rows.append(("dw", ["$%04x" % yo, ref(8, il)], "y offset, spawned object"))
     t._claim(8, 0x4CA0, 8 * 17, "rows", rows, "=CarrierObjectTable")
-    # words spelled in letter blocks by SpellBonus (pointer in OBJ_VAR_35,
-    # count in OBJ_VAR_33): $80 / $81 spawn ObjInit_08_441d / ObjInit_08_442b,
-    # anything else is the letter's position (its OBJ_VAR_33) and its frame
+    # words spelled in letter blocks by SpellBonus (pointer in SPELL_WORD,
+    # count in SPELL_ITEMS_LEFT): $80 / $81 spawn ObjInit_08_441d / ObjInit_08_442b,
+    # anything else is the letter's position (its SPELL_ITEM_LETTER) and its frame
     def obj_refs(field, lo, hi):
         out = set()
         for b in (8, 0x0E):
@@ -870,8 +870,8 @@ def parse_banks(t, rom):
             rows.append(("dw", [ref(t.frame_bank, fr)], "letter %s" % chr(65 + (fr - 0x4B82) // 6)))
             letters.append((rom[off(8, a)], fr))
             a += 3
-    # step patterns for MatchBonus rows (pointer in OBJ_VAR_33, length in
-    # OBJ_VAR_32): frames to wait, then an index into CarrierObjectTable (0 = hidden)
+    # step patterns for MatchBonus rows (pointer in MATCH_PATTERN, length in
+    # MATCH_LENGTH): frames to wait, then an index into CarrierObjectTable (0 = hidden)
     starts = sorted(obj_refs(0x33, 0x4F8F, 0x502F) | {0x4F8F}) + [0x502F]
     for x, y in zip(starts, starts[1:]):
         d = rom[off(8, x):off(8, y)]
@@ -921,10 +921,10 @@ def parse_banks(t, rom):
     t._claim(9, 0x429E, 332, "rows", [("db", ["%d" % hb[k], "%d" % hb[k + 1], "%d" % (hb[k + 2] - 256 if hb[k + 2] > 127 else hb[k + 2]),
                                               "%d" % (hb[k + 3] - 256 if hb[k + 3] > 127 else hb[k + 3])], "%d" % (k // 4))
                                       for k in range(0, 332, 4)], "=Hitboxes")
-    t._claim(0x0A, 0x42AF, 10, "rows", [("db", ["%d" % v for v in bytes_(0x0A, 0x42AF, 10)], "OBJ_VAR_30 by OBJ_VAR_2E")], "=Timers_0a_42af")
-    t._claim(0x0A, 0x46A4, 10, "rows", [("dw", ["$%04x" % v for v in words(0x0A, 0x46A4, 5)], "acceleration by OBJ_VAR_2E")], "=Accel_0a_46a4")
+    t._claim(0x0A, 0x42AF, 10, "rows", [("db", ["%d" % v for v in bytes_(0x0A, 0x42AF, 10)], "GNAWTY_TIMER by BOSS_HITS")], "=Timers_0a_42af")
+    t._claim(0x0A, 0x46A4, 10, "rows", [("dw", ["$%04x" % v for v in words(0x0A, 0x46A4, 5)], "acceleration by BOSS_HITS")], "=Accel_0a_46a4")
     t._claim(0x0A, 0x4871, 16, "rows", [("dw", ["$%04x" % v for v in words(0x0A, 0x4871, 8)], "by [$c336] & $0e (QueenB_CycleColour)")], "=Cycle_0a_4871")
-    t._claim(0x0A, 0x4911, 6, "rows", [("db", ["%d" % v for v in bytes_(0x0A, 0x4911, 6)], "OBJ_VAR_2F by index")], "=Timers_0a_4911")
+    t._claim(0x0A, 0x4911, 6, "rows", [("db", ["%d" % v for v in bytes_(0x0A, 0x4911, 6)], "DUMB_DRUM_TIMER by DUMB_DRUM_ROUND")], "=Timers_0a_4911")
     t._claim(0x0A, 0x4E04, 6, "rows", [("dw", ["$%04x" % v for v in words(0x0A, 0x4E04, 3)], None)], "=WordTable_0a_4e04")
     t._claim(0x0A, 0x4E56, 6, "rows", [("dw", ["$%04x" % v for v in words(0x0A, 0x4E56, 3)], "y speeds")], "=YSpeeds_0a_4e56")
     t._claim(0x0A, 0x5005, 6, "rows", [("dw", ["$%04x" % v for v in words(0x0A, 0x5005, 3)], None)], "=WordTable_0a_5005")
@@ -938,7 +938,7 @@ def parse_banks(t, rom):
         x, fr = words(0x0A, 0x53BF + 4 * k, 2)
         rows.append(("dw", ["$%04x" % x, ref(t.frame_bank, fr)], caps[k]))
     t._claim(0x0A, 0x53BF, 64, "rows", rows, "=CreditsCaptions")
-    t._claim(0x0A, 0x58C0, 8, "rows", [("dw", [ref(4, v) for v in words(0x0A, 0x58C0, 4)], "wLevelEntrance by OBJ_VAR_2F")], "=Entrances_0a_58c0")
+    t._claim(0x0A, 0x58C0, 8, "rows", [("dw", [ref(4, v) for v in words(0x0A, 0x58C0, 4)], "wLevelEntrance by TOKEN_ANIMAL")], "=Entrances_0a_58c0")
     t._claim(0x0A, 0x6894, 20, "rows", [("dw", ["$%04x" % v for v in words(0x0A, 0x6894, 10)], "colour 3 of the object's palette, red to green")],
              "=FadeColours_0a_6894")
     # unreached instructions inside functions (left as bytes so the
@@ -1085,7 +1085,7 @@ def make(rom):
             t.parse_obj_list(0 if a < 0x4000 else b, a, b)
     for (b, a) in hints.OBJ_LISTS:
         t.parse_obj_list(b, a, b)
-    for a in (0x502F, 0x5048, 0x5061, 0x507A, 0x5093, 0x50AC, 0x50C5):  # chained by OBJ_VAR_3B
+    for a in (0x502F, 0x5048, 0x5061, 0x507A, 0x5093, 0x50AC, 0x50C5):  # chained by BONUS_NEXT_INIT
         t.parse_obj_list(8, a, 8)
     for k in range(1, 17):
         o = off(8, 0x4CA0 + 8 * k + 6)

@@ -175,7 +175,7 @@ class FramePalettes:
             for a in item[2]:
                 self.votes[off(t.frame_bank, a)][0] += 1
 
-    # Barrels pick their animations from a table by type (OBJ_VAR_2E):
+    # Barrels pick their animations from a table by type (BARREL_TYPE):
     # 4 words per type at $09:6CAC; Barrel_Touch reads $6CAE + 8 * type and
     # Barrel_PutDown $6CB0 + 8 * type. A barrel's list sets its palette.
     BARREL_ANIMS, BARREL_TOUCH = (0x09, 0x6CAC), 0x6CCC

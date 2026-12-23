@@ -3483,7 +3483,7 @@ HUD_DrawItems::
 	ldh [hSpriteLayerHigh], a
 	xor a
 	ldh [hSpriteAttr], a
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + HUD_SHOW
 	add hl, bc
 	ld a, [hl]
 	swap a
@@ -3501,7 +3501,7 @@ HUD_DrawItems::
 	ret
 
 .else_148a:
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + HUD_COUNT
 	add hl, bc
 	ld a, [hl]
 	ldh [hScratch2], a
@@ -3569,7 +3569,7 @@ HUD_DrawItems::
 .else_1504:
 	ld a, $42
 	ldh [hSpriteX], a
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + HUD_COUNT
 	add hl, bc
 	ld a, [hl]
 	ldh [hScratch2], a
@@ -3613,7 +3613,7 @@ HUD_DrawItems::
 	ld a, [hli]
 	ldh [hSpriteFrame + 1], a
 	call DrawSpriteFrame
-	ld hl, wObjects + OBJ_VAR_2F
+	ld hl, wObjects + HUD_COUNT
 	add hl, bc
 	ld e, [hl]
 	ld hl, wObjects + OBJ_Y
@@ -3694,7 +3694,7 @@ CheckObjectOnScreen::
 	ld a, [hl]
 	sbc a, d
 	ld d, a
-	ld hl, wObjects + OBJ_VAR_34
+	ld hl, wObjects + ROPE_BOTTOM
 	add hl, bc
 	ld a, [hli]
 	add a, e
@@ -6742,7 +6742,7 @@ InitPlayerObject::
 	ld a, [hli]
 	ld [de], a
 	ld a, [hli]
-	ld [wPlayer + OBJ_VAR_3A], a
+	ld [wPlayer + PLAYER_ENTRY], a
 	ret
 
 
@@ -6827,7 +6827,7 @@ ObjInit_LightsTimer::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_BANK, BANK(LightsTimer)
 	obj_word OBJ_HANDLER, LightsTimer
-	obj_word OBJ_VAR_2E, $005a
+	obj_word TIMER_LAST, $005a
 	obj_end
 
 SpawnLightsFlicker::
@@ -6865,7 +6865,7 @@ SpawnAnimalMask::
 	swap a
 	and $07
 	dec a
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + ANIMAL_BONUS_KIND
 	add hl, bc
 	ld [hl], a
 	ret
@@ -6916,7 +6916,7 @@ SpawnMineCart::
 	ld a, [wLevel]
 	cp $0b
 	ret nz
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + CART_SPEED
 	add hl, bc
 	ld [hl], $01
 	ret
@@ -7152,7 +7152,7 @@ GetCameraTargetY::
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	ld hl, wPlayer + OBJ_VAR_2E
+	ld hl, wPlayer + PLAYER_STATE
 	bit 0, [hl]
 	jr nz, .skip_2a38
 	ld hl, wPlayer + OBJ_GROUND_Y
@@ -10308,7 +10308,7 @@ GetOffsetFromSpawnY::
 
 CheckRangeLimit::
 	jr nz, .else
-	ld hl, wObjects + OBJ_VAR_2E
+	ld hl, wObjects + RANGE_PLUS
 	add hl, bc
 	ld a, [hli]
 	sub e
@@ -10317,7 +10317,7 @@ CheckRangeLimit::
 	jr .done
 
 .else:
-	ld hl, wObjects + OBJ_VAR_30
+	ld hl, wObjects + RANGE_MINUS
 	add hl, bc
 	ld a, [hli]
 	add a, e
@@ -10342,9 +10342,9 @@ TurnAtRangeLimit::
 .continue:
 	call CheckRangeLimit
 	jr nc, .return
-	ld hl, wPlayer + OBJ_TARGET_XVEL
+	ld hl, wObjects + OBJ_TARGET_XVEL
 	call NegateObjectWord
-	ld hl, wPlayer + OBJ_TARGET_YVEL
+	ld hl, wObjects + OBJ_TARGET_YVEL
 	call NegateObjectWord
 .return:
 	ret
@@ -10354,7 +10354,7 @@ TurnAtRangeLimitX::
 	call GetOffsetFromSpawnX
 	call CheckRangeLimit
 	jr nc, .return
-	ld hl, wPlayer + OBJ_TARGET_XVEL
+	ld hl, wObjects + OBJ_TARGET_XVEL
 	call NegateObjectWord
 .return:
 	ret
@@ -10444,10 +10444,10 @@ SwingingRope_Touch::
 	ld a, [wPlayer + OBJ_COLLISION]
 	and $01
 	jr z, .skip
-	ld a, [wPlayer + OBJ_VAR_35]
+	ld a, [wPlayer + PLAYER_ANIMAL]
 	or a
 	jr nz, .skip
-	ld a, [wPlayer + OBJ_VAR_37]
+	ld a, [wPlayer + PLAYER_HOLD_KIND]
 	or a
 	jr z, .else_3c31
 .skip:
@@ -10552,7 +10552,7 @@ SwingingRope_Touch::
 	ld [hl], LOW(SwingingRope_Held)
 	inc l
 	ld [hl], HIGH(SwingingRope_Held)
-	ld hl, wObjects + OBJ_VAR_31
+	ld hl, wObjects + SWING_MOVING
 	add hl, bc
 	set 0, [hl]
 	ld hl, wPlayer + OBJ_BANK
@@ -10564,11 +10564,11 @@ SwingingRope_Touch::
 	ld hl, wPlayer + OBJ_OAM_ATTR
 	res 5, [hl]
 	ld a, c
-	ld [wPlayer + OBJ_VAR_33], a
+	ld [wPlayer + PLAYER_HELD_OBJECT], a
 	ld a, b
-	ld [wPlayer + OBJ_VAR_34], a
+	ld [wPlayer + PLAYER_HELD_OBJECT + 1], a
 	ld a, $03
-	ld [wPlayer + OBJ_VAR_37], a
+	ld [wPlayer + PLAYER_HOLD_KIND], a
 .continue_3cd9:
 	ld a, $09
 	ld [rROMB0], a

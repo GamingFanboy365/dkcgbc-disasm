@@ -940,21 +940,21 @@ Fishing_InitScroll::
 
 Fishing_InitCharacters::
 	ld b, $0d
-	ld hl, wFishing_FunkyAnim
+	ld hl, wFishing_KongAnim
 	call Fishing_SetAnim
 	ld b, $09
-	ld hl, wFishing_RodAnim
+	ld hl, wFishing_EnguardeAnim
 	call Fishing_SetAnim
 	ld b, $0e
 	ld hl, wFishing_HookAnim
 	call Fishing_SetAnim
 	ld a, $5c
-	ld [wFishing_FunkyAnim + 8], a
-	ld [wFishing_RodAnim + 8], a
+	ld [wFishing_KongAnim + 8], a
+	ld [wFishing_EnguardeAnim + 8], a
 	ld [wFishing_RodX], a
 	ld a, $4b
-	ld [wFishing_FunkyAnim + $0a], a
-	ld [wFishing_RodAnim + $0a], a
+	ld [wFishing_KongAnim + $0a], a
+	ld [wFishing_EnguardeAnim + $0a], a
 	ld [wFishing_RodY], a
 	ld a, $66
 	ld [wFishing_HookAnim + 8], a
@@ -964,17 +964,17 @@ Fishing_InitCharacters::
 	ld [wFishing_HookAnim + $0a], a
 	ld [wFishing_HookY], a
 	xor a
-	ld [wFishing_FunkyAnim + 7], a
-	ld [wFishing_RodAnim + 7], a
+	ld [wFishing_KongAnim + 7], a
+	ld [wFishing_EnguardeAnim + 7], a
 	ld [wFishing_HookAnim + 7], a
-	ld [wFishing_FunkyAnim + 9], a
-	ld [wFishing_RodAnim + 9], a
+	ld [wFishing_KongAnim + 9], a
+	ld [wFishing_EnguardeAnim + 9], a
 	ld [wFishing_HookAnim + 9], a
-	ld [wFishing_FunkyAnim + 4], a
-	ld [wFishing_RodAnim + 4], a
+	ld [wFishing_KongAnim + 4], a
+	ld [wFishing_EnguardeAnim + 4], a
 	ld [wFishing_RodMove], a
 	ld [wFishing_RodMove + 1], a
-	ld [wFishing_RodRaised], a
+	ld [wFishing_FacingLeft], a
 	ld [wFishing_HookState], a
 	ld [wFishing_LineOut], a
 	ld [wFishing_HookArmed], a
@@ -2243,9 +2243,9 @@ Fishing_UploadComboRow::
 
 
 Fishing_AnimateAll::
-	ld hl, wFishing_FunkyAnim
+	ld hl, wFishing_KongAnim
 	call Fishing_Animate
-	ld hl, wFishing_RodAnim
+	ld hl, wFishing_EnguardeAnim
 	call Fishing_Animate
 	ld hl, wFishing_HookAnim
 	call Fishing_Animate
@@ -2263,21 +2263,21 @@ Fishing_MoveRod::
 	ld c, a
 	or b
 	ret z
-	ld a, [wFishing_RodRaised]
+	ld a, [wFishing_FacingLeft]
 	or a
 	jr z, .else
 	ld a, [wFishing_RodX]
 	cp $18
 	jr c, .done
 	jr z, .done
-	ld hl, wFishing_FunkyAnim + 7
+	ld hl, wFishing_KongAnim + 7
 	ld a, [hl]
 	sub c
 	ld [hli], a
 	ld a, [hl]
 	sbc a, b
 	ld [hl], a
-	ld [wFishing_RodAnim + 8], a
+	ld [wFishing_EnguardeAnim + 8], a
 	ld [wFishing_RodX], a
 	sub $0a
 	ld [wFishing_HookTargetX], a
@@ -2290,14 +2290,14 @@ Fishing_MoveRod::
 	cp d
 	jr c, .done
 	jr z, .done
-	ld hl, wFishing_FunkyAnim + 7
+	ld hl, wFishing_KongAnim + 7
 	ld a, [hl]
 	add a, c
 	ld [hli], a
 	ld a, [hl]
 	adc a, b
 	ld [hl], a
-	ld [wFishing_RodAnim + 8], a
+	ld [wFishing_EnguardeAnim + 8], a
 	ld [wFishing_RodX], a
 	add a, $0a
 	ld [wFishing_HookTargetX], a
@@ -2322,10 +2322,10 @@ Fishing_RodFollowScroll::
 	ld a, [wFishing_RodY]
 	ld c, a
 	add a, b
-	ld [wFishing_FunkyAnim + $0a], a
+	ld [wFishing_KongAnim + $0a], a
 	ld a, c
 	add a, b
-	ld [wFishing_RodAnim + $0a], a
+	ld [wFishing_EnguardeAnim + $0a], a
 	ret
 
 
@@ -2938,15 +2938,15 @@ Fishing_DrawFish_Next::
 
 
 Fishing_DrawFunky::
-	ld hl, wFishing_FunkyAnim + 1
+	ld hl, wFishing_KongAnim + 1
 	ld c, [hl]
-	ld a, [wFishing_FunkyAnim + 8]
+	ld a, [wFishing_KongAnim + 8]
 	ldh [hFishing_Scratch], a
-	ld a, [wFishing_FunkyAnim + $0a]
+	ld a, [wFishing_KongAnim + $0a]
 	ldh [hFishing_Scratch + 1], a
-	ld a, [wFishing_FunkyAnim + $0b]
+	ld a, [wFishing_KongAnim + $0b]
 	ldh [hFishing_Scratch + 2], a
-	ld hl, wFishing_FunkyAnim + 5
+	ld hl, wFishing_KongAnim + 5
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -2968,15 +2968,15 @@ Fishing_DrawFunky::
 
 
 Fishing_DrawRod::
-	ld hl, wFishing_RodAnim + 1
+	ld hl, wFishing_EnguardeAnim + 1
 	ld c, [hl]
-	ld a, [wFishing_RodAnim + 8]
+	ld a, [wFishing_EnguardeAnim + 8]
 	ldh [hFishing_Scratch], a
-	ld a, [wFishing_RodAnim + $0a]
+	ld a, [wFishing_EnguardeAnim + $0a]
 	ldh [hFishing_Scratch + 1], a
-	ld a, [wFishing_RodAnim + $0b]
+	ld a, [wFishing_EnguardeAnim + $0b]
 	ldh [hFishing_Scratch + 2], a
-	ld hl, wFishing_RodAnim + 5
+	ld hl, wFishing_EnguardeAnim + 5
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -3127,17 +3127,17 @@ Fishing_HookPhysics::
 .skip:
 	xor a
 	ld [wFishing_HookTimer], a
-	ld a, [wFishing_RodRaised]
+	ld a, [wFishing_FacingLeft]
 	or a
 	jr nz, .else_52c7
 	ld b, $0d
-	ld hl, wFishing_FunkyAnim
+	ld hl, wFishing_KongAnim
 	call Fishing_SetAnim
 	ret
 
 .else_52c7:
 	ld b, $0c
-	ld hl, wFishing_FunkyAnim
+	ld hl, wFishing_KongAnim
 	call Fishing_SetAnim
 	ret
 
@@ -3643,22 +3643,22 @@ Fishing_Input::
 	ld [wFishing_HookState], a
 	ld [wFishing_HookInWater], a
 	ld [wFishing_HookArmed], a
-	ld a, [wFishing_RodRaised]
+	ld a, [wFishing_FacingLeft]
 	or a
 	jr nz, .else_55e9
 	ld b, $0b
-	ld hl, wFishing_FunkyAnim
+	ld hl, wFishing_KongAnim
 	call Fishing_SetAnim
 	ld a, $01
-	ld [wFishing_FunkyAnim + 4], a
+	ld [wFishing_KongAnim + 4], a
 	jr .continue_55f6
 
 .else_55e9:
 	ld b, $0a
-	ld hl, wFishing_FunkyAnim
+	ld hl, wFishing_KongAnim
 	call Fishing_SetAnim
 	ld a, $01
-	ld [wFishing_FunkyAnim + 4], a
+	ld [wFishing_KongAnim + 4], a
 .continue_55f6:
 	ld c, $08
 	call Fishing_PlaySample
@@ -3670,31 +3670,31 @@ Fishing_Input::
 	ld a, [wFishing_JoyHeld]
 	bit 5, a
 	jr z, .else_5649
-	ld a, [wFishing_RodRaised]
+	ld a, [wFishing_FacingLeft]
 	or a
 	jp nz, .else_56a6
 	ld a, [wFishing_LineOut]
 	or a
 	jr z, .else_562c
-	ld a, [wFishing_FunkyAnim + 1]
+	ld a, [wFishing_KongAnim + 1]
 	ld c, a
 	ld b, $0a
-	ld hl, wFishing_FunkyAnim
+	ld hl, wFishing_KongAnim
 	call Fishing_SetAnimKeepFrame
 	ld a, $01
-	ld [wFishing_FunkyAnim + 4], a
+	ld [wFishing_KongAnim + 4], a
 	jr .continue_5634
 
 .else_562c:
 	ld b, $0c
-	ld hl, wFishing_FunkyAnim
+	ld hl, wFishing_KongAnim
 	call Fishing_SetAnim
 .continue_5634:
 	ld b, $08
-	ld hl, wFishing_RodAnim
+	ld hl, wFishing_EnguardeAnim
 	call Fishing_SetAnim
 	ld a, $01
-	ld [wFishing_RodRaised], a
+	ld [wFishing_FacingLeft], a
 	xor a
 	ld [wFishing_RodMove], a
 	ld [wFishing_RodMove + 1], a
@@ -3704,31 +3704,31 @@ Fishing_Input::
 	ld a, [wFishing_JoyHeld]
 	bit 4, a
 	jr z, .else_568a
-	ld a, [wFishing_RodRaised]
+	ld a, [wFishing_FacingLeft]
 	or a
 	jr z, .else_56a6
 	ld a, [wFishing_LineOut]
 	or a
 	jr z, .else_566f
-	ld a, [wFishing_FunkyAnim + 1]
+	ld a, [wFishing_KongAnim + 1]
 	ld c, a
 	ld b, $0b
-	ld hl, wFishing_FunkyAnim
+	ld hl, wFishing_KongAnim
 	call Fishing_SetAnimKeepFrame
 	ld a, $01
-	ld [wFishing_FunkyAnim + 4], a
+	ld [wFishing_KongAnim + 4], a
 	jr .continue_5677
 
 .else_566f:
 	ld b, $0d
-	ld hl, wFishing_FunkyAnim
+	ld hl, wFishing_KongAnim
 	call Fishing_SetAnim
 .continue_5677:
 	ld b, $09
-	ld hl, wFishing_RodAnim
+	ld hl, wFishing_EnguardeAnim
 	call Fishing_SetAnim
 	xor a
-	ld [wFishing_RodRaised], a
+	ld [wFishing_FacingLeft], a
 	ld [wFishing_RodMove], a
 	ld [wFishing_RodMove + 1], a
 	ret

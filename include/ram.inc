@@ -182,8 +182,8 @@ DEF wFE_SoundTestEffect    EQU $c986 ; sound effect picked in the sound test (0-
 DEF wFE_StickerPage        EQU $c988 ; Sticker Book page (0-4, wrapping around)
 DEF wFE_MenuChoice         EQU $c989 ; option chosen in a menu (3 = Are you sure?)
 DEF wFE_GridMoves          EQU $c98a ; (4 bytes) item reached by up, down, left and right ($ff = none): Sticker Book and Make Flag keyboard
-DEF wFE_GridCursor         EQU $c98e ; (2 bytes) cursor sprite position (y, x)
-DEF wFE_GridCursorSize     EQU $c990 ; (2 bytes) cursor's height and width
+DEF wFE_GridCursor         EQU $c98e ; (2 bytes) cursor sprite position (x, y)
+DEF wFE_GridCursorSize     EQU $c990 ; (2 bytes) cursor's width and height
 DEF wFE_Sticker            EQU $c992 ; sticker selected
 DEF wFE_StickerSlot        EQU $c993 ; slot of the selected sticker on the page
 DEF wFE_MenuCursor         EQU $c994 ; highlighted option of a menu or yes/no box
@@ -394,11 +394,11 @@ DEF wFishing_HookYSpeed    EQU $dd7c ; (2 bytes)
 DEF wFishing_Reeling       EQU $dd7e ; set while the hook is reeled in
 DEF wFishing_HookInWater   EQU $dd7f
 DEF wFishing_HookState     EQU $dd80 ; 0 while the hook rides on the rod, 1 once the line is cast and the hook moves on its own
-DEF wFishing_FunkyAnim     EQU $dd81 ; (12 bytes) Funky's animation (Fishing_SetAnim): +8 x, +$a y
-DEF wFishing_RodAnim       EQU $dd8d ; (12 bytes) the rod's animation
+DEF wFishing_KongAnim      EQU $dd81 ; (12 bytes) Donkey Kong's animation (Fishing_SetAnim): +8 x, +$a y
+DEF wFishing_EnguardeAnim  EQU $dd8d ; (12 bytes) the animation of Enguarde, whom he rides
 DEF wFishing_HookAnim      EQU $dd99 ; (12 bytes) the hook's animation
 DEF wFishing_RodMove       EQU $dda5 ; (2 bytes) a word Fishing_MoveRod moves the rod by while it is nonzero
-DEF wFishing_RodRaised     EQU $dda7 ; 1 while the rod shows its raised animation (8), 0 with its resting one (9)
+DEF wFishing_FacingLeft    EQU $dda7 ; 1 while they face left (animations $0c and 8), 0 right ($0d and 9)
 DEF wFishing_Fish          EQU $dda8 ; (128 bytes) eight fish slots of 16 bytes (Fishing_SpawnFish, Fishing_MoveFish)
 DEF wFishing_FishCount     EQU $de28 ; fish swimming
 DEF wFishing_LineOut       EQU $de29 ; set when A casts the line

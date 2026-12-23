@@ -2,7 +2,8 @@
 """Funky's Fishing's sprite animations (bank $52, drawn by Fishing_DrawAnimFrame).
 
 FishingAnimTable ($52:41EE) holds 21 pointers. An animation starts with 4
-bytes: a number, 8 (or 12, 20), the last frame's index and the bank ($52).
+bytes: the object palette, the time each frame stays, the last frame's index
+and the bank ($52).
 Then come that many frames + 1, each 6 bytes:
 
   sprite count, 0, tile pointer, layout pointer
@@ -13,7 +14,8 @@ sprite offset lists.
 
 Animations 10 and 11 each have one more layout and tile block after their
 last frame (9 sprites at $54F0/$5528 and $58A8/$58E0) that no frame points
-to: a seventh frame the headers leave out.
+to. In the kiosk demo the same pictures are the first three of nine frames, so
+they are what is left of a longer cast that was cut to six.
 
   python3 tools/fishanim.py [baserom.gbc]
 """

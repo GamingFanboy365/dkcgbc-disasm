@@ -19,7 +19,10 @@ import sys
 BANK, TABLE, COUNT, END = 0xF0, 0x5A24, 47, 0x6AD5
 TYPE_NAMES = {0: "relative", 1: "absolute", 2: "relative+attr", 3: "absolute+attr", 4: "relative 8x8+attr"}
 # animations with a known purpose (see docs/unused.md)
-NAMES = {2: "SpriteAnim02_FunkyBomberTitle", 3: "SpriteAnim03_CandyKlashTitle", 7: "SpriteAnim07_ComingSoon"}
+NAMES = {2: "SpriteAnim02_FunkyBomberTitle", 3: "SpriteAnim03_CandyKlashTitle", 7: "SpriteAnim07_ComingSoon",
+         # nothing draws 11-18; they look like the cut game Funky Bomber's
+         11: "SpriteAnim11_Plane", 12: "SpriteAnim12_PlaneShadow", 13: "SpriteAnim13_FallingBarrel",
+         14: "SpriteAnim14_Ships", 15: "SpriteAnim15_Parachute", 16: "SpriteAnim16_Smoke", 17: "SpriteAnim17_Splash"}
 TILE_NAMES = {(0xF6, 0x54E0): "FunkyBomberTitle", (0xF6, 0x5620): "CandyKlashTitle",
               (0xF6, 0x5760): "CandyKlashTitle_French", (0xF6, 0x58A0): "FunkyBomberTitle_French",
               (0xF6, 0x59E0): "CandyKlashTitle_German", (0xF6, 0x5B20): "CandyKlashTitle_Italian",

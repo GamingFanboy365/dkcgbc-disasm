@@ -277,8 +277,8 @@ FE_Alphabet_OpenMenu::
 	ld a, BANK(FE_MenuCursorHighlight)
 	ld hl, FE_MenuCursorHighlight
 	call FarCall_A_HL
-	ld a, BANK(FE_SlideSpritesUp)
-	ld hl, FE_SlideSpritesUp
+	ld a, BANK(FE_SlideMenuSpritesLeft)
+	ld hl, FE_SlideMenuSpritesLeft
 	call FarCall_A_HL
 	ld a, BANK(FE_StickerBook_ReadInput)
 	ld hl, FE_StickerBook_ReadInput
@@ -295,14 +295,14 @@ FE_Alphabet_OpenMenu::
 	ld hl, FE_SetPrintDarkness
 	call FarCall_A_HL
 	call FE_Alphabet_OpenPrintMenu
-	ld a, BANK(FE_SlideSpritesDown)
-	ld hl, FE_SlideSpritesDown
+	ld a, BANK(FE_SlideMenuSpritesRight)
+	ld hl, FE_SlideMenuSpritesRight
 	call FarCall_A_HL
 	jp FE_Alphabet_OpenMenu
 
 .else:
-	ld a, BANK(FE_SlideSpritesDown)
-	ld hl, FE_SlideSpritesDown
+	ld a, BANK(FE_SlideMenuSpritesRight)
+	ld hl, FE_SlideMenuSpritesRight
 	call FarCall_A_HL
 	ret
 
@@ -310,8 +310,8 @@ FE_Alphabet_OpenMenu::
 FE_Alphabet_OpenPrintMenu::
 	xor a
 	ld [wFE_MenuCursor], a
-	ld a, BANK(FE_SlideSpritesDown)
-	ld hl, FE_SlideSpritesDown
+	ld a, BANK(FE_SlideMenuSpritesRight)
+	ld hl, FE_SlideMenuSpritesRight
 	call FarCall_A_HL
 	ld a, $03
 	ld [wFE_MenuChoice], a
@@ -331,8 +331,8 @@ FE_Alphabet_OpenPrintMenu::
 	ld a, BANK(FE_MenuCursorHighlight)
 	ld hl, FE_MenuCursorHighlight
 	call FarCall_A_HL
-	ld a, BANK(FE_SlideSpritesUp)
-	ld hl, FE_SlideSpritesUp
+	ld a, BANK(FE_SlideMenuSpritesLeft)
+	ld hl, FE_SlideMenuSpritesLeft
 	call FarCall_A_HL
 .loop_42b5:
 	ld a, BANK(FE_StickerBook_ReadInput)
@@ -1292,7 +1292,7 @@ FE_MakeFlag_DarknessMenu::
 	call FE_SlideSpritesRight
 	call FE_MakeFlag_OpenDarkness
 	call FE_MakeFlag_DarknessInput
-	call FE_SlideSpritesDownScroll
+	call FE_SlideSpritesRightScroll
 	ld a, BANK(FE_ClearOAM)
 	ld hl, FE_ClearOAM
 	call FarCall_A_HL
@@ -1366,7 +1366,7 @@ FE_MakeFlag_DarknessInput::
 
 FE_MakeFlag_PrintMenu::
 	call FE_PrintMenuInput
-	call FE_SlideSpritesDownScroll
+	call FE_SlideSpritesRightScroll
 	ldh a, [hFE_JoyInput]
 	bit 1, a
 	ret nz
@@ -1479,7 +1479,7 @@ FE_MakeFlag_PrintMenu::
 	jp FE_MakeFlag_Menu
 
 
-FE_SlideSpritesUpScroll::
+FE_SlideSpritesLeftScroll::
 	ld a, $20
 .loop_4b39:
 	push af
@@ -1510,7 +1510,7 @@ FE_SlideSpritesUpScroll::
 	ret
 
 
-FE_SlideSpritesDownScroll::
+FE_SlideSpritesRightScroll::
 	ld a, $20
 .loop_4b66:
 	push af
@@ -1574,14 +1574,14 @@ FE_MakeFlag_OpenDarkness::
 	ld a, BANK(FE_MenuCursorHighlight)
 	ld hl, FE_MenuCursorHighlight
 	call FarCall_A_HL
-	call FE_SlideSpritesUpScroll
+	call FE_SlideSpritesLeftScroll
 	ret
 
 
 FE_MakeFlag_OpenPrintChoice::
 	xor a
 	ld [wFE_MenuCursor], a
-	call FE_SlideSpritesDownScroll
+	call FE_SlideSpritesRightScroll
 	ld a, $03
 	ld [wFE_MenuChoice], a
 	ld a, BANK(FE_ClearOAM)
@@ -1612,7 +1612,7 @@ FE_MakeFlag_OpenPrintChoice::
 	ld a, BANK(FE_MenuCursorHighlight)
 	ld hl, FE_MenuCursorHighlight
 	call FarCall_A_HL
-	call FE_SlideSpritesUpScroll
+	call FE_SlideSpritesLeftScroll
 	ret
 
 

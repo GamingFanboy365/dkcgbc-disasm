@@ -702,14 +702,17 @@ def parse_banks(t, rom):
     # small tables in the object code banks, named by what reads them
     def words(b, a, n):
         return [rom[off(b, a + 2 * k)] | rom[off(b, a + 2 * k) + 1] << 8 for k in range(n)]
-    t._claim(0x0A, 0x4248, 40, "rows", [("dw", ["$%04x" % w for w in words(0x0A, 0x4248, 20)[k:k + 4]],
-                                         "Y velocity by BOSS_HITS" if k == 0 else None) for k in range(0, 20, 4)], "ObjYVelTable")
+    t._claim(0x0A, 0x4248, 20, "rows", [("dw", ["$%04x" % w for w in words(0x0A, 0x4248, 10)[k:k + 5]],
+                                         "Y velocity by BOSS_HITS" if k == 0 else None) for k in range(0, 10, 5)], "ObjYVelTable")
+    t._claim(0x0A, 0x425C, 20, "rows", [("dw", ["$%04x" % w for w in words(0x0A, 0x425C, 10)[k:k + 5]],
+                                         "X velocity by BOSS_HITS" if k == 0 else None) for k in range(0, 10, 5)], "ObjXVelTable")
     t._claim(0x0A, 0x481D, 16, "rows", [("dw", ["$%04x" % w for w in words(0x0A, 0x481D + 4 * k, 2)],
-                                         "target X velocity, ?" if k == 0 else None) for k in range(4)], "ObjXVelTable")  # QueenB_SetSpeed
+                                         "x and y to fly to" if k == 0 else None) for k in range(4)], "ObjXVelTable")  # QueenB_SetSpeed
     t._claim(0x0A, 0x4CB1, 20, "rows", [("dw", ["$%04x" % w for w in words(0x0A, 0x4CB1, 10)], "by BOSS_HITS")], "ObjWordTable")
     for a in (0x63C6, 0x63D6):  # chosen by [$c445] (Player_ApplySlope at $6390 area), indexed by the terrain attribute
         t._claim(0x09, a, 16, "rows", hexrow("db", rom[off(9, a):off(9, a) + 16]), "TerrainTable")
-    t._claim(0x09, 0x7F01, 0x8000 - 0x7F01, "rows", hexrow("db", rom[off(9, 0x7F01):off(9, 0x8000)]), "=RampTable_09_7f01")
+    t._claim(0x09, 0x7F00, 0x100, "rows", [("db", ["%d" % (v - 256 if v > 127 else v) for v in rom[off(9, 0x7F00 + k):off(9, 0x7F10 + k)]], None)
+                                           for k in range(0, 256, 16)], "=SineTable")  # 64 * sin, read by SineLookup
     # blocks the front end copies to RAM before use ("ld hl,src / ld bc,dest / ld d,n" loops)
     for b, src, dst, n in ((0xF1, 0x57F0, 0xCCBA, 65), (0xF1, 0x5831, 0xCCFB, 8), (0xF1, 0x5839, 0xCD03, 68),
                            (0xF1, 0x587D, 0xCD47, 147), (0xF1, 0x5910, 0xCDDA, 5), (0xF1, 0x5915, 0xCDDF, 16),

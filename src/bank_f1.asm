@@ -5997,7 +5997,7 @@ RingCircle::
 	db -4, 47
 	db 0, 48
 
-Unused_AfterRingCircle::
+ViewItemsPages_Unused::
 	db $00, $60, $5b, $1d, $38, $b3, $c8, $b3, $a5, $1d ; not read in any session, nothing points here
 	dw $6798, $67a1
 	db $20, $02, $b0, $20, $0c, $20, $14, $29, $22
@@ -6735,7 +6735,7 @@ FE_StickerBook_SelectSticker::
 	call FE_LoadMenuFont
 	call FE_DrawSubMenu
 	call FE_MenuCursorHighlight
-	call FE_SlideSpritesUp
+	call FE_SlideMenuSpritesLeft
 	call FE_StickerBook_Input
 	ld a, [wFE_StickerPage]
 	call FE_StickerBook_ShowPage
@@ -6747,7 +6747,7 @@ FE_StickerBook_SelectSticker::
 FE_StickerBook_OpenOptions::
 	xor a
 	ld [wFE_MenuCursor], a
-	call FE_SlideSpritesDown
+	call FE_SlideMenuSpritesRight
 	ld a, $01
 	ld [wFE_MenuChoice], a
 	ld a, BANK(FE_ClearOAM)
@@ -6762,14 +6762,14 @@ FE_StickerBook_OpenOptions::
 	call FE_OAMDMA
 	call FE_DrawSubMenu
 	call FE_MenuCursorHighlight
-	call FE_SlideSpritesUp
+	call FE_SlideMenuSpritesLeft
 	ret
 
 
 FE_StickerBook_OpenDarkness::
 	ld a, $01
 	ld [wFE_MenuCursor], a
-	call FE_SlideSpritesDown
+	call FE_SlideMenuSpritesRight
 	ld a, $02
 	ld [wFE_MenuChoice], a
 	ld a, BANK(FE_ClearOAM)
@@ -6784,14 +6784,14 @@ FE_StickerBook_OpenDarkness::
 	call FE_OAMDMA
 	call FE_DrawSubMenu
 	call FE_MenuCursorHighlight
-	call FE_SlideSpritesUp
+	call FE_SlideMenuSpritesLeft
 	ret
 
 
 FE_StickerBook_OpenPrint::
 	xor a
 	ld [wFE_MenuCursor], a
-	call FE_SlideSpritesDown
+	call FE_SlideMenuSpritesRight
 	ld a, $03
 	ld [wFE_MenuChoice], a
 	ld a, BANK(FE_ClearOAM)
@@ -6806,14 +6806,14 @@ FE_StickerBook_OpenPrint::
 	call FE_OAMDMA
 	call FE_DrawSubMenu
 	call FE_MenuCursorHighlight
-	call FE_SlideSpritesUp
+	call FE_SlideMenuSpritesLeft
 	ret
 
 
 FE_StickerBook_OpenSend::
 	xor a
 	ld [wFE_MenuCursor], a
-	call FE_SlideSpritesDown
+	call FE_SlideMenuSpritesRight
 	ld a, $04
 	ld [wFE_MenuChoice], a
 	ld a, BANK(FE_ClearOAM)
@@ -6828,7 +6828,7 @@ FE_StickerBook_OpenSend::
 	call FE_OAMDMA
 	call FE_DrawSubMenu
 	call FE_MenuCursorHighlight
-	call FE_SlideSpritesUp
+	call FE_SlideMenuSpritesLeft
 	ret
 
 
@@ -6959,7 +6959,7 @@ FE_DrawSubMenu::
 	ret
 
 
-FE_SlideSpritesUp::
+FE_SlideMenuSpritesLeft::
 	ld a, $20
 .loop_75b8:
 	push af
@@ -6984,7 +6984,7 @@ FE_SlideSpritesUp::
 	ret
 
 
-FE_SlideSpritesDown::
+FE_SlideMenuSpritesRight::
 	ld a, $20
 .loop_75d9:
 	push af

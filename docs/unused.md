@@ -120,7 +120,7 @@ The title picks one of four slots with `[$B0C1] & 3`, but slot 3 is an exact cop
 
 `PictureTable` (149 records) ends with four placeholders, records 145–148. They point at a "map" inside the palette block and at tiles past the end of bank `$6F`'s data, so they hold no picture. The table also repeats some records back to back: the English and French main-menu text appear 7 and 8 times. That's more likely one picture reused for several menu states than unused content.
 
-Two of the pictures are still unexplained: picture 97, Funky floating in a rubber ring among the barrels, and picture 131 (repeated as 132), Funky in his boat full of bananas. They look like the losing and winning screens of Funky's Fishing. No code found loads them: no constant picture number, no table entry and no direct reference to their maps, palettes or tiles. The fishing game's usual endings have now been played in the American/European and the Japanese version: the one-player game over, with and without a new high score and also after reaching level 9, the last, and the link game won, lost and drawn. They all use the plain stone frame, picture 96, and neither of these two came up. That covers every ending the results code has a branch for, so they are most likely unused result screens.
+Five more pictures are loaded by nothing: 97 (Funky floating in a rubber ring among wreckage), 118 (clouds), 119 (Funky's barrel plane over the sea), 120 (a tile pattern of waves) and 131, repeated as 132 (Funky in a boat full of bananas). No constant picture number, table entry or direct reference to their maps, palettes or tiles leads to them. An earlier version of this page took the two pictures of Funky for result screens of Funky's Fishing, but every ending of that game has been played and uses the plain stone frame, picture 96. All five fit the cut game Funky Bomber much better (see [below](#what-funky-bomber-was)).
 
 ### Candy Klash and Funky Bomber
 
@@ -135,7 +135,30 @@ These two names belong to the Bonus menu, but the game never shows them there. T
 | Instructions | bank `$FF` has instructions for Funky's Fishing and for every Crosshair Cranky mode, and none for either name |
 | Code | no program or code path for either has been found; the bonus programs identified are Funky's Fishing (`$50`–`$52`), the Hi-Score screen (`$55`) and Crosshair Cranky (front end) |
 
-So Candy Klash and Funky Bomber are not reachable in single-player play. They look like the Bonus menu's original first two entries, replaced by Funky Fishing and Hi-Score late enough that the old label graphics and text lists were left in. In the kiosk demo's link menu the item that starts the fishing game is labelled FUNKY BOMBER, while its Bonus menu already says FUNKY FISHING for the same game (seen with two linked consoles, [versions.md](versions.md)). That can be read two ways. Funky Bomber may be an earlier name for the fishing game, whose instructions do describe a "combo attack"; but nothing in a game about hooking fish suggests bombs. Or it may be a different game that was planned and dropped, with the fishing game put in its menu slot and one label left unchanged. No code, picture or text for a bombing game has been found in any of the three versions, so neither reading can be settled. Retail's link menu, opened the same way, reads FUNKY FISHING, VIEW ITEMS and CROSSHAIR CRANKY, so no menu of the finished game shows either name.
+So Candy Klash and Funky Bomber are not reachable in single-player play. They look like the Bonus menu's original first two entries, replaced by Funky Fishing and Hi-Score late enough that the old label graphics and text lists were left in. In the kiosk demo's link menu the item that starts the fishing game is labelled FUNKY BOMBER, while its Bonus menu already says FUNKY FISHING for the same game (seen with two linked consoles, [versions.md](versions.md)). Funky Bomber was not an earlier name for the fishing game, though: it was a game of its own, and its pictures are still on the cartridge (next section). Retail's link menu, opened the same way, reads FUNKY FISHING, VIEW ITEMS and CROSSHAIR CRANKY, so no menu of the finished game shows either name.
+
+#### What Funky Bomber was
+
+The front end's sprite animation table (`SpriteAnimTable`, `$F0:5A24`) has eight entries in a row, 11 to 18, that nothing draws. Every caller of `FE_DrawSpriteAnim` was checked, including the one in Crosshair Cranky that takes the number from an object, and every number that game can put there. The tiles have no other reference either.
+
+| Entry | Picture | Frames |
+|---|---|---|
+| 11 (`SpriteAnim11_Plane`) | Funky's barrel plane seen from above | 1 |
+| 12 (`SpriteAnim12_PlaneShadow`) | the outline of a smaller plane in one colour, a shadow | 1 |
+| 13 (`SpriteAnim13_FallingBarrel`) | a barrel getting smaller, as if dropped from the plane | 4 |
+| 14 (`SpriteAnim14_Ships`) | plain long shapes, pointed at one end and round at the other: 5, 3 and 2 squares of 16 pixels long, and a single square, each upright and lying down | 8 |
+| 15 (`SpriteAnim15_Parachute`) | a parachute | 4 |
+| 16 (`SpriteAnim16_Smoke`) | puffs rising in a column, smoke or an explosion | 4 |
+| 17 (`SpriteAnim17_Splash`) | a splash in water | 7 |
+| 18 | a turning piece of something round, perhaps a tyre | 7 |
+
+With them go the unused pictures of the front end: the same plane drawn large over the sea (119), clouds (118), a pattern of waves in 16-pixel squares (120), and Funky either adrift among wreckage (97) or in a boat full of bananas (131), both with two broken ships on the horizon.
+
+Put together they suggest a naval battle in the manner of the board game Battleship: ships of several lengths on a grid of water, a plane that drops barrels on a square, a splash for a miss and smoke for a hit, then a picture for the loser and one for the winner. Its place in the link menu fits a game for two. That reading is a guess from the pictures. There is no gameplay left: every byte of this ROM and of the kiosk demo is accounted for, and none of it is code, rules or instructions for such a game. In *Donkey Kong 2001*, which has not been disassembled, every direct call of the two routines that draw these sprites and load these pictures was checked, and none asks for them. Nothing says why the game was dropped.
+
+The kiosk demo has the same sprites and pictures, and so does *Donkey Kong 2001* (compared byte for byte in all three). The demo adds one more trace: its View Items screen has two pages, titled FUNKY BOMBER and CANDY KLASH, with five round icons each. Funky Bomber's are TNT, a wheel or mine, two barrels and a tyre; Candy Klash's are animals. In the finished game the same table is still there with no reader (`ViewItemsPages_Unused`, `$F1:678A`).
+
+The sprites' colours are not stored with them. Four palettes of `CrankyObjPaletteSet` (`$FE:77E1`) that no game selects, 9, 10, 11 and 18, may have been meant for this game: with palettes 8 and 9 the small plane comes out white with a brown barrel, like the large picture. That too is a guess.
 
 #### Title sprites and "COMING SOON Q3"
 
@@ -149,7 +172,7 @@ The two games also have large title words drawn as sprites, in the outlined styl
 
 Each language's entry gives the sprite count, the tiles and a layout in bank `$F0` (`SpriteLayout_…`): steps of (dx, dy) from sprite to sprite for the words, and absolute positions for "COMING SOON Q3". Nothing starts these three animations. Every call of `FE_DrawSpriteAnim` with a constant number uses others, and the two that pass a number from a list (`$F1:5C89` for the Hi-Score screen, `$FE:6909` for Crosshair Cranky) don't use 2, 3 or 7. None of these tiles was read in any emulator session either. The animations get their palette from the caller (`[$ff82]`), so their colours are unknown: any coloured picture of them is a guess, and the gray tiles are the real data.
 
-The rest of the table is all in use as far as the data goes, with one small leftover: the 2-sprite layout at `$F0:5C7E` is followed by four more layout steps (`SpriteLayoutUnused_SpriteAnim01`, `$F0:5C82`) that no record uses, as if it once described a 6-sprite picture.
+Entries 11 to 18 are unused as well (see [above](#what-funky-bomber-was)), and nothing was found that draws 26 (a tumbling stone or nut) or 32 (a banana). There is also a small leftover: the 2-sprite layout at `$F0:5C7E` is followed by four more layout steps (`SpriteLayoutUnused_SpriteAnim01`, `$F0:5C82`) that no record uses, as if it once described a 6-sprite picture.
 
 "Q3" reads like a release quarter. Next to the two cut games' titles, the screen looks like a placeholder for Bonus entries that weren't finished yet, perhaps for a preview or demo build. (The "coming soon" graphic was noted before on The Cutting Room Floor.)
 
@@ -229,10 +252,10 @@ A few more pieces of code in the main game's banks can't be reached:
 
 ## Front-end data
 
-Funky's Fishing's sprite animations 10 and 11 each have one more frame's data after their last frame: a 9-sprite layout and its tiles (`FishingLayoutUnused_10` (`$52:54F0`) with `FishingTilesUnused_10` (`$52:5528`), and `FishingLayoutUnused_11` (`$52:58A8`) with `FishingTilesUnused_11` (`$52:58E0`)). The animation headers stop one frame short, and no pointer anywhere reaches them (the two byte matches in banks `$50` and `$55` are an instruction and unrelated data). Put together, each looks like the animation's regular 3-sprite figure stacked three times.
+Funky's Fishing's sprite animations 10 and 11 each have one more frame's data after their last frame: a 9-sprite layout and its tiles (`FishingLayoutUnused_10` (`$52:54F0`) with `FishingTilesUnused_10` (`$52:5528`), and `FishingLayoutUnused_11` (`$52:58A8`) with `FishingTilesUnused_11` (`$52:58E0`)). The animation headers stop one frame short, and no pointer anywhere reaches them (the two byte matches in banks `$50` and `$55` are an instruction and unrelated data). Put together, each looks like the animation's regular 3-sprite figure stacked three times. The kiosk demo explains them: there both animations have nine frames, and these blocks are the first three. The cast was shortened to six frames, and the tiles of the others stayed.
 
 
-`Unused_AfterRingCircle` (32 bytes at `$F1:678A`, between `RingCircle` and a table read by `FE_IsRingItemHidden`) wasn't read in any emulator session, and no pointer anywhere in the ROM leads to it. It holds 10 bytes, a two-entry pointer table and the two 9-byte records it points to, so it was probably a small table of the menu code that lost its user.
+`ViewItemsPages_Unused` (32 bytes at `$F1:678A`, between `RingCircle` and a table read by `FE_IsRingItemHidden`) wasn't read in any emulator session, and no pointer anywhere in the ROM leads to it. It holds 10 bytes, a two-entry pointer table and the two 9-byte records it points to, so it lost its user. The kiosk demo shows what it was: the two pages of its View Items screen, titled Funky Bomber and Candy Klash (see [above](#what-funky-bomber-was)).
 
 The Options ring has the remains of a fifth option. `OptionVariables` lists four variables, and the fourth, `wFE_OptionTitle`, has no ring item: `Ring_05` holds SFX, Sound Test, Star Barrels and DK Barrels, and no ring uses action `$13`, the one that would change it. The code for it is all there. `FE_SelectRingItem` counts option 3 from 0 to 4 where the others flip between 0 and 1, and `FE_DrawRingExtras` draws it as a digit when the Options ring's item 4 is selected, at the columns in `OptionColumns_Title`; the ring's items stop at 3. The kiosk demo shows what it was: its Options ring has a fifth item labelled TITLE with a number from 1 to 5 after it. Nothing reads the number there either (see `docs/versions.md`).
 

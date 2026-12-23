@@ -355,7 +355,7 @@ VeryGnawty_Hop::
 	add a, a
 	ld e, a
 	ld d, $00
-	ld hl, $425c
+	ld hl, ObjXVelTable_VeryGnawty_Hop
 	add hl, de
 	ld a, [hli]
 	ld d, [hl]
@@ -402,11 +402,12 @@ VeryGnawty_Hop::
 
 
 ObjYVelTable_VeryGnawty_Hop::
-	dw $fd00, $fd00, $fd00, $fd00 ; Y velocity by BOSS_HITS
-	dw $fd00, $fce0, $fce0, $fce0
-	dw $fce0, $fce0, $0200, $0210
-	dw $0220, $0230, $0240, $0200
-	dw $0300, $0400, $0500, $0600
+	dw $fd00, $fd00, $fd00, $fd00, $fd00 ; Y velocity by BOSS_HITS
+	dw $fce0, $fce0, $fce0, $fce0, $fce0
+
+ObjXVelTable_VeryGnawty_Hop::
+	dw $0200, $0210, $0220, $0230, $0240 ; X velocity by BOSS_HITS
+	dw $0200, $0300, $0400, $0500, $0600
 
 VeryGnawty_Land::
 	call VeryGnawty_TurnAtEdge
@@ -1280,7 +1281,7 @@ QueenB_SetSpeed::
 	add a, a
 	ld e, a
 	ld d, $00
-	ld hl, ObjXVelTable_QueenB_SetSpeed
+	ld hl, Targets_QueenB
 	add hl, de
 	ld d, h
 	ld e, l
@@ -1302,8 +1303,8 @@ QueenB_SetSpeed::
 	ret
 
 
-ObjXVelTable_QueenB_SetSpeed::
-	dw $0040, $0020 ; target X velocity, ?
+Targets_QueenB::
+	dw $0040, $0020 ; x and y to fly to
 	dw $0040, $0080
 	dw $0140, $0080
 	dw $0140, $0020
@@ -8566,20 +8567,20 @@ ObjScript_MankyKong_4_Sub::
 
 ObjScript_Croctopus_2_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $067c
 
 ObjScript_Croctopus_2_Sub_Part::
-	db $04 ; target y speed -- RunCroctopusScript
+	db $04 ; y to go to -- RunCroctopusScript
 	dw $025c
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $05e6
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $01e2
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $067c
 	db $02 ; yield (Croctopus_Chase)
 	db $00 ; jump
@@ -8587,43 +8588,43 @@ ObjScript_Croctopus_2_Sub_Part::
 
 ObjScript_Croctopus_3_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $04a8
 
 ObjScript_Croctopus_3_Sub_Part::
-	db $04 ; target y speed -- RunCroctopusScript
+	db $04 ; y to go to -- RunCroctopusScript
 	dw $0397
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0328
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0558
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0397
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $04a8
 	db $00 ; jump
 	dw ObjScript_Croctopus_3_Sub_Part
 
 ObjScript_Croctopus_4_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $02df
 
 ObjScript_Croctopus_4_Sub_Part::
-	db $03 ; target x speed -- RunCroctopusScript
+	db $03 ; x to go to -- RunCroctopusScript
 	dw $0205
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $035d
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $029d
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $02df
 	db $02 ; yield (Croctopus_Chase)
 	db $00 ; jump
@@ -8631,32 +8632,32 @@ ObjScript_Croctopus_4_Sub_Part::
 
 ObjScript_Croctopus_5_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $05be
 
 ObjScript_Croctopus_5_Sub_Part::
-	db $04 ; target y speed -- RunCroctopusScript
+	db $04 ; y to go to -- RunCroctopusScript
 	dw $00c4
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0632
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $011b
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $06a8
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00c4
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0632
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $011b
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $05be
 	db $02 ; yield (Croctopus_Chase)
 	db $00 ; jump
@@ -8664,23 +8665,23 @@ ObjScript_Croctopus_5_Sub_Part::
 
 ObjScript_Croctopus_19_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $044c
 
 ObjScript_Croctopus_19_Sub_Part::
-	db $04 ; target y speed -- RunCroctopusScript
+	db $04 ; y to go to -- RunCroctopusScript
 	dw $0064
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0492
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00b4
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $044c
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0064
 	db $02 ; yield (Croctopus_Chase)
 	db $00 ; jump
@@ -8688,23 +8689,23 @@ ObjScript_Croctopus_19_Sub_Part::
 
 ObjScript_Croctopus_20_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $050a
 
 ObjScript_Croctopus_20_Sub_Part::
-	db $04 ; target y speed -- RunCroctopusScript
+	db $04 ; y to go to -- RunCroctopusScript
 	dw $0064
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $04ba
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00b4
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $050a
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0064
 	db $02 ; yield (Croctopus_Chase)
 	db $00 ; jump
@@ -8712,428 +8713,428 @@ ObjScript_Croctopus_20_Sub_Part::
 
 ObjScript_Croctopus_6_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0228
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $09dd
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $02c1
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0a00
 	db $02 ; yield (Croctopus_Chase)
 	db $05 ; end
 
 ObjScript_Croctopus_7_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0400
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $09ff
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $043b
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0938
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $04ed
 	db $02 ; yield (Croctopus_Chase)
 	db $05 ; end
 
 ObjScript_Croctopus_8_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0503
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $09f9
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0547
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0897
 	db $02 ; yield (Croctopus_Chase)
 	db $05 ; end
 
 ObjScript_Croctopus_9_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $038b
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $08da
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $02ee
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $07fd
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $038b
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $079f
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $026f
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $076c
 	db $02 ; yield (Croctopus_Chase)
 	db $05 ; end
 
 ObjScript_Croctopus_10_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0164
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $08d9
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $00bf
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $07dd
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $011f
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $073a
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $00c2
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $069a
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0110
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0618
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $00cf
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0534
 	db $02 ; yield (Croctopus_Chase)
 	db $05 ; end
 
 ObjScript_Croctopus_11_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $01ae
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $057b
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $027b
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $05a0
 	db $02 ; yield (Croctopus_Chase)
 	db $05 ; end
 
 ObjScript_Croctopus_12_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0384
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0457
 	db $02 ; yield (Croctopus_Chase)
 	db $05 ; end
 
 ObjScript_Croctopus_13_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0543
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $057d
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $05f5
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $04c9
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0455
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $04b0
 	db $02 ; yield (Croctopus_Chase)
 	db $05 ; end
 
 ObjScript_Croctopus_14_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0366
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $035a
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $02fa
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $03bb
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $02a3
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $029d
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0416
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $023a
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $04b2
 	db $02 ; yield (Croctopus_Chase)
 	db $05 ; end
 
 ObjScript_Croctopus_15_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0143
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $047e
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $010b
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $03c0
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0226
 	db $02 ; yield (Croctopus_Chase)
 	db $05 ; end
 
 ObjScript_Croctopus_16_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0230
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0279
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $01b5
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $01db
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0212
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $017c
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $02b2
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0159
 	db $02 ; yield (Croctopus_Chase)
 	db $05 ; end
 
 ObjScript_Croctopus_17_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $02b2
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $017c
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0393
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $01fe
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0401
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $027b
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0460
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $02a3
 	db $02 ; yield (Croctopus_Chase)
 	db $05 ; end
 
 ObjScript_Croctopus_18_Sub::
 	db $06 ; yield (Croctopus_WaitForPlayer) -- RunCroctopusScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0460
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $027b
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $04fb
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $01e0
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0455
 	db $02 ; yield (Croctopus_Chase)
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0163
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0410
 	db $02 ; yield (Croctopus_Chase)
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0404
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0082
 	db $02 ; yield (Croctopus_Chase)
 	db $05 ; end
 
 ObjScript_Millstone_Scripted_2_Sub::
-	db $06 ; acceleration -- RunMillstoneScript
+	db $06 ; speed -- RunMillstoneScript
 	dw $0193
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $038e
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00eb
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $05be
 	db $02 ; yield
 	db $05 ; yield (Millstone_Despawn)
 
 ObjScript_Millstone_Scripted_3_Sub::
-	db $06 ; acceleration -- RunMillstoneScript
+	db $06 ; speed -- RunMillstoneScript
 	dw $0193
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0783
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00c8
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0891
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $08ff
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00d7
-	db $08 ; y acceleration
+	db $08 ; y speed
 	dw $0046
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $09fe
-	db $06 ; acceleration
+	db $06 ; speed
 	dw $0180
 	db $02 ; yield
 	db $05 ; yield (Millstone_Despawn)
 
 ObjScript_Millstone_Scripted_4_Sub::
-	db $06 ; acceleration -- RunMillstoneScript
+	db $06 ; speed -- RunMillstoneScript
 	dw $0180
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0abe
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00a8
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0b3b
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0c4b
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00d7
-	db $08 ; y acceleration
+	db $08 ; y speed
 	dw $0060
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0de3
-	db $06 ; acceleration
+	db $06 ; speed
 	dw $0180
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0f02
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0108
-	db $08 ; y acceleration
+	db $08 ; y speed
 	dw $006c
 	db $02 ; yield
 	db $05 ; yield (Millstone_Despawn)
 
 ObjScript_Millstone_Scripted_5_Sub::
-	db $06 ; acceleration -- RunMillstoneScript
+	db $06 ; speed -- RunMillstoneScript
 	dw $0180
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $11df
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00c6
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1602
 	db $02 ; yield
 	db $05 ; yield (Millstone_Despawn)
 
 ObjScript_Millstone_Scripted_6_Sub::
-	db $06 ; acceleration -- RunMillstoneScript
+	db $06 ; speed -- RunMillstoneScript
 	dw $0180
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1aea
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00a0
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1bda
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1c55
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0090
-	db $08 ; y acceleration
+	db $08 ; y speed
 	dw $0031
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1fde
-	db $06 ; acceleration
+	db $06 ; speed
 	dw $0180
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $20b0
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00cb
 	db $02 ; yield
 	db $05 ; yield (Millstone_Despawn)
 
 ObjScript_Millstone_Scripted_7_Sub::
-	db $06 ; acceleration -- RunMillstoneScript
+	db $06 ; speed -- RunMillstoneScript
 	dw $0180
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $2283
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00d2
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $22dd
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $23cd
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $008c
-	db $08 ; y acceleration
+	db $08 ; y speed
 	dw $007e
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $2445
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0116
 	db $02 ; yield
 	db $05 ; yield (Millstone_Despawn)
@@ -9320,448 +9321,448 @@ ObjScript_OilDrum_4_Sub::
 	dw ObjScript_OilDrum_4_Sub
 
 ObjScript_TrackPlatform_Wait_2_Sub::
-	db $05 ; acceleration -- Platform_RunScript
+	db $05 ; speed -- Platform_RunScript
 	dw $0100
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0391
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0139
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $015e
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0412
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $017f
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0572
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $013b
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0724
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0080
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0892
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $009c
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0140
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $09b3
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0080
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0179
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0100
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0bb0
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00db
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0db3
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00fb
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0eb2
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $011c
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0f84
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0080
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1036
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0100
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1192
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0140
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $017c
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1252
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0080
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $005d
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0100
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $12f2
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0080
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0144
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0140
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $017c
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $13b2
 	db $02 ; yield
 	db $06 ; fall (ObjInit_0a_66f8)
 
 ObjScript_TrackPlatform_Wait_3_Sub::
-	db $05 ; acceleration -- Platform_RunScript
+	db $05 ; speed -- Platform_RunScript
 	dw $0100
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1953
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0119
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $009c
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $19c4
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0080
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1a68
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0140
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1b33
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0100
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1b72
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $011a
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1ef2
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $015c
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1f2c
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0080
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1fdd
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0100
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $2072
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $011b
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $2253
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00db
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $22f7
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0080
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $239e
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0100
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $23f3
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $011b
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $248a
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0080
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $2505
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0140
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $2572
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $015a
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $2633
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $011b
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0100
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $26a2
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0080
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $28a4
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0100
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $29b4
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $013b
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $2b51
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0140
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00fb
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $2bd3
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0136
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $2c52
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00da
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $2d3f
 	db $02 ; yield
 	db $06 ; fall (ObjInit_0a_66f8)
 
 ObjScript_TrackPlatform_Wait_4_Sub::
-	db $05 ; acceleration -- Platform_RunScript
+	db $05 ; speed -- Platform_RunScript
 	dw $0140
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $005b
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00d2
 
 ObjScript_TrackPlatform_Wait_4_Sub_Part::
 	db $02 ; yield -- Platform_RunScript
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0028
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0060
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0118
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00d2
 	db $00 ; jump
 	dw ObjScript_TrackPlatform_Wait_4_Sub_Part
 
 ObjScript_FuelPlatform_Wait_2_Sub::
-	db $05 ; acceleration -- Platform_RunScript
+	db $05 ; speed -- Platform_RunScript
 	dw $0100
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $03d2
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $015f
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $011b
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $05f3
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $013e
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0652
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $015e
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0932
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $019c
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0140
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0b54
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0080
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00bd
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0100
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0bf2
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00fd
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0c53
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $013b
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0da2
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0060
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $0df3
 	db $02 ; yield
 	db $07 ; end
 
 ObjScript_FuelPlatform_Wait_3_Sub::
-	db $05 ; acceleration -- Platform_RunScript
+	db $05 ; speed -- Platform_RunScript
 	dw $0100
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $11b2
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $015d
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $019e
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1334
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0140
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $015e
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $14d5
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0080
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1512
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $013f
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $15d3
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0140
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $017e
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0100
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1660
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0070
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $168b
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0100
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1712
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $013f
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $19a2
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0140
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1a91
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $017e
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1bd3
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $013f
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1cd3
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $00fd
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1d73
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $013f
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $1fde
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $0143
 	db $02 ; yield
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $20c4
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0060
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $2121
 	db $02 ; yield
-	db $05 ; acceleration
+	db $05 ; speed
 	dw $0140
-	db $03 ; target x speed
+	db $03 ; x to go to
 	dw $2233
 	db $02 ; yield
-	db $04 ; target y speed
+	db $04 ; y to go to
 	dw $01a0
 	db $02 ; yield
 	db $07 ; end

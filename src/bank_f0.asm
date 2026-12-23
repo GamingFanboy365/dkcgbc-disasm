@@ -3112,19 +3112,19 @@ SpriteAnimTable::
 	db 0, 0 ; 10: relative
 	dw SpriteAnim10
 	db 2, 0 ; 11: relative+attr
-	dw SpriteAnim11
+	dw SpriteAnim11_Plane
 	db 0, 0 ; 12: relative
-	dw SpriteAnim12
+	dw SpriteAnim12_PlaneShadow
 	db 2, 0 ; 13: relative+attr
-	dw SpriteAnim13
+	dw SpriteAnim13_FallingBarrel
 	db 0, 0 ; 14: relative
-	dw SpriteAnim14
+	dw SpriteAnim14_Ships
 	db 0, 0 ; 15: relative
-	dw SpriteAnim15
+	dw SpriteAnim15_Parachute
 	db 0, 0 ; 16: relative
-	dw SpriteAnim16
+	dw SpriteAnim16_Smoke
 	db 0, 0 ; 17: relative
-	dw SpriteAnim17
+	dw SpriteAnim17_Splash
 	db 0, 0 ; 18: relative
 	dw SpriteAnim18
 	db 0, 0 ; 19: relative
@@ -3456,7 +3456,7 @@ SpriteLayout_SpriteAnim10::
 	db 8, 0
 	db 8, 0
 
-SpriteAnim11::
+SpriteAnim11_Plane::
 	db 8, BANK(FESprites_SpriteAnim11), HIGH(FESprites_SpriteAnim11), LOW(FESprites_SpriteAnim11), HIGH(SpriteLayout_SpriteAnim11), LOW(SpriteLayout_SpriteAnim11), HIGH(SpriteAttrs_SpriteAnim11), LOW(SpriteAttrs_SpriteAnim11) ; sprites, tiles, layout, attributes; variant 0
 
 SpriteLayout_SpriteAnim11::
@@ -3472,14 +3472,14 @@ SpriteLayout_SpriteAnim11::
 SpriteAttrs_SpriteAnim11::
 	db $00, $00, $00, $00, $00, $00, $01, $01
 
-SpriteAnim12::
+SpriteAnim12_PlaneShadow::
 	db 2, BANK(FESprites_SpriteAnim12), HIGH(FESprites_SpriteAnim12), LOW(FESprites_SpriteAnim12), HIGH(SpriteLayout_SpriteAnim12), LOW(SpriteLayout_SpriteAnim12) ; sprites, tiles, layout; variant 0
 
 SpriteLayout_SpriteAnim12::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteAnim13::
+SpriteAnim13_FallingBarrel::
 	db 4, BANK(FESprites_SpriteAnim13_0), HIGH(FESprites_SpriteAnim13_0), LOW(FESprites_SpriteAnim13_0), HIGH(SpriteLayout_SpriteAnim13), LOW(SpriteLayout_SpriteAnim13), HIGH(SpriteAttrs_SpriteAnim13), LOW(SpriteAttrs_SpriteAnim13) ; sprites, tiles, layout, attributes; variant 0
 	db 4, BANK(FESprites_SpriteAnim13_1), HIGH(FESprites_SpriteAnim13_1), LOW(FESprites_SpriteAnim13_1), HIGH(SpriteLayout_SpriteAnim13), LOW(SpriteLayout_SpriteAnim13), HIGH(SpriteAttrs_SpriteAnim13), LOW(SpriteAttrs_SpriteAnim13) ; variant 1
 	db 4, BANK(FESprites_SpriteAnim13_2), HIGH(FESprites_SpriteAnim13_2), LOW(FESprites_SpriteAnim13_2), HIGH(SpriteLayout_SpriteAnim13), LOW(SpriteLayout_SpriteAnim13), HIGH(SpriteAttrs_SpriteAnim13), LOW(SpriteAttrs_SpriteAnim13) ; variant 2
@@ -3494,7 +3494,7 @@ SpriteLayout_SpriteAnim13::
 SpriteAttrs_SpriteAnim13::
 	db $00, $00, $01, $01
 
-SpriteAnim14::
+SpriteAnim14_Ships::
 	db 10, BANK(FESprites_SpriteAnim14_0), HIGH(FESprites_SpriteAnim14_0), LOW(FESprites_SpriteAnim14_0), HIGH(SpriteLayout_SpriteAnim14_0), LOW(SpriteLayout_SpriteAnim14_0) ; sprites, tiles, layout; variant 0
 	db 6, BANK(FESprites_SpriteAnim14_1), HIGH(FESprites_SpriteAnim14_1), LOW(FESprites_SpriteAnim14_1), HIGH(SpriteLayout_SpriteAnim14_1), LOW(SpriteLayout_SpriteAnim14_1) ; variant 1
 	db 4, BANK(FESprites_SpriteAnim14_2), HIGH(FESprites_SpriteAnim14_2), LOW(FESprites_SpriteAnim14_2), HIGH(SpriteLayout_SpriteAnim14_2), LOW(SpriteLayout_SpriteAnim14_2) ; variant 2
@@ -3564,7 +3564,7 @@ SpriteLayout_SpriteAnim14_7::
 	db 0, 0 ; dx, dy from the previous sprite
 	db 8, 0
 
-SpriteAnim15::
+SpriteAnim15_Parachute::
 	db 9, BANK(FESprites_SpriteAnim15_1), HIGH(FESprites_SpriteAnim15_1), LOW(FESprites_SpriteAnim15_1), HIGH(SpriteLayout_SpriteAnim15_1), LOW(SpriteLayout_SpriteAnim15_1) ; sprites, tiles, layout; variant 0
 	db 9, BANK(FESprites_SpriteAnim15_2), HIGH(FESprites_SpriteAnim15_2), LOW(FESprites_SpriteAnim15_2), HIGH(SpriteLayout_SpriteAnim15_2), LOW(SpriteLayout_SpriteAnim15_2) ; variant 1
 	db 9, BANK(FESprites_SpriteAnim15_3), HIGH(FESprites_SpriteAnim15_3), LOW(FESprites_SpriteAnim15_3), HIGH(SpriteLayout_SpriteAnim15_3), LOW(SpriteLayout_SpriteAnim15_3) ; variant 2
@@ -3603,7 +3603,7 @@ SpriteLayout_SpriteAnim15_3::
 	db 12, -30
 	db 0, 16
 
-SpriteAnim16::
+SpriteAnim16_Smoke::
 	db 13, BANK(FESprites_SpriteAnim16_0), HIGH(FESprites_SpriteAnim16_0), LOW(FESprites_SpriteAnim16_0), HIGH(SpriteLayout_SpriteAnim16_0), LOW(SpriteLayout_SpriteAnim16_0) ; sprites, tiles, layout; variant 0
 	db 13, BANK(FESprites_SpriteAnim16_1), HIGH(FESprites_SpriteAnim16_1), LOW(FESprites_SpriteAnim16_1), HIGH(SpriteLayout_SpriteAnim16_1), LOW(SpriteLayout_SpriteAnim16_1) ; variant 1
 	db 10, BANK(FESprites_SpriteAnim16_2), HIGH(FESprites_SpriteAnim16_2), LOW(FESprites_SpriteAnim16_2), HIGH(SpriteLayout_SpriteAnim16_2), LOW(SpriteLayout_SpriteAnim16_2) ; variant 2
@@ -3664,7 +3664,7 @@ SpriteLayout_SpriteAnim16_3::
 	db 9, -39
 	db 0, 22
 
-SpriteAnim17::
+SpriteAnim17_Splash::
 	db 2, BANK(FESprites_SpriteAnim17_0), HIGH(FESprites_SpriteAnim17_0), LOW(FESprites_SpriteAnim17_0), HIGH(SpriteLayout_SpriteAnim17_0), LOW(SpriteLayout_SpriteAnim17_0) ; sprites, tiles, layout; variant 0
 	db 3, BANK(FESprites_SpriteAnim17_1), HIGH(FESprites_SpriteAnim17_1), LOW(FESprites_SpriteAnim17_1), HIGH(SpriteLayout_SpriteAnim17_1), LOW(SpriteLayout_SpriteAnim17_1) ; variant 1
 	db 3, BANK(FESprites_SpriteAnim17_2), HIGH(FESprites_SpriteAnim17_2), LOW(FESprites_SpriteAnim17_2), HIGH(SpriteLayout_SpriteAnim17_2), LOW(SpriteLayout_SpriteAnim17_2) ; variant 2

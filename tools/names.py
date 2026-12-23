@@ -883,8 +883,8 @@ NAMES = {
     (0xF1, 0x7504): "FE_MenuCursorHighlight",
     (0xF1, 0x7524): "FE_MenuCursorUnhighlight",
     (0xF1, 0x7544): "FE_DrawSubMenu",  # from SpriteLists_f1_691a by state
-    (0xF1, 0x75B6): "FE_SlideSpritesUp",
-    (0xF1, 0x75D7): "FE_SlideSpritesDown",
+    (0xF1, 0x75B6): "FE_SlideMenuSpritesLeft",
+    (0xF1, 0x75D7): "FE_SlideMenuSpritesRight",
     (0xF1, 0x75F8): "FE_StickerBook_DrawCursor",
     (0xF1, 0x765A): "FE_StickerBook_MoveUp",
     (0xF1, 0x766F): "FE_StickerBook_MoveDown",
@@ -985,8 +985,8 @@ NAMES = {
     (0xF2, 0x49A4): "FE_MakeFlag_DarknessMenu",
     (0xF2, 0x4A15): "FE_MakeFlag_DarknessInput",
     (0xF2, 0x4A39): "FE_MakeFlag_PrintMenu",
-    (0xF2, 0x4B37): "FE_SlideSpritesUpScroll",
-    (0xF2, 0x4B64): "FE_SlideSpritesDownScroll",
+    (0xF2, 0x4B37): "FE_SlideSpritesLeftScroll",
+    (0xF2, 0x4B64): "FE_SlideSpritesRightScroll",
     (0xF2, 0x4B91): "FE_MakeFlag_OpenDarkness",
     (0xF2, 0x4BDB): "FE_MakeFlag_OpenPrintChoice",
     (0xF2, 0x4C27): "FE_MakeFlag_BorderMenu",  # left/right pick the banner's border
@@ -1888,7 +1888,7 @@ NAMES = {
     (0xF1, 0x6A18): "OptionColumns_Title",  # digit column by language for the kiosk demo's TITLE option; unused in retail
     (0xF1, 0x691A): "SubMenuSpriteLists",  # FE_DrawSubMenu
     (0xF1, 0x67AA): "ByteTable_FE_IsRingItemHidden",
-    (0xF1, 0x678A): "Unused_AfterRingCircle",
+    (0xF1, 0x678A): "ViewItemsPages_Unused",
     (0xF1, 0x64CB): "PrintDarknessLevels",  # FE_SetPrintDarkness, FE_GetPrintDarkness
     (0xF1, 0x5D0A): "PrinterPacketTemplates",  # FE_Printer_InitInitPacket
     (0xF1, 0x6FE0): "SoundTestEffects",

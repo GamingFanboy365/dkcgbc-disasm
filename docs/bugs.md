@@ -1,6 +1,6 @@
 # Bugs in the original game
 
-Mistakes found while reading the code, each then tested in an emulator. The build keeps all of them, because it reproduces the retail ROM byte for byte. The Japanese version and the kiosk demo contain the same five mistakes in the same routines; only the retail ROM was tested.
+Mistakes found while reading the code, each then tested in an emulator. The build keeps all of them, because it reproduces the retail ROM byte for byte. The Japanese version and the kiosk demo contain the same five mistakes, and the same tests gave the same results in all three. The measurements below are from the retail ROM; the [last section](#the-other-two-versions) says how the other two were tested.
 
 Three more are described where they belong: the fishing timer in [`versions.md`](versions.md), and the dropped points and the letter ring that never turns back in [`unused.md`](unused.md#code).
 
@@ -52,3 +52,15 @@ So the note goes to some other object, usually a string of bananas. The only oth
 `FE_DrawTextOnMap` keeps the start of the line on the stack. For a line break (`$86`) it takes that value off, moves it down a row and goes on without putting it back. When the text ends, the routine takes one value too many, which is its own return address, and jumps to a wrong place.
 
 Nothing in the ROM calls it, so this can't happen in the game. In a test copy that used it for the "Printing..." message, whose text contains a line break, the game ran off into RAM and hung. With the line break replaced by a space, it returned and the printing went on. The routines the game does use are `FE_DrawText` and `FE_DrawTextInBox`.
+
+## The other two versions
+
+**Barrel cannons.** The same four cannons are affected in the Japanese version and the demo, with the same speeds to the last digit, and the shots land in the same places. The demo numbers the one in Tanked Up Trouble `$9E`. Its unused level also has a cannon that needs the halving, but with a speed of `$0600`, which comes out right.
+
+**Klaptraps.** Both gain 64 for a turn to the left and 32 for one to the right. The Japanese version gave the same nine speeds as retail in both rooms. In the demo's Vulture Culture room the stomps fell at other moments, so the turns came in another order.
+
+**The printer error.** The message is missing in both when the last of the 12 strips of a flag without a border fails, and it appears in the other cases. The demo's Print menu does nothing, so there the test needed a copy with one byte changed (`$F1:64D0` from `$FF` to `$04`), which opens it.
+
+**Opened walls.** Both have 31 walls and doorways that change the map, and none of the maps changed when the four instructions were corrected. No animal crate has one of the wrong numbers there either.
+
+**The line break.** Nothing calls the routine in either. Used for the "Printing..." message in a test copy, it stopped both before a byte went to the printer, and with the line break taken out the printing went on. In the Japanese version the line break is `$FE`.

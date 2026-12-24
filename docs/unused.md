@@ -246,9 +246,7 @@ A few more pieces of code in the main game's banks can't be reached:
 | `$00:03F5`, `$00:1DB5` | a `jr` and a `ret` that nothing reaches, at the end of other code |
 | `$F2:4A38`, `$F2:4A4D`, `$F2:6F25`, `$FE:4E37`, `$FE:6E52` | a `ret` (or `add a, $18`) right after a `ret`, `jr` or `jp`, in the front-end program |
 
-**Points that are dropped.** Crosshair Cranky changes the score one point at a time, from two counters of points still to give and to take (`wCranky_PointsToGive`, `wCranky_PointsToTake`). When a game ends, `Cranky_TallyBonus` starts by working out the difference between the two, but where it should read the first counter it writes to it (`ld [nn], a` for `ld a, [nn]`). The difference is therefore always 0 and both counters are cleared, so points still waiting are lost. Tested in the emulator in Barrel O'Kremlings and Kremling Krackdown, with the score forced to 0 to end the game and the counters set to 5 and 2 by hand: both became 0. Buddies Beware and Galleon Gunner skip this routine. How often points are really waiting at that moment was not measured. *Donkey Kong 2001* has the same instructions.
-
-**A reversal that never happens.** In the spelling bonus game, a blue banana makes the ring of letters turn the other way. Touching a wrong letter was apparently meant to do the same before the game is lost: `SpellBonus_Letter_Touch` negates the word at offset `$31`, which is the ring's speed (`SPELL_SPEED`). But it does so in the letter's own object slot instead of the ring's, where that word is spare, so nothing visible happens. Tested in the emulator with the game placed in Jungle Hijinxs and the Kong moved onto the items: a blue banana turned the ring's speed from `$0180` to `$FE80`, while a wrong letter left it at `$0100` and negated a marker value put in the letter's word.
+Two instructions that miss their target, so that what they were meant to do never happens, are described in [`bugs.md`](bugs.md): the points `Cranky_TallyBonus` drops and the letter ring that does not turn back.
 
 ## Front-end data
 

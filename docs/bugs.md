@@ -1,8 +1,6 @@
 # Bugs in the original game
 
-Mistakes found while reading the code, each then tested in an emulator. The normal build keeps all of them, because it reproduces the retail ROM byte for byte; `make bugfix` builds a copy with all six [fixed](#fixing-them). The fishing timer is wrong only in the retail game. The Japanese version and the kiosk demo contain the other five mistakes, and the same tests gave the same results in all three. The measurements below are from the retail ROM; the [last section](#the-other-two-versions) says how the other two were tested.
-
-Two more are described in [`unused.md`](unused.md#code): the dropped points and the letter ring that never turns back.
+Mistakes found while reading the code, each then tested in an emulator. The normal build keeps all of them, because it reproduces the retail ROM byte for byte; `make bugfix` builds a copy with all eight [fixed](#fixing-them). The Japanese version has all of them but the fishing timer. The kiosk demo has all but the fishing timer and the dropped points, and the same tests gave the same results in all three. The measurements below are from the retail ROM; the [last section](#the-other-two-versions) says how the other two were tested.
 
 | Bug | Where | What a player sees |
 |---|---|---|
@@ -10,6 +8,8 @@ Two more are described in [`unused.md`](unused.md#code): the dropped points and 
 | The fishing timer reads the wrong entry | `Fishing_CheckNextLevel` | in Funky's Fishing, the time bar all but stops at level 9, the last |
 | Klaptraps speed up unevenly | `StompBonus_Klaptrap_Stomped` | in the stomping bonus game, a Klaptrap sent left gains twice as much speed |
 | A printer error goes unreported | `FE_MakeFlag_PrintNextStrip` | no message if the last strip of a flag without a border fails |
+| The letter ring does not turn back | `SpellBonus_Letter_Touch` | in the spelling bonus game, nothing turns when a wrong letter is touched |
+| Points still waiting are dropped | `Cranky_TallyBonus` | in a linked Crosshair Cranky game, a player can lose points at the very end |
 | Opened walls are noted under the wrong number | `BreakableWall`, `Entrance` and their touch handlers | nothing |
 | A line break crashes a text routine | `FE_DrawTextOnMap` | nothing, because the game never calls it |
 
@@ -58,9 +58,19 @@ So the note goes to some other object, usually a string of bananas. The only oth
 
 Nothing in the ROM calls it, so this can't happen in the game. In a test copy that used it for the "Printing..." message, whose text contains a line break, the game ran off into RAM and hung. With the line break replaced by a space, it returned and the printing went on. The routines the game does use are `FE_DrawText` and `FE_DrawTextInBox`.
 
+## The letter ring does not turn back
+
+In the spelling bonus game, a blue banana makes the ring of letters turn the other way. Touching a wrong letter was apparently meant to do the same before the game is lost: `SpellBonus_Letter_Touch` negates the word at offset `$31`, which is the ring's speed (`SPELL_SPEED`). But it does so in the letter's own object slot instead of the ring's, where that word is spare, so nothing visible happens. With the fix, the ring turns back while the letters fly in to the middle, which takes a bit over a second.
+
+## Points still waiting are dropped
+
+Crosshair Cranky changes the score one point at a time, from two counters of points still to give and to take (`wCranky_PointsToGive`, `wCranky_PointsToTake`). When a game ends, `Cranky_TallyBonus` starts by working out the difference between the two, but where it should read the first counter it writes to it (`ld [nn], a` for `ld a, [nn]`). The difference is therefore always 0 and both counters are cleared, so points still waiting are lost. Buddies Beware and Galleon Gunner skip this routine.
+
+It can only matter in a link game, where the two scores are compared afterwards. Alone, the game is already won or lost by then. In a linked game of Kremling Krackdown, both scores were set to 20 by hand and player 1 was given 5 waiting points: the original showed a draw at 020, the fixed game "Player 1 Wins" with 025 to 020. It must be rare, though. In four link games in which both players shot at random (from a score of 30, with the waves cut to three), no points were waiting at the end.
+
 ## Fixing them
 
-`make` builds the original game with the bugs in it. `make bugfix` builds the same game with all six fixed, as a separate file, `dkc_bugfix.gbc`:
+`make` builds the original game with the bugs in it. `make bugfix` builds the same game with all eight fixed, as a separate file, `dkc_bugfix.gbc`:
 
 ```bash
 make bugfix
@@ -75,6 +85,8 @@ The fixes are listed in [`tools/bugfixes.py`](../tools/bugfixes.py), and the gen
 | Fishing timer: table | 70, 65, 60 … 30 | 65, 60, 55 … 25 | the nine `ld a` from `$50:470F` | already right |
 | Klaptraps | `sub $40` (`D6 40`) | `sub $20` (`D6 20`) | `$08:4AD0` | the same |
 | Printer error | `ld a, $F1` and `ld hl, FE_EnableInterrupts_Printer` (`3E F1 21`…) | `jp .last_strip`, `nop`, `nop` (`C3 74 51 00 00`, Japanese `C3 A0 51 00 00`) | `$F2:50DF` | `$F2:510B` |
+| Letter ring | `ld hl, wObjects + OBJ_VAR_31`, `call NegateObjectWord`, then the sound (11 bytes) | the sound, then `jr SpellBonus_BlueBanana_Touch.turn_back` and four `nop` (`3E 28 EA 2A C3 18 0C 00 00 00 00`, Japanese `2B` for `2A`) | `$09:4550` | `$09:4556` |
+| Dropped points | `ld [wCranky_PointsToGive], a` (`EA`) | `ld a, [wCranky_PointsToGive]` (`FA`) | `$FE:458B` | `$FE:4588` |
 | Opened walls | `ld l, a` (`6F`) | `ld l, [hl]` (`6E`) | `$08:55CA`, `$08:562D`, `$09:7492`, `$09:7501` | `$08:55CA`, `$08:562D`, `$09:7498`, `$09:7507` |
 | Line break | `jr .next_char` (`18 BA`) | `jr .next_line` (`18 B9`) | `$F0:6BAE` | `$F0:6C3E` |
 
@@ -82,9 +94,13 @@ The printer fix doesn't add the missing test. The end of a banner with a border 
 
 The fishing timer is fixed the way the Japanese version did it. Correcting only the look-up would also have worked, but it would have made levels 2 to 8 each 5 frames a step slower than they are. With the table moved down as well, those levels keep the speed they have, level 1 goes from 70 frames a step to 65, and level 9 from 256 to 25.
 
+The letter ring now shares the end of the blue banana's code, which turns the ring and has nothing else to do. Fixing the dropped points has one side effect: in a game played alone that is won at 0, the counter can go up again by the points still waiting before the "You Win" box. The result stays the same.
+
 Slowing the Klaptraps down on the left was a choice; speeding them up on the right to `$40` would make them just as even. The cannon fix changes how four shots fly, and at the end of Barrel Cannon Canyon that is easy to notice.
 
 The fishing fix was measured in mGBA, in a scratch copy of `dkc_bugfix.gbc` that also checks for the next level on every frame, with the score raised by hand. The nine levels took 65, 60, 55, 50, 45, 40, 35, 30 and 25 frames a step, as in the Japanese version. A full bar left alone at level 9 lasted 33 seconds, and Game Over and the high-score table followed as usual. The same test on the original gave 70, 60, 55, 50, 45, 40, 35, 30 and 256.
+
+The letter ring was tested in Candy's Challenge 4 and in the bonus rooms of Slipslide Ride and Vulture Culture, in all three versions, by putting the Kong on a wrong letter. The ring's speed went from `$0180` to `-$0180` (`$0100` in the bonus rooms), and the game ended as usual. The dropped points were tested as described above, in the retail and the Japanese version, with points to take off as well (20 with 1 to give and 4 to take became 17), and in one game played alone.
 
 For the other five, the tests on this page were repeated on `dkc_bugfix.gbc`, on a Japanese ROM with the bytes above changed, and on the demo's own `make bugfix` build. In each, the four cannons had the correct speeds, every stomp added 32 to a Klaptrap's speed in either direction, a failed last strip showed its message with and without a border, all 31 walls used their own number, and the text routine came back from a message with several line breaks. (It drew wrong letters on the Make Flag screen, as it does without the fix.) A flag printed without errors was the same, byte for byte, as from the original.
 

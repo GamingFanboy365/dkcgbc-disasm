@@ -1,4 +1,4 @@
-"""Optional fixes for six bugs of the original game (docs: docs/bugs.md).
+"""Optional fixes for eight bugs of the original game (docs: docs/bugs.md).
 
 The normal build reproduces the original ROM, bugs included. "make bugfix"
 assembles the same sources with BUGFIX defined and writes dkc_bugfix.gbc.
@@ -44,6 +44,13 @@ FIXES = {
                      ["ld a, BANK(FE_EnableInterrupts_Printer)", "ld hl, FE_EnableInterrupts_Printer"], ["jp .last_strip", "nop", "nop"]),
     (0xF0, 0x6BAE): ("put the start of the line back on the stack",
                      ["jr .next_char"], ["jr .next_line"]),
+    # goes on in the blue banana's code, which turns the ring back
+    (0x09, 0x4550): ("turn the ring back, not the letter",
+                     ["ld hl, wObjects + OBJ_VAR_31", "call NegateObjectWord", "ld a, $28", "ld [wSFXQueue + 1], a"],
+                     ["ld a, $28", "ld [wSFXQueue + 1], a", "jr SpellBonus_BlueBanana_Touch.turn_back",
+                      "nop", "nop", "nop", "nop"]),
+    (0xFE, 0x458B): ("read the points still to give instead of overwriting them",
+                     ["ld [wCranky_PointsToGive], a"], ["ld a, [wCranky_PointsToGive]"]),
     # both halves of the fishing timer fix are what the Japanese version does
     (0x50, 0x470F): ("the Japanese version's table, for the corrected index in Fishing_CheckNextLevel",
                      _fishing_levels([70, 65, 60, 55, 50, 45, 40, 35, 30]),
@@ -54,6 +61,7 @@ FIXES = {
 
 # extra labels the fixes jump to: (bank, address): label
 LABELS = {
+    (0x09, 0x4563): ".turn_back",
     (0xF2, 0x5174): ".last_strip",
     (0xF0, 0x6B69): ".next_line",
 }

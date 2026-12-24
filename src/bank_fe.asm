@@ -779,7 +779,11 @@ Cranky_TallyBonus::
 	ld [wCranky_State], a
 	ld a, [wCranky_PointsToTake]
 	ld b, a
+IF DEF(BUGFIX) ; read the points still to give instead of overwriting them
+	ld a, [wCranky_PointsToGive]
+ELSE
 	ld [wCranky_PointsToGive], a
+ENDC
 	sub b
 	jr c, .more_to_take
 	ld [wCranky_PointsToGive], a

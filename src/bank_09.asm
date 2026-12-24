@@ -799,10 +799,20 @@ SpellBonus_Letter_Touch::
 	ld hl, wObjects + OBJ_ANIM_WORD + 1
 	add hl, de
 	ld [hl], $02
+IF DEF(BUGFIX) ; turn the ring back, not the letter
+	ld a, $28
+	ld [wSFXQueue + 1], a
+	jr SpellBonus_BlueBanana_Touch.turn_back
+	nop
+	nop
+	nop
+	nop
+ELSE
 	ld hl, wObjects + OBJ_VAR_31
 	call NegateObjectWord
 	ld a, $28
 	ld [wSFXQueue + 1], a
+ENDC
 .jp_next_object:
 	jp CheckPlayerContact.next_object
 
@@ -810,6 +820,7 @@ SpellBonus_Letter_Touch::
 SpellBonus_BlueBanana_Touch::
 	call SpellBonus_CheckTouch
 	jr z, .jp_next_object
+.turn_back: ; for tools/bugfixes.py
 	ld hl, wObjects + SPELL_SPEED
 	add hl, de
 	xor a

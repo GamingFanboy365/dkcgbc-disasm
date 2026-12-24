@@ -21,6 +21,8 @@ The ROM is built as `dkc.gbc` and checked against `rom.sha1`. Set `RGBDS=/path/t
 
 You can also check the sources without RGBDS. `make check` re-assembles every file with a small Python assembler (`tools/check_asm.py`) and compares the result with `baserom.gbc` byte by byte. It only understands the syntax the generator writes, so it catches layout and label mistakes; it is no substitute for a real RGBDS build.
 
+`make bugfix` builds `dkc_bugfix.gbc`, the same game with five bugs of the original fixed. It is optional and leaves `dkc.gbc` alone; [`docs/bugs.md`](docs/bugs.md) describes the bugs and the fixes.
+
 ## How the sources are produced
 
 The first pass is automatic. `tools/emit.py` (run it with `make generate`) traces the code from known entry points and writes one `src/bank_XX.asm` per bank in which it found code. Every bank with no traced code goes into `src/data_banks.asm`. The tracer starts from the reset and interrupt vectors, the entry point, the game-state jump table at `$0300`, the music command table at `$3F00`, the object initialiser lists and the start of each code bank. It follows calls and jumps across banks by watching for writes to the MBC5 bank register and calls to the game's far-call routines. Gaps it cannot reach get one cautious speculative pass: a gap is kept as code only if the whole path decodes cleanly and doesn't collide with code that is already known. Everything else is data, decoded by the claims in `tools/run_trace.py` into `db`/`dw` rows and macros, or kept in editable files (PNGs, level data, WAV samples) that the build converts.

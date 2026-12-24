@@ -7785,7 +7785,11 @@ BreakableWall_Touch::
 	pop bc
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
+IF DEF(BUGFIX) ; use the object's own number
+	ld l, [hl]
+ELSE
 	ld l, a
+ENDC
 	ld h, HIGH(sLevelObjState)
 	set 2, [hl]
 	ld hl, wItemsInFlight
@@ -7849,7 +7853,11 @@ Entrance_Touch::
 	rst_farcall SetLevelFlag
 	ld hl, wObjects + OBJ_SPAWN_INDEX
 	add hl, bc
+IF DEF(BUGFIX) ; use the object's own number
+	ld l, [hl]
+ELSE
 	ld l, a
+ENDC
 	ld h, HIGH(sLevelObjState)
 	bit 2, [hl]
 	jr nz, .go_through

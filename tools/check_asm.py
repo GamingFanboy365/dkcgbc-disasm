@@ -139,12 +139,18 @@ class Asm:
             pc = None
             fo = None  # file offset
             scope = None
+            skip = False  # inside the BUGFIX half of an IF (tools/bugfixes.py)
             for ln, raw in enumerate(open(os.path.join(ROOT, f)), 1):
                 line = raw.split(";", 1)[0].rstrip()
                 if not line.strip():
                     continue
                 s = line.strip()
                 if s.startswith("INCLUDE"):
+                    continue
+                if s in ("IF DEF(BUGFIX)", "ELSE", "ENDC"):
+                    skip = s.startswith("IF")
+                    continue
+                if skip:
                     continue
                 m = re.match(r'SECTION "[^"]*", (ROM0|ROMX)\[\$([0-9a-f]+)\](?:, BANK\[\$([0-9a-f]+)\])?', s)
                 if m:

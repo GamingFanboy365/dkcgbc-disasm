@@ -1,6 +1,6 @@
 # Bugs in the original game
 
-Mistakes found while reading the code, each then tested in an emulator. The build keeps all of them, because it reproduces the retail ROM byte for byte. The Japanese version and the kiosk demo contain the same five mistakes, and the same tests gave the same results in all three. The measurements below are from the retail ROM; the [last section](#the-other-two-versions) says how the other two were tested.
+Mistakes found while reading the code, each then tested in an emulator. The normal build keeps all of them, because it reproduces the retail ROM byte for byte; `make bugfix` builds a copy with all five [fixed](#fixing-them). The Japanese version and the kiosk demo contain the same five mistakes, and the same tests gave the same results in all three. The measurements below are from the retail ROM; the [last section](#the-other-two-versions) says how the other two were tested.
 
 Three more are described where they belong: the fishing timer in [`versions.md`](versions.md), and the dropped points and the letter ring that never turns back in [`unused.md`](unused.md#code).
 
@@ -52,6 +52,30 @@ So the note goes to some other object, usually a string of bananas. The only oth
 `FE_DrawTextOnMap` keeps the start of the line on the stack. For a line break (`$86`) it takes that value off, moves it down a row and goes on without putting it back. When the text ends, the routine takes one value too many, which is its own return address, and jumps to a wrong place.
 
 Nothing in the ROM calls it, so this can't happen in the game. In a test copy that used it for the "Printing..." message, whose text contains a line break, the game ran off into RAM and hung. With the line break replaced by a space, it returned and the printing went on. The routines the game does use are `FE_DrawText` and `FE_DrawTextInBox`.
+
+## Fixing them
+
+`make` builds the original game with the bugs in it. `make bugfix` builds the same game with all five fixed, as a separate file, `dkc_bugfix.gbc`:
+
+```bash
+make bugfix
+```
+
+The fixes are listed in [`tools/bugfixes.py`](../tools/bugfixes.py), and the generator writes each one into the source next to the original code, between `IF DEF(BUGFIX)` and `ENDC`. They take exactly as many bytes as what they replace, so nothing else in the ROM moves.
+
+| Fix | Original | Fixed | Retail | Japanese |
+|---|---|---|---|---|
+| Cannon speeds | `rl e` (`CB 13`) | `rr e` (`CB 1B`) | `$08:52AE`, `$08:52D9` | the same |
+| Klaptraps | `sub $40` (`D6 40`) | `sub $20` (`D6 20`) | `$08:4AD0` | the same |
+| Printer error | `ld a, $F1` and `ld hl, FE_EnableInterrupts_Printer` (`3E F1 21`…) | `jp .last_strip`, `nop`, `nop` (`C3 74 51 00 00`, Japanese `C3 A0 51 00 00`) | `$F2:50DF` | `$F2:510B` |
+| Opened walls | `ld l, a` (`6F`) | `ld l, [hl]` (`6E`) | `$08:55CA`, `$08:562D`, `$09:7492`, `$09:7501` | `$08:55CA`, `$08:562D`, `$09:7498`, `$09:7507` |
+| Line break | `jr .next_char` (`18 BA`) | `jr .next_line` (`18 B9`) | `$F0:6BAE` | `$F0:6C3E` |
+
+The printer fix doesn't add the missing test. The end of a banner with a border is the same code with the right test, so the banner without one now ends there too. The line break now jumps one instruction further back, to the `push bc` that puts the start of the line on the stack.
+
+Slowing the Klaptraps down on the left was a choice; speeding them up on the right to `$40` would make them just as even. The cannon fix changes how four shots fly, and at the end of Barrel Cannon Canyon that is easy to notice.
+
+The tests on this page were repeated on `dkc_bugfix.gbc`, on a Japanese ROM with the bytes above changed, and on the demo's own `make bugfix` build. In each, the four cannons had the correct speeds, every stomp added 32 to a Klaptrap's speed in either direction, a failed last strip showed its message with and without a border, all 31 walls used their own number, and the text routine came back from a message with several line breaks. (It drew wrong letters on the Make Flag screen, as it does without the fix.) A flag printed without errors was the same, byte for byte, as from the original.
 
 ## The other two versions
 

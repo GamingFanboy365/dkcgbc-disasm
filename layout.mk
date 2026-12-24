@@ -201,6 +201,9 @@ OBJS := \
 	src/bank_ff.o \
 	src/data_banks.o \
 
+# banks with a fix (tools/bugfixes.py), for make bugfix
+BUGFIX_BANKS := src/bank_08.o src/bank_09.o src/bank_f0.o src/bank_f2.o
+
 GFX := \
 	data/blocks/90.planar \
 	data/blocks/91.planar \

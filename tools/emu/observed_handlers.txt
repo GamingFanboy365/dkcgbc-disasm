@@ -1,7 +1,7 @@
 # Routines seen as an object's handler in the running game (tools/emu/analyze.py).
 # handler | objects that ran it (by the handler their list starts with) | came from | went to
 Obj_Idle | Obj_Idle, KongLetter, Entrance, SetBrightness | KongLetter, SetBrightness, ShuffleBonus_Spot, Entrance | KongLetter, KongLetter_FlyUp, Entrance, SetBrightness
-Obj_Animate | MasterNecky, VeryGnawty, MineCart, QueenB | MatchBonus_Item_Cycle, LevelFadeIn, Mincer_Fall, CollectedBanana_Fly | Mincer_Fall, Obj_MoveAndAnimate, CollectedBanana_Fly, BouncingCoconut_Bounce
+Obj_Animate | MasterNecky, VeryGnawty, MineCart, QueenB | MatchBonus_Item_Cycle, LevelFadeIn, MankyBarrel_Rolling, CollectedBanana_Fly | MankyBarrel_Rolling, Obj_MoveAndAnimate, CollectedBanana_Fly, BouncingCoconut_Bounce
 Obj_AnimateAndDespawn | Obj_AnimateAndDespawn, StarBarrel, StickerBananaBunch, Obj_Idle | StarBarrel, StickerBananaBunch, Obj_FallThenAnimate, BananaBunch_Count | BananaBunch_Count, StarBarrel_Sparkle, StickerBananaBunch, StarBarrel
 Obj_MoveAndAnimate | GroundEnemy, Kritter_Walk, Klaptrap, Army | GroundEnemy_Walk, Kritter_WalkTimed, Klaptrap_Walk, LevelFadeIn | HurtKong_RunAway, CollectedBanana_Fly, DroppedEnemy, Kritter_Walk
 Obj_FallThenIdle | Obj_Idle | Obj_Idle | Obj_Idle
@@ -52,9 +52,9 @@ Sticker_FlyToHUD | StickerPad | Sticker_Appear | Sticker_Count
 Sticker_Count | StickerPad | Sticker_FlyToHUD | 
 MineCartKrash_Parked | MineCartKrash_Parked | MineCartKrash_Parked_Main | MineCartKrash_Parked_Main
 MineCartKrash | MineCartKrash | MineCartKrash_Main | MineCartKrash_Main
-MineCart | MineCart | Obj_Idle | Obj_Idle, MineCart_Ridden
-MineCart_Ridden | MineCart | Obj_Idle, MineCart | Obj_Animate, MineCart_RollAway
-MineCart_RollAway | MineCart | MineCart_Ridden | 
+MineCart | MineCart | Obj_Idle | Obj_Idle, MineCart_JumpedOut
+MineCart_JumpedOut | MineCart | Obj_Idle, MineCart | Obj_Animate, MineCart_RollAway
+MineCart_RollAway | MineCart | MineCart_JumpedOut | 
 MineCartKrash_Main | MineCartKrash | MineCartKrash | MineCartKrash
 MineCartKrash_Parked_Main | MineCartKrash_Parked | MineCartKrash_Parked | MineCartKrash_Parked
 AnimalCrate | AnimalCrate | Obj_Idle, AnimalCrate_Open | Obj_Idle
@@ -245,10 +245,10 @@ MiniNecky | MiniNecky | MiniNecky_Spit, MiniNecky_Hover | MiniNecky_Spit, Obj_Mo
 MiniNecky_Hover | MiniNecky | MiniNecky_Spit | MiniNecky_Spit, Obj_MoveAndAnimate, MiniNecky
 MiniNecky_Spit | MiniNecky | MiniNecky, MiniNecky_Hover, MiniNecky_Swoop, Obj_MoveAndAnimate | MiniNecky_Hover, MiniNecky_Swoop, MiniNecky, Obj_MoveAndAnimate
 MiniNecky_Swoop | MiniNecky | MiniNecky_Spit, MiniNecky | MiniNecky_Spit, Obj_MoveAndAnimate
-MankyKong | MankyKong | Mincer, MankyKong_Throw, Obj_MoveAndAnimate | Mincer, Obj_MoveAndAnimate
-Mincer | MankyKong | MankyKong, MankyKong_Throw | MankyKong_Throw, MankyKong, Obj_MoveAndAnimate
-MankyKong_Throw | MankyKong | Mincer | Mincer, MankyKong, Obj_MoveAndAnimate
-Mincer_Fall |  | Obj_Animate | Obj_Animate, CollectedBanana_Fly, Obj_MoveAndAnimate, BouncingCoconut_Bounce
+MankyKong | MankyKong | MankyKong_Throw, MankyKong_Wait, Obj_MoveAndAnimate | MankyKong_Throw, Obj_MoveAndAnimate
+MankyKong_Throw | MankyKong | MankyKong, MankyKong_Wait | MankyKong_Wait, MankyKong, Obj_MoveAndAnimate
+MankyKong_Wait | MankyKong | MankyKong_Throw | MankyKong_Throw, MankyKong, Obj_MoveAndAnimate
+MankyBarrel_Rolling |  | Obj_Animate | Obj_Animate, CollectedBanana_Fly, Obj_MoveAndAnimate, BouncingCoconut_Bounce
 Croctopus | Croctopus | Croctopus_WaitForPlayer, Croctopus_Chase | Croctopus_WaitForPlayer, Croctopus_Chase
 Croctopus_Stopped | Croctopus | Croctopus_Chase | 
 Croctopus_Chase | Croctopus | Croctopus_WaitForPlayer, Croctopus | Croctopus_Stopped, Croctopus

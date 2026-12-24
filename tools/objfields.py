@@ -129,7 +129,7 @@ TYPES = {
         0x2F: ("STICKER_BUNCH_NUMBER", 1, "sticker 1-3 of the world it hides"),
     }),
     "KONG_LETTER": ("a KONG letter", ("FLYING",), {
-        0x2E: ("LETTER_BIT", 1, "bit of the letter: $10 K, $20 O, $40 N, $80 G"),
+        0x2E: ("LETTER_BIT", 1, "bit of the letter: $10 K, $20 O, $40 N, $80 G; $01, $02, $04, $08 in the letters of the other two sets"),
     }),
     "TOKEN": ("an animal token", (), {
         0x2E: ("TOKEN_UNREAD", 1, "always 8; nothing reads it"),
@@ -143,7 +143,7 @@ TYPES = {
     }),
     "BALLOON": ("an extra life balloon", ("FLYING",), {
         0x2E: ("BALLOON_LIVES", 1, "lives it gives"),
-        0x35: ("BALLOON_FLAG", 1, "level flag that must be set for it to appear; 0 = none"),
+        0x35: ("BALLOON_FLAG", 1, "level flag: once it is set the balloon has been taken and is deleted; 0 = none"),
     }),
     "FUEL_BARREL": ("a fuel barrel", (), {
         0x2E: ("FUEL_AMOUNT", 2, "fuel it adds to wLevelTimer"),
@@ -405,7 +405,7 @@ ROUTINES = {
     "Obj_MoveForTime": "EFFECT", "HandSlap_Hitbox": "EFFECT",
     "CheckRangeLimit": "RANGE", "GroundEnemy": "RANGE", "Rockkroc": "RANGE", "Chomps": "RANGE",
     "Zinger_Patrol": "RANGE", "Necky_FlyPatrol": "RANGE", "Elevator": "RANGE", "Tire_Top": "RANGE",
-    "CheckObjectOnScreen": "ROPE",
+    "DrawRope": "ROPE",
     "SpellBonus": "SPELL", "SpellBonus_Item": "SPELL_ITEM", "SpellBonus_Letter": "SPELL_ITEM",
     "SpellBonus_BlueBanana": "SPELL_ITEM", "SpellBonus_GreenBanana": "SPELL_ITEM",
     "SpellBonus_CheckTouch": "SPELL_ITEM",
@@ -437,7 +437,7 @@ ROUTINES = {
     "Kritter_JumpStart": "KRITTER",
     "Klaptrap": "KLAPTRAP", "Krusha": "KRUSHA", "Klump": "KLUMP", "Zinger_Move2": "ZINGER_ORBIT",
     "Necky_Throw": "NECKY", "RunNeckyScript": "NECKY", "BouncingCoconut": "COCONUT",
-    "MiniNecky": "MINI_NECKY", "MankyKong": "MANKY", "RunMankyKongScript": "MANKY", "Mincer": "MANKY",
+    "MiniNecky": "MINI_NECKY", "MankyKong": "MANKY", "RunMankyKongScript": "MANKY",
     "Army": "ARMY", "Bitesize": "BITESIZE", "Squidge": "SQUIDGE",
     "Clambo": "CLAMBO", "RunClamboScript": "CLAMBO", "Croctopus": "CROCTOPUS", "RunCroctopusScript": "CROCTOPUS",
     "Millstone": "MILLSTONE", "Millstone_Scripted": "MILLSTONE_SCRIPTED", "RunMillstoneScript": "MILLSTONE_SCRIPTED",

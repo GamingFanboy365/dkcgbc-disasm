@@ -162,19 +162,19 @@ FrameTiles_Tire_Top_Touch_5::
 FrameTiles_Tire_Top_Touch_6::
 	INCBIN "gfx/frames/29/69c0.2bpp"
 
-FrameTiles_SpawnCollectedBanana_29::
+FrameTiles_TNTBarrel_1::
 	INCBIN "gfx/frames/29/6a80.2bpp"
 
-FrameTiles_SpawnCollectedBanana_30::
+FrameTiles_TNTBarrel_2::
 	INCBIN "gfx/frames/29/6b40.2bpp"
 
-FrameTiles_SpawnCollectedBanana_31::
+FrameTiles_TNTBarrel_3::
 	INCBIN "gfx/frames/29/6c00.2bpp"
 
-FrameTiles_SpawnCollectedBanana_32::
+FrameTiles_TNTBarrel_4::
 	INCBIN "gfx/frames/29/6cc0.2bpp"
 
-FrameTiles_SpawnCollectedBanana_33::
+FrameTiles_TNTBarrel_5::
 	INCBIN "gfx/frames/29/6d80.2bpp"
 
 FrameTiles_DKBarrel_Touch_1::
@@ -668,7 +668,7 @@ FrameSprites_Tire_Top_Touch_6::
 	db 8, -12
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_29::
+FrameSprites_TNTBarrel_1::
 	db -11, -27
 	db 0, 16
 	db 8, -19
@@ -676,7 +676,7 @@ FrameSprites_SpawnCollectedBanana_29::
 	db 8, -13
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_30::
+FrameSprites_TNTBarrel_2::
 	db -11, -27
 	db 0, 16
 	db 8, -17
@@ -684,7 +684,7 @@ FrameSprites_SpawnCollectedBanana_30::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_31::
+FrameSprites_TNTBarrel_3::
 	db -11, -25
 	db 0, 16
 	db 8, -17
@@ -692,7 +692,7 @@ FrameSprites_SpawnCollectedBanana_31::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_32::
+FrameSprites_TNTBarrel_4::
 	db -11, -24
 	db 0, 16
 	db 8, -17
@@ -700,7 +700,7 @@ FrameSprites_SpawnCollectedBanana_32::
 	db 8, -14
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_33::
+FrameSprites_TNTBarrel_5::
 	db -11, -25
 	db 0, 16
 	db 8, -17

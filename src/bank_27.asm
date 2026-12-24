@@ -243,7 +243,7 @@ FrameTiles_Bitesize_Swim_5::
 FrameTiles_Bitesize_Swim_6::
 	INCBIN "gfx/frames/27/79e0.2bpp"
 
-FrameTiles_SpawnCollectedBanana_28::
+FrameTiles_Barrel_1::
 	INCBIN "gfx/frames/27/7a40.2bpp"
 
 FrameSprites_Enemy_HandleContact_6::
@@ -872,7 +872,7 @@ FrameSprites_Bitesize_Swim_6::
 	db 8, -2
 	db 8, 2
 
-FrameSprites_SpawnCollectedBanana_28::
+FrameSprites_Barrel_1::
 	db 4, -12
 	db 0, -16
 	db -8, 0

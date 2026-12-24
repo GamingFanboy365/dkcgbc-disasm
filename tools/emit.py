@@ -366,7 +366,7 @@ class Emitter:
                 nxt = self.t.insns.get(o + i.length)
                 # NegateObjectWord starts with add hl, bc
                 indexed = t.startswith("ld hl,") and nxt is not None and (
-                    nxt.op in (0x09, 0x19) or (nxt.op == 0xCD and nxt.imm == self.negate_word))
+                    nxt.op in (0x09, 0x19) or (nxt.op in (0xCD, 0xCC, 0xC4) and nxt.imm == self.negate_word))
                 typ = self.object_type(o, v - WOBJECTS, indexed, nxt)
                 txt = "%s + %s" % ("wObjects" if indexed else "wPlayer", obj_field(v - WOBJECTS, typ))
             elif t.startswith("ld [") or t.startswith("ld a, ["):

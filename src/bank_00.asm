@@ -984,7 +984,7 @@ LCDSplitHandler::
 	reti
 
 
-RandomBelow::
+LoadRandomText::
 	ld a, [wLastRandom]
 	or a
 	jr z, .first_draw
@@ -3662,7 +3662,7 @@ HUD_DrawItems::
 	ret
 
 
-CheckObjectOnScreen::
+DrawRope::
 	ld hl, hCameraX
 	ld a, [hli]
 	sub $05

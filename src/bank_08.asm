@@ -2308,7 +2308,7 @@ ObjInit_Barrel_1::
 	obj_byte OBJ_LAYER, $02
 	obj_byte OBJ_COLLISION, $08
 	obj_byte OBJ_HITBOX, $07
-	obj_word OBJ_FRAME, Frame_SpawnCollectedBanana_28
+	obj_word OBJ_FRAME, Frame_Barrel_1
 	obj_byte OBJ_PALETTE, $01
 	obj_byte BARREL_TYPE, $01
 	obj_byte OBJ_KIND, $0c
@@ -2385,16 +2385,16 @@ SpellWord_Country::
 SpellWord_Kong_2::
 	db 0 ; spells KONG
 	dw Frame_Letter_K ; letter K
-	db $80 ; ObjInit_08_441d
+	db $80 ; ObjInit_SpellBonus_BlueBanana
 	db 1 ; position
 	dw Frame_Letter_O ; letter O
-	db $80 ; ObjInit_08_441d
+	db $80 ; ObjInit_SpellBonus_BlueBanana
 	db 2 ; position
 	dw Frame_Letter_N ; letter N
-	db $80 ; ObjInit_08_441d
+	db $80 ; ObjInit_SpellBonus_BlueBanana
 	db 3 ; position
 	dw Frame_Letter_G ; letter G
-	db $80 ; ObjInit_08_441d
+	db $80 ; ObjInit_SpellBonus_BlueBanana
 
 SpellWord_Rareware_Unused::
 	db 0 ; spells RAREWARE (no object spawns this)
@@ -2435,16 +2435,16 @@ SpellWord_Nintendo::
 SpellWord_Rare::
 	db 0 ; spells RARE
 	dw Frame_Letter_R ; letter R
-	db $81 ; ObjInit_08_442b
+	db $81 ; ObjInit_SpellBonus_GreenBanana
 	db 1 ; position
 	dw Frame_Letter_A ; letter A
-	db $81 ; ObjInit_08_442b
+	db $81 ; ObjInit_SpellBonus_GreenBanana
 	db 2 ; position
 	dw Frame_Letter_R ; letter R
-	db $81 ; ObjInit_08_442b
+	db $81 ; ObjInit_SpellBonus_GreenBanana
 	db 3 ; position
 	dw Frame_Letter_E ; letter E
-	db $81 ; ObjInit_08_442b
+	db $81 ; ObjInit_SpellBonus_GreenBanana
 
 SpellWord_Expresso::
 	db 0 ; spells EXPRESSO
@@ -2509,29 +2509,29 @@ SpellWord_Winky::
 SpellWord_Diddy::
 	db 2 ; spells DIDDY
 	dw Frame_Letter_D ; letter D
-	db $81 ; ObjInit_08_442b
+	db $81 ; ObjInit_SpellBonus_GreenBanana
 	db 0 ; position
 	dw Frame_Letter_D ; letter D
-	db $80 ; ObjInit_08_441d
+	db $80 ; ObjInit_SpellBonus_BlueBanana
 	db 4 ; position
 	dw Frame_Letter_Y ; letter Y
-	db $81 ; ObjInit_08_442b
+	db $81 ; ObjInit_SpellBonus_GreenBanana
 	db 3 ; position
 	dw Frame_Letter_D ; letter D
-	db $80 ; ObjInit_08_441d
+	db $80 ; ObjInit_SpellBonus_BlueBanana
 	db 1 ; position
 	dw Frame_Letter_I ; letter I
-	db $80 ; ObjInit_08_441d
+	db $80 ; ObjInit_SpellBonus_BlueBanana
 
 SpellWord_Candy::
 	db 0 ; spells CANDY
 	dw Frame_Letter_C ; letter C
-	db $80 ; ObjInit_08_441d
+	db $80 ; ObjInit_SpellBonus_BlueBanana
 	db 2 ; position
 	dw Frame_Letter_N ; letter N
 	db 1 ; position
 	dw Frame_Letter_A ; letter A
-	db $80 ; ObjInit_08_441d
+	db $80 ; ObjInit_SpellBonus_BlueBanana
 	db 4 ; position
 	dw Frame_Letter_Y ; letter Y
 	db 3 ; position
@@ -2540,37 +2540,37 @@ SpellWord_Candy::
 SpellWord_Funky::
 	db 0 ; spells FUNKY
 	dw Frame_Letter_F ; letter F
-	db $80 ; ObjInit_08_441d
+	db $80 ; ObjInit_SpellBonus_BlueBanana
 	db 4 ; position
 	dw Frame_Letter_Y ; letter Y
 	db 2 ; position
 	dw Frame_Letter_N ; letter N
-	db $80 ; ObjInit_08_441d
+	db $80 ; ObjInit_SpellBonus_BlueBanana
 	db 1 ; position
 	dw Frame_Letter_U ; letter U
 	db 3 ; position
 	dw Frame_Letter_K ; letter K
-	db $80 ; ObjInit_08_441d
+	db $80 ; ObjInit_SpellBonus_BlueBanana
 
 SpellWord_Cranky::
 	db 0 ; spells CRANKY
 	dw Frame_Letter_C ; letter C
-	db $81 ; ObjInit_08_442b
+	db $81 ; ObjInit_SpellBonus_GreenBanana
 	db 5 ; position
 	dw Frame_Letter_Y ; letter Y
-	db $80 ; ObjInit_08_441d
+	db $80 ; ObjInit_SpellBonus_BlueBanana
 	db 4 ; position
 	dw Frame_Letter_K ; letter K
-	db $81 ; ObjInit_08_442b
+	db $81 ; ObjInit_SpellBonus_GreenBanana
 	db 2 ; position
 	dw Frame_Letter_A ; letter A
-	db $80 ; ObjInit_08_441d
+	db $80 ; ObjInit_SpellBonus_BlueBanana
 	db 1 ; position
 	dw Frame_Letter_R ; letter R
-	db $81 ; ObjInit_08_442b
+	db $81 ; ObjInit_SpellBonus_GreenBanana
 	db 3 ; position
 	dw Frame_Letter_N ; letter N
-	db $80 ; ObjInit_08_441d
+	db $80 ; ObjInit_SpellBonus_BlueBanana
 
 MatchPattern_MatchBonus_2::
 	db 15, 1
@@ -3105,15 +3105,15 @@ BarrelCannon_Fire::
 
 .riding_animal:
 	cp $08
-	ld de, $4741
+	ld de, Anim_PlayerRambi_1
 	jr z, .set_animal_anim
 	cp $18
-	ld de, $47df
+	ld de, Anim_PlayerExpresso_1
 	jr z, .set_animal_anim
 	cp $28
-	ld de, $46f5
+	ld de, Anim_PlayerEnguarde_1
 	jr z, .set_animal_anim
-	ld de, $4889
+	ld de, Anim_PlayerWinky_1
 .set_animal_anim:
 	ld hl, wPlayer + OBJ_ANIM
 	ld a, e
@@ -3937,7 +3937,7 @@ ObjInit_Barrel_3::
 	obj_include ObjInit_Barrel_2
 	obj_byte OBJ_BANK, BANK(Obj_FallThenIdle)
 	obj_word OBJ_HANDLER, Obj_FallThenIdle
-	obj_word OBJ_FRAME, Frame_SpawnCollectedBanana_17
+	obj_word OBJ_FRAME, Frame_SteelKeg_1
 	obj_byte OBJ_PALETTE, $03
 	obj_byte BARREL_TYPE, $02
 	obj_end
@@ -3947,7 +3947,7 @@ ObjInit_DKBarrel_Wait::
 	obj_byte OBJ_BANK, BANK(DKBarrel_Wait)
 	obj_word OBJ_HANDLER, DKBarrel_Wait
 	obj_byte OBJ_PALETTE, $02
-	obj_word OBJ_ANIM, Anim_SpawnCollectedBanana_13
+	obj_word OBJ_ANIM, Anim_DKBarrel_Stand
 	obj_byte BARREL_TYPE, $00
 	obj_byte BARREL_FRAGILE, $01
 	obj_end
@@ -3957,7 +3957,7 @@ ObjInit_Barrel_4::
 	obj_byte OBJ_BANK, BANK(Obj_FallThenIdle)
 	obj_word OBJ_HANDLER, Obj_FallThenIdle
 	obj_byte OBJ_PALETTE, $01
-	obj_word OBJ_FRAME, Frame_SpawnCollectedBanana_29
+	obj_word OBJ_FRAME, Frame_TNTBarrel_1
 	obj_byte BARREL_TYPE, $03
 	obj_byte BARREL_FRAGILE, $01
 	obj_end
@@ -3966,7 +3966,7 @@ ObjInit_Barrel_5::
 	obj_include ObjInit_Barrel_2
 	obj_byte OBJ_BANK, BANK(Obj_FallThenIdle)
 	obj_word OBJ_HANDLER, Obj_FallThenIdle
-	obj_word OBJ_FRAME, Frame_SpawnCollectedBanana_28
+	obj_word OBJ_FRAME, Frame_Barrel_1
 	obj_byte OBJ_PALETTE, $01
 	obj_byte BARREL_TYPE, $01
 	obj_end
@@ -4142,7 +4142,7 @@ MineCart::
 	jp NextObject
 
 
-MineCart_Ridden::
+MineCart_JumpedOut::
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
@@ -4469,7 +4469,7 @@ SquawksCrate_Open::
 	ld a, [wPaletteUpdate]
 	or $01
 	ld [wPaletteUpdate], a
-	ld de, $48d7
+	ld de, BGPaletteSet_1A
 	call LoadBGPaletteSet
 	ld hl, ObjInit_Squawks
 	call InitObject

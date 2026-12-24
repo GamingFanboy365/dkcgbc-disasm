@@ -706,12 +706,12 @@ FishingRuntime::
 ; RAMCode_51_cb7a:
 	push de
 	xor a
-	ld [wFishing_LinkPacketIn], a
-	ldh a, [hFishing_LinkOut]
+	ld [wFishing_LinkPauseIn], a
+	ldh a, [hFishing_LinkIn]
 	cp $bd
 	jr nz, @ +7 ; RAMCode_51_cb8a
 	ld a, $01
-	ld [wFishing_LinkPacketIn], a
+	ld [wFishing_LinkPauseIn], a
 ; RAMCode_51_cb8a:
 	ld a, $66
 	ldh [hFishing_LinkRole], a
@@ -797,15 +797,15 @@ FishingRuntime::
 	ret
 
 ; Fishing_LinkStoreReceived:
-	ld a, [wFishing_LinkFrameOut]
+	ld a, [wFishing_LinkWritePos]
 	ld hl, wFishing_LinkBuffer
 	add a, l
 	ld l, a
 	ldh a, [hFishing_LinkLength]
 	ld b, a
 	add a, l
-	ld [wFishing_LinkFrameOut], a
-	ld de, hFishing_LinkOut
+	ld [wFishing_LinkWritePos], a
+	ld de, hFishing_LinkIn
 	call Fishing_CopyBytesShort
 	ret
 

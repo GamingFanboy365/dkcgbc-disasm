@@ -27,7 +27,7 @@ State_EnterCrankysCabin: 052e=enter
 State_EnterShop: 05a8=candy 05bf=cranky 05d6=funky 05ed=banana_hoard
 LCDSplitHandler: 0635=near_bottom 063c=set_edge_colour 0650=at_top 0658=blank_palette
     0667=at_bottom 0671=restore_palette 067e=done
-RandomBelow: 0696=first_draw 0699=reduce 069f=below
+LoadRandomText: 0696=first_draw 0699=reduce 069f=below
 LoadTextString: 06d4=next_char 06e6=advance 06e9=new_line 06f9=end_of_text
 WriteScrollEdges: 072e=column_tiles 0747=row_tiles 075d=column_attrs 0778=row_attrs
 UpdateMapScroll: 0791=load_column 07a0=load_row 07a4=vertical 07ae=load_column_vertical
@@ -75,7 +75,7 @@ HUD_DrawLives: 143f=units_digit 144a=store_layer_fill
 HUD_DrawItems: 148a=kong_letters 14ac=letter_o 14c7=letter_n 14e2=letter_g 14fb=letters_done
     1504=row_of_icons 151c=next_icon 1535=icons_done 153a=icon_and_number 1587=units_digit
     1590=number_done
-CheckObjectOnScreen: 15d8=limit_bottom 15dc=got_bottom 15ea=next_piece 1600=store_layer_fill
+DrawRope: 15d8=limit_bottom 15dc=got_bottom 15ea=next_piece 1600=store_layer_fill
 InitObjectSlots: 1689=fill_free_list
 BuildSpawnGrid: 16b3=next_object 16cf=find_end 16d7=advance 16dd=vertical
     16e0=next_object_vertical 1707=find_end_vertical 170f=advance_vertical
@@ -252,7 +252,7 @@ Sticker_Appear: 570a=animate
 IsStickerAvailable: 578a=check_sticker_2 579a=check_sticker_3 57aa=check_taken
 InitBuriedItem: 57ef=check_letter 580d=check_item_1 5817=check_item_2 5821=check_item_3
     582b=bananas_instead 582d=got_item
-MineCart_Ridden: 59f4=check_rider 5a1a=carry_player 5a2f=animate 5a35=roll_away
+MineCart_JumpedOut: 59f4=check_rider 5a1a=carry_player 5a2f=animate 5a35=roll_away
 MineCart_RollAway: 5a5d=check_range
 MineCartKrash_Main: 5a7d=set_slope_anim
 AnimalCrate: 5c43=hide 5c51=set_idle
@@ -463,8 +463,8 @@ KingKRool_Hop: 4e44=set_xvel 4e4b=set_handler
 KingKRool_Hopping: 4e83=in_air 4e96=last_hop_landed 4eb2=place_at_edge 4ee6=drop_leftwards
     4ef5=set_ball_count 4f2e=spawn_cannonball
 KingKRool_ThrowPause: 4fd0=set_xvel 4ff2=update
-KingKRool_TurnAtEdge: 5025=check_left_edge 5030=check_landed 504c=turn
-KingKRool_RunAcross: 507d=in_air
+KingKRool_JumpBetweenThrows: 5025=check_left_edge 5030=check_landed 504c=turn
+KingKRool_LandAfterTurn: 507d=in_air
 KingKRool_Defeated: 511b=set_kong_anim 513b=animate
 Crownerang: 51aa=move
 Crownerang_Return: 51bd=move_back
@@ -541,9 +541,9 @@ MiniNecky_Spit: 6a32=animate 6a42=release_nut 6a59=spawn_nut 6a70=run_script
 MiniNecky_Swoop: 6ab9=move_up 6ac1=animate 6aca=run_script
 RunMankyKongScript: 6af0=follow_goto 6afe=wait 6b11=throw_barrel 6b4e=spawn_barrel
     6b6d=store_script_pos
-Mincer: 6bc0=throw 6c03=throw_left 6c0c=run_script
-MankyKong_Throw: 6c22=animate
-Mincer_Fall: 6c59=break_barrel
+MankyKong_Throw: 6bc0=throw 6c03=throw_left 6c0c=run_script
+MankyKong_Wait: 6c22=animate
+MankyBarrel_Rolling: 6c59=break_barrel
 RunCroctopusScript: 6c64=follow_goto 6c69=next_command 6c7e=chase 6c8e=set_target_x
     6c9d=set_target_y 6cac=stop 6cbd=wait_for_player 6ccd=store_script_pos
 Croctopus_WaitForPlayer: 6d5c=animate
@@ -659,7 +659,7 @@ Fishing_SetFishType: 5835=kind_1 583f=kind_1_left 5845=kind_2 584f=kind_2_left 5
     585f=kind_3_left 5865=kind_4 586f=kind_4_left 5875=kind_5 587b=kind_6
 Fishing_SpawnFish: 588d=spawn 58ea=from_right 58ec=set_position
 Fishing_CheckNextLevel: 594b=next_level 59a2=level_3 59b3=level_5
-Fishing_Compare24: 59cd=compare_c 59d6=compare_d 59de=compare_e
+Fishing_Compare32: 59cd=compare_c 59d6=compare_d 59de=compare_e
 Fishing_DrawMeter: 5a04=fill 5a08=last_tile 5a15=empty_tile
 Fishing_DrawLinkMeter: 5a3b=fill 5a3f=last_tile 5a4c=empty_tile
 Fishing_ScoreCatch: 5b59=no_combo 5b5e=link_game 5b91=no_link_combo 5b94=add_kind_1
@@ -908,7 +908,7 @@ FE_SoundTest_Previous: 4def=store_effect
 FE_SoundTest_Next: 4dff=store_effect
 FE_CopyTo_Confirm: 501d=copy 5030=get_dest_summary 503d=copy_summary 505f=show_files
 FE_EraseFile_Confirm: 509d=fill 50ae=clear_summary 50d9=update_icons 50df=show_files
-FE_ClearLinkFlags: 5129=check_finished
+FE_ClearModeOptions: 5129=check_finished
 FE_DrawRingLabel: 51b5=wait_frame
 FE_ClearBGMap: 51d6=clear_cell 51ef=wait_frame
 FE_DrawSaveFileInfo: 5274=draw_info
@@ -941,7 +941,7 @@ FE_FarCopyBankSwitching_Code: 6021=copy 6034=count_byte
 FE_SetDoubleSpeed_F1: 6060=restore_interrupts
 FE_WaitVBlankTimer: 60af=wait_timer
 FE_Multiply16: 60ce=check_de_sign 60de=store_sign 60ee=next_bit 6107=shift 6118=apply_sign
-FE_WriteScreenAttributes: 6148=next_attr_row 614b=copy 6165=next_tile_row 6168=copy_2
+FE_WriteScreen: 6148=next_attr_row 614b=copy 6165=next_tile_row 6168=copy_2
 FE_OrMapRect: 6180=next_or_row 6185=or_row 619c=next_add_row 61a1=add_row
 FE_FillMapRect: 61b9=next_row 61bb=fill_row 61d0=next_row_2 61d2=fill_row_2
 FE_IsPointInRect: 620b=check_right 6210=check_top 6215=check_bottom
@@ -1084,9 +1084,9 @@ Cranky_DrawScreen: 49d5=wait_not_vblank 49dc=wait_vblank 4a1d=wait_not_vblank_2
     0xfe: """
 CrosshairCrankyLink: 4006=set_up 4041=wait_not_vblank 4048=wait_vblank
 CrankyModeToGame_Unused: 40b9=read_game
-Cranky_MainLoop: 414d=wait_not_vblank 4154=wait_vblank
+Cranky_LinkLoop: 414d=wait_not_vblank 4154=wait_vblank
 CrankyModeToGame: 41c0=read_game
-Cranky_EndingFrame: 41fb=wait_not_vblank 4202=wait_vblank
+Cranky_OnePlayerLoop: 41fb=wait_not_vblank 4202=wait_vblank
 Cranky_CheckWon: 4323=wait_other_end 437f=wait_not_vblank 4386=wait_vblank 43b5=link_quit
     43ba=wait_other_quit 43d7=wait_not_vblank_2 43de=wait_vblank_2
 CrankyShowInstructions: 444e=wait_button 4456=wait_not_vblank 445d=wait_vblank
@@ -1148,7 +1148,7 @@ Cranky_DrawScore: 54f6=hundreds_up 54ff=check_tens 5517=tens_up 5520=check_units
 Cranky_SetAmmoIcon: 55c0=jump_to_entry
 Cranky_DrawPlayerIcon: 55f5=role_bb
 Cranky_TakePendingPoint: 5641=take_point
-Cranky_ResumeFromPause: 56b9=wait_other 56d0=unpause
+Cranky_PartnerPaused: 56b9=wait_other 56d0=unpause
 Cranky_Pause: 5744=show_menu 57d8=unpause
 Cranky_PauseLoop: 580e=wait_button
 Cranky_PauseNext: 583d=set_item
@@ -1162,7 +1162,7 @@ Cranky_SetPausePalettes: 5953=copy
 Cranky_ClearPauseScreen: 5961=fill
 Cranky_FlashScreen: 59ec=fill 5a04=restore_palettes
 Cranky_HandleRemoteEvent: 5a38=jump_to_entry
-Cranky_RemoteEvent_ActorShot: 5a46=check_actor 5a57=found_actor 5ab5=flag_linked_actor
+Cranky_RemoteEvent_BuddyFell: 5a46=check_actor 5a57=found_actor 5ab5=flag_linked_actor
 Cranky_RemoteEvent_TargetHit: 5acf=add_hit
 Cranky_DrawTargets: 5aeb=read_targets 5afe=draw_target 5b0b=next_target 5b0f=draw_ammo
     5b1c=wait_not_vblank 5b23=wait_vblank 5b32=wait_not_vblank_2 5b39=wait_vblank_2
@@ -1172,19 +1172,19 @@ Cranky_DrawTargets: 5aeb=read_targets 5afe=draw_target 5b0b=next_target 5b0f=dra
 Cranky_DrawTarget: 5bf4=first_tile 5bf5=next_row 5bf7=next_tile
 Cranky_LoadPalettes: 5c1b=set_destination 5c20=next_palette 5c2e=copy_palette 5c30=copy
 Cranky_RunActors: 5cc2=type_ok 5ccd=jump_to_entry
-Cranky_Actor_BuddiesBeware_Pop: 5d1d=animate 5d3d=falling
+Cranky_Actor_BuddiesBeware_Buddy: 5d1d=animate 5d3d=falling
 Cranky_Actor_BuddiesBeware_Run: 5d8f=check_hole
-Cranky_Actor_BuddiesBeware_Shot: 5db9=check_plugged 5e34=flag_linked_actor 5e37=hole_plugged
+Cranky_Actor_BuddiesBeware_AtHole: 5db9=check_plugged 5e34=flag_linked_actor 5e37=hole_plugged
     5e40=set_hole_timer
-Cranky_Actor_BuddiesBeware_Move: 5e5d=moving_right 5e6b=end_of_row 5eac=set_flip
+Cranky_Actor_BuddiesBeware_CheckRowEnd: 5e5d=moving_right 5e6b=end_of_row 5eac=set_flip
     5ebc=end_of_last_row
-Cranky_Actor_BuddiesBeware_AtEdge: 5eff=find_row 5f15=hole_number
+Cranky_Actor_BuddiesBeware_FindHole: 5eff=find_row 5f15=hole_number
 Cranky_Actor_Barrel: 5f34=animate_back 5f69=remove 5f77=animate_forward
-Cranky_Actor_Kremling: 5fe1=count_down
-Cranky_Actor_Kremling_Hide: 607d=add_hit 608c=free_target
-Cranky_Actor_Kremling_Appear: 6116=move
-Cranky_Actor_Kong_Hide: 6197=other_kong
-Cranky_Actor_GalleonShip: 6256=check_open 627d=next_port_frame 6289=port_open 62b3=fire
+Cranky_Actor_Kremling_Arrive: 5fe1=count_down
+Cranky_Actor_Kremling_Steal: 607d=add_hit 608c=free_target
+Cranky_Actor_Kremling_Leave: 6116=move
+Cranky_Actor_Kong_Arrive: 6197=other_kong
+Cranky_Actor_GalleonPort: 6256=check_open 627d=next_port_frame 6289=port_open 62b3=fire
     62d1=lose 62e3=fill
 Cranky_Actor_GalleonSpawnShot: 632b=read_position
 Cranky_Actor_GalleonCannonball: 63f0=count_down
@@ -1227,7 +1227,7 @@ Cranky_InstallLinkRoutines: 7562=copy 7570=copy_2 757e=copy_3 75ae=wait_other 75
     75de=role_66 75e0=wait_not_vblank 75e7=wait_vblank
 Cranky_LinkSendState: 76d4=write_state
 Cranky_LinkReceiveState: 7760=copy 776a=no_packet 777a=wait_not_vblank 7781=wait_vblank
-Cranky_UpdateTileAnims: 77c0=wait_not_vblank 77c7=wait_vblank 77d2=wait_not_vblank_2
+Cranky_LinkAndWaitVBlank: 77c0=wait_not_vblank 77c7=wait_vblank 77d2=wait_not_vblank_2
     77d9=wait_vblank_2
 """,
 }

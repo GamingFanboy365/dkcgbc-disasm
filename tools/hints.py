@@ -277,6 +277,33 @@ FLOW_ENTRIES = [0x5F58, 0x5F90, 0x5F92, 0x5F96, 0x5F9C, 0x5FA5, 0x5FB7, 0x5FBE, 
 # (bank, address of the instruction, bank of the target)
 FAR_CONSTANTS = [
     (0x00, 0x3960, 0x0D),   # State_ChooseEndingMessage: ld de, Flow_EndingHoard (101%)
+    (0x08, 0x532E, 0x04),   # BarrelCannon_Fire: ld de, Anim_PlayerRambi_1
+    (0x08, 0x5335, 0x04),   # BarrelCannon_Fire: ld de, Anim_PlayerExpresso_1
+    (0x08, 0x533C, 0x04),   # BarrelCannon_Fire: ld de, Anim_PlayerEnguarde_1
+    (0x08, 0x5341, 0x04),   # BarrelCannon_Fire: ld de, Anim_PlayerWinky_1
+    (0x08, 0x5C81, 0x80),   # SquawksCrate_Open: ld de, BGPaletteSet_1A
+    (0x09, 0x4A6B, 0x04),   # Player_EnterLevel_Begin: ld de, Anim_PlayerRambi_1
+    (0x09, 0x4A72, 0x04),   # Player_EnterLevel_Begin: ld de, Anim_PlayerExpresso_1
+    (0x09, 0x4A79, 0x04),   # Player_EnterLevel_Begin: ld de, Anim_PlayerEnguarde_1
+    (0x09, 0x4A7E, 0x04),   # Player_EnterLevel_Begin: ld de, Anim_PlayerWinky_1
+    (0x09, 0x5E59, 0x04),   # HurtPlayer: ld de, Anim_DK_Fall
+    (0x09, 0x5E5E, 0x04),   # HurtPlayer: ld de, Anim_Diddy_Fall
+    (0x09, 0x5ED7, 0x04),   # HurtPlayer: ld de, Anim_DK_Hurt
+    (0x09, 0x5EDC, 0x04),   # HurtPlayer: ld de, Anim_Diddy_Hurt
+    (0x09, 0x6244, 0x04),   # Player_SwapKongs: ld de, Anim_DK_Fall
+    (0x09, 0x6249, 0x04),   # Player_SwapKongs: ld de, Anim_Diddy_Fall
+    (0x09, 0x62C2, 0x04),   # Player_SwapKongs: ld de, Anim_DK_Fall
+    (0x09, 0x62C7, 0x04),   # Player_SwapKongs: ld de, Anim_Diddy_Fall
+    (0x0A, 0x42EC, 0x0A),   # VeryGnawty_Hit: ld de, VeryGnawty
+    (0x0A, 0x42F6, 0x0A),   # VeryGnawty_Hit: ld de, VeryGnawty_AngryHop
+    (0x0A, 0x43A9, 0x0A),   # VeryGnawty_AngryLand: ld de, VeryGnawty_AngryHop
+    (0x0A, 0x43AE, 0x0A),   # VeryGnawty_AngryLand: ld de, VeryGnawty
+    (0x0A, 0x4967, 0x0A),   # DumbDrum_Rise: ld de, DumbDrum_AimAtPlayer
+    (0x0A, 0x496C, 0x0A),   # DumbDrum_Rise: ld de, DumbDrum_BeginSpawn
+    (0x0A, 0x5113, 0x04),   # KingKRool_Defeated: ld de, Anim_Player_ExitAfterJingle_1
+    (0x0A, 0x5118, 0x04),   # KingKRool_Defeated: ld de, Anim_Player_ExitAfterJingle_7
+    (0x0A, 0x6E69, 0x80),   # StopGoTimer: ld de, BGPaletteSet_10
+    (0x0A, 0x6E6E, 0x80),   # StopGoTimer: ld de, BGPaletteSet_0F
 ]
 
 # Routines that start the flow script at de (bank $0d)

@@ -2109,10 +2109,10 @@ FE_AdvanceBannerLines::
 FE_MakeFlag_PrintNextStrip::
 	ld a, [wFE_FlagLine1Char]
 	cp $88
-	jp z, FE_MakeFlag_PrintFirstStrip.print_end
+	jp z, FE_MakeFlag_PrintFirstStrip.print_middle
 	ld a, [wFE_FlagLine2Char]
 	cp $87
-	jp nz, FE_MakeFlag_PrintFirstStrip.print_end
+	jp nz, FE_MakeFlag_PrintFirstStrip.print_middle
 	jr .end_banner
 
 .end_without_border:
@@ -2136,7 +2136,7 @@ FE_MakeFlag_PrintNextStrip::
 	ld a, BANK(FE_EnableInterrupts_Printer)
 	ld hl, FE_EnableInterrupts_Printer
 	call FarCall_A_HL
-	call FE_PrintBannerEnd
+	call FE_PrintBannerStripNoMargins
 	ld a, b
 	or a
 	jp nz, FE_MakeFlag_PrintFirstStrip.finish
@@ -2154,7 +2154,7 @@ FE_MakeFlag_PrintNextStrip::
 	ld a, BANK(FE_EnableInterrupts_Printer)
 	ld hl, FE_EnableInterrupts_Printer
 	call FarCall_A_HL
-	call FE_PrintBannerEnd
+	call FE_PrintBannerStripNoMargins
 	ld a, b
 	or a
 	jp nz, FE_MakeFlag_PrintFirstStrip.finish
@@ -2168,7 +2168,7 @@ FE_MakeFlag_PrintNextStrip::
 	ld a, BANK(FE_EnableInterrupts_Printer)
 	ld hl, FE_EnableInterrupts_Printer
 	call FarCall_A_HL
-	call FE_PrintBannerEnd
+	call FE_PrintBannerStripNoMargins
 	ld a, b
 	or a
 	jp nz, FE_MakeFlag_PrintFirstStrip.finish
@@ -2236,7 +2236,7 @@ FE_MakeFlag_PrintFirstStrip::
 	ld a, BANK(FE_EnableInterrupts_Printer)
 	ld hl, FE_EnableInterrupts_Printer
 	call FarCall_A_HL
-	call FE_PrintBannerEnd
+	call FE_PrintBannerStripNoMargins
 	ld a, b
 	or a
 	jp nz, .finish
@@ -2251,7 +2251,7 @@ FE_MakeFlag_PrintFirstStrip::
 	ld a, BANK(FE_EnableInterrupts_Printer)
 	ld hl, FE_EnableInterrupts_Printer
 	call FarCall_A_HL
-	call FE_PrintBannerEnd
+	call FE_PrintBannerStripNoMargins
 	ld a, b
 	or a
 	jp nz, .finish
@@ -2262,11 +2262,11 @@ FE_MakeFlag_PrintFirstStrip::
 	ldh [rSVBK], a
 	ret
 
-.print_end:
+.print_middle:
 	ld a, BANK(FE_EnableInterrupts_Printer)
 	ld hl, FE_EnableInterrupts_Printer
 	call FarCall_A_HL
-	call FE_PrintBannerEnd
+	call FE_PrintBannerStripNoMargins
 	ld a, b
 	or a
 	jr nz, .finish
@@ -2563,11 +2563,11 @@ FE_PrintBannerStrip::
 	ld a, $8c
 	ld [wFE_PrintDelay], a
 	ld a, $02
-	ld [wFE_PrintBands], a
+	ld [wFE_PrintRows], a
 	ld a, $01
-	ld [wFE_PrintSource], a
+	ld [wFE_PrintSheets], a
 	ld a, $10
-	ld [wFE_PrintSource + 1], a
+	ld [wFE_PrintSheets + 1], a
 	ld a, $00
 	ld [wFE_StickerPageRecord], a
 	ld a, BANK(FE_PrintWRAMImage)
@@ -2580,11 +2580,11 @@ FE_PrintBannerStripShort::
 	ld a, $8c
 	ld [wFE_PrintDelay], a
 	ld a, $02
-	ld [wFE_PrintBands], a
+	ld [wFE_PrintRows], a
 	ld a, $01
-	ld [wFE_PrintSource], a
+	ld [wFE_PrintSheets], a
 	ld a, $04
-	ld [wFE_PrintSource + 1], a
+	ld [wFE_PrintSheets + 1], a
 	ld a, $00
 	ld [wFE_StickerPageRecord], a
 	ld a, BANK(FE_PrintWRAMImage)
@@ -2593,15 +2593,15 @@ FE_PrintBannerStripShort::
 	ret
 
 
-FE_PrintBannerEnd::
+FE_PrintBannerStripNoMargins::
 	ld a, $50
 	ld [wFE_PrintDelay], a
 	ld a, $02
-	ld [wFE_PrintBands], a
+	ld [wFE_PrintRows], a
 	ld a, $01
-	ld [wFE_PrintSource], a
+	ld [wFE_PrintSheets], a
 	ld a, $00
-	ld [wFE_PrintSource + 1], a
+	ld [wFE_PrintSheets + 1], a
 	ld a, $00
 	ld [wFE_StickerPageRecord], a
 	ld a, BANK(FE_PrintWRAMImage)

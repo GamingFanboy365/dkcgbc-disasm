@@ -1572,15 +1572,15 @@ Player_EnterLevel_Begin::
 
 .launched_animal:
 	cp $08
-	ld de, $4741
+	ld de, Anim_PlayerRambi_1
 	jr z, .set_animation
 	cp $18
-	ld de, $47df
+	ld de, Anim_PlayerExpresso_1
 	jr z, .set_animation
 	cp $28
-	ld de, $46f5
+	ld de, Anim_PlayerEnguarde_1
 	jr z, .set_animation
-	ld de, $4889
+	ld de, Anim_PlayerWinky_1
 .set_animation:
 	ld hl, wPlayer + OBJ_ANIM
 	ld a, e
@@ -4413,9 +4413,9 @@ HurtPlayer::
 	ld [hl], HIGH(HurtKong_RunAway)
 	ld a, [wKongs]
 	rrca
-	ld de, $40f5
+	ld de, Anim_DK_Fall
 	jr nc, .set_partner_anim
-	ld de, $4473
+	ld de, Anim_Diddy_Fall
 .set_partner_anim:
 	ld hl, wObjects + OBJ_ANIM
 	add hl, bc
@@ -4484,9 +4484,9 @@ HurtPlayer::
 	ld [hl], HIGH(Obj_MoveAndAnimate)
 	ld a, [wKongs]
 	rrca
-	ld de, $4115
+	ld de, Anim_DK_Hurt
 	jr c, .set_hurt_anim
-	ld de, $4491
+	ld de, Anim_Diddy_Hurt
 .set_hurt_anim:
 	ld hl, wObjects + OBJ_ANIM
 	add hl, bc
@@ -5017,9 +5017,9 @@ Player_SwapKongs::
 	ld [hl], HIGH(SwapKongs_Partner)
 	ld a, [wKongs]
 	rrca
-	ld de, $40f5
+	ld de, Anim_DK_Fall
 	jr nc, .set_partner_anim
-	ld de, $4473
+	ld de, Anim_Diddy_Fall
 .set_partner_anim:
 	ld hl, wObjects + OBJ_ANIM
 	add hl, bc
@@ -5088,9 +5088,9 @@ Player_SwapKongs::
 	ld [hl], HIGH(Obj_MoveForTime)
 	ld a, [wKongs]
 	rrca
-	ld de, $40f5
+	ld de, Anim_DK_Fall
 	jr c, .set_leaving_anim
-	ld de, $4473
+	ld de, Anim_Diddy_Fall
 .set_leaving_anim:
 	ld hl, wObjects + OBJ_ANIM
 	add hl, bc
@@ -5329,9 +5329,9 @@ Player_InMineCart::
 	inc l
 	ld [hl], $08
 	inc l
-	ld [hl], LOW(MineCart_Ridden)
+	ld [hl], LOW(MineCart_JumpedOut)
 	inc l
-	ld [hl], HIGH(MineCart_Ridden)
+	ld [hl], HIGH(MineCart_JumpedOut)
 	ld hl, wObjects + OBJ_COLLISION
 	add hl, de
 	ld [hl], $08
@@ -6573,18 +6573,18 @@ SpawnCollectedBanana::
 	ret
 
 
-AnimTable_SpawnCollectedBanana_1::
-	dw Anim_SpawnCollectedBanana_13, Anim_SpawnCollectedBanana_15, Anim_SpawnCollectedBanana_17
+AnimTable_DKBarrel::
+	dw Anim_DKBarrel_Stand, Anim_DKBarrel_PickUp, Anim_DKBarrel_PutDown
 
 AnimTableNull_Barrel_Thrown::
 	dw $0000 ; empty animation table entry
 
-AnimTable_SpawnCollectedBanana_2::
-	dw Anim_SpawnCollectedBanana_8, Anim_SpawnCollectedBanana_10, Anim_SpawnCollectedBanana_12, Anim_Mincer_2
-	dw Anim_SpawnCollectedBanana_1, Anim_SpawnCollectedBanana_3, Anim_SpawnCollectedBanana_5, Anim_SpawnCollectedBanana_6
-	dw Anim_SpawnCollectedBanana_18, Anim_SpawnCollectedBanana_20, Anim_SpawnCollectedBanana_22
+AnimTable_Barrels::
+	dw Anim_Barrel_Stand, Anim_Barrel_PickUp, Anim_Barrel_PutDown, Anim_Barrel_Roll
+	dw Anim_SteelKeg_Stand, Anim_SteelKeg_PickUp, Anim_SteelKeg_PutDown, Anim_SteelKeg_Roll
+	dw Anim_TNTBarrel_Stand, Anim_TNTBarrel_PickUp, Anim_TNTBarrel_PutDown
 
-AnimTableNull_SpawnCollectedBanana::
+AnimTableNull_Barrels::
 	dw $0000 ; empty animation table entry
 
 Barrel_Touch::

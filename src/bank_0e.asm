@@ -825,7 +825,7 @@ ObjInit_Croctopus_1::
 	obj_byte OBJ_BANK, BANK(Croctopus)
 	obj_word OBJ_HANDLER, Croctopus
 	obj_word OBJ_TOUCH_HANDLER, Touch_Hurt
-	obj_word OBJ_ANIM, Anim_Croctopus_SetMoveAnim_1
+	obj_word OBJ_ANIM, Anim_Croctopus_Rest_1
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_HITBOX, $48
 	obj_byte OBJ_PALETTE, $16
@@ -950,7 +950,7 @@ ObjInit_DKBarrel2::
 	obj_word OBJ_TOUCH_HANDLER, DKBarrel_Touch
 	obj_byte OBJ_FLAGS, $11
 	obj_byte OBJ_PALETTE, $02
-	obj_word OBJ_ANIM, Anim_SpawnCollectedBanana_13
+	obj_word OBJ_ANIM, Anim_DKBarrel_Stand
 	obj_byte OBJ_LAYER, $02
 	obj_byte OBJ_COLLISION, $02
 	obj_byte OBJ_HITBOX, $07
@@ -1210,7 +1210,7 @@ ObjInit_DKBarrel_1::
 	obj_word OBJ_HANDLER, DKBarrel
 	obj_byte OBJ_KIND, $0c
 	obj_byte OBJ_PALETTE, $02
-	obj_word OBJ_ANIM, Anim_SpawnCollectedBanana_13
+	obj_word OBJ_ANIM, Anim_DKBarrel_Stand
 	obj_byte OBJ_LAYER, $02
 	obj_byte OBJ_HITBOX, $07
 	obj_byte BARREL_TYPE, $00
@@ -5408,21 +5408,21 @@ ObjInit_FuelBarrel_5::
 ObjInit_Barrel_10::
 	obj_include ObjInit_Barrel_8
 	obj_byte OBJ_PALETTE, $01
-	obj_word OBJ_FRAME, Frame_SpawnCollectedBanana_29
+	obj_word OBJ_FRAME, Frame_TNTBarrel_1
 	obj_byte BARREL_TYPE, $03
 	obj_byte BARREL_FRAGILE, $01
 	obj_end
 
 ObjInit_Barrel_11::
 	obj_include ObjInit_Barrel_8
-	obj_word OBJ_FRAME, Frame_SpawnCollectedBanana_28
+	obj_word OBJ_FRAME, Frame_Barrel_1
 	obj_byte OBJ_PALETTE, $01
 	obj_byte BARREL_TYPE, $01
 	obj_end
 
 ObjInit_Barrel_12::
 	obj_include ObjInit_Barrel_8
-	obj_word OBJ_FRAME, Frame_SpawnCollectedBanana_17
+	obj_word OBJ_FRAME, Frame_SteelKeg_1
 	obj_byte OBJ_PALETTE, $03
 	obj_byte BARREL_TYPE, $02
 	obj_end

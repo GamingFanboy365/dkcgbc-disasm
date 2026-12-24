@@ -6,37 +6,37 @@ SECTION "Bank $32", ROMX[$4000], BANK[$32]
 FrameTiles_MankyKong::
 	INCBIN "gfx/frames/32/4000.2bpp"
 
-FrameTiles_Mincer_9::
+FrameTiles_MankyKong_Throw_1::
 	INCBIN "gfx/frames/32/4100.2bpp"
 
-FrameTiles_Mincer_10::
+FrameTiles_MankyKong_Throw_2::
 	INCBIN "gfx/frames/32/41c0.2bpp"
 
-FrameTiles_Mincer_11::
+FrameTiles_MankyKong_Throw_3::
 	INCBIN "gfx/frames/32/42a0.2bpp"
 
-FrameTiles_Mincer_12::
+FrameTiles_MankyKong_Throw_4::
 	INCBIN "gfx/frames/32/4380.2bpp"
 
-FrameTiles_Mincer_13::
+FrameTiles_MankyKong_Throw_5::
 	INCBIN "gfx/frames/32/4460.2bpp"
 
-FrameTiles_Mincer_14::
+FrameTiles_MankyKong_Throw_6::
 	INCBIN "gfx/frames/32/4560.2bpp"
 
-FrameTiles_Mincer_15::
+FrameTiles_MankyKong_Throw_7::
 	INCBIN "gfx/frames/32/4680.2bpp"
 
-FrameTiles_Mincer_16::
+FrameTiles_MankyKong_Throw_8::
 	INCBIN "gfx/frames/32/47a0.2bpp"
 
-FrameTiles_Mincer_17::
+FrameTiles_MankyKong_Throw_9::
 	INCBIN "gfx/frames/32/48a0.2bpp"
 
-FrameTiles_Mincer_18::
+FrameTiles_MankyKong_Throw_10::
 	INCBIN "gfx/frames/32/4960.2bpp"
 
-FrameTiles_Mincer_19::
+FrameTiles_MankyKong_Throw_11::
 	INCBIN "gfx/frames/32/4a40.2bpp"
 
 FrameTiles_Rockkroc_CurledUp_1::
@@ -166,7 +166,7 @@ FrameSprites_MankyKong::
 	db 0, 16
 	db 0, 16
 
-FrameSprites_Mincer_9::
+FrameSprites_MankyKong_Throw_1::
 	db -10, -25
 	db 0, 16
 	db 8, -18
@@ -174,7 +174,7 @@ FrameSprites_Mincer_9::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_Mincer_10::
+FrameSprites_MankyKong_Throw_2::
 	db -14, -22
 	db 0, 16
 	db 8, -16
@@ -183,7 +183,7 @@ FrameSprites_Mincer_10::
 	db 0, 16
 	db 8, 3
 
-FrameSprites_Mincer_11::
+FrameSprites_MankyKong_Throw_3::
 	db -14, -22
 	db 0, 16
 	db 8, -15
@@ -192,7 +192,7 @@ FrameSprites_Mincer_11::
 	db 0, 16
 	db 8, 3
 
-FrameSprites_Mincer_12::
+FrameSprites_MankyKong_Throw_4::
 	db -14, -22
 	db 0, 16
 	db 8, -16
@@ -201,7 +201,7 @@ FrameSprites_Mincer_12::
 	db 0, 16
 	db 8, 3
 
-FrameSprites_Mincer_13::
+FrameSprites_MankyKong_Throw_5::
 	db -21, -8
 	db 8, -17
 	db 0, 16
@@ -211,7 +211,7 @@ FrameSprites_Mincer_13::
 	db 0, 16
 	db 8, -1
 
-FrameSprites_Mincer_14::
+FrameSprites_MankyKong_Throw_6::
 	db -25, -6
 	db 8, -22
 	db 0, 16
@@ -222,7 +222,7 @@ FrameSprites_Mincer_14::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_Mincer_15::
+FrameSprites_MankyKong_Throw_7::
 	db -28, -16
 	db 8, -5
 	db 8, -6
@@ -233,7 +233,7 @@ FrameSprites_Mincer_15::
 	db 8, -30
 	db 0, 16
 
-FrameSprites_Mincer_16::
+FrameSprites_MankyKong_Throw_8::
 	db -15, -29
 	db 0, 21
 	db 8, -23
@@ -243,7 +243,7 @@ FrameSprites_Mincer_16::
 	db 8, -16
 	db 0, 16
 
-FrameSprites_Mincer_17::
+FrameSprites_MankyKong_Throw_9::
 	db -12, -31
 	db 0, 16
 	db 8, -18
@@ -251,7 +251,7 @@ FrameSprites_Mincer_17::
 	db 0, 16
 	db 8, -31
 
-FrameSprites_Mincer_18::
+FrameSprites_MankyKong_Throw_10::
 	db -11, -27
 	db 0, 16
 	db 8, -21
@@ -260,7 +260,7 @@ FrameSprites_Mincer_18::
 	db 8, -32
 	db 0, 16
 
-FrameSprites_Mincer_19::
+FrameSprites_MankyKong_Throw_11::
 	db -3, -29
 	db 0, 16
 	db 8, -20

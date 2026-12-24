@@ -105,37 +105,37 @@ FrameTiles_DK_Crouch_6::
 FrameTiles_DK_Crouch_7::
 	INCBIN "gfx/frames/26/5c20.2bpp"
 
-FrameTiles_SpawnCollectedBanana_17::
+FrameTiles_SteelKeg_1::
 	INCBIN "gfx/frames/26/5d00.2bpp"
 
-FrameTiles_SpawnCollectedBanana_18::
+FrameTiles_SteelKeg_2::
 	INCBIN "gfx/frames/26/5dc0.2bpp"
 
-FrameTiles_SpawnCollectedBanana_19::
+FrameTiles_SteelKeg_3::
 	INCBIN "gfx/frames/26/5e80.2bpp"
 
-FrameTiles_SpawnCollectedBanana_20::
+FrameTiles_SteelKeg_4::
 	INCBIN "gfx/frames/26/5f40.2bpp"
 
-FrameTiles_SpawnCollectedBanana_21::
+FrameTiles_SteelKeg_5::
 	INCBIN "gfx/frames/26/6000.2bpp"
 
-FrameTiles_SpawnCollectedBanana_22::
+FrameTiles_SteelKeg_Roll_1::
 	INCBIN "gfx/frames/26/60c0.2bpp"
 
-FrameTiles_SpawnCollectedBanana_23::
+FrameTiles_SteelKeg_Roll_2::
 	INCBIN "gfx/frames/26/6180.2bpp"
 
-FrameTiles_SpawnCollectedBanana_24::
+FrameTiles_SteelKeg_Roll_3::
 	INCBIN "gfx/frames/26/6240.2bpp"
 
-FrameTiles_SpawnCollectedBanana_25::
+FrameTiles_SteelKeg_Roll_4::
 	INCBIN "gfx/frames/26/6300.2bpp"
 
-FrameTiles_SpawnCollectedBanana_26::
+FrameTiles_SteelKeg_Roll_5::
 	INCBIN "gfx/frames/26/63c0.2bpp"
 
-FrameTiles_SpawnCollectedBanana_27::
+FrameTiles_SteelKeg_Roll_6::
 	INCBIN "gfx/frames/26/6480.2bpp"
 
 FrameTiles_SwingingRope_SetFrame_18::
@@ -489,7 +489,7 @@ FrameSprites_DK_Crouch_7::
 	db 8, -18
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_17::
+FrameSprites_SteelKeg_1::
 	db -12, -28
 	db 0, 16
 	db 8, -16
@@ -497,7 +497,7 @@ FrameSprites_SpawnCollectedBanana_17::
 	db 8, -16
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_18::
+FrameSprites_SteelKeg_2::
 	db -11, -25
 	db 0, 16
 	db 8, -17
@@ -505,7 +505,7 @@ FrameSprites_SpawnCollectedBanana_18::
 	db 8, -14
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_19::
+FrameSprites_SteelKeg_3::
 	db -11, -23
 	db 0, 16
 	db 8, -16
@@ -513,7 +513,7 @@ FrameSprites_SpawnCollectedBanana_19::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_20::
+FrameSprites_SteelKeg_4::
 	db -12, -21
 	db 0, 16
 	db 8, -17
@@ -521,7 +521,7 @@ FrameSprites_SpawnCollectedBanana_20::
 	db 8, -14
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_21::
+FrameSprites_SteelKeg_5::
 	db -12, -22
 	db 0, 16
 	db 8, -17
@@ -529,7 +529,7 @@ FrameSprites_SpawnCollectedBanana_21::
 	db 8, -14
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_22::
+FrameSprites_SteelKeg_Roll_1::
 	db -11, -24
 	db 0, 16
 	db 8, -16
@@ -537,7 +537,7 @@ FrameSprites_SpawnCollectedBanana_22::
 	db 8, -13
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_23::
+FrameSprites_SteelKeg_Roll_2::
 	db -10, -23
 	db 0, 16
 	db 8, -16
@@ -545,7 +545,7 @@ FrameSprites_SpawnCollectedBanana_23::
 	db 8, -14
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_24::
+FrameSprites_SteelKeg_Roll_3::
 	db -11, -23
 	db 0, 16
 	db 8, -16
@@ -553,7 +553,7 @@ FrameSprites_SpawnCollectedBanana_24::
 	db 8, -14
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_25::
+FrameSprites_SteelKeg_Roll_4::
 	db -10, -23
 	db 0, 16
 	db 8, -17
@@ -561,7 +561,7 @@ FrameSprites_SpawnCollectedBanana_25::
 	db 8, -13
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_26::
+FrameSprites_SteelKeg_Roll_5::
 	db -11, -22
 	db 0, 16
 	db 8, -17
@@ -569,7 +569,7 @@ FrameSprites_SpawnCollectedBanana_26::
 	db 8, -14
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_27::
+FrameSprites_SteelKeg_Roll_6::
 	db -11, -23
 	db 0, 16
 	db 8, -17

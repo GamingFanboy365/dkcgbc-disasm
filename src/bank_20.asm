@@ -177,17 +177,17 @@ Frame_Gnawty_7::
 Frame_Gnawty_8::
 	frame FrameTiles_Gnawty_8, FrameSprites_Gnawty_8, 12
 
-Frame_SpawnCollectedBanana_1::
-	frame FrameTiles_SpawnCollectedBanana_1, FrameSprites_SpawnCollectedBanana_1, 12
+Frame_Barrel_2::
+	frame FrameTiles_Barrel_2, FrameSprites_Barrel_2, 12
 
-Frame_SpawnCollectedBanana_2::
-	frame FrameTiles_SpawnCollectedBanana_2, FrameSprites_SpawnCollectedBanana_2, 12
+Frame_Barrel_3::
+	frame FrameTiles_Barrel_3, FrameSprites_Barrel_3, 12
 
-Frame_SpawnCollectedBanana_3::
-	frame FrameTiles_SpawnCollectedBanana_3, FrameSprites_SpawnCollectedBanana_3, 12
+Frame_Barrel_4::
+	frame FrameTiles_Barrel_4, FrameSprites_Barrel_4, 12
 
-Frame_SpawnCollectedBanana_4::
-	frame FrameTiles_SpawnCollectedBanana_4, FrameSprites_SpawnCollectedBanana_4, 12
+Frame_Barrel_5::
+	frame FrameTiles_Barrel_5, FrameSprites_Barrel_5, 12
 
 Frame_BigAnimalToken_1::
 	frame FrameTiles_BigAnimalToken_1, FrameSprites_BigAnimalToken_1, 24
@@ -285,29 +285,29 @@ Frame_BarrelBreak_Effect_7::
 Frame_BarrelBreak_Effect_8::
 	frame FrameTiles_BarrelBreak_Effect_8, FrameSprites_BarrelBreak_Effect_8, 4
 
-Frame_Mincer_1::
-	frame FrameTiles_Mincer_1, FrameSprites_Mincer_1, 12
+Frame_Barrel_Roll_1::
+	frame FrameTiles_Barrel_Roll_1, FrameSprites_Barrel_Roll_1, 12
 
-Frame_Mincer_2::
-	frame FrameTiles_Mincer_2, FrameSprites_Mincer_2, 12
+Frame_Barrel_Roll_2::
+	frame FrameTiles_Barrel_Roll_2, FrameSprites_Barrel_Roll_2, 12
 
-Frame_Mincer_3::
-	frame FrameTiles_Mincer_3, FrameSprites_Mincer_3, 12
+Frame_Barrel_Roll_3::
+	frame FrameTiles_Barrel_Roll_3, FrameSprites_Barrel_Roll_3, 12
 
-Frame_Mincer_4::
-	frame FrameTiles_Mincer_4, FrameSprites_Mincer_4, 12
+Frame_Barrel_Roll_4::
+	frame FrameTiles_Barrel_Roll_4, FrameSprites_Barrel_Roll_4, 12
 
-Frame_Mincer_5::
-	frame FrameTiles_Mincer_5, FrameSprites_Mincer_5, 12
+Frame_Barrel_Roll_5::
+	frame FrameTiles_Barrel_Roll_5, FrameSprites_Barrel_Roll_5, 12
 
-Frame_Mincer_6::
-	frame FrameTiles_Mincer_6, FrameSprites_Mincer_6, 12
+Frame_Barrel_Roll_6::
+	frame FrameTiles_Barrel_Roll_6, FrameSprites_Barrel_Roll_6, 12
 
-Frame_Mincer_7::
-	frame FrameTiles_Mincer_7, FrameSprites_Mincer_7, 12
+Frame_Barrel_Roll_7::
+	frame FrameTiles_Barrel_Roll_7, FrameSprites_Barrel_Roll_7, 12
 
-Frame_Mincer_8::
-	frame FrameTiles_Mincer_8, FrameSprites_Mincer_8, 12
+Frame_Barrel_Roll_8::
+	frame FrameTiles_Barrel_Roll_8, FrameSprites_Barrel_Roll_8, 12
 
 Frame_Unused_1::
 	frame FrameTiles_Unused_1, FrameSprites_Unused_1, 12
@@ -348,41 +348,41 @@ Frame_RunClamboScript_5::
 Frame_RunClamboScript_6::
 	frame FrameTiles_RunClamboScript_6, FrameSprites_RunClamboScript_6, 20
 
-Frame_SpawnCollectedBanana_5::
-	frame FrameTiles_SpawnCollectedBanana_5, FrameSprites_SpawnCollectedBanana_5, 12
+Frame_DKBarrel_1::
+	frame FrameTiles_DKBarrel_1, FrameSprites_DKBarrel_1, 12
 
-Frame_SpawnCollectedBanana_6::
-	frame FrameTiles_SpawnCollectedBanana_6, FrameSprites_SpawnCollectedBanana_6, 12
+Frame_DKBarrel_2::
+	frame FrameTiles_DKBarrel_2, FrameSprites_DKBarrel_2, 12
 
-Frame_SpawnCollectedBanana_7::
-	frame FrameTiles_SpawnCollectedBanana_7, FrameSprites_SpawnCollectedBanana_7, 12
+Frame_DKBarrel_3::
+	frame FrameTiles_DKBarrel_3, FrameSprites_DKBarrel_3, 12
 
-Frame_SpawnCollectedBanana_8::
-	frame FrameTiles_SpawnCollectedBanana_8, FrameSprites_SpawnCollectedBanana_8, 12
+Frame_DKBarrel_4::
+	frame FrameTiles_DKBarrel_4, FrameSprites_DKBarrel_4, 12
 
-Frame_SpawnCollectedBanana_9::
-	frame FrameTiles_SpawnCollectedBanana_9, FrameSprites_SpawnCollectedBanana_9, 12
+Frame_DKBarrel_5::
+	frame FrameTiles_DKBarrel_5, FrameSprites_DKBarrel_5, 12
 
-Frame_SpawnCollectedBanana_10::
-	frame FrameTiles_SpawnCollectedBanana_10, FrameSprites_SpawnCollectedBanana_10, 12
+Frame_DKBarrel_6::
+	frame FrameTiles_DKBarrel_6, FrameSprites_DKBarrel_6, 12
 
-Frame_SpawnCollectedBanana_11::
-	frame FrameTiles_SpawnCollectedBanana_11, FrameSprites_SpawnCollectedBanana_11, 12
+Frame_DKBarrel_7::
+	frame FrameTiles_DKBarrel_7, FrameSprites_DKBarrel_7, 12
 
-Frame_SpawnCollectedBanana_12::
-	frame FrameTiles_SpawnCollectedBanana_12, FrameSprites_SpawnCollectedBanana_12, 12
+Frame_DKBarrel_8::
+	frame FrameTiles_DKBarrel_8, FrameSprites_DKBarrel_8, 12
 
-Frame_SpawnCollectedBanana_13::
-	frame FrameTiles_SpawnCollectedBanana_13, FrameSprites_SpawnCollectedBanana_13, 12
+Frame_DKBarrel_PickUp_1::
+	frame FrameTiles_DKBarrel_PickUp_1, FrameSprites_DKBarrel_PickUp_1, 12
 
-Frame_SpawnCollectedBanana_14::
-	frame FrameTiles_SpawnCollectedBanana_14, FrameSprites_SpawnCollectedBanana_14, 12
+Frame_DKBarrel_PickUp_2::
+	frame FrameTiles_DKBarrel_PickUp_2, FrameSprites_DKBarrel_PickUp_2, 12
 
-Frame_SpawnCollectedBanana_15::
-	frame FrameTiles_SpawnCollectedBanana_15, FrameSprites_SpawnCollectedBanana_15, 12
+Frame_DKBarrel_PickUp_3::
+	frame FrameTiles_DKBarrel_PickUp_3, FrameSprites_DKBarrel_PickUp_3, 12
 
-Frame_SpawnCollectedBanana_16::
-	frame FrameTiles_SpawnCollectedBanana_16, FrameSprites_SpawnCollectedBanana_16, 12
+Frame_DKBarrel_PickUp_4::
+	frame FrameTiles_DKBarrel_PickUp_4, FrameSprites_DKBarrel_PickUp_4, 12
 
 Frame_DK_Bounce_1::
 	frame FrameTiles_DK_Bounce_1, FrameSprites_DK_Bounce_1, 12
@@ -1125,38 +1125,38 @@ Frame_DK_Crouch_6::
 Frame_DK_Crouch_7::
 	frame FrameTiles_DK_Crouch_7, FrameSprites_DK_Crouch_7, 14
 
-Frame_SpawnCollectedBanana_17::
-	frame FrameTiles_SpawnCollectedBanana_17, FrameSprites_SpawnCollectedBanana_17, 12
+Frame_SteelKeg_1::
+	frame FrameTiles_SteelKeg_1, FrameSprites_SteelKeg_1, 12
 
-Frame_SpawnCollectedBanana_18::
-	frame FrameTiles_SpawnCollectedBanana_18, FrameSprites_SpawnCollectedBanana_18, 12
+Frame_SteelKeg_2::
+	frame FrameTiles_SteelKeg_2, FrameSprites_SteelKeg_2, 12
 
-Frame_SpawnCollectedBanana_19::
-	frame FrameTiles_SpawnCollectedBanana_19, FrameSprites_SpawnCollectedBanana_19, 12
+Frame_SteelKeg_3::
+	frame FrameTiles_SteelKeg_3, FrameSprites_SteelKeg_3, 12
 
-Frame_SpawnCollectedBanana_20::
-	frame FrameTiles_SpawnCollectedBanana_20, FrameSprites_SpawnCollectedBanana_20, 12
+Frame_SteelKeg_4::
+	frame FrameTiles_SteelKeg_4, FrameSprites_SteelKeg_4, 12
 
-Frame_SpawnCollectedBanana_21::
-	frame FrameTiles_SpawnCollectedBanana_21, FrameSprites_SpawnCollectedBanana_21, 12
+Frame_SteelKeg_5::
+	frame FrameTiles_SteelKeg_5, FrameSprites_SteelKeg_5, 12
 
-Frame_SpawnCollectedBanana_22::
-	frame FrameTiles_SpawnCollectedBanana_22, FrameSprites_SpawnCollectedBanana_22, 12
+Frame_SteelKeg_Roll_1::
+	frame FrameTiles_SteelKeg_Roll_1, FrameSprites_SteelKeg_Roll_1, 12
 
-Frame_SpawnCollectedBanana_23::
-	frame FrameTiles_SpawnCollectedBanana_23, FrameSprites_SpawnCollectedBanana_23, 12
+Frame_SteelKeg_Roll_2::
+	frame FrameTiles_SteelKeg_Roll_2, FrameSprites_SteelKeg_Roll_2, 12
 
-Frame_SpawnCollectedBanana_24::
-	frame FrameTiles_SpawnCollectedBanana_24, FrameSprites_SpawnCollectedBanana_24, 12
+Frame_SteelKeg_Roll_3::
+	frame FrameTiles_SteelKeg_Roll_3, FrameSprites_SteelKeg_Roll_3, 12
 
-Frame_SpawnCollectedBanana_25::
-	frame FrameTiles_SpawnCollectedBanana_25, FrameSprites_SpawnCollectedBanana_25, 12
+Frame_SteelKeg_Roll_4::
+	frame FrameTiles_SteelKeg_Roll_4, FrameSprites_SteelKeg_Roll_4, 12
 
-Frame_SpawnCollectedBanana_26::
-	frame FrameTiles_SpawnCollectedBanana_26, FrameSprites_SpawnCollectedBanana_26, 12
+Frame_SteelKeg_Roll_5::
+	frame FrameTiles_SteelKeg_Roll_5, FrameSprites_SteelKeg_Roll_5, 12
 
-Frame_SpawnCollectedBanana_27::
-	frame FrameTiles_SpawnCollectedBanana_27, FrameSprites_SpawnCollectedBanana_27, 12
+Frame_SteelKeg_Roll_6::
+	frame FrameTiles_SteelKeg_Roll_6, FrameSprites_SteelKeg_Roll_6, 12
 
 Frame_SwingingRope_SetFrame_18::
 	frame FrameTiles_SwingingRope_SetFrame_18, FrameSprites_SwingingRope_SetFrame_18, 16
@@ -1449,8 +1449,8 @@ Frame_Bitesize_Swim_5::
 Frame_Bitesize_Swim_6::
 	frame FrameTiles_Bitesize_Swim_6, FrameSprites_Bitesize_Swim_6, 6
 
-Frame_SpawnCollectedBanana_28::
-	frame FrameTiles_SpawnCollectedBanana_28, FrameSprites_SpawnCollectedBanana_28, 12
+Frame_Barrel_1::
+	frame FrameTiles_Barrel_1, FrameSprites_Barrel_1, 12
 
 Frame_AnimalToken_3::
 	frame FrameTiles_AnimalToken_3, FrameSprites_AnimalToken_3, 4
@@ -1911,20 +1911,20 @@ Frame_Tire_Top_Touch_5::
 Frame_Tire_Top_Touch_6::
 	frame FrameTiles_Tire_Top_Touch_6, FrameSprites_Tire_Top_Touch_6, 12
 
-Frame_SpawnCollectedBanana_29::
-	frame FrameTiles_SpawnCollectedBanana_29, FrameSprites_SpawnCollectedBanana_29, 12
+Frame_TNTBarrel_1::
+	frame FrameTiles_TNTBarrel_1, FrameSprites_TNTBarrel_1, 12
 
-Frame_SpawnCollectedBanana_30::
-	frame FrameTiles_SpawnCollectedBanana_30, FrameSprites_SpawnCollectedBanana_30, 12
+Frame_TNTBarrel_2::
+	frame FrameTiles_TNTBarrel_2, FrameSprites_TNTBarrel_2, 12
 
-Frame_SpawnCollectedBanana_31::
-	frame FrameTiles_SpawnCollectedBanana_31, FrameSprites_SpawnCollectedBanana_31, 12
+Frame_TNTBarrel_3::
+	frame FrameTiles_TNTBarrel_3, FrameSprites_TNTBarrel_3, 12
 
-Frame_SpawnCollectedBanana_32::
-	frame FrameTiles_SpawnCollectedBanana_32, FrameSprites_SpawnCollectedBanana_32, 12
+Frame_TNTBarrel_4::
+	frame FrameTiles_TNTBarrel_4, FrameSprites_TNTBarrel_4, 12
 
-Frame_SpawnCollectedBanana_33::
-	frame FrameTiles_SpawnCollectedBanana_33, FrameSprites_SpawnCollectedBanana_33, 12
+Frame_TNTBarrel_5::
+	frame FrameTiles_TNTBarrel_5, FrameSprites_TNTBarrel_5, 12
 
 Frame_DKBarrel_Touch_1::
 	frame FrameTiles_DKBarrel_Touch_1, FrameSprites_DKBarrel_Touch_1, 10
@@ -2751,38 +2751,38 @@ Frame_Enemy_HandleContact_22::
 Frame_MankyKong::
 	frame FrameTiles_MankyKong, FrameSprites_MankyKong, 16
 
-Frame_Mincer_9::
-	frame FrameTiles_Mincer_9, FrameSprites_Mincer_9, 12
+Frame_MankyKong_Throw_1::
+	frame FrameTiles_MankyKong_Throw_1, FrameSprites_MankyKong_Throw_1, 12
 
-Frame_Mincer_10::
-	frame FrameTiles_Mincer_10, FrameSprites_Mincer_10, 14
+Frame_MankyKong_Throw_2::
+	frame FrameTiles_MankyKong_Throw_2, FrameSprites_MankyKong_Throw_2, 14
 
-Frame_Mincer_11::
-	frame FrameTiles_Mincer_11, FrameSprites_Mincer_11, 14
+Frame_MankyKong_Throw_3::
+	frame FrameTiles_MankyKong_Throw_3, FrameSprites_MankyKong_Throw_3, 14
 
-Frame_Mincer_12::
-	frame FrameTiles_Mincer_12, FrameSprites_Mincer_12, 14
+Frame_MankyKong_Throw_4::
+	frame FrameTiles_MankyKong_Throw_4, FrameSprites_MankyKong_Throw_4, 14
 
-Frame_Mincer_13::
-	frame FrameTiles_Mincer_13, FrameSprites_Mincer_13, 16
+Frame_MankyKong_Throw_5::
+	frame FrameTiles_MankyKong_Throw_5, FrameSprites_MankyKong_Throw_5, 16
 
-Frame_Mincer_14::
-	frame FrameTiles_Mincer_14, FrameSprites_Mincer_14, 18
+Frame_MankyKong_Throw_6::
+	frame FrameTiles_MankyKong_Throw_6, FrameSprites_MankyKong_Throw_6, 18
 
-Frame_Mincer_15::
-	frame FrameTiles_Mincer_15, FrameSprites_Mincer_15, 18
+Frame_MankyKong_Throw_7::
+	frame FrameTiles_MankyKong_Throw_7, FrameSprites_MankyKong_Throw_7, 18
 
-Frame_Mincer_16::
-	frame FrameTiles_Mincer_16, FrameSprites_Mincer_16, 16
+Frame_MankyKong_Throw_8::
+	frame FrameTiles_MankyKong_Throw_8, FrameSprites_MankyKong_Throw_8, 16
 
-Frame_Mincer_17::
-	frame FrameTiles_Mincer_17, FrameSprites_Mincer_17, 12
+Frame_MankyKong_Throw_9::
+	frame FrameTiles_MankyKong_Throw_9, FrameSprites_MankyKong_Throw_9, 12
 
-Frame_Mincer_18::
-	frame FrameTiles_Mincer_18, FrameSprites_Mincer_18, 14
+Frame_MankyKong_Throw_10::
+	frame FrameTiles_MankyKong_Throw_10, FrameSprites_MankyKong_Throw_10, 14
 
-Frame_Mincer_19::
-	frame FrameTiles_Mincer_19, FrameSprites_Mincer_19, 14
+Frame_MankyKong_Throw_11::
+	frame FrameTiles_MankyKong_Throw_11, FrameSprites_MankyKong_Throw_11, 14
 
 Frame_Rockkroc_CurledUp_1::
 	frame FrameTiles_Rockkroc_CurledUp_1, FrameSprites_Rockkroc_CurledUp_1, 20

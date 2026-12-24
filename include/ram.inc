@@ -27,7 +27,7 @@ DEF wLevel                 EQU $c30c ; current level number; also the location t
 DEF wLanguage              EQU $c30d ; language; the text bank is $10 + wLanguage
 DEF wGameModeBit           EQU $c30e ; which bit of a level's save byte a clear sets: 1 normally, 2 with the DK Barrels option, 4 with the Star Barrels option (sOptions bits 0 and 1)
 DEF wKongs                 EQU $c30f ; bit 0: Diddy leads (else DK), bit 1: the partner Kong is along, bit 3: riding an animal, bits 4-5: which (Rambi, Expresso, Enguarde, Winky)
-DEF wMapFlags              EQU $c310 ; bits 0-2: tested by the three shops (bit 0 is cleared at a level clear; no code sets them), bit 3: King K. Rool's fake defeat has happened, bit 4: King K. Rool beaten (leaving the level plays Flow_Ending), bit 5: the file is at 101% (Cranky's Cabin then gives a special message), bit 6: a level was newly cleared, bit 7: flying with Funky's Flights (double speed, the barrel plane's sprite)
+DEF wMapFlags              EQU $c310 ; bits 0-2: set by the first visit to each shop: 0 Cranky (cleared again at a level clear), 1 Candy, 2 Funky, bit 3: King K. Rool's fake defeat has happened, bit 4: King K. Rool beaten (leaving the level plays Flow_Ending), bit 5: the file is at 101% (Cranky's Cabin then gives a special message), bit 6: a level was newly cleared, bit 7: flying with Funky's Flights (double speed, the barrel plane's sprite)
 DEF wPaletteUpdate         EQU $c311 ; bit 0: upload BG, bit 1: upload OBJ, bit 2: fade mode
 DEF wPaletteBrightness     EQU $c312
 DEF wAnimalTokens          EQU $c313 ; (4 bytes) animal tokens held, one byte per animal; three start an animal bonus
@@ -56,18 +56,18 @@ DEF wMapColumnBuffer       EQU $c380 ; (64 bytes) tile and attribute pairs of th
 DEF wMapRowBuffer          EQU $c3c0 ; (64 bytes) tile and attribute pairs of the BG row to write
 DEF wObjectFreeList        EQU $c400 ; (64 bytes) stack of free object slot offsets (words)
 DEF wObjectFreeCount       EQU $c440 ; number of entries in wObjectFreeList
-DEF wHUDFlags              EQU $c441 ; panels to show: bit 0 lives, bit 1 bananas, bit 2 the item panel, bits 4-7 which item ($4x KONG letter, $5x bonus coin, else the animal token); a collected item waits while bit 2 is still set
+DEF wHUDFlags              EQU $c441 ; panels to show: bit 0 lives, bit 1 bananas, bit 2 the item panel, bits 4-7 which item ($4x KONG letter, $5x bonus coin, $6x sticker, else the animal token); a collected item waits while bit 2 is still set
 DEF wHUDState              EQU $c442 ; bit 0 lives, bit 1 bananas, bit 2 item panel: set while that panel is on screen
 DEF wLevelFlags            EQU $c443 ; bit 0: paused, bit 1: leave the level, bit 2: game over, bit 3: on to another area (State_LoadLevel), bit 6: restart (State_EnterLevel), bit 4: pausing allowed, bit 5: leaving from the pause screen allowed, bit 7: three animal tokens collected
 DEF wEntranceKind          EQU $c444 ; last byte of the entrance record; low nibble 2 = arrived by mine cart
 DEF wLevelKind             EQU $c445 ; first byte of the level descriptor; bits 0-2 the level type (4 Stop & Go, 5 Loopy Lights, 6 flickering lights, 7 snowflakes), bits 4-6 the animal bonus
-DEF wLevelTimer            EQU $c446 ; (2 bytes) per-level counter: Stop & Go and lights timers, mine cart fuel, animal bonus tokens
+DEF wLevelTimer            EQU $c446 ; (2 bytes) per-level counter: Stop & Go and lights timers, mine cart fuel, animal bonus tokens, the text timer in shops
 DEF wItemsInFlight         EQU $c448 ; collected items still flying to the HUD
 DEF wLevelEntrance         EQU $c449 ; (2 bytes) pointer to the current LevelEntrance record (bank $04)
 DEF wReturnEntrance        EQU $c44b ; (2 bytes) entrance to go back to when leaving a bonus level
-DEF wShopExit              EQU $c44d ; shop result: $ff leave, $fe fly away (Funky's Flights)
+DEF wShopExit              EQU $c44d ; shop result: $ff leave, $fe fly away (Funky's Flights); until then the step the talk has reached (Shop_Update)
 DEF wShopState             EQU $c44e ; per shop: Candy's, 1 if this world's bonus coin is taken; Cranky's, hints given (5-8 pick the closing ones); Funky's, 0 = take the flight (Shop_Leave)
-DEF wLastRandom            EQU $c44f ; RandomBelow's last result, so the next differs
+DEF wLastRandom            EQU $c44f ; last text number LoadRandomText picked, so that the next differs
 DEF wCameraPlayerX         EQU $c450 ; where the camera keeps the player across the screen
 DEF wCameraPlayerY         EQU $c451 ; where the camera keeps the player down the screen
 DEF wCameraShiftX          EQU $c452 ; (2 bytes) extra camera X offset, eased back to 0
@@ -210,7 +210,7 @@ DEF wFE_FlagText1          EQU $c9b1 ; (19 bytes) Make Flag line 1, ending in $8
 DEF wFE_FlagText2          EQU $c9c4 ; (19 bytes) Make Flag line 2
 DEF wFE_Unused_c9d7        EQU $c9d7 ; (2 bytes) cleared by FE_Main, never read
 DEF wFE_VBlankTimerActive  EQU $c9d9 ; nonzero while wFE_VBlankTimer counts down
-DEF wFE_AttrPass           EQU $c9da ; VRAM bank FE_WriteScreenAttributes is writing
+DEF wFE_AttrPass           EQU $c9da ; VRAM bank FE_WriteScreen is writing
 DEF wFE_AttrSource         EQU $c9db ; (2 bytes) 
 DEF wFE_Product            EQU $c9dc ; (3 bytes) FE_Multiply16's result
 DEF wFE_Multiplier         EQU $c9e0 ; (2 bytes) FE_Multiply16's operand
@@ -226,8 +226,8 @@ DEF wFE_PrinterStatus      EQU $cc9c ; (2 bytes) the two status bytes the printe
 DEF wFE_PrinterBusy        EQU $cc9e ; set while a packet is being sent
 DEF wFE_PrintPalette       EQU $cc9f ; palette byte of the print command
 DEF wFE_PrintDarkness      EQU $cca0 ; exposure byte of the print command (Make Flag darkness menu)
-DEF wFE_PrintBands         EQU $cca1 ; bands left to send (2 tile rows each)
-DEF wFE_PrintSource        EQU $cca2 ; (2 bytes) next picture row to print
+DEF wFE_PrintRows          EQU $cca1 ; tile rows left to send ($12 to start with, two a packet)
+DEF wFE_PrintSheets        EQU $cca2 ; (2 bytes) print command: number of sheets, then the margins
 DEF wFE_PrintTiles         EQU $cca5 ; (3 bytes) bank and address of the tiles being printed
 DEF wFE_StickerPageRecord  EQU $cca8 ; (3 bytes) sticker page being printed: three bytes of its record
 DEF wFE_PrinterRetries     EQU $ccab
@@ -241,7 +241,7 @@ DEF wFE_PrinterTickOn      EQU $ccb7 ; while set, FE_VBlank_Link sets wFE_Printe
 DEF wFE_PrinterTick        EQU $ccb8 ; set by the VBlank handler while wFE_PrinterTickOn is set; the print loops wait on it
 DEF wFE_PrintDelay         EQU $ccb9 ; frames to wait between bands
 DEF wFE_LinkResults        EQU $cf80 ; results the two Game Boys exchange after link Funky's Fishing
-DEF wFE_ScreenBuffer       EQU $d000 ; (2048 bytes) WRAMX: the screen being built (tile numbers, attributes at +$400), banner pieces, score digits
+DEF wFE_ScreenBuffer       EQU $d000 ; (2048 bytes) WRAMX: the screen being built (attributes, tile numbers at +$400), banner pieces, score digits
 DEF wFE_SavedState         EQU $d700 ; (1920 bytes) copy of $c800-$cf7f kept while a game is played (FE_SaveState)
 DEF wFE_SavedBGMap         EQU $d800 ; (2048 bytes) copy of wFE_ScreenBuffer (FE_SaveBGMap)
 DEF wFE_GradientColours    EQU $db00 ; (80 bytes) WRAMX bank 1: a colour per screen line 0-$4f; FE_STAT_Gradient writes it into BG palettes 0 and 2
@@ -269,7 +269,7 @@ DEF hFE_LinkPartnerFound   EQU $ffb1
 DEF wCranky_LinkBuffer     EQU $ca00 ; (256 bytes) bytes received from the other Game Boy (hCranky_LinkReceivePos)
 DEF wCranky_OAMBuffer      EQU $cb00 ; (160 bytes) sprites built during the frame (Cranky_CopyOAMBuffer)
 DEF wCranky_LinkIn         EQU $cba0 ; (16 bytes) state received from the other Game Boy
-DEF wCranky_TargetHit      EQU $cbb0 ; actor under the crosshair when B fires (from Cranky_Input)
+DEF wCranky_TargetHit      EQU $cbb0 ; number of the target under the crosshair, when A fires or when the other player's shot arrives
 DEF wCranky_Spawned        EQU $cbb1 ; actors spawned in this wave
 DEF wCranky_RemoteShot     EQU $cbb2 ; nonzero when the other player has fired
 DEF wCranky_State          EQU $cbb3 ; game state: 0 playing, 3 game over, 6 paused...
@@ -281,8 +281,8 @@ DEF wCranky_RemoteEvents   EQU $cbb8 ; events handled from the other Game Boy
 DEF wCranky_NextActorID    EQU $cbb9 ; id given to the next actor (wCranky_ActorID)
 DEF wCranky_LinkState      EQU $cbba ; (5 bytes) random state and targets sent to the other Game Boy; also the final score digits
 DEF wCranky_Game           EQU $cbbf ; 0 Buddies Beware, 1 Barrel O'Kremlings, 2 Wanted, 3 Kremling Krackdown, 4 Kremlings and Kongs, 5 Galleon Gunner
-DEF wCranky_CursorX        EQU $cbc0 ; crosshair position
-DEF wCranky_CursorY        EQU $cbc1
+DEF wCranky_CrosshairTarget EQU $cbc0 ; number of the target the crosshair is on (index into the game's 6-byte target records)
+DEF wCranky_CrosshairTarget2 EQU $cbc1 ; link play: the same for the player whose role is $bb
 DEF wCranky_TileBuffer     EQU $cbc2 ; sprite tile buffer in use (double-buffered)
 DEF wCranky_AmmoIcon       EQU $cbc3 ; ammunition icon of this game
 DEF wCranky_Mode           EQU $cbc4 ; 1 one player, 2 link play
@@ -292,28 +292,28 @@ DEF wCranky_PointsToTake   EQU $cbc8 ; points waiting to be taken off it (Cranky
 DEF wCranky_Barrels        EQU $cbc9 ; barrels or waves left (Barrel O'Kremlings, Kremling games)
 DEF wCranky_DimLevel       EQU $cbca ; background dimming while paused
 DEF wCranky_Song           EQU $cbcb ; song of the game (Cranky_LoadBackground)
-DEF wCranky_ReloadTimer    EQU $cbcc
+DEF wCranky_LinkHole       EQU $cbcc ; link play, Buddies Beware: the hole last plugged + 1, 0 = none
 DEF wCranky_SpawnDelay     EQU $cbcd
 DEF wCranky_PauseItem      EQU $cbce ; pause menu option highlighted
-DEF wCranky_PauseCursorX   EQU $cbcf ; (4 bytes) cursor position of each pause option
-DEF wCranky_PauseCursorY   EQU $cbd3 ; (4 bytes) 
+DEF wCranky_PauseFirstSprite EQU $cbcf ; (4 bytes) per pause item: OAM offset of its first sprite
+DEF wCranky_PauseSpriteCount EQU $cbd3 ; (4 bytes) per pause item: how many sprites it has
 DEF wCranky_PauseItems     EQU $cbd7 ; options on the pause menu
 DEF wCranky_KongShown      EQU $cbd8 ; a Kong is on screen (Kremlings and Kongs)
 DEF wCranky_RepeatTimer    EQU $cbd9 ; auto-repeat of left and right
 DEF wCranky_ShotMask       EQU $cbda ; bit per target already hit
-DEF wCranky_TargetIcon     EQU $cbdb
+DEF wCranky_TargetCount    EQU $cbdb ; targets drawn by Cranky_DrawTargets
 DEF wCranky_TargetHits     EQU $cbdc ; (8 bytes) hits on each target; at 4 it is gone (a banana bunch in the Kremling games)
 DEF wCranky_TargetTimers   EQU $cbe4 ; (8 bytes) 
 DEF wCranky_SpawnRate      EQU $cbec ; per-game speed of spawning; raised as the game goes on
 DEF wCranky_SpawnRate2     EQU $cbed ; second spawn parameter
-DEF wCranky_Ammo           EQU $cbee ; shots left; B reloads
-DEF wCranky_AmmoMax        EQU $cbef ; a full load
+DEF wCranky_Ammo           EQU $cbee ; shots left; A fires, B reloads
+DEF wCranky_AmmoPicture    EQU $cbef ; ammunition picture shown: 0 full, one more with every shot
 DEF wCranky_ActorsUp       EQU $cbf0 ; actors on screen
 DEF wCranky_Score          EQU $cbf1 ; (3 bytes) score, one decimal digit a byte, highest first
 DEF wCranky_ScoreFlash     EQU $cbf4 ; (3 bytes) frames each score digit flashes after a change
 DEF wCranky_TargetsUp      EQU $cbf7 ; bit per target standing
 DEF wCranky_AmmoTile       EQU $cbf8 ; first tile of the ammunition icon
-DEF wCranky_Result         EQU $cbf9 ; value returned to the menus when the game ends
+DEF wCranky_LivesLeft      EQU $cbf9 ; how many misses are left; the game is lost at 0. Also given back to the menus
 DEF wCranky_BuddyCounts    EQU $cbfa ; (2 bytes) Buddies Beware: buddies spawned
 DEF wCranky_Wanted         EQU $cbfc ; (11 bytes) Wanted: the suspect, poster and spawn state
 DEF wCranky_Ending         EQU $cc07 ; the end effect has started
@@ -353,23 +353,23 @@ DEF hCranky_LinkTimer      EQU $ffcf
 DEF hCranky_LinkSending    EQU $ffd0
 DEF hCranky_LinkGotByte    EQU $ffd1 ; set by the serial handler
 DEF hCranky_LinkRole       EQU $ffd3 ; $66 or $bb
-DEF hCranky_LinkMode       EQU $ffd4 ; $bb while playing by link
+DEF hCranky_LinkMode       EQU $ffd4 ; link role: $66 or $bb; $66 in a one-player game
 DEF hCranky_LinkReceivePos EQU $ffd6 ; (2 bytes) where the next packet goes
 DEF hCranky_LinkDelay      EQU $ffd8
 
 ; Funky's Fishing (banks $50-$52)
 DEF wFishing_OAMBuffer     EQU $c800 ; (160 bytes) sprites built during the frame (Fishing_CopyOAM)
-DEF wFishing_LinkFrameIn   EQU $c8a0 ; frame number in the last packet from the other Game Boy
-DEF wFishing_LinkFrameOut  EQU $c8a1 ; frame number sent
+DEF wFishing_LinkReadPos   EQU $c8a0 ; offset in wFishing_LinkBuffer of the next packet to read
+DEF wFishing_LinkWritePos  EQU $c8a1 ; offset in wFishing_LinkBuffer where the next packet is stored
 DEF wFishing_LinkTimeout   EQU $c8a2 ; frames left to wait for the other Game Boy ($1e)
 DEF wFishing_PacketApplied EQU $c8a3 ; set to 1 when a packet from the other Game Boy has been applied; nothing reads it
 DEF wFishing_TileBufferHalf EQU $c8a4 ; which half of the sprite tile buffer is streamed to VRAM by HDMA
-DEF wFishing_PauseCursor   EQU $c8a5 ; pause menu option (CONTINUE, QUIT?)
-DEF wFishing_PauseConfirm  EQU $c8a6 ; QUIT? answer
+DEF wFishing_PausePage     EQU $c8a5 ; pause menu page: 0 CONTINUE / QUIT, 1 QUIT? YES / NO
+DEF wFishing_PauseLine     EQU $c8a6 ; line selected on that page (0 or 1)
 DEF wFishing_PartnerPaused EQU $c8a9 ; the other player has paused
 DEF wFishing_SamplePlaying EQU $c8aa ; set after Fishing_PlaySample starts a speech sample, cleared when it ends
 DEF wFishing_BGRGB         EQU $c9a0 ; (96 bytes) BG palettes as R, G, B bytes, for fades (Fishing_UnpackPalettes)
-DEF wFishing_LinkBuffer    EQU $ca00 ; (256 bytes) bytes received from the other Game Boy, stored by frame number (wFishing_LinkFrameOut)
+DEF wFishing_LinkBuffer    EQU $ca00 ; (256 bytes) ring of the last 16 packets received (wFishing_LinkReadPos, wFishing_LinkWritePos)
 DEF wSerialHandlerAddr     EQU $cffb ; address part of wSerialTrampoline: Funky's Fishing writes $CB00 (Fishing_SerialHandler) here; the jp opcode before it is written by FE_WriteJumpSlot while the link is set up
 DEF wFishing_BGPalettes    EQU $d800 ; (128 bytes) palettes a fade goes to: BG, then OBJ at $d880
 DEF wFishing_OBJPalettes   EQU $d880 ; (128 bytes) 
@@ -391,8 +391,8 @@ DEF wFishing_HookY         EQU $dd78
 DEF wFishing_HookTargetX   EQU $dd79 ; where the line is reeled in to
 DEF wFishing_HookXSpeed    EQU $dd7a ; (2 bytes) 
 DEF wFishing_HookYSpeed    EQU $dd7c ; (2 bytes) 
-DEF wFishing_Reeling       EQU $dd7e ; set while the hook is reeled in
-DEF wFishing_HookInWater   EQU $dd7f
+DEF wFishing_HookGoingLeft EQU $dd7e ; 1 while the hook moves left towards wFishing_HookTargetX, 0 right
+DEF wFishing_HookGoingUp   EQU $dd7f ; 1 while the hook goes up, 0 down
 DEF wFishing_HookState     EQU $dd80 ; 0 while the hook rides on the rod, 1 once the line is cast and the hook moves on its own
 DEF wFishing_KongAnim      EQU $dd81 ; (12 bytes) Donkey Kong's animation (Fishing_SetAnim): +8 x, +$a y
 DEF wFishing_EnguardeAnim  EQU $dd8d ; (12 bytes) the animation of Enguarde, whom he rides
@@ -409,7 +409,7 @@ DEF wFishing_HookedCount   EQU $de8c
 DEF wFishing_Catch         EQU $de8d ; (8 bytes) kinds of the fish in this catch; $ff = none
 DEF wFishing_CatchCount    EQU $de95
 DEF wFishing_CatchByKind   EQU $de96 ; (5 bytes) fish of each kind in this catch, for combos
-DEF wFishing_Score         EQU $de9b ; (4 bytes) score, two digits a byte, lowest byte first (Fishing_CheckScore5Million compares its top three bytes with 5,000,000)
+DEF wFishing_Score         EQU $de9b ; (4 bytes) score, two digits a byte, lowest byte first (Fishing_CheckScore5Million compares all four bytes with 5,000,000)
 DEF wFishing_ScoreDigits   EQU $de9f ; (4 bytes) score digits being drawn
 DEF wFishing_PointsToAdd   EQU $dea3
 DEF wFishing_PartnerScore  EQU $dea4 ; (5 bytes) link play: the other player's score (and a flag before it)
@@ -419,10 +419,10 @@ DEF wFishing_PartnerMeter  EQU $deb2 ; link play: the other player's meter
 DEF wFishing_MeterStart    EQU $deb3 ; the meter's value at the start of the level
 DEF wFishing_MeterRow      EQU $deb4 ; (10 bytes) tiles of the meter
 DEF wFishing_PartnerMeterRow EQU $debe ; (10 bytes) 
-DEF wFishing_WaterScroll   EQU $dec8 ; (6 bytes) water scroll positions and speeds (Fishing_ScrollWater)
-DEF wFishing_LinkPacketIn  EQU $dece ; set when a packet has arrived
+DEF wFishing_CatchArea     EQU $dec8 ; (6 bytes) rectangle that moves with the scrolling water (Fishing_ScrollWater), tested with Fishing_IsInRect: left and right edge (words), the top it starts from, the top now
+DEF wFishing_LinkPauseIn   EQU $dece ; set by a packet that starts with $bd: the other player has paused
 DEF wFishing_PauseFade     EQU $ded0
-DEF wFishing_PauseTextPos  EQU $ded1 ; (2 bytes) 
+DEF wFishing_PauseTextPalettes EQU $ded1 ; (2 bytes) object palettes of the pause text: 5, and 1 for the line selected
 DEF wFishing_Unused_ded3   EQU $ded3 ; (2 bytes) set by Fishing_InitPause, never read
 DEF wFishing_MeterTimer    EQU $ded5
 DEF wFishing_LevelMeter    EQU $ded6 ; meter value the level starts with
@@ -445,22 +445,22 @@ DEF wFishing_EndState      EQU $df10 ; (5 bytes) end of the game: who finished, 
 DEF wFishing_WaterAnim     EQU $df15 ; (9 bytes) water tile animation (Fishing_AnimateWater)
 DEF wFishing_PauseWindow   EQU $df1e ; (12 bytes) pause window size and position
 DEF wFishing_PauseText     EQU $df2a ; (66 bytes) the pause menu's lines, $0b bytes each
-DEF wFishing_PauseCursorPos EQU $df6c ; (2 bytes) 
+DEF wFishing_PauseLineOAM  EQU $df6c ; (2 bytes) OAM offset of the first sprite of each line
 DEF wFishing_PauseTextInfo EQU $df6e ; (6 bytes) 
-DEF wFishing_Unused_df74   EQU $df74 ; (2 bytes) cleared by Fishing_Init, never read
+DEF wFishing_Unused_df74   EQU $df74 ; (2 bytes) set by Fishing_Init (1 and 4, or 1 and 6 in the one-player game), never read
 DEF wFishing_Fanfare       EQU $df76 ; a fanfare is playing (Fishing_StartFanfare)
 DEF wFishing_Reached5Million EQU $df77 ; the score has passed 5,000,000
 DEF wFishing_SpawnTimer    EQU $df78 ; (3 bytes) frames to the next fish, and how many may swim
 DEF wFishing_PartnerState  EQU $df7b ; link play: the other player's state
-DEF hFishing_LinkOut       EQU $ff8a ; (16 bytes) packet sent to the other Game Boy
-DEF hFishing_LinkInA       EQU $ff9a ; (16 bytes) packet received; checksum in its last word
-DEF hFishing_LinkInB       EQU $ffaa ; (16 bytes) second receive buffer
+DEF hFishing_LinkIn        EQU $ff8a ; (16 bytes) bytes arriving from the other Game Boy; Fishing_LinkStoreReceived copies them to wFishing_LinkBuffer
+DEF hFishing_LinkOutA      EQU $ff9a ; (16 bytes) packet to send (Fishing_LinkSendState); checksum in its last word
+DEF hFishing_LinkOutB      EQU $ffaa ; (16 bytes) second packet to send: one is built while the other is sent
 DEF hFishing_LinkLength    EQU $ffba ; bytes in a packet ($10)
-DEF hFishing_LinkPos       EQU $ffbb ; low byte of the next byte to send
+DEF hFishing_LinkPos       EQU $ffbb ; low byte of the address of the next byte to send or store
 DEF hFishing_LinkLeft      EQU $ffbc ; bytes left
 DEF hFishing_LinkRetries   EQU $ffbd
 DEF hFishing_LinkFlags     EQU $ffbe
-DEF hFishing_LinkBuffer    EQU $ffbf ; receive buffer in use (0 or 1)
+DEF hFishing_LinkBuffer    EQU $ffbf ; send buffer in use: 0 hFishing_LinkOutA, 1 hFishing_LinkOutB
 DEF hFishing_SerialDone    EQU $ffc0 ; set by Fishing_SerialHandler
 DEF hFishing_LinkRole      EQU $ffc2 ; b given to Fishing_Start: $ff one player, else the link side
 DEF hFishing_LinkRole2     EQU $ffc3 ; $bb on one side of the link

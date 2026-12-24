@@ -167,7 +167,7 @@ DEF STICKER_NUMBER       EQU $2e ; sticker 1-3 of the world
 DEF STICKER_BUNCH_NUMBER EQU $2f ; sticker 1-3 of the world it hides
 
 ; KONG_LETTER: a KONG letter; also the fields of FLYING
-DEF LETTER_BIT           EQU $2e ; bit of the letter: $10 K, $20 O, $40 N, $80 G
+DEF LETTER_BIT           EQU $2e ; bit of the letter: $10 K, $20 O, $40 N, $80 G; $01, $02, $04, $08 in the letters of the other two sets
 
 ; TOKEN: an animal token
 DEF TOKEN_UNREAD         EQU $2e ; always 8; nothing reads it
@@ -181,7 +181,7 @@ DEF BUNCH_TIMER          EQU $2f ; frames until the next banana flies off
 
 ; BALLOON: an extra life balloon; also the fields of FLYING
 DEF BALLOON_LIVES        EQU $2e ; lives it gives
-DEF BALLOON_FLAG         EQU $35 ; level flag that must be set for it to appear; 0 = none
+DEF BALLOON_FLAG         EQU $35 ; level flag: once it is set the balloon has been taken and is deleted; 0 = none
 
 ; FUEL_BARREL: a fuel barrel
 DEF FUEL_AMOUNT          EQU $2e ; (word) fuel it adds to wLevelTimer

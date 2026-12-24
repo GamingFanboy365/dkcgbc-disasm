@@ -478,12 +478,12 @@ VeryGnawty_Hit::
 	add hl, bc
 	ld a, [hl]
 	sub $05
-	ld de, $4192
+	ld de, VeryGnawty
 	jr c, .set_handler
 	ld hl, wObjects + GNAWTY_ANGRY_HOPS
 	add hl, bc
 	ld [hl], a
-	ld de, $4319
+	ld de, VeryGnawty_AngryHop
 .set_handler:
 	ld hl, wObjects + OBJ_HANDLER
 	add hl, bc
@@ -583,9 +583,9 @@ VeryGnawty_AngryLand::
 	ld hl, wObjects + GNAWTY_ANGRY_HOPS
 	add hl, bc
 	dec [hl]
-	ld de, $4319
+	ld de, VeryGnawty_AngryHop
 	jr nz, .set_handler
-	ld de, $4192
+	ld de, VeryGnawty
 .set_handler:
 	ld hl, wObjects + OBJ_HANDLER
 	add hl, bc
@@ -730,11 +730,11 @@ MasterNecky_Enter::
 	inc [hl]
 	ld a, [hl]
 	cp $70
-	call z, VeryGnawty_ApplyHitList
+	call z, MasterNecky_StartSpit
 	jp MasterNecky_Bob
 
 
-VeryGnawty_ApplyHitList::
+MasterNecky_StartSpit::
 	ld hl, ObjInit_MasterNecky_Spit
 	call ApplyObjInit
 	ret
@@ -849,7 +849,7 @@ MasterNecky_AfterSpit::
 	jr MasterNecky_Bob
 
 .spit_again:
-	call VeryGnawty_ApplyHitList
+	call MasterNecky_StartSpit
 	jr MasterNecky_Bob
 
 
@@ -1508,9 +1508,9 @@ DumbDrum_Rise::
 	ld hl, wObjects + DUMB_DRUM_COUNT
 	add hl, bc
 	dec [hl]
-	ld de, $48bb
+	ld de, DumbDrum_AimAtPlayer
 	jr nz, .set_handler
-	ld de, $497c
+	ld de, DumbDrum_BeginSpawn
 .set_handler:
 	ld hl, wObjects + OBJ_HANDLER
 	add hl, bc
@@ -2362,7 +2362,7 @@ KingKRool_Hopping::
 .set_ball_count:
 	inc l
 	ld [hl], $08
-.hop:
+.drop_cannonball:
 	ld hl, wObjects + K_ROOL_TIMER
 	add hl, bc
 	ld [hl], $28
@@ -2407,7 +2407,7 @@ KingKRool_HopPause::
 	ld hl, wObjects + K_ROOL_TIMER
 	add hl, bc
 	dec [hl]
-	jr z, KingKRool_Hopping.hop
+	jr z, KingKRool_Hopping.drop_cannonball
 	call AnimateObject
 	jp NextObject
 
@@ -2519,9 +2519,9 @@ KingKRool_ThrowPause::
 	ld [hl], $fb
 	ld hl, wObjects + OBJ_HANDLER
 	add hl, bc
-	ld [hl], LOW(KingKRool_TurnAtEdge)
+	ld [hl], LOW(KingKRool_JumpBetweenThrows)
 	inc l
-	ld [hl], HIGH(KingKRool_TurnAtEdge)
+	ld [hl], HIGH(KingKRool_JumpBetweenThrows)
 	ld hl, wObjects + OBJ_ANIM
 	add hl, bc
 	ld [hl], LOW(Anim_KingKRool_Hop_1)
@@ -2539,7 +2539,7 @@ KingKRool_ThrowPause::
 WordTable_KingKRool_ThrowPause::
 	dw $0300, $0280, $0200
 
-KingKRool_TurnAtEdge::
+KingKRool_JumpBetweenThrows::
 	ld hl, wObjects + OBJ_X
 	add hl, bc
 	ld a, [hli]
@@ -2591,11 +2591,11 @@ KingKRool_TurnAtEdge::
 	ld [hl], $01
 	ld hl, wObjects + OBJ_HANDLER
 	add hl, bc
-	ld [hl], LOW(KingKRool_RunAcross)
+	ld [hl], LOW(KingKRool_LandAfterTurn)
 	inc l
-	ld [hl], HIGH(KingKRool_RunAcross)
+	ld [hl], HIGH(KingKRool_LandAfterTurn)
 
-KingKRool_RunAcross::
+KingKRool_LandAfterTurn::
 	ld hl, wObjects + OBJ_GROUND_DIST + 1
 	add hl, bc
 	ld a, [hl]
@@ -2689,9 +2689,9 @@ KingKRool_Defeated::
 	pop bc
 	ld a, [wKongs]
 	rrca
-	ld de, $431b
+	ld de, Anim_Player_ExitAfterJingle_1
 	jr nc, .set_kong_anim
-	ld de, $4697
+	ld de, Anim_Player_ExitAfterJingle_7
 .set_kong_anim:
 	ld hl, wPlayer + OBJ_ANIM
 	ld [hl], e
@@ -4131,7 +4131,7 @@ ObjInit_Barrel_6::
 	obj_word OBJ_HANDLER, Obj_Idle
 	obj_word OBJ_TOUCH_HANDLER, Barrel_Touch
 	obj_byte OBJ_FLAGS, $15
-	obj_word OBJ_FRAME, Frame_SpawnCollectedBanana_28
+	obj_word OBJ_FRAME, Frame_Barrel_1
 	obj_byte OBJ_PALETTE, $01
 	obj_byte OBJ_LAYER, $02
 	obj_byte OBJ_COLLISION, $08
@@ -4350,7 +4350,7 @@ RunKritterScript::
 
 .turn_round:
 	push hl
-	call Player_ReverseX
+	call Obj_ReverseX
 	pop hl
 	jr .next_command
 
@@ -4554,7 +4554,7 @@ Kritter_Jumping::
 	ld hl, wObjects + OBJ_CONTACT
 	add hl, bc
 	bit 1, [hl]
-	call nz, Player_ReverseX
+	call nz, Obj_ReverseX
 	ld hl, wObjects + OBJ_ANIM_FLAGS
 	add hl, bc
 	bit 7, [hl]
@@ -4663,7 +4663,7 @@ Kritter_Jump_Loop::
 	jp NextObject
 
 
-Player_ReverseX::
+Obj_ReverseX::
 	ld hl, wObjects + OBJ_XVEL
 	call NegateObjectWord
 	ld hl, wObjects + OBJ_TARGET_XVEL
@@ -4760,7 +4760,7 @@ Zinger_Move2_Loop::
 	ld hl, wObjects + ZINGER_ANGLE_A
 	add hl, bc
 	cp [hl]
-	ld hl, wPlayer + OBJ_TARGET_YVEL
+	ld hl, wObjects + OBJ_TARGET_YVEL
 	call z, NegateObjectWord
 	jr .set_position
 
@@ -4768,7 +4768,7 @@ Zinger_Move2_Loop::
 	ld hl, wObjects + ZINGER_ANGLE_B
 	add hl, bc
 	cp [hl]
-	ld hl, wPlayer + OBJ_TARGET_YVEL
+	ld hl, wObjects + OBJ_TARGET_YVEL
 	call z, NegateObjectWord
 .set_position:
 	rst_farcall SetOrbitPosition
@@ -5050,7 +5050,7 @@ Rope_Held::
 	ld hl, wObjects + OBJ_ANIM_WORD + 1
 	add hl, bc
 	bit 0, [hl]
-	call nz, CheckObjectOnScreen
+	call nz, DrawRope
 	ldh a, [hObjectRunMask]
 	and $02
 	jp nz, NextObject
@@ -5066,7 +5066,7 @@ Rope::
 	ld hl, wObjects + OBJ_ANIM_WORD + 1
 	add hl, bc
 	bit 0, [hl]
-	call nz, CheckObjectOnScreen
+	call nz, DrawRope
 	ldh a, [hObjectRunMask]
 	and $02
 	jp nz, NextObject
@@ -5173,7 +5173,7 @@ Rope_Released::
 	ld hl, wObjects + OBJ_ANIM_WORD + 1
 	add hl, bc
 	bit 0, [hl]
-	call nz, CheckObjectOnScreen
+	call nz, DrawRope
 	ldh a, [hObjectRunMask]
 	and $02
 	jp nz, NextObject
@@ -6817,9 +6817,9 @@ RunMankyKongScript::
 	ld [hl], a
 	ld hl, wObjects + OBJ_HANDLER
 	add hl, bc
-	ld [hl], LOW(MankyKong_Throw)
+	ld [hl], LOW(MankyKong_Wait)
 	inc l
-	ld [hl], HIGH(MankyKong_Throw)
+	ld [hl], HIGH(MankyKong_Wait)
 	pop hl
 	jr .store_script_pos
 
@@ -6836,7 +6836,7 @@ RunMankyKongScript::
 	ld a, e
 	ld [hli], a
 	ld [hl], d
-	ld hl, ObjInit_Mincer
+	ld hl, ObjInit_MankyKong_Throw
 	call ApplyObjInit
 	ld hl, wObjects + MANKY_OPTIONS
 	add hl, bc
@@ -6906,10 +6906,10 @@ ObjInit_MankyBarrel::
 	obj_byte OBJ_KIND, $0c
 	obj_end
 
-ObjInit_Mincer::
-	obj_byte OBJ_BANK, BANK(Mincer)
-	obj_word OBJ_HANDLER, Mincer
-	obj_word OBJ_ANIM, Anim_Mincer_1
+ObjInit_MankyKong_Throw::
+	obj_byte OBJ_BANK, BANK(MankyKong_Throw)
+	obj_word OBJ_HANDLER, MankyKong_Throw
+	obj_word OBJ_ANIM, Anim_MankyKong_Throw
 	obj_byte OBJ_ANIM_FLAGS, $80
 	obj_end
 
@@ -6919,7 +6919,7 @@ MankyKong::
 	jp NextObject
 
 
-Mincer::
+MankyKong_Throw::
 	ld hl, wObjects + OBJ_ANIM_FLAGS
 	add hl, bc
 	ld a, [hl]
@@ -6944,16 +6944,16 @@ Mincer::
 	ld [hl], a
 	ld hl, wObjects + OBJ_ANIM
 	add hl, de
-	ld [hl], LOW(Anim_Mincer_2)
+	ld [hl], LOW(Anim_Barrel_Roll)
 	inc l
-	ld [hl], HIGH(Anim_Mincer_2)
+	ld [hl], HIGH(Anim_Barrel_Roll)
 	ld hl, wObjects + OBJ_BANK
 	add hl, de
 	ld [hl], $0a
 	inc l
-	ld [hl], LOW(Mincer_Fall)
+	ld [hl], LOW(MankyBarrel_Rolling)
 	inc l
-	ld [hl], HIGH(Mincer_Fall)
+	ld [hl], HIGH(MankyBarrel_Rolling)
 	ld hl, wObjects + OBJ_COLLISION
 	add hl, de
 	ld [hl], $04
@@ -6990,7 +6990,7 @@ Mincer::
 	jp NextObject
 
 
-MankyKong_Throw::
+MankyKong_Wait::
 	ld hl, wObjects + MANKY_TIMER
 	add hl, bc
 	dec [hl]
@@ -7019,7 +7019,7 @@ MankyKong_RemoveBarrel::
 	ret
 
 
-Mincer_Fall::
+MankyBarrel_Rolling::
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
@@ -7108,7 +7108,7 @@ RunCroctopusScript::
 	ld [hl], LOW(Croctopus_Stopped)
 	inc l
 	ld [hl], HIGH(Croctopus_Stopped)
-	call Croctopus_SetMoveAnim
+	call Croctopus_SetRestAnim
 	ld hl, $0000
 	jr .store_script_pos
 
@@ -7119,7 +7119,7 @@ RunCroctopusScript::
 	ld [hl], LOW(Croctopus_WaitForPlayer)
 	inc l
 	ld [hl], HIGH(Croctopus_WaitForPlayer)
-	call Croctopus_SetMoveAnim
+	call Croctopus_SetRestAnim
 	pop hl
 	jr .store_script_pos
 
@@ -7148,7 +7148,7 @@ Croctopus_SetSpinAnim::
 	ret
 
 
-Croctopus_SetMoveAnim::
+Croctopus_SetRestAnim::
 	ld hl, wObjects + OBJ_ANIM_FLAGS
 	add hl, bc
 	ld a, $00
@@ -7157,9 +7157,9 @@ Croctopus_SetMoveAnim::
 	ld [hl], a
 	ld hl, wObjects + OBJ_ANIM
 	add hl, bc
-	ld [hl], LOW(Anim_Croctopus_SetMoveAnim_1)
+	ld [hl], LOW(Anim_Croctopus_Rest_1)
 	inc l
-	ld [hl], HIGH(Anim_Croctopus_SetMoveAnim_1)
+	ld [hl], HIGH(Anim_Croctopus_Rest_1)
 	ret
 
 
@@ -7399,11 +7399,11 @@ StopGoTimer::
 	jp NextObject
 
 .red_palettes:
-	ld de, $4657
+	ld de, BGPaletteSet_10
 	jr .load_palettes
 
 .green_palettes:
-	ld de, $4617
+	ld de, BGPaletteSet_0F
 .load_palettes:
 	call LoadBGPaletteSet
 	ld a, [wPaletteUpdate]
@@ -8323,7 +8323,7 @@ ObjScript_Necky_ThrowNuts_2_Sub::
 	db $03 ; jump (Necky_Throw)
 	dw $0300
 	db $01, $14 ; wait
-	db $02 ; animation Anim_04_4a0d
+	db $02 ; animation Anim_RunNeckyScript_1
 	db $01, $32 ; wait
 	db $00 ; jump
 	dw ObjScript_Necky_ThrowNuts_2_Sub
@@ -8332,7 +8332,7 @@ ObjScript_Necky_ThrowNuts_3_Sub::
 	db $03 ; jump (Necky_Throw) -- RunNeckyScript
 	dw $0000
 	db $01, $14 ; wait
-	db $02 ; animation Anim_04_4a0d
+	db $02 ; animation Anim_RunNeckyScript_1
 	db $01, $1e ; wait
 	db $00 ; jump
 	dw ObjScript_Necky_ThrowNuts_3_Sub
@@ -8341,63 +8341,63 @@ ObjScript_Necky_ThrowNuts_4_Sub::
 	db $03 ; jump (Necky_Throw) -- RunNeckyScript
 	dw $0300
 	db $01, $14 ; wait
-	db $02 ; animation Anim_04_4a0d
+	db $02 ; animation Anim_RunNeckyScript_1
 	db $01, $1e ; wait
 	db $00 ; jump
 	dw ObjScript_Necky_ThrowNuts_4_Sub
 
 ObjScript_Clambo_2_Sub::
-	db $02 ; animation Anim_04_4ce3 -- RunClamboScript
+	db $02 ; animation Anim_RunClamboScript_3 -- RunClamboScript
 	db $01, $28 ; wait
 	db $04 ; throw: x speed, y speed
 	dw $ff00, $ff00
 	db $04 ; throw: x speed, y speed
 	dw $0100, $ff00
 	db $01, $28 ; wait
-	db $03 ; animation Anim_04_4cc7
+	db $03 ; animation Anim_RunClamboScript_1
 	db $01, $28 ; wait
 	db $00 ; jump
 	dw ObjScript_Clambo_2_Sub
 
 ObjScript_Clambo_3_Sub::
-	db $02 ; animation Anim_04_4ce3 -- RunClamboScript
+	db $02 ; animation Anim_RunClamboScript_3 -- RunClamboScript
 	db $01, $28 ; wait
 	db $04 ; throw: x speed, y speed
 	dw $ff00, $ff00
 	db $01, $28 ; wait
-	db $03 ; animation Anim_04_4cc7
+	db $03 ; animation Anim_RunClamboScript_1
 	db $01, $28 ; wait
 	db $00 ; jump
 	dw ObjScript_Clambo_3_Sub
 
 ObjScript_Clambo_4_Sub::
-	db $02 ; animation Anim_04_4ce3 -- RunClamboScript
+	db $02 ; animation Anim_RunClamboScript_3 -- RunClamboScript
 	db $01, $28 ; wait
 	db $04 ; throw: x speed, y speed
 	dw $0100, $ff00
 	db $04 ; throw: x speed, y speed
 	dw $0100, $0100
 	db $01, $28 ; wait
-	db $03 ; animation Anim_04_4cc7
+	db $03 ; animation Anim_RunClamboScript_1
 	db $01, $28 ; wait
 	db $00 ; jump
 	dw ObjScript_Clambo_4_Sub
 
 ObjScript_Clambo_5_Sub::
-	db $02 ; animation Anim_04_4ce3 -- RunClamboScript
+	db $02 ; animation Anim_RunClamboScript_3 -- RunClamboScript
 	db $01, $28 ; wait
 	db $04 ; throw: x speed, y speed
 	dw $ff00, $ff00
 	db $04 ; throw: x speed, y speed
 	dw $ff00, $0100
 	db $01, $28 ; wait
-	db $03 ; animation Anim_04_4cc7
+	db $03 ; animation Anim_RunClamboScript_1
 	db $01, $28 ; wait
 	db $00 ; jump
 	dw ObjScript_Clambo_5_Sub
 
 ObjScript_Clambo_6_Sub::
-	db $02 ; animation Anim_04_4ce3 -- RunClamboScript
+	db $02 ; animation Anim_RunClamboScript_3 -- RunClamboScript
 	db $01, $28 ; wait
 	db $04 ; throw: x speed, y speed
 	dw $0100, $0000
@@ -8406,35 +8406,35 @@ ObjScript_Clambo_6_Sub::
 	db $04 ; throw: x speed, y speed
 	dw $ff00, $0000
 	db $01, $28 ; wait
-	db $03 ; animation Anim_04_4cc7
+	db $03 ; animation Anim_RunClamboScript_1
 	db $01, $28 ; wait
 	db $00 ; jump
 	dw ObjScript_Clambo_6_Sub
 
 ObjScript_Clambo_9_Sub::
-	db $02 ; animation Anim_04_4ce3 -- RunClamboScript
+	db $02 ; animation Anim_RunClamboScript_3 -- RunClamboScript
 	db $01, $28 ; wait
 	db $04 ; throw: x speed, y speed
 	dw $0100, $0000
 	db $01, $28 ; wait
-	db $03 ; animation Anim_04_4cc7
+	db $03 ; animation Anim_RunClamboScript_1
 	db $01, $28 ; wait
 	db $00 ; jump
 	dw ObjScript_Clambo_9_Sub
 
 ObjScript_Clambo_10_Sub::
-	db $02 ; animation Anim_04_4ce3 -- RunClamboScript
+	db $02 ; animation Anim_RunClamboScript_3 -- RunClamboScript
 	db $01, $28 ; wait
 	db $04 ; throw: x speed, y speed
 	dw $ff00, $0000
 	db $01, $28 ; wait
-	db $03 ; animation Anim_04_4cc7
+	db $03 ; animation Anim_RunClamboScript_1
 	db $01, $28 ; wait
 	db $00 ; jump
 	dw ObjScript_Clambo_10_Sub
 
 ObjScript_Clambo_7_Sub::
-	db $02 ; animation Anim_04_4ce3 -- RunClamboScript
+	db $02 ; animation Anim_RunClamboScript_3 -- RunClamboScript
 	db $01, $28 ; wait
 	db $04 ; throw: x speed, y speed
 	dw $ff00, $ff00
@@ -8447,13 +8447,13 @@ ObjScript_Clambo_7_Sub::
 	db $04 ; throw: x speed, y speed
 	dw $0100, $ff00
 	db $01, $5a ; wait
-	db $03 ; animation Anim_04_4cc7
+	db $03 ; animation Anim_RunClamboScript_1
 	db $01, $32 ; wait
 	db $00 ; jump
 	dw ObjScript_Clambo_7_Sub
 
 ObjScript_Clambo_8_Sub::
-	db $02 ; animation Anim_04_4ce3 -- RunClamboScript
+	db $02 ; animation Anim_RunClamboScript_3 -- RunClamboScript
 	db $01, $28 ; wait
 	db $04 ; throw: x speed, y speed
 	dw $ff00, $0100
@@ -8466,13 +8466,13 @@ ObjScript_Clambo_8_Sub::
 	db $04 ; throw: x speed, y speed
 	dw $0100, $0100
 	db $01, $5a ; wait
-	db $03 ; animation Anim_04_4cc7
+	db $03 ; animation Anim_RunClamboScript_1
 	db $01, $32 ; wait
 	db $00 ; jump
 	dw ObjScript_Clambo_8_Sub
 
 ObjScript_Kritter_Walk_5_Sub::
-	db $02, $ff ; walk (Anim_04_4947) -- RunKritterScript
+	db $02, $ff ; walk (Anim_RunKritterScript_1) -- RunKritterScript
 	db $00 ; jump
 	dw ObjScript_Kritter_Walk_5_Sub
 
@@ -8513,14 +8513,14 @@ ObjScript_Kritter_Unused_1::
 	dw ObjScript_Kritter_Unused_1
 
 ObjScript_Kritter_Walk_11_Sub::
-	db $02, $1e ; walk (Anim_04_4947) -- RunKritterScript
+	db $02, $1e ; walk (Anim_RunKritterScript_1) -- RunKritterScript
 	db $03 ; move (Kritter_JumpStart)
 	dw $fbb0
 	db $00 ; jump
 	dw ObjScript_Kritter_Walk_11_Sub
 
 ObjScript_Kritter_Unused_2::
-	db $02, $32 ; walk (Anim_04_4947) -- RunKritterScript (no object list points here)
+	db $02, $32 ; walk (Anim_RunKritterScript_1) -- RunKritterScript (no object list points here)
 	db $03 ; move (Kritter_JumpStart)
 	dw $fcb0
 	db $00 ; jump
@@ -9281,42 +9281,42 @@ ObjInit_Army_2::
 
 ObjScript_OilDrum_1_Sub::
 	db $06 ; set DRUM_OPTIONS bit 7 -- OilDrum_RunScript
-	db $04, $49 ; animation (ObjInit_0a_7285)
+	db $04, $49 ; animation (ObjInit_OilDrum_Wait_1)
 	db $07 ; clear DRUM_OPTIONS bit 7
-	db $03 ; animation (ObjInit_0a_726f)
-	db $05, $49 ; animation (ObjInit_0a_7290)
+	db $03 ; animation (ObjInit_OilDrum_Burn_1)
+	db $05, $49 ; animation (ObjInit_OilDrum_Wait_2)
 	db $08 ; sound $94
-	db $02 ; animation (ObjInit_0a_727a)
+	db $02 ; animation (ObjInit_OilDrum_Burn_2)
 	db $00 ; jump
 	dw ObjScript_OilDrum_1_Sub
 
 ObjScript_OilDrum_2_Sub::
 	db $09 ; sound $9a -- OilDrum_RunScript
-	db $02 ; animation (ObjInit_0a_727a)
+	db $02 ; animation (ObjInit_OilDrum_Burn_2)
 	db $06 ; set DRUM_OPTIONS bit 7
-	db $03 ; animation (ObjInit_0a_726f)
-	db $02 ; animation (ObjInit_0a_727a)
-	db $03 ; animation (ObjInit_0a_726f)
-	db $02 ; animation (ObjInit_0a_727a)
-	db $04, $27 ; animation (ObjInit_0a_7285)
+	db $03 ; animation (ObjInit_OilDrum_Burn_1)
+	db $02 ; animation (ObjInit_OilDrum_Burn_2)
+	db $03 ; animation (ObjInit_OilDrum_Burn_1)
+	db $02 ; animation (ObjInit_OilDrum_Burn_2)
+	db $04, $27 ; animation (ObjInit_OilDrum_Wait_1)
 	db $07 ; clear DRUM_OPTIONS bit 7
-	db $03 ; animation (ObjInit_0a_726f)
-	db $05, $40 ; animation (ObjInit_0a_7290)
+	db $03 ; animation (ObjInit_OilDrum_Burn_1)
+	db $05, $40 ; animation (ObjInit_OilDrum_Wait_2)
 	db $00 ; jump
 	dw ObjScript_OilDrum_2_Sub
 
 ObjScript_OilDrum_4_Sub::
-	db $02 ; animation (ObjInit_0a_727a) -- OilDrum_RunScript
-	db $04, $27 ; animation (ObjInit_0a_7285)
+	db $02 ; animation (ObjInit_OilDrum_Burn_2) -- OilDrum_RunScript
+	db $04, $27 ; animation (ObjInit_OilDrum_Wait_1)
 	db $07 ; clear DRUM_OPTIONS bit 7
-	db $03 ; animation (ObjInit_0a_726f)
-	db $05, $40 ; animation (ObjInit_0a_7290)
+	db $03 ; animation (ObjInit_OilDrum_Burn_1)
+	db $05, $40 ; animation (ObjInit_OilDrum_Wait_2)
 	db $09 ; sound $9a
-	db $02 ; animation (ObjInit_0a_727a)
+	db $02 ; animation (ObjInit_OilDrum_Burn_2)
 	db $06 ; set DRUM_OPTIONS bit 7
-	db $03 ; animation (ObjInit_0a_726f)
-	db $02 ; animation (ObjInit_0a_727a)
-	db $03 ; animation (ObjInit_0a_726f)
+	db $03 ; animation (ObjInit_OilDrum_Burn_1)
+	db $02 ; animation (ObjInit_OilDrum_Burn_2)
+	db $03 ; animation (ObjInit_OilDrum_Burn_1)
 	db $00 ; jump
 	dw ObjScript_OilDrum_4_Sub
 
@@ -9428,7 +9428,7 @@ ObjScript_TrackPlatform_Wait_2_Sub::
 	db $03 ; x to go to
 	dw $13b2
 	db $02 ; yield
-	db $06 ; fall (ObjInit_0a_66f8)
+	db $06 ; fall (ObjInit_ArrowPlatform_Fall_2)
 
 ObjScript_TrackPlatform_Wait_3_Sub::
 	db $05 ; speed -- Platform_RunScript
@@ -9569,7 +9569,7 @@ ObjScript_TrackPlatform_Wait_3_Sub::
 	db $03 ; x to go to
 	dw $2d3f
 	db $02 ; yield
-	db $06 ; fall (ObjInit_0a_66f8)
+	db $06 ; fall (ObjInit_ArrowPlatform_Fall_2)
 
 ObjScript_TrackPlatform_Wait_4_Sub::
 	db $05 ; speed -- Platform_RunScript

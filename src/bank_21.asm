@@ -174,16 +174,16 @@ FrameTiles_Gnawty_7::
 FrameTiles_Gnawty_8::
 	INCBIN "gfx/frames/21/68a0.2bpp"
 
-FrameTiles_SpawnCollectedBanana_1::
+FrameTiles_Barrel_2::
 	INCBIN "gfx/frames/21/6960.2bpp"
 
-FrameTiles_SpawnCollectedBanana_2::
+FrameTiles_Barrel_3::
 	INCBIN "gfx/frames/21/6a20.2bpp"
 
-FrameTiles_SpawnCollectedBanana_3::
+FrameTiles_Barrel_4::
 	INCBIN "gfx/frames/21/6ae0.2bpp"
 
-FrameTiles_SpawnCollectedBanana_4::
+FrameTiles_Barrel_5::
 	INCBIN "gfx/frames/21/6ba0.2bpp"
 
 FrameTiles_BigAnimalToken_1::
@@ -643,7 +643,7 @@ FrameSprites_Gnawty_8::
 	db 0, 18
 	db 8, -8
 
-FrameSprites_SpawnCollectedBanana_1::
+FrameSprites_Barrel_2::
 	db -12, -25
 	db 0, 16
 	db 8, -17
@@ -651,7 +651,7 @@ FrameSprites_SpawnCollectedBanana_1::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_2::
+FrameSprites_Barrel_3::
 	db -12, -23
 	db 0, 16
 	db 8, -17
@@ -659,7 +659,7 @@ FrameSprites_SpawnCollectedBanana_2::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_3::
+FrameSprites_Barrel_4::
 	db -12, -22
 	db 0, 16
 	db 8, -17
@@ -667,7 +667,7 @@ FrameSprites_SpawnCollectedBanana_3::
 	db 8, -14
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_4::
+FrameSprites_Barrel_5::
 	db -12, -23
 	db 0, 16
 	db 8, -17

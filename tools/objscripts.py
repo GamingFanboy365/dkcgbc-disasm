@@ -21,13 +21,13 @@ BANK, START, END = 0x0A, 0x7358, 0x7AF6
 
 # interpreter -> (object variable holding the pointer, {command: (args, text)})
 INTERPRETERS = {
-    0x5B56: (0x32, {1: ("b", "wait"), 2: ("b", "walk (Anim_04_4947)"), 3: ("w", "move (Kritter_JumpStart)"),
-                    4: ("", "call Player_ReverseX"), 5: ("", "save position"), 6: ("", "restore position")}),
-    0x5E65: (0x2E, {1: ("b", "wait"), 2: ("", "animation Anim_04_4a0d"), 3: ("w", "jump (Necky_Throw)")}),
-    0x64BA: (0x2E, {1: ("b", "wait"), 2: ("", "animation Anim_04_4ce3"), 3: ("", "animation Anim_04_4cc7"),
+    0x5B56: (0x32, {1: ("b", "wait"), 2: ("b", "walk (Anim_RunKritterScript_1)"), 3: ("w", "move (Kritter_JumpStart)"),
+                    4: ("", "call Obj_ReverseX"), 5: ("", "save position"), 6: ("", "restore position")}),
+    0x5E65: (0x2E, {1: ("b", "wait"), 2: ("", "animation Anim_RunNeckyScript_1"), 3: ("w", "jump (Necky_Throw)")}),
+    0x64BA: (0x2E, {1: ("b", "wait"), 2: ("", "animation Anim_RunClamboScript_3"), 3: ("", "animation Anim_RunClamboScript_1"),
                     4: ("ww", "throw: x speed, y speed")}),
     0x6689: (0x2E, {1: ("b", "wait"), 2: ("", "yield"), 3: ("w", "x to go to"), 4: ("w", "y to go to"),
-                    5: ("w", "speed"), 6: ("", "fall (ObjInit_0a_66f8)"), 7: ("", "end")}),
+                    5: ("w", "speed"), 6: ("", "fall (ObjInit_ArrowPlatform_Fall_2)"), 7: ("", "end")}),
     0x6992: (0x2E, {1: ("b", "wait (MiniNecky_Hover)"), 2: ("b", "wait (MiniNecky_Swoop)"), 3: ("", "finish (MiniNecky_Spit)")}),
     0x6AEC: (0x2E, {1: ("b", "wait"), 2: ("w", "attack (RunMankyKongScript.throw_barrel)")}),
     0x6C60: (0x2E, {2: ("", "yield (Croctopus_Chase)"), 3: ("w", "x to go to"), 4: ("w", "y to go to"),
@@ -36,8 +36,8 @@ INTERPRETERS = {
                     5: ("", "yield (Millstone_Despawn)"), 6: ("w", "speed"), 7: ("w", "x speed"),
                     8: ("w", "y speed")}),
     0x713C: (0x31, {1: ("b", "wait"), 2: ("o", "spawn")}),
-    0x71EB: (0x31, {2: ("", "animation (ObjInit_0a_727a)"), 3: ("", "animation (ObjInit_0a_726f)"),
-                    4: ("b", "animation (ObjInit_0a_7285)"), 5: ("b", "animation (ObjInit_0a_7290)"),
+    0x71EB: (0x31, {2: ("", "animation (ObjInit_OilDrum_Burn_2)"), 3: ("", "animation (ObjInit_OilDrum_Burn_1)"),
+                    4: ("b", "animation (ObjInit_OilDrum_Wait_1)"), 5: ("b", "animation (ObjInit_OilDrum_Wait_2)"),
                     6: ("", "set DRUM_OPTIONS bit 7"), 7: ("", "clear DRUM_OPTIONS bit 7"),
                     8: ("", "sound $94"), 9: ("", "sound $9a")}),
 }

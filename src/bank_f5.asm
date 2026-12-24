@@ -182,8 +182,8 @@ Cranky_HDMAAcrossBanks::
 	ld a, BANK(Cranky_WaitLineAndUpdateSound)
 	ld hl, Cranky_WaitLineAndUpdateSound
 	call FarCall_A_HL
-	ld a, BANK(Cranky_UpdateTileAnims)
-	ld hl, Cranky_UpdateTileAnims
+	ld a, BANK(Cranky_LinkAndWaitVBlank)
+	ld hl, Cranky_LinkAndWaitVBlank
 	call FarCall_A_HL
 	ld hl, wCranky_ScreenBuffer
 	pop de
@@ -193,8 +193,8 @@ Cranky_HDMAAcrossBanks::
 	ld a, BANK(Cranky_WaitLineAndUpdateSound)
 	ld hl, Cranky_WaitLineAndUpdateSound
 	call FarCall_A_HL
-	ld a, BANK(Cranky_UpdateTileAnims)
-	ld hl, Cranky_UpdateTileAnims
+	ld a, BANK(Cranky_LinkAndWaitVBlank)
+	ld hl, Cranky_LinkAndWaitVBlank
 	call FarCall_A_HL
 	pop hl
 	inc d
@@ -211,16 +211,16 @@ Cranky_UploadBGMap::
 	ld a, BANK(Cranky_WaitLineAndUpdateSound)
 	ld hl, Cranky_WaitLineAndUpdateSound
 	call FarCall_A_HL
-	ld a, BANK(Cranky_UpdateTileAnims)
-	ld hl, Cranky_UpdateTileAnims
+	ld a, BANK(Cranky_LinkAndWaitVBlank)
+	ld hl, Cranky_LinkAndWaitVBlank
 	call FarCall_A_HL
 	ld hl, wCranky_ScreenBuffer
 	call Cranky_StartHBlankDMA
 	ld a, BANK(Cranky_WaitLineAndUpdateSound)
 	ld hl, Cranky_WaitLineAndUpdateSound
 	call FarCall_A_HL
-	ld a, BANK(Cranky_UpdateTileAnims)
-	ld hl, Cranky_UpdateTileAnims
+	ld a, BANK(Cranky_LinkAndWaitVBlank)
+	ld hl, Cranky_LinkAndWaitVBlank
 	call FarCall_A_HL
 	xor a
 	ldh [rVBK], a
@@ -229,8 +229,8 @@ Cranky_UploadBGMap::
 	ld a, BANK(Cranky_WaitLineAndUpdateSound)
 	ld hl, Cranky_WaitLineAndUpdateSound
 	call FarCall_A_HL
-	ld a, BANK(Cranky_UpdateTileAnims)
-	ld hl, Cranky_UpdateTileAnims
+	ld a, BANK(Cranky_LinkAndWaitVBlank)
+	ld hl, Cranky_LinkAndWaitVBlank
 	call FarCall_A_HL
 	ld a, $01
 	ldh [rSVBK], a
@@ -247,16 +247,16 @@ Cranky_UploadBGMap9C00::
 	ld a, BANK(Cranky_WaitLineAndUpdateSound)
 	ld hl, Cranky_WaitLineAndUpdateSound
 	call FarCall_A_HL
-	ld a, BANK(Cranky_UpdateTileAnims)
-	ld hl, Cranky_UpdateTileAnims
+	ld a, BANK(Cranky_LinkAndWaitVBlank)
+	ld hl, Cranky_LinkAndWaitVBlank
 	call FarCall_A_HL
 	ld hl, wCranky_ScreenBuffer
 	call Cranky_StartHBlankDMA
 	ld a, BANK(Cranky_WaitLineAndUpdateSound)
 	ld hl, Cranky_WaitLineAndUpdateSound
 	call FarCall_A_HL
-	ld a, BANK(Cranky_UpdateTileAnims)
-	ld hl, Cranky_UpdateTileAnims
+	ld a, BANK(Cranky_LinkAndWaitVBlank)
+	ld hl, Cranky_LinkAndWaitVBlank
 	call FarCall_A_HL
 	xor a
 	ldh [rVBK], a
@@ -265,8 +265,8 @@ Cranky_UploadBGMap9C00::
 	ld a, BANK(Cranky_WaitLineAndUpdateSound)
 	ld hl, Cranky_WaitLineAndUpdateSound
 	call FarCall_A_HL
-	ld a, BANK(Cranky_UpdateTileAnims)
-	ld hl, Cranky_UpdateTileAnims
+	ld a, BANK(Cranky_LinkAndWaitVBlank)
+	ld hl, Cranky_LinkAndWaitVBlank
 	call FarCall_A_HL
 	ld a, $01
 	ldh [rSVBK], a
@@ -295,8 +295,8 @@ Cranky_ClearPalettes::
 	ld a, BANK(Cranky_WaitLineAndUpdateSound)
 	ld hl, Cranky_WaitLineAndUpdateSound
 	call FarCall_A_HL
-	ld a, BANK(Cranky_UpdateTileAnims)
-	ld hl, Cranky_UpdateTileAnims
+	ld a, BANK(Cranky_LinkAndWaitVBlank)
+	ld hl, Cranky_LinkAndWaitVBlank
 	call FarCall_A_HL
 	xor a
 .fill:
@@ -334,8 +334,8 @@ Cranky_FadeIn::
 	ld a, BANK(Cranky_WaitLineAndUpdateSound)
 	ld hl, Cranky_WaitLineAndUpdateSound
 	call FarCall_A_HL
-	ld a, BANK(Cranky_UpdateTileAnims)
-	ld hl, Cranky_UpdateTileAnims
+	ld a, BANK(Cranky_LinkAndWaitVBlank)
+	ld hl, Cranky_LinkAndWaitVBlank
 	call FarCall_A_HL
 	call Cranky_UploadPalettes
 	pop af
@@ -359,8 +359,8 @@ Cranky_FadeOut::
 	ld a, BANK(Cranky_WaitLineAndUpdateSound)
 	ld hl, Cranky_WaitLineAndUpdateSound
 	call FarCall_A_HL
-	ld a, BANK(Cranky_UpdateTileAnims)
-	ld hl, Cranky_UpdateTileAnims
+	ld a, BANK(Cranky_LinkAndWaitVBlank)
+	ld hl, Cranky_LinkAndWaitVBlank
 	call FarCall_A_HL
 	call Cranky_UploadPalettes
 	pop af
@@ -1012,8 +1012,8 @@ Cranky_UndimAfterPoster::
 	ld a, BANK(Cranky_WaitLineAndUpdateSound)
 	ld hl, Cranky_WaitLineAndUpdateSound
 	call FarCall_A_HL
-	ld a, BANK(Cranky_UpdateTileAnims)
-	ld hl, Cranky_UpdateTileAnims
+	ld a, BANK(Cranky_LinkAndWaitVBlank)
+	ld hl, Cranky_LinkAndWaitVBlank
 	call FarCall_A_HL
 	call Cranky_UploadPalettes
 	pop af
@@ -1038,8 +1038,8 @@ Cranky_DimForPoster::
 	ld a, BANK(Cranky_WaitLineAndUpdateSound)
 	ld hl, Cranky_WaitLineAndUpdateSound
 	call FarCall_A_HL
-	ld a, BANK(Cranky_UpdateTileAnims)
-	ld hl, Cranky_UpdateTileAnims
+	ld a, BANK(Cranky_LinkAndWaitVBlank)
+	ld hl, Cranky_LinkAndWaitVBlank
 	call FarCall_A_HL
 	call Cranky_UploadPalettes
 	pop af
@@ -1067,8 +1067,8 @@ Cranky_UndimBackground::
 	ld a, BANK(FE_ReadJoypadHeld)
 	ld hl, FE_ReadJoypadHeld
 	call FarCall_A_HL
-	ld a, BANK(Cranky_UpdateTileAnims)
-	ld hl, Cranky_UpdateTileAnims
+	ld a, BANK(Cranky_LinkAndWaitVBlank)
+	ld hl, Cranky_LinkAndWaitVBlank
 	call FarCall_A_HL
 	call Cranky_UploadPalettes
 	pop af
@@ -1096,8 +1096,8 @@ Cranky_DimBackground::
 	ld a, BANK(FE_ReadJoypadHeld)
 	ld hl, FE_ReadJoypadHeld
 	call FarCall_A_HL
-	ld a, BANK(Cranky_UpdateTileAnims)
-	ld hl, Cranky_UpdateTileAnims
+	ld a, BANK(Cranky_LinkAndWaitVBlank)
+	ld hl, Cranky_LinkAndWaitVBlank
 	call FarCall_A_HL
 	call Cranky_UploadPalettes
 	pop af
@@ -1136,8 +1136,8 @@ CrankyBackground_GalleonGunner::
 Cranky_ResetState::
 	xor a
 	ld [wCranky_TileBuffer], a
-	ld [wCranky_CursorX], a
-	ld [wCranky_CursorY], a
+	ld [wCranky_CrosshairTarget], a
+	ld [wCranky_CrosshairTarget2], a
 	ld [wCranky_DimLevel], a
 	ld [wCranky_Spawned], a
 	ld [wCranky_TargetHits], a
@@ -1172,7 +1172,7 @@ Cranky_ResetState::
 	ld [wCranky_ScreenFlash], a
 	ld [wCranky_Shots], a
 	ld [wCranky_RemoteShot], a
-	ld [wCranky_ReloadTimer], a
+	ld [wCranky_LinkHole], a
 	ld [wCranky_RepeatTimer], a
 	ld [wCranky_DimLevel], a
 	ld [wCranky_Events], a
@@ -1264,7 +1264,7 @@ Cranky_SetUpLink_BuddiesBeware_Body::
 	ld [wCranky_AmmoIcon], a
 	ld [wCranky_Ammo], a
 	ld a, $05
-	ld [wCranky_AmmoMax], a
+	ld [wCranky_AmmoPicture], a
 	xor a
 	ld [wCranky_BuddyCounts], a
 	ld [wCranky_BuddyCounts + 1], a
@@ -1280,7 +1280,7 @@ Cranky_SetUpLink_BarrelOKremlings_Body::
 	ld [wCranky_AmmoIcon], a
 	ld [wCranky_Ammo], a
 	xor a
-	ld [wCranky_AmmoMax], a
+	ld [wCranky_AmmoPicture], a
 	ld a, $a0
 	ld [wCranky_Barrels], a
 	ret
@@ -1298,7 +1298,7 @@ Cranky_SetUpLink_Wanted_Body::
 	ld a, $ff
 	ld [wCranky_Wanted], a
 	xor a
-	ld [wCranky_AmmoMax], a
+	ld [wCranky_AmmoPicture], a
 	ld [wCranky_Wanted + 1], a
 	ld [wCranky_Wanted + 2], a
 	ld [wCranky_Wanted + 5], a
@@ -1322,7 +1322,7 @@ Cranky_SetUpLink_KremlingKrackdown_Body::
 	ld [wCranky_AmmoIcon], a
 	ld [wCranky_Ammo], a
 	xor a
-	ld [wCranky_AmmoMax], a
+	ld [wCranky_AmmoPicture], a
 	ld a, $01
 	ld [wCranky_KongShown], a
 	ret
@@ -1343,7 +1343,7 @@ Cranky_SetUpLink_KremlingsAndKongs_Body::
 	ld [wCranky_AmmoIcon], a
 	ld [wCranky_Ammo], a
 	xor a
-	ld [wCranky_AmmoMax], a
+	ld [wCranky_AmmoPicture], a
 	ld [wCranky_KongShown], a
 	ret
 
@@ -1403,7 +1403,7 @@ Cranky_SetUp_BuddiesBeware_Body::
 	ld [wCranky_AmmoIcon], a
 	ld [wCranky_Ammo], a
 	ld a, $05
-	ld [wCranky_AmmoMax], a
+	ld [wCranky_AmmoPicture], a
 	xor a
 	ld [wCranky_BuddyCounts], a
 	ld [wCranky_BuddyCounts + 1], a
@@ -1425,7 +1425,7 @@ Cranky_SetUp_BarrelOKremlings_Body::
 	ld [wCranky_AmmoIcon], a
 	ld [wCranky_Ammo], a
 	xor a
-	ld [wCranky_AmmoMax], a
+	ld [wCranky_AmmoPicture], a
 	ld a, $40
 	ld [wCranky_Barrels], a
 	ret
@@ -1449,7 +1449,7 @@ Cranky_SetUp_Wanted_Body::
 	ld a, $ff
 	ld [wCranky_Wanted], a
 	xor a
-	ld [wCranky_AmmoMax], a
+	ld [wCranky_AmmoPicture], a
 	ld [wCranky_Wanted + 1], a
 	ld [wCranky_Wanted + 2], a
 	ld [wCranky_Wanted + 5], a
@@ -1477,7 +1477,7 @@ Cranky_SetUp_KremlingKrackdown_Body::
 	ld [wCranky_AmmoIcon], a
 	ld [wCranky_Ammo], a
 	xor a
-	ld [wCranky_AmmoMax], a
+	ld [wCranky_AmmoPicture], a
 	ld a, $01
 	ld [wCranky_KongShown], a
 	ret
@@ -1502,7 +1502,7 @@ Cranky_SetUp_KremlingsAndKongs_Body::
 	ld [wCranky_AmmoIcon], a
 	ld [wCranky_Ammo], a
 	xor a
-	ld [wCranky_AmmoMax], a
+	ld [wCranky_AmmoPicture], a
 	ld [wCranky_KongShown], a
 	ret
 
@@ -1525,7 +1525,7 @@ Cranky_SetUp_GalleonGunner_Body::
 	ld [wCranky_AmmoIcon], a
 	ld [wCranky_Ammo], a
 	xor a
-	ld [wCranky_AmmoMax], a
+	ld [wCranky_AmmoPicture], a
 	ld [wCranky_PortsPlugged], a
 	ld a, $0d
 	ld [wCranky_ActorType], a

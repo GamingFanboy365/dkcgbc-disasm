@@ -87,28 +87,28 @@ FrameTiles_BarrelBreak_Effect_7::
 FrameTiles_BarrelBreak_Effect_8::
 	INCBIN "gfx/frames/22/54e0.2bpp"
 
-FrameTiles_Mincer_1::
+FrameTiles_Barrel_Roll_1::
 	INCBIN "gfx/frames/22/5520.2bpp"
 
-FrameTiles_Mincer_2::
+FrameTiles_Barrel_Roll_2::
 	INCBIN "gfx/frames/22/55e0.2bpp"
 
-FrameTiles_Mincer_3::
+FrameTiles_Barrel_Roll_3::
 	INCBIN "gfx/frames/22/56a0.2bpp"
 
-FrameTiles_Mincer_4::
+FrameTiles_Barrel_Roll_4::
 	INCBIN "gfx/frames/22/5760.2bpp"
 
-FrameTiles_Mincer_5::
+FrameTiles_Barrel_Roll_5::
 	INCBIN "gfx/frames/22/5820.2bpp"
 
-FrameTiles_Mincer_6::
+FrameTiles_Barrel_Roll_6::
 	INCBIN "gfx/frames/22/58e0.2bpp"
 
-FrameTiles_Mincer_7::
+FrameTiles_Barrel_Roll_7::
 	INCBIN "gfx/frames/22/59a0.2bpp"
 
-FrameTiles_Mincer_8::
+FrameTiles_Barrel_Roll_8::
 	INCBIN "gfx/frames/22/5a60.2bpp"
 
 FrameTiles_Unused_1::
@@ -150,40 +150,40 @@ FrameTiles_RunClamboScript_5::
 FrameTiles_RunClamboScript_6::
 	INCBIN "gfx/frames/22/6220.2bpp"
 
-FrameTiles_SpawnCollectedBanana_5::
+FrameTiles_DKBarrel_1::
 	INCBIN "gfx/frames/22/6360.2bpp"
 
-FrameTiles_SpawnCollectedBanana_6::
+FrameTiles_DKBarrel_2::
 	INCBIN "gfx/frames/22/6420.2bpp"
 
-FrameTiles_SpawnCollectedBanana_7::
+FrameTiles_DKBarrel_3::
 	INCBIN "gfx/frames/22/64e0.2bpp"
 
-FrameTiles_SpawnCollectedBanana_8::
+FrameTiles_DKBarrel_4::
 	INCBIN "gfx/frames/22/65a0.2bpp"
 
-FrameTiles_SpawnCollectedBanana_9::
+FrameTiles_DKBarrel_5::
 	INCBIN "gfx/frames/22/6660.2bpp"
 
-FrameTiles_SpawnCollectedBanana_10::
+FrameTiles_DKBarrel_6::
 	INCBIN "gfx/frames/22/6720.2bpp"
 
-FrameTiles_SpawnCollectedBanana_11::
+FrameTiles_DKBarrel_7::
 	INCBIN "gfx/frames/22/67e0.2bpp"
 
-FrameTiles_SpawnCollectedBanana_12::
+FrameTiles_DKBarrel_8::
 	INCBIN "gfx/frames/22/68a0.2bpp"
 
-FrameTiles_SpawnCollectedBanana_13::
+FrameTiles_DKBarrel_PickUp_1::
 	INCBIN "gfx/frames/22/6960.2bpp"
 
-FrameTiles_SpawnCollectedBanana_14::
+FrameTiles_DKBarrel_PickUp_2::
 	INCBIN "gfx/frames/22/6a20.2bpp"
 
-FrameTiles_SpawnCollectedBanana_15::
+FrameTiles_DKBarrel_PickUp_3::
 	INCBIN "gfx/frames/22/6ae0.2bpp"
 
-FrameTiles_SpawnCollectedBanana_16::
+FrameTiles_DKBarrel_PickUp_4::
 	INCBIN "gfx/frames/22/6ba0.2bpp"
 
 FrameTiles_DK_Bounce_1::
@@ -447,7 +447,7 @@ FrameSprites_BarrelBreak_Effect_8::
 	db -5, -7
 	db 8, -1
 
-FrameSprites_Mincer_1::
+FrameSprites_Barrel_Roll_1::
 	db -12, -26
 	db 0, 16
 	db 8, -17
@@ -455,7 +455,7 @@ FrameSprites_Mincer_1::
 	db 8, -13
 	db 0, 16
 
-FrameSprites_Mincer_2::
+FrameSprites_Barrel_Roll_2::
 	db -12, -25
 	db 0, 16
 	db 8, -16
@@ -463,7 +463,7 @@ FrameSprites_Mincer_2::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_Mincer_3::
+FrameSprites_Barrel_Roll_3::
 	db -12, -24
 	db 0, 16
 	db 8, -17
@@ -471,7 +471,7 @@ FrameSprites_Mincer_3::
 	db 8, -13
 	db 0, 16
 
-FrameSprites_Mincer_4::
+FrameSprites_Barrel_Roll_4::
 	db -12, -25
 	db 0, 16
 	db 8, -16
@@ -479,7 +479,7 @@ FrameSprites_Mincer_4::
 	db 8, -14
 	db 0, 16
 
-FrameSprites_Mincer_5::
+FrameSprites_Barrel_Roll_5::
 	db -12, -26
 	db 0, 16
 	db 8, -17
@@ -487,7 +487,7 @@ FrameSprites_Mincer_5::
 	db 8, -13
 	db 0, 16
 
-FrameSprites_Mincer_6::
+FrameSprites_Barrel_Roll_6::
 	db -12, -25
 	db 0, 16
 	db 8, -16
@@ -495,7 +495,7 @@ FrameSprites_Mincer_6::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_Mincer_7::
+FrameSprites_Barrel_Roll_7::
 	db -12, -24
 	db 0, 16
 	db 8, -17
@@ -503,7 +503,7 @@ FrameSprites_Mincer_7::
 	db 8, -13
 	db 0, 16
 
-FrameSprites_Mincer_8::
+FrameSprites_Barrel_Roll_8::
 	db -12, -25
 	db 0, 16
 	db 8, -16
@@ -603,7 +603,7 @@ FrameSprites_RunClamboScript_6::
 	db 8, -29
 	db 0, 19
 
-FrameSprites_SpawnCollectedBanana_5::
+FrameSprites_DKBarrel_1::
 	db -8, -22
 	db 0, 16
 	db 8, -16
@@ -611,7 +611,7 @@ FrameSprites_SpawnCollectedBanana_5::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_6::
+FrameSprites_DKBarrel_2::
 	db -8, -21
 	db 0, 16
 	db 8, -16
@@ -619,7 +619,7 @@ FrameSprites_SpawnCollectedBanana_6::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_7::
+FrameSprites_DKBarrel_3::
 	db -9, -23
 	db 0, 16
 	db 8, -16
@@ -627,7 +627,7 @@ FrameSprites_SpawnCollectedBanana_7::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_8::
+FrameSprites_DKBarrel_4::
 	db -13, -22
 	db 0, 16
 	db 8, -17
@@ -635,7 +635,7 @@ FrameSprites_SpawnCollectedBanana_8::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_9::
+FrameSprites_DKBarrel_5::
 	db -13, -23
 	db 0, 16
 	db 8, -17
@@ -643,7 +643,7 @@ FrameSprites_SpawnCollectedBanana_9::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_10::
+FrameSprites_DKBarrel_6::
 	db -12, -24
 	db 0, 16
 	db 8, -16
@@ -651,7 +651,7 @@ FrameSprites_SpawnCollectedBanana_10::
 	db 8, -16
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_11::
+FrameSprites_DKBarrel_7::
 	db -11, -23
 	db 0, 16
 	db 8, -17
@@ -659,7 +659,7 @@ FrameSprites_SpawnCollectedBanana_11::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_12::
+FrameSprites_DKBarrel_8::
 	db -9, -23
 	db 0, 16
 	db 8, -16
@@ -667,7 +667,7 @@ FrameSprites_SpawnCollectedBanana_12::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_13::
+FrameSprites_DKBarrel_PickUp_1::
 	db -12, -24
 	db 0, 16
 	db 8, -17
@@ -675,7 +675,7 @@ FrameSprites_SpawnCollectedBanana_13::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_14::
+FrameSprites_DKBarrel_PickUp_2::
 	db -12, -22
 	db 0, 16
 	db 8, -17
@@ -683,7 +683,7 @@ FrameSprites_SpawnCollectedBanana_14::
 	db 8, -15
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_15::
+FrameSprites_DKBarrel_PickUp_3::
 	db -12, -21
 	db 0, 16
 	db 8, -17
@@ -691,7 +691,7 @@ FrameSprites_SpawnCollectedBanana_15::
 	db 8, -14
 	db 0, 16
 
-FrameSprites_SpawnCollectedBanana_16::
+FrameSprites_DKBarrel_PickUp_4::
 	db -12, -22
 	db 0, 16
 	db 8, -17

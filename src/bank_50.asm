@@ -139,7 +139,7 @@ Fishing_LinkGame::
 	jr .main_loop
 
 .use_external_clock:
-	ld hl, hFishing_LinkOut
+	ld hl, hFishing_LinkIn
 	ld a, l
 	ldh [hFishing_LinkPos], a
 	ldh a, [hFishing_LinkLength]
@@ -249,7 +249,7 @@ Fishing_LinkGame::
 	ldh [hFishing_FinalScore], a
 	ld b, a
 	ld hl, hFishing_FinalPartnerScore
-	call Fishing_Compare24
+	call Fishing_Compare32
 	jr z, .tied
 	jr c, .lost
 .won:
@@ -444,7 +444,7 @@ Fishing_InstallRuntime::
 
 
 Fishing_LinkFrame::
-	ld a, [wFishing_LinkPacketIn]
+	ld a, [wFishing_LinkPauseIn]
 	or a
 	call nz, Fishing_PartnerPaused
 	ldh a, [hFishing_LinkRole2]
@@ -666,7 +666,7 @@ Fishing_CheckScore5Million::
 	ld bc, $0500
 	ld de, $0000
 	ld hl, hFishing_Scratch
-	call Fishing_Compare24
+	call Fishing_Compare32
 	jr c, .passed_5_million
 	ret
 
@@ -926,15 +926,15 @@ Fishing_InitScroll::
 	and $01
 	ldh [hFishing_Scroll + 8], a
 	xor a
-	ld [wFishing_WaterScroll], a
-	ld [wFishing_WaterScroll + 2], a
+	ld [wFishing_CatchArea], a
+	ld [wFishing_CatchArea + 2], a
 	ld a, $46
-	ld [wFishing_WaterScroll + 1], a
+	ld [wFishing_CatchArea + 1], a
 	ld a, $72
-	ld [wFishing_WaterScroll + 3], a
+	ld [wFishing_CatchArea + 3], a
 	ld a, $3e
-	ld [wFishing_WaterScroll + 5], a
-	ld [wFishing_WaterScroll + 4], a
+	ld [wFishing_CatchArea + 5], a
+	ld [wFishing_CatchArea + 4], a
 	ret
 
 
@@ -1135,7 +1135,7 @@ Fishing_Init::
 	ld a, $1e
 	ld [wFishing_LinkTimeout], a
 	xor a
-	ld [wFishing_LinkPacketIn], a
+	ld [wFishing_LinkPauseIn], a
 	ldh [hFishing_SerialHold], a
 	ld [wFishing_FrameCounter], a
 	ld [wFishing_TileBufferHalf], a
@@ -1146,8 +1146,8 @@ Fishing_Init::
 	ld [wFishing_PartnerPaused], a
 	ldh [hFishing_LinkFlags], a
 	ldh [hFishing_LinkBuffer], a
-	ld [wFishing_LinkFrameIn], a
-	ld [wFishing_LinkFrameOut], a
+	ld [wFishing_LinkReadPos], a
+	ld [wFishing_LinkWritePos], a
 	ld [wFishing_Score], a
 	ld [wFishing_Score + 1], a
 	ld [wFishing_Score + 2], a
@@ -1302,11 +1302,11 @@ Fishing_LinkSendState::
 	ldh a, [hFishing_LinkBuffer]
 	xor $01
 	jr z, .buffer_a
-	ld hl, hFishing_LinkInB
+	ld hl, hFishing_LinkOutB
 	jr .build_packet
 
 .buffer_a:
-	ld hl, hFishing_LinkInA
+	ld hl, hFishing_LinkOutA
 .build_packet:
 	push hl
 	xor a
@@ -1356,9 +1356,9 @@ Fishing_LinkSendState::
 
 
 Fishing_LinkReceiveState::
-	ld a, [wFishing_LinkFrameOut]
+	ld a, [wFishing_LinkWritePos]
 	ld b, a
-	ld a, [wFishing_LinkFrameIn]
+	ld a, [wFishing_LinkReadPos]
 	cp b
 	jr nz, .packet_arrived
 	ld hl, wFishing_LinkTimeout
@@ -1378,12 +1378,12 @@ Fishing_LinkReceiveState::
 	call Fishing_LinkCheckPacket
 	jr nc, Fishing_LinkApplyReceived.apply
 	pop hl
-	ld a, [wFishing_LinkFrameOut]
+	ld a, [wFishing_LinkWritePos]
 	cp l
 	jr z, .return
 	ldh a, [hFishing_LinkLength]
 	add a, l
-	ld [wFishing_LinkFrameIn], a
+	ld [wFishing_LinkReadPos], a
 .return:
 	ret
 
@@ -1420,12 +1420,12 @@ Fishing_LinkApplyReceived::
 	ld a, [hli]
 	ld [wFishing_PartnerScore], a
 	pop hl
-	ld a, [wFishing_LinkFrameOut]
+	ld a, [wFishing_LinkWritePos]
 	cp l
 	ret z
 	ldh a, [hFishing_LinkLength]
 	add a, l
-	ld [wFishing_LinkFrameIn], a
+	ld [wFishing_LinkReadPos], a
 	ret
 
 
@@ -2337,7 +2337,7 @@ Fishing_MoveHook::
 	ld c, a
 	or b
 	jr z, .check_y_speed
-	ld a, [wFishing_Reeling]
+	ld a, [wFishing_HookGoingLeft]
 	or a
 	jr z, .move_right
 	ld hl, wFishing_HookAnim + 7
@@ -2366,7 +2366,7 @@ Fishing_MoveHook::
 	ld c, a
 	or b
 	ret z
-	ld a, [wFishing_HookInWater]
+	ld a, [wFishing_HookGoingUp]
 	or a
 	jr z, .going_down
 	ld a, [wFishing_HookState]
@@ -2449,14 +2449,14 @@ Fishing_ScrollWater::
 	adc a, b
 	ld [hli], a
 	ld d, a
-	ld hl, wFishing_WaterScroll
+	ld hl, wFishing_CatchArea
 	ld a, [hl]
 	sub c
 	ld [hli], a
 	ld a, [hl]
 	sbc a, b
 	ld [hli], a
-	ld hl, wFishing_WaterScroll + 2
+	ld hl, wFishing_CatchArea + 2
 	ld a, [hl]
 	sub c
 	ld [hli], a
@@ -2483,14 +2483,14 @@ Fishing_ScrollWater::
 	sbc a, b
 	ld [hli], a
 	ld d, a
-	ld hl, wFishing_WaterScroll
+	ld hl, wFishing_CatchArea
 	ld a, [hl]
 	add a, c
 	ld [hli], a
 	ld a, [hl]
 	adc a, b
 	ld [hli], a
-	ld hl, wFishing_WaterScroll + 2
+	ld hl, wFishing_CatchArea + 2
 	ld a, [hl]
 	add a, c
 	ld [hli], a
@@ -2520,9 +2520,9 @@ Fishing_ScrollWater::
 	ld a, [wFishing_Product + 2]
 	ldh [hFishing_Scroll + 2], a
 	ld b, a
-	ld a, [wFishing_WaterScroll + 4]
+	ld a, [wFishing_CatchArea + 4]
 	add a, b
-	ld [wFishing_WaterScroll + 5], a
+	ld [wFishing_CatchArea + 5], a
 	pop hl
 	ld bc, $0003
 	add hl, bc
@@ -3042,7 +3042,7 @@ FishingWordTable_51f8::
 	dw $01cc
 
 Fishing_HookPhysics::
-	ld a, [wFishing_HookInWater]
+	ld a, [wFishing_HookGoingUp]
 	or a
 	jr z, .going_down
 	ld b, $10
@@ -3102,7 +3102,7 @@ Fishing_HookPhysics::
 
 .at_top:
 	xor a
-	ld [wFishing_HookInWater], a
+	ld [wFishing_HookGoingUp], a
 	ld a, [wFishing_HookY]
 	inc a
 	ld [wFishing_HookY], a
@@ -3317,7 +3317,7 @@ Fishing_ReelInOne::
 	jr .rising
 
 .falling:
-	ld a, [wFishing_WaterScroll + 5]
+	ld a, [wFishing_CatchArea + 5]
 	add a, $04
 	cp c
 	jr c, .not_caught
@@ -3436,14 +3436,14 @@ Fishing_ReelInOne::
 Fishing_IsInRect::
 	ldh a, [hFishing_Scratch]
 	ld d, a
-	ld a, [wFishing_WaterScroll + 1]
+	ld a, [wFishing_CatchArea + 1]
 	cp d
 	jr c, .check_right
 	jr z, .check_right
 	ret
 
 .check_right:
-	ld a, [wFishing_WaterScroll + 3]
+	ld a, [wFishing_CatchArea + 3]
 	ld e, a
 	ld a, d
 	cp e
@@ -3454,7 +3454,7 @@ Fishing_IsInRect::
 .check_y:
 	ldh a, [hFishing_Scratch + 1]
 	ld e, a
-	ld a, [wFishing_WaterScroll + 5]
+	ld a, [wFishing_CatchArea + 5]
 	cp e
 	jr c, .inside
 	jr z, .inside
@@ -3473,7 +3473,7 @@ Fishing_ReelHook::
 	jr z, .check_hook_state
 	jr c, .go_right
 	ld a, $01
-	ld [wFishing_Reeling], a
+	ld [wFishing_HookGoingLeft], a
 	ld a, [wFishing_HookTargetX]
 	ld b, a
 	ld a, [wFishing_HookX]
@@ -3497,7 +3497,7 @@ Fishing_ReelHook::
 
 .go_right:
 	xor a
-	ld [wFishing_Reeling], a
+	ld [wFishing_HookGoingLeft], a
 	ld a, [wFishing_HookX]
 	ld b, a
 	ld a, [wFishing_HookTargetX]
@@ -3539,11 +3539,11 @@ Fishing_ReelHook::
 	jr z, .slow_down
 	bit 6, a
 	jr z, .check_down
-	ld a, [wFishing_HookInWater]
+	ld a, [wFishing_HookGoingUp]
 	or a
 	jr nz, .speed_up
 	ld a, $01
-	ld [wFishing_HookInWater], a
+	ld [wFishing_HookGoingUp], a
 	xor a
 	ld [wFishing_HookYSpeed], a
 	ld [wFishing_HookYSpeed + 1], a
@@ -3552,11 +3552,11 @@ Fishing_ReelHook::
 .check_down:
 	bit 7, a
 	jr z, .slow_down
-	ld a, [wFishing_HookInWater]
+	ld a, [wFishing_HookGoingUp]
 	or a
 	jr z, .speed_up
 	xor a
-	ld [wFishing_HookInWater], a
+	ld [wFishing_HookGoingUp], a
 	ld [wFishing_HookYSpeed], a
 	ld [wFishing_HookYSpeed + 1], a
 	ret
@@ -3641,7 +3641,7 @@ Fishing_Input::
 	jr nz, .check_left
 	ld a, $01
 	ld [wFishing_HookState], a
-	ld [wFishing_HookInWater], a
+	ld [wFishing_HookGoingUp], a
 	ld [wFishing_HookArmed], a
 	ld a, [wFishing_FacingLeft]
 	or a
@@ -4250,7 +4250,7 @@ Fishing_CheckNextLevel::
 	ld a, [wFishing_Score + 3]
 	ldh [hFishing_Scratch], a
 	ld hl, hFishing_Scratch
-	call Fishing_Compare24
+	call Fishing_Compare32
 	jr z, .next_level
 	jr c, .next_level
 	ret
@@ -4316,7 +4316,7 @@ Fishing_CheckNextLevel::
 	ret
 
 
-Fishing_Compare24::
+Fishing_Compare32::
 	ld a, b
 	cp [hl]
 	jr z, .compare_c
@@ -4560,7 +4560,7 @@ Fishing_LinkShowCombo::
 	call Fishing_SetAnim
 	xor a
 	ld [wFishing_LinkComboSprite + $0a], a
-	ld a, [wFishing_WaterScroll + 3]
+	ld a, [wFishing_CatchArea + 3]
 	sub $14
 	ld [wFishing_LinkComboSprite + 8], a
 	ld a, $01
@@ -7654,7 +7654,7 @@ Fishing_DrawPauseWindow::
 	ld a, [wFishing_PauseWindow + $0b]
 	ld c, a
 	ld d, $00
-	ld a, [wFishing_PauseTextPos]
+	ld a, [wFishing_PauseTextPalettes]
 	ld e, a
 	ld a, [wFishing_PauseTextInfo]
 	ldh [hFishing_Scratch + 5], a
@@ -7719,16 +7719,16 @@ Fishing_DrawPauseText::
 	ld a, c
 	or a
 	jr z, .first_line_selected
-	ld a, [wFishing_PauseTextPos]
+	ld a, [wFishing_PauseTextPalettes]
 	ldh [hFishing_Scratch], a
-	ld a, [wFishing_PauseTextPos + 1]
+	ld a, [wFishing_PauseTextPalettes + 1]
 	ldh [hFishing_Scratch + 1], a
 	jr .check_page
 
 .first_line_selected:
-	ld a, [wFishing_PauseTextPos + 1]
+	ld a, [wFishing_PauseTextPalettes + 1]
 	ldh [hFishing_Scratch], a
-	ld a, [wFishing_PauseTextPos]
+	ld a, [wFishing_PauseTextPalettes]
 	ldh [hFishing_Scratch + 1], a
 .check_page:
 	ld a, b
@@ -7828,7 +7828,7 @@ Fishing_DrawPauseText::
 	ld a, [wFishing_PauseWindow + 5]
 	ld c, a
 	ld d, $00
-	ld a, [wFishing_PauseTextPos]
+	ld a, [wFishing_PauseTextPalettes]
 	ld e, a
 	ld a, [wFishing_PauseTextInfo + 5]
 	ldh [hFishing_Scratch + 5], a
@@ -7988,7 +7988,7 @@ Fishing_LinkDrawPauseWindow::
 	ld a, [wFishing_PauseWindow + $0b]
 	ld c, a
 	ld d, $00
-	ld a, [wFishing_PauseTextPos]
+	ld a, [wFishing_PauseTextPalettes]
 	ld e, a
 	ld a, [wFishing_PauseTextInfo]
 	ldh [hFishing_Scratch + 5], a
@@ -8053,16 +8053,16 @@ Fishing_LinkDrawPauseText::
 	ld a, c
 	or a
 	jr z, .first_line_selected
-	ld a, [wFishing_PauseTextPos]
+	ld a, [wFishing_PauseTextPalettes]
 	ldh [hFishing_Scratch], a
-	ld a, [wFishing_PauseTextPos + 1]
+	ld a, [wFishing_PauseTextPalettes + 1]
 	ldh [hFishing_Scratch + 1], a
 	jr .check_page
 
 .first_line_selected:
-	ld a, [wFishing_PauseTextPos + 1]
+	ld a, [wFishing_PauseTextPalettes + 1]
 	ldh [hFishing_Scratch], a
-	ld a, [wFishing_PauseTextPos]
+	ld a, [wFishing_PauseTextPalettes]
 	ldh [hFishing_Scratch + 1], a
 .check_page:
 	ld a, b
@@ -8079,7 +8079,7 @@ Fishing_LinkDrawPauseText::
 	ld a, [wFishing_PauseTextInfo + 1]
 	ldh [hFishing_Scratch + 5], a
 	ld a, l
-	ld [wFishing_PauseCursorPos], a
+	ld [wFishing_PauseLineOAM], a
 .next_continue_sprite:
 	ld [hl], c
 	inc l
@@ -8139,7 +8139,7 @@ Fishing_LinkDrawPauseText::
 	ld a, [wFishing_PauseTextInfo + 2]
 	ldh [hFishing_Scratch + 5], a
 	ld a, l
-	ld [wFishing_PauseCursorPos + 1], a
+	ld [wFishing_PauseLineOAM + 1], a
 .next_quit_sprite:
 	ld [hl], c
 	inc l
@@ -8192,7 +8192,7 @@ Fishing_LinkDrawPauseText::
 	ld a, [wFishing_PauseWindow + 5]
 	ld c, a
 	ld d, $00
-	ld a, [wFishing_PauseTextPos]
+	ld a, [wFishing_PauseTextPalettes]
 	ld e, a
 	ld a, [wFishing_PauseTextInfo + 5]
 	ldh [hFishing_Scratch + 5], a
@@ -8255,7 +8255,7 @@ Fishing_LinkDrawPauseText::
 	ld a, [wFishing_PauseTextInfo + 3]
 	ldh [hFishing_Scratch + 5], a
 	ld a, l
-	ld [wFishing_PauseCursorPos], a
+	ld [wFishing_PauseLineOAM], a
 .next_yes_sprite:
 	ld [hl], c
 	inc l
@@ -8315,7 +8315,7 @@ Fishing_LinkDrawPauseText::
 	ld a, [wFishing_PauseTextInfo + 4]
 	ldh [hFishing_Scratch + 5], a
 	ld a, l
-	ld [wFishing_PauseCursorPos + 1], a
+	ld [wFishing_PauseLineOAM + 1], a
 .next_no_sprite:
 	ld [hl], c
 	inc l
@@ -8353,23 +8353,23 @@ Fishing_DrawPauseCursor::
 	ld a, c
 	or a
 	jr z, .first_line_selected
-	ld a, [wFishing_PauseTextPos]
+	ld a, [wFishing_PauseTextPalettes]
 	ldh [hFishing_Scratch], a
-	ld a, [wFishing_PauseTextPos + 1]
+	ld a, [wFishing_PauseTextPalettes + 1]
 	ldh [hFishing_Scratch + 1], a
 	jr .check_page
 
 .first_line_selected:
-	ld a, [wFishing_PauseTextPos + 1]
+	ld a, [wFishing_PauseTextPalettes + 1]
 	ldh [hFishing_Scratch], a
-	ld a, [wFishing_PauseTextPos]
+	ld a, [wFishing_PauseTextPalettes]
 	ldh [hFishing_Scratch + 1], a
 .check_page:
 	ld a, b
 	or a
 	jp nz, .confirm_page
 	ld h, $fe
-	ld a, [wFishing_PauseCursorPos]
+	ld a, [wFishing_PauseLineOAM]
 	ld l, a
 	inc l
 	inc l
@@ -8398,7 +8398,7 @@ Fishing_DrawPauseCursor::
 	dec e
 	jr nz, .colour_continue
 	ld h, $fe
-	ld a, [wFishing_PauseCursorPos + 1]
+	ld a, [wFishing_PauseLineOAM + 1]
 	ld l, a
 	inc l
 	inc l
@@ -8430,7 +8430,7 @@ Fishing_DrawPauseCursor::
 
 .confirm_page:
 	ld h, $fe
-	ld a, [wFishing_PauseCursorPos]
+	ld a, [wFishing_PauseLineOAM]
 	ld l, a
 	inc l
 	inc l
@@ -8459,7 +8459,7 @@ Fishing_DrawPauseCursor::
 	dec e
 	jr nz, .colour_yes
 	ld h, $fe
-	ld a, [wFishing_PauseCursorPos + 1]
+	ld a, [wFishing_PauseLineOAM + 1]
 	ld l, a
 	inc l
 	inc l
@@ -8506,20 +8506,20 @@ Fishing_LinkWaitForPartner::
 	cp $66
 	jr z, .wait_to_pause
 	ld a, $bd
-	ldh [hFishing_LinkInA], a
-	ldh [hFishing_LinkInB], a
-	ldh a, [hFishing_LinkInA + $0e]
+	ldh [hFishing_LinkOutA], a
+	ldh [hFishing_LinkOutB], a
+	ldh a, [hFishing_LinkOutA + $0e]
 	add a, $bd
-	ldh [hFishing_LinkInA + $0e], a
-	ldh a, [hFishing_LinkInA + $0f]
+	ldh [hFishing_LinkOutA + $0e], a
+	ldh a, [hFishing_LinkOutA + $0f]
 	adc a, $00
-	ldh [hFishing_LinkInA + $0f], a
-	ldh a, [hFishing_LinkInB + $0e]
+	ldh [hFishing_LinkOutA + $0f], a
+	ldh a, [hFishing_LinkOutB + $0e]
 	add a, $bd
-	ldh [hFishing_LinkInB + $0e], a
-	ldh a, [hFishing_LinkInB + $0f]
+	ldh [hFishing_LinkOutB + $0e], a
+	ldh a, [hFishing_LinkOutB + $0f]
 	adc a, $00
-	ldh [hFishing_LinkInB + $0f], a
+	ldh [hFishing_LinkOutB + $0f], a
 	ret
 
 .wait_to_resume:
@@ -8535,20 +8535,20 @@ Fishing_LinkWaitForPartner::
 	cp $66
 	jr z, .wait_to_resume
 	xor a
-	ldh [hFishing_LinkInA], a
-	ldh [hFishing_LinkInB], a
-	ldh a, [hFishing_LinkInA + $0e]
+	ldh [hFishing_LinkOutA], a
+	ldh [hFishing_LinkOutB], a
+	ldh a, [hFishing_LinkOutA + $0e]
 	sub $bd
-	ldh [hFishing_LinkInA + $0e], a
-	ldh a, [hFishing_LinkInA + $0f]
+	ldh [hFishing_LinkOutA + $0e], a
+	ldh a, [hFishing_LinkOutA + $0f]
 	sbc a, $00
-	ldh [hFishing_LinkInA + $0f], a
-	ldh a, [hFishing_LinkInB + $0e]
+	ldh [hFishing_LinkOutA + $0f], a
+	ldh a, [hFishing_LinkOutB + $0e]
 	sub $bd
-	ldh [hFishing_LinkInB + $0e], a
-	ldh a, [hFishing_LinkInB + $0f]
+	ldh [hFishing_LinkOutB + $0e], a
+	ldh a, [hFishing_LinkOutB + $0f]
 	sbc a, $00
-	ldh [hFishing_LinkInB + $0f], a
+	ldh [hFishing_LinkOutB + $0f], a
 	ret
 
 
@@ -8581,8 +8581,8 @@ Fishing_Pause::
 	ld b, $01
 	call Fishing_DimForPause
 	xor a
-	ld [wFishing_PauseCursor], a
-	ld [wFishing_PauseConfirm], a
+	ld [wFishing_PausePage], a
+	ld [wFishing_PauseLine], a
 .pause_loop:
 	push bc
 	ld c, $41
@@ -8644,12 +8644,12 @@ Fishing_LinkPause::
 	ld b, $01
 	call Fishing_LinkDimForPause
 	xor a
-	ld [wFishing_PauseCursor], a
-	ld [wFishing_PauseConfirm], a
+	ld [wFishing_PausePage], a
+	ld [wFishing_PauseLine], a
 .pause_loop:
-	ld a, [wFishing_LinkFrameOut]
+	ld a, [wFishing_LinkWritePos]
 	ld b, a
-	ld a, [wFishing_LinkFrameIn]
+	ld a, [wFishing_LinkReadPos]
 	cp b
 	jr nz, .packet_arrived
 	ld hl, wFishing_LinkTimeout
@@ -8663,9 +8663,9 @@ Fishing_LinkPause::
 .packet_arrived:
 	ld a, $1e
 	ld [wFishing_LinkTimeout], a
-	ld a, [wFishing_LinkFrameIn]
+	ld a, [wFishing_LinkReadPos]
 	add a, $10
-	ld [wFishing_LinkFrameIn], a
+	ld [wFishing_LinkReadPos], a
 .read_buttons:
 	push bc
 	ld c, $41
@@ -8702,39 +8702,39 @@ Fishing_PauseInput::
 	jr nz, .choose
 	bit 1, a
 	jr z, .check_start
-	ld a, [wFishing_PauseCursor]
+	ld a, [wFishing_PausePage]
 	or a
 	ret z
-	ld a, [wFishing_PauseCursor]
+	ld a, [wFishing_PausePage]
 	xor $01
-	ld [wFishing_PauseCursor], a
+	ld [wFishing_PausePage], a
 	jr .switch_line
 
 .check_start:
 	bit 3, a
 	jr z, .check_up_down
 .choose:
-	ld a, [wFishing_PauseCursor]
+	ld a, [wFishing_PausePage]
 	or a
 	jr z, .on_menu_page
-	ld a, [wFishing_PauseConfirm]
+	ld a, [wFishing_PauseLine]
 	or a
 	jr nz, .answered_no
 	jp Fishing_RestartMainLoop
 
 .answered_no:
-	ld a, [wFishing_PauseCursor]
+	ld a, [wFishing_PausePage]
 	xor $01
-	ld [wFishing_PauseCursor], a
+	ld [wFishing_PausePage], a
 	jr .switch_line
 
 .on_menu_page:
-	ld a, [wFishing_PauseConfirm]
+	ld a, [wFishing_PauseLine]
 	or a
 	jr z, .resume
-	ld a, [wFishing_PauseCursor]
+	ld a, [wFishing_PausePage]
 	xor $01
-	ld [wFishing_PauseCursor], a
+	ld [wFishing_PausePage], a
 	jr .redraw
 
 .resume:
@@ -8750,17 +8750,17 @@ Fishing_PauseInput::
 	ret
 
 .switch_line:
-	ld a, [wFishing_PauseConfirm]
+	ld a, [wFishing_PauseLine]
 	xor $01
-	ld [wFishing_PauseConfirm], a
+	ld [wFishing_PauseLine], a
 .redraw:
 	ld hl, hFishing_Scratch + 2
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	ld a, [wFishing_PauseCursor]
+	ld a, [wFishing_PausePage]
 	ld b, a
-	ld a, [wFishing_PauseConfirm]
+	ld a, [wFishing_PauseLine]
 	ld c, a
 	call Fishing_DrawPauseText
 	or a
@@ -8773,39 +8773,39 @@ Fishing_LinkPauseInput::
 	jr nz, .choose
 	bit 1, a
 	jr z, .check_start
-	ld a, [wFishing_PauseCursor]
+	ld a, [wFishing_PausePage]
 	or a
 	ret z
-	ld a, [wFishing_PauseCursor]
+	ld a, [wFishing_PausePage]
 	xor $01
-	ld [wFishing_PauseCursor], a
+	ld [wFishing_PausePage], a
 	jr .redraw
 
 .check_start:
 	bit 3, a
 	jr z, .check_up
 .choose:
-	ld a, [wFishing_PauseCursor]
+	ld a, [wFishing_PausePage]
 	or a
 	jr z, .on_menu_page
-	ld a, [wFishing_PauseConfirm]
+	ld a, [wFishing_PauseLine]
 	or a
 	jr nz, .answered_no
 	jp Fishing_RestartMainLoop
 
 .answered_no:
-	ld a, [wFishing_PauseCursor]
+	ld a, [wFishing_PausePage]
 	xor $01
-	ld [wFishing_PauseCursor], a
+	ld [wFishing_PausePage], a
 	jr .redraw
 
 .on_menu_page:
-	ld a, [wFishing_PauseConfirm]
+	ld a, [wFishing_PauseLine]
 	or a
 	jr z, .resume
-	ld a, [wFishing_PauseCursor]
+	ld a, [wFishing_PausePage]
 	xor $01
-	ld [wFishing_PauseCursor], a
+	ld [wFishing_PausePage], a
 	jr .redraw
 
 .resume:
@@ -8815,17 +8815,17 @@ Fishing_LinkPauseInput::
 .check_up:
 	bit 6, a
 	jr z, .check_down
-	ld a, [wFishing_PauseConfirm]
+	ld a, [wFishing_PauseLine]
 	xor $01
-	ld [wFishing_PauseConfirm], a
+	ld [wFishing_PauseLine], a
 	jr .recolour_lines
 
 .check_down:
 	bit 7, a
 	jr z, .no_change
-	ld a, [wFishing_PauseConfirm]
+	ld a, [wFishing_PauseLine]
 	xor $01
-	ld [wFishing_PauseConfirm], a
+	ld [wFishing_PauseLine], a
 	jr .recolour_lines
 
 .no_change:
@@ -8837,18 +8837,18 @@ Fishing_LinkPauseInput::
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	ld a, [wFishing_PauseCursor]
+	ld a, [wFishing_PausePage]
 	ld b, a
-	ld a, [wFishing_PauseConfirm]
+	ld a, [wFishing_PauseLine]
 	ld c, a
 	call Fishing_LinkDrawPauseText
 	or a
 	ret
 
 .recolour_lines:
-	ld a, [wFishing_PauseCursor]
+	ld a, [wFishing_PausePage]
 	ld b, a
-	ld a, [wFishing_PauseConfirm]
+	ld a, [wFishing_PauseLine]
 	ld c, a
 	call Fishing_DrawPauseCursor
 	or a
@@ -8881,9 +8881,9 @@ Fishing_PartnerPaused::
 	ld b, $00
 	call Fishing_LinkDimForPause
 .pause_loop:
-	ld a, [wFishing_LinkFrameOut]
+	ld a, [wFishing_LinkWritePos]
 	ld b, a
-	ld a, [wFishing_LinkFrameIn]
+	ld a, [wFishing_LinkReadPos]
 	cp b
 	jr nz, .packet_arrived
 	ld hl, wFishing_LinkTimeout
@@ -8894,9 +8894,9 @@ Fishing_PartnerPaused::
 .packet_arrived:
 	ld a, $1e
 	ld [wFishing_LinkTimeout], a
-	ld a, [wFishing_LinkFrameIn]
+	ld a, [wFishing_LinkReadPos]
 	add a, $10
-	ld [wFishing_LinkFrameIn], a
+	ld [wFishing_LinkReadPos], a
 .read_buttons:
 	push bc
 	ld c, $41
@@ -8919,7 +8919,7 @@ Fishing_PartnerPaused::
 	cp $0f
 	ld a, $11
 	jp z, Init
-	ld a, [wFishing_LinkPacketIn]
+	ld a, [wFishing_LinkPauseIn]
 	or a
 	jr nz, .pause_loop
 	call Fishing_LinkUndimAfterPause
@@ -9068,9 +9068,9 @@ Fishing_InitPause::
 	ld a, $30
 	ld [wFishing_PauseFade], a
 	ld a, $05
-	ld [wFishing_PauseTextPos], a
+	ld [wFishing_PauseTextPalettes], a
 	ld a, $01
-	ld [wFishing_PauseTextPos + 1], a
+	ld [wFishing_PauseTextPalettes + 1], a
 	ld a, $0a
 	ld [wFishing_Unused_ded3], a
 	ld a, $05

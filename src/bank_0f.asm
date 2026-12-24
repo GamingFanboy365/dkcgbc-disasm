@@ -48,7 +48,7 @@ Shop_CandysChallenge::
 	bit 1, [hl]
 	jr z, .first_visit
 	ld de, $0e06
-	call RandomBelow
+	call LoadRandomText
 	ret
 
 .first_visit:
@@ -135,7 +135,7 @@ Shop_CrankysCabin::
 	set 0, [hl]
 	ld de, $001f
 .random_text:
-	call RandomBelow
+	call LoadRandomText
 	ret
 
 
@@ -191,7 +191,7 @@ Shop_FunkysFlights::
 	jr z, .random_text
 	ld de, $1602
 .random_text:
-	call RandomBelow
+	call LoadRandomText
 	ret
 
 .first_visit:
@@ -779,7 +779,7 @@ Shop_Update::
 .load_hint:
 	inc a
 	ld [wShopState], a
-	call RandomBelow
+	call LoadRandomText
 	xor a
 	ld [wShopExit], a
 	ret

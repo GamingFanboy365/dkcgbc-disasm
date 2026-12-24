@@ -4,7 +4,7 @@ INCLUDE "include/common.inc"
 SECTION "Bank $fe", ROMX[$4000], BANK[$fe]
 
 CrosshairCranky::
-	jp Cranky_MainLoop.start
+	jp Cranky_LinkLoop.start_one_player
 
 
 CrosshairCrankyLink::
@@ -18,7 +18,7 @@ CrosshairCrankyLink::
 	ld a, $87
 	ldh [rLCDC], a
 	ld a, $05
-	ld [wCranky_Result], a
+	ld [wCranky_LivesLeft], a
 	ld a, h
 	ld [wCranky_Game], a
 	ld a, b
@@ -74,7 +74,7 @@ CrosshairCrankyLink::
 	call FarCall_A_HL
 	ld a, [wCranky_Song]
 	call FE_PlaySong
-	call Cranky_MainLoop
+	call Cranky_LinkLoop
 	push bc
 	push af
 	ld a, BANK(Cranky_FadeOut)
@@ -105,7 +105,7 @@ CrankyModeToGame_Unused::
 CrankyModeToGame_UnusedTable::
 	db 3, 4, 1, 2, 0, 5 ; game type per mode
 
-Cranky_MainLoop::
+Cranky_LinkLoop::
 	ldh a, [hFE_FrameCounter]
 	inc a
 	ldh [hFE_FrameCounter], a
@@ -126,7 +126,7 @@ Cranky_MainLoop::
 	call Cranky_DrawPlayerIcon
 	call Cranky_DrawActors
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	call Cranky_AnimateBackgroundTiles
 	call Cranky_DrawAmmo
 	call Cranky_FlashScreen
@@ -135,9 +135,9 @@ Cranky_MainLoop::
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
 	call Cranky_SwapTileBuffer
-	jr Cranky_MainLoop
+	jr Cranky_LinkLoop
 
-.start:
+.start_one_player:
 	di
 	ld [wCranky_SavedSP], sp
 	ld a, $01
@@ -151,7 +151,7 @@ Cranky_MainLoop::
 	dec a
 	ld [wCranky_Game], a
 	ld a, b
-	ld [wCranky_Result], a
+	ld [wCranky_LivesLeft], a
 	ld a, BANK(Cranky_ClearPalettes)
 	ld hl, Cranky_ClearPalettes
 	call FarCall_A_HL
@@ -198,7 +198,7 @@ Cranky_MainLoop::
 	call FarCall_A_HL
 	ld a, [wCranky_Song]
 	call FE_PlaySong
-	call Cranky_EndingFrame
+	call Cranky_OnePlayerLoop
 	push bc
 	push af
 	ld a, BANK(Cranky_FadeOut)
@@ -229,7 +229,7 @@ CrankyModeToGame::
 CrankyModeToGameTable::
 	db 4, 1, 3, 0, 2, 5 ; game type per mode
 
-Cranky_EndingFrame::
+Cranky_OnePlayerLoop::
 	ldh a, [hFE_FrameCounter]
 	inc a
 	ldh [hFE_FrameCounter], a
@@ -266,7 +266,7 @@ Cranky_EndingFrame::
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
 	call Cranky_SwapTileBuffer
-	jr Cranky_EndingFrame
+	jr Cranky_OnePlayerLoop
 
 
 Cranky_GalleonGunner_CheckWon::
@@ -371,7 +371,7 @@ Cranky_CheckWon::
 	xor a
 	ldh [rIF], a
 	ldh [rIE], a
-	ld a, [wCranky_Result]
+	ld a, [wCranky_LivesLeft]
 	ld b, a
 	ld c, $00
 	ret
@@ -398,7 +398,7 @@ Cranky_CheckWon::
 	ldh [rIE], a
 	ld c, $7f
 	ld b, $00
-	ld a, [wCranky_Result]
+	ld a, [wCranky_LivesLeft]
 	or a
 	ret z
 	dec a
@@ -410,7 +410,7 @@ Cranky_CheckWon::
 	ld [wCranky_State], a
 .wait_other_end:
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	ld a, [wCranky_LinkIn + 2]
 	cp $03
 	jr nz, .wait_other_end
@@ -486,7 +486,7 @@ Cranky_CheckWon::
 	ld [wCranky_State], a
 .wait_other_quit:
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	ld a, [wCranky_LinkIn + 2]
 	cp $03
 	jr nz, .wait_other_quit
@@ -720,7 +720,7 @@ Cranky_GalleonGunner_WinEffectBody::
 	call Cranky_DrawPlayerIcon
 	call Cranky_DrawActors
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	call Cranky_AnimateBackgroundTiles
 	call Cranky_DrawAmmo
 	ld b, HIGH(wCranky_OAMBuffer)
@@ -809,7 +809,7 @@ Cranky_TallyBonus::
 	call Cranky_DrawPlayerIcon
 	call Cranky_DrawActors
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	call Cranky_AnimateBackgroundTiles
 	call Cranky_DrawAmmo
 	ld b, HIGH(wCranky_OAMBuffer)
@@ -830,7 +830,7 @@ Cranky_TallyBonus::
 	ld [wCranky_State], a
 .wait_other_end:
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	ld a, [wCranky_LinkIn + 2]
 	cp $03
 	jr nz, .wait_other_end
@@ -866,7 +866,7 @@ Cranky_TallyFrame::
 	call Cranky_DrawScore
 	call Cranky_DrawPlayerIcon
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	ld b, HIGH(wCranky_OAMBuffer)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
@@ -913,7 +913,7 @@ Cranky_Input::
 	jr z, .check_start
 	ld a, [wCranky_LinkIn + 2]
 	cp $06
-	jp z, Cranky_ResumeFromPause
+	jp z, Cranky_PartnerPaused
 .check_start:
 	ldh a, [hFE_JoyInput]
 	bit 3, a
@@ -933,12 +933,12 @@ Cranky_Input::
 	ldh a, [hFE_JoyInput]
 	bit 7, a
 	call nz, Cranky_CursorDown
-	ld a, [wCranky_CursorX]
+	ld a, [wCranky_CrosshairTarget]
 	ld e, a
 	ldh a, [hCranky_LinkMode]
 	cp $66
 	jr z, .set_target
-	ld a, [wCranky_CursorY]
+	ld a, [wCranky_CrosshairTarget2]
 	ld e, a
 .set_target:
 	ld a, e
@@ -967,7 +967,7 @@ Cranky_CursorUp::
 	ld a, [hl]
 	cp $ff
 	ret z
-	ld [wCranky_CursorX], a
+	ld [wCranky_CrosshairTarget], a
 	ret
 
 .role_bb:
@@ -981,7 +981,7 @@ Cranky_CursorUp::
 	ld a, [hl]
 	cp $ff
 	ret z
-	ld [wCranky_CursorY], a
+	ld [wCranky_CrosshairTarget2], a
 	ret
 
 
@@ -999,7 +999,7 @@ Cranky_CursorDown::
 	ld a, [hl]
 	cp $ff
 	ret z
-	ld [wCranky_CursorX], a
+	ld [wCranky_CrosshairTarget], a
 	ret
 
 .role_bb:
@@ -1013,7 +1013,7 @@ Cranky_CursorDown::
 	ld a, [hl]
 	cp $ff
 	ret z
-	ld [wCranky_CursorY], a
+	ld [wCranky_CrosshairTarget2], a
 	ret
 
 
@@ -1033,7 +1033,7 @@ Cranky_CursorLeft::
 	ld a, [hl]
 	cp $ff
 	ret z
-	ld [wCranky_CursorX], a
+	ld [wCranky_CrosshairTarget], a
 	ret
 
 .role_bb:
@@ -1047,7 +1047,7 @@ Cranky_CursorLeft::
 	ld a, [hl]
 	cp $ff
 	ret z
-	ld [wCranky_CursorY], a
+	ld [wCranky_CrosshairTarget2], a
 	ret
 
 
@@ -1067,7 +1067,7 @@ Cranky_CursorRight::
 	ld a, [hl]
 	cp $ff
 	ret z
-	ld [wCranky_CursorX], a
+	ld [wCranky_CrosshairTarget], a
 	ret
 
 .role_bb:
@@ -1081,7 +1081,7 @@ Cranky_CursorRight::
 	ld a, [hl]
 	cp $ff
 	ret z
-	ld [wCranky_CursorY], a
+	ld [wCranky_CrosshairTarget2], a
 	ret
 
 
@@ -1218,7 +1218,7 @@ Cranky_Shoot_BuddiesBeware_Body::
 	call Cranky_SetBitN
 	ld hl, wCranky_Ammo
 	dec [hl]
-	ld hl, wCranky_AmmoMax
+	ld hl, wCranky_AmmoPicture
 	inc [hl]
 	ld hl, wCranky_TargetsUp
 	inc [hl]
@@ -1244,7 +1244,7 @@ Cranky_Shoot_BarrelOKremlings_Body::
 	ld [hl], $4c
 	ld hl, wCranky_Ammo
 	dec [hl]
-	ld hl, wCranky_AmmoMax
+	ld hl, wCranky_AmmoPicture
 	inc [hl]
 	xor a
 	ldh [hCranky_Actor], a
@@ -1298,9 +1298,9 @@ Cranky_Shoot_BarrelOKremlings_Body::
 	pop af
 	dec a
 	jp nz, .check_actor
-	ld a, [wCranky_Result]
+	ld a, [wCranky_LivesLeft]
 	dec a
-	ld [wCranky_Result], a
+	ld [wCranky_LivesLeft], a
 	ret nz
 	jp Cranky_CheckWon.lose
 
@@ -1316,7 +1316,7 @@ Cranky_Shoot_Wanted_Body::
 	ld [hl], $4c
 	ld hl, wCranky_Ammo
 	dec [hl]
-	ld hl, wCranky_AmmoMax
+	ld hl, wCranky_AmmoPicture
 	inc [hl]
 	xor a
 	ldh [hCranky_Actor], a
@@ -1355,9 +1355,9 @@ Cranky_Shoot_Wanted_Body::
 	inc hl
 	ld [hl], $64
 	call Cranky_RemoveActor
-	ld a, [wCranky_Result]
+	ld a, [wCranky_LivesLeft]
 	dec a
-	ld [wCranky_Result], a
+	ld [wCranky_LivesLeft], a
 	jp z, Cranky_CheckWon.lose
 	pop af
 	ret
@@ -1380,9 +1380,9 @@ Cranky_Shoot_Wanted_Body::
 	pop af
 	dec a
 	jp nz, .check_actor
-	ld a, [wCranky_Result]
+	ld a, [wCranky_LivesLeft]
 	dec a
-	ld [wCranky_Result], a
+	ld [wCranky_LivesLeft], a
 	jp z, Cranky_CheckWon.lose
 	ret
 
@@ -1485,7 +1485,7 @@ Cranky_Shoot_Kremlings_Body::
 	ld [hl], $4c
 	ld hl, wCranky_Ammo
 	dec [hl]
-	ld hl, wCranky_AmmoMax
+	ld hl, wCranky_AmmoPicture
 	inc [hl]
 	xor a
 	ldh [hCranky_Actor], a
@@ -1587,9 +1587,9 @@ Cranky_Shoot_GalleonGunner_Body::
 	ld [hl], $4c
 	ld hl, wCranky_Ammo
 	dec [hl]
-	ld hl, wCranky_AmmoMax
+	ld hl, wCranky_AmmoPicture
 	inc [hl]
-	ld a, [wCranky_CursorX]
+	ld a, [wCranky_CrosshairTarget]
 	ldh [hCranky_Actor], a
 	ld hl, wCranky_ActorType
 	ldh a, [hCranky_Actor]
@@ -1655,7 +1655,7 @@ Cranky_Shoot_GalleonGunner_Body::
 
 
 Cranky_SpawnHitEffect::
-	ld a, [wCranky_CursorX]
+	ld a, [wCranky_CrosshairTarget]
 	ld hl, $792b
 	add a, a
 	ld b, a
@@ -1834,7 +1834,7 @@ Cranky_LinkShoot_BuddiesBeware_Body::
 	call Cranky_SetBitN
 	ld a, b
 	inc a
-	ld [wCranky_ReloadTimer], a
+	ld [wCranky_LinkHole], a
 	ld hl, wCranky_Ammo
 	dec [hl]
 	ld a, [$00f6]
@@ -1859,7 +1859,7 @@ Cranky_LinkShoot_BarrelOKremlings_Body::
 	ld [hl], $4c
 	ld hl, wCranky_Ammo
 	dec [hl]
-	ld hl, wCranky_AmmoMax
+	ld hl, wCranky_AmmoPicture
 	inc [hl]
 	xor a
 	ldh [hCranky_Actor], a
@@ -1929,7 +1929,7 @@ Cranky_LinkShoot_Wanted_Body::
 	ld [hl], $4c
 	ld hl, wCranky_Ammo
 	dec [hl]
-	ld hl, wCranky_AmmoMax
+	ld hl, wCranky_AmmoPicture
 	inc [hl]
 	xor a
 	ldh [hCranky_Actor], a
@@ -2093,7 +2093,7 @@ Cranky_LinkShoot_Kremlings_Body::
 	ld [hl], $4c
 	ld hl, wCranky_Ammo
 	dec [hl]
-	ld hl, wCranky_AmmoMax
+	ld hl, wCranky_AmmoPicture
 	inc [hl]
 	xor a
 	ldh [hCranky_Actor], a
@@ -2567,7 +2567,7 @@ Cranky_Reload_BuddiesBeware_Body::
 	cpl
 	inc a
 	add a, $05
-	ld [wCranky_AmmoMax], a
+	ld [wCranky_AmmoPicture], a
 	ld a, [wCranky_Ammo]
 	cp c
 	ret z
@@ -2584,11 +2584,11 @@ Cranky_ReloadOne::
 	ld a, [wCranky_Ammo]
 	cp $01
 	ret z
-	ld a, [wCranky_ReloadTimer]
+	ld a, [wCranky_LinkHole]
 	or a
 	ret nz
 	ld a, $06
-	ld [wCranky_AmmoMax], a
+	ld [wCranky_AmmoPicture], a
 	ld a, $01
 	ld [wCranky_Ammo], a
 	ld a, [$00f6]
@@ -2610,7 +2610,7 @@ Cranky_ReloadFull::
 	ld a, $04
 	ld [wCranky_Ammo], a
 	xor a
-	ld [wCranky_AmmoMax], a
+	ld [wCranky_AmmoPicture], a
 	ld a, [$00f6]
 	ld l, a
 	ld a, [$00f7]
@@ -2632,7 +2632,7 @@ Cranky_GetTargetRecord::
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	ld a, [wCranky_CursorX]
+	ld a, [wCranky_CrosshairTarget]
 	add a, a
 	ld b, a
 	add a, a
@@ -2657,7 +2657,7 @@ Cranky_GetOtherTargetRecord::
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	ld a, [wCranky_CursorY]
+	ld a, [wCranky_CrosshairTarget2]
 	add a, a
 	ld b, a
 	add a, a
@@ -2731,7 +2731,7 @@ Cranky_UpdateTargets_BuddiesBeware_Body::
 	ld a, [wCranky_Mode]
 	cp $01
 	jr z, .next_target
-	ld a, [wCranky_ReloadTimer]
+	ld a, [wCranky_LinkHole]
 	or a
 	jr z, .next_target
 	dec a
@@ -3021,7 +3021,7 @@ Cranky_DrawCrosshair::
 	cp $66
 	jr z, .role_66
 	ld a, [wCranky_LinkIn]
-	ld [wCranky_CursorX], a
+	ld [wCranky_CrosshairTarget], a
 	ldh a, [hFE_FrameCounter]
 	and $0c
 	srl a
@@ -3033,7 +3033,7 @@ Cranky_DrawCrosshair::
 .role_66:
 	call Cranky_DrawCrosshairBlinking
 	ld a, [wCranky_LinkIn + 1]
-	ld [wCranky_CursorY], a
+	ld [wCranky_CrosshairTarget2], a
 	ldh a, [hFE_FrameCounter]
 	and $0c
 	srl a
@@ -3437,12 +3437,12 @@ Cranky_DrawAmmo::
 	ld b, a
 	ld a, $07
 	sub b
-	ld [wCranky_AmmoMax], a
+	ld [wCranky_AmmoPicture], a
 .draw:
 	ld a, $f5
 	ld [wFE_FarBank], a
 	ld hl, $4df0
-	ld a, [wCranky_AmmoMax]
+	ld a, [wCranky_AmmoPicture]
 	ld c, $00
 	srl a
 	rr c
@@ -3700,7 +3700,7 @@ Cranky_SetAmmoIcon_Common::
 	jr .set
 
 .set:
-	ld a, [wCranky_Result]
+	ld a, [wCranky_LivesLeft]
 	cpl
 	inc a
 	add a, $05
@@ -3796,7 +3796,7 @@ Cranky_GivePendingPoint::
 	ret
 
 
-Cranky_ResumeFromPause::
+Cranky_PartnerPaused::
 	ld a, BANK(Cranky_DimBackground)
 	ld hl, Cranky_DimBackground
 	call FarCall_A_HL
@@ -3804,7 +3804,7 @@ Cranky_ResumeFromPause::
 	ld hl, FE_ClearOAM
 	call FarCall_A_HL
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
@@ -3822,7 +3822,7 @@ Cranky_ResumeFromPause::
 	ld b, $00
 	call Cranky_DrawPauseText
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
@@ -3832,7 +3832,7 @@ Cranky_ResumeFromPause::
 	cp $06
 	jr nz, .unpause
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	ld a, [wCranky_LinkIn + 2]
 	cp $04
 	jp z, Cranky_CheckWon.finish
@@ -3846,7 +3846,7 @@ Cranky_ResumeFromPause::
 	ld hl, FE_ClearOAM
 	call FarCall_A_HL
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
@@ -3872,7 +3872,7 @@ Cranky_Pause::
 	ld hl, FE_ClearOAM
 	call FarCall_A_HL
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
@@ -3886,7 +3886,7 @@ Cranky_Pause::
 	jr nz, .show_menu
 	ld a, [wCranky_LinkIn + 2]
 	cp $06
-	jp z, Cranky_ResumeFromPause.resume
+	jp z, Cranky_PartnerPaused.resume
 .show_menu:
 	ld a, $00
 	ldh [hFE_Scratch2 + 1], a
@@ -3911,7 +3911,7 @@ Cranky_Pause::
 	ld hl, FE_ClearOAM
 	call FarCall_A_HL
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
@@ -3941,7 +3941,7 @@ Cranky_Pause::
 	ld hl, FE_ClearOAM
 	call FarCall_A_HL
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
@@ -3956,7 +3956,7 @@ Cranky_Pause::
 	ld hl, FE_ClearOAM
 	call FarCall_A_HL
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
@@ -4021,7 +4021,7 @@ Cranky_PausePrevious::
 
 Cranky_PauseShowCursor::
 	ld a, [wCranky_PauseItem]
-	ld hl, wCranky_PauseCursorX
+	ld hl, wCranky_PauseFirstSprite
 	add a, l
 	ld l, a
 	jr nc, .read_first_sprite
@@ -4033,7 +4033,7 @@ Cranky_PauseShowCursor::
 	inc e
 	ld d, HIGH(wFE_ShadowOAM)
 	ld a, [wCranky_PauseItem]
-	ld hl, wCranky_PauseCursorY
+	ld hl, wCranky_PauseSpriteCount
 	add a, l
 	ld l, a
 	jr nc, .read_sprite_count
@@ -4050,7 +4050,7 @@ Cranky_PauseShowCursor::
 	dec b
 	jr nz, .fill
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
@@ -4060,7 +4060,7 @@ Cranky_PauseShowCursor::
 
 Cranky_PauseHideCursor::
 	ld a, [wCranky_PauseItem]
-	ld hl, wCranky_PauseCursorX
+	ld hl, wCranky_PauseFirstSprite
 	add a, l
 	ld l, a
 	jr nc, .read_first_sprite
@@ -4072,7 +4072,7 @@ Cranky_PauseHideCursor::
 	inc e
 	ld d, HIGH(wFE_ShadowOAM)
 	ld a, [wCranky_PauseItem]
-	ld hl, wCranky_PauseCursorY
+	ld hl, wCranky_PauseSpriteCount
 	add a, l
 	ld l, a
 	jr nc, .read_sprite_count
@@ -4089,7 +4089,7 @@ Cranky_PauseHideCursor::
 	dec b
 	jr nz, .fill
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
@@ -4099,7 +4099,7 @@ Cranky_PauseHideCursor::
 
 Cranky_PauseSetItem::
 	push af
-	ld hl, wCranky_PauseCursorX
+	ld hl, wCranky_PauseFirstSprite
 	add a, l
 	ld l, a
 	jr nc, .store_first_sprite
@@ -4107,7 +4107,7 @@ Cranky_PauseSetItem::
 .store_first_sprite:
 	ld [hl], c
 	pop af
-	ld hl, wCranky_PauseCursorY
+	ld hl, wCranky_PauseSpriteCount
 	add a, l
 	ld l, a
 	jr nc, .store_sprite_count
@@ -4196,7 +4196,7 @@ CrankyObjPalettes::
 
 Cranky_SetPausePalettes::
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	ld hl, $5934
 	ld a, $80
 	ldh [rOCPS], a
@@ -4221,7 +4221,7 @@ Cranky_ClearPauseScreen::
 	cp b
 	jr nz, .fill
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	xor a
 	ldh [rVBK], a
 	ld hl, wCranky_ScreenBuffer
@@ -4253,7 +4253,7 @@ Cranky_ClearPauseScreen::
 
 Cranky_UploadPauseScreen::
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	ld a, $01
 	ldh [rVBK], a
 	ld hl, wCranky_ScreenBuffer
@@ -4285,7 +4285,7 @@ Cranky_UploadPauseScreen::
 
 Cranky_PauseWait::
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	ret
 
 
@@ -4365,14 +4365,14 @@ Cranky_HandleRemoteEvent::
 
 
 Cranky_RemoteEvent0::
-	jp Cranky_RemoteEvent_ActorShot
+	jp Cranky_RemoteEvent_BuddyFell
 
 
 Cranky_RemoteEvent1::
 	jp Cranky_RemoteEvent_TargetHit
 
 
-Cranky_RemoteEvent_ActorShot::
+Cranky_RemoteEvent_BuddyFell::
 	ld a, [wCranky_LinkIn + 6]
 	ld b, a
 	xor a
@@ -4501,7 +4501,7 @@ Cranky_DrawTargets::
 	push af
 	ld d, $80
 	ld a, [hli]
-	ld [wCranky_TargetIcon], a
+	ld [wCranky_TargetCount], a
 	cp $00
 	jr z, .draw_ammo
 .draw_target:
@@ -4733,49 +4733,49 @@ Cranky_LoadPauseFont::
 	ld d, $10
 	ld a, $ff
 	ld [wFE_FarBank], a
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	call Cranky_FarCopySprites
 	push hl
 	call Cranky_WaitLineAndUpdateSound
 	pop hl
 	ld d, $10
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	call Cranky_FarCopySprites
 	push hl
 	call Cranky_WaitLineAndUpdateSound
 	pop hl
 	ld d, $10
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	call Cranky_FarCopySprites
 	push hl
 	call Cranky_WaitLineAndUpdateSound
 	pop hl
 	ld d, $10
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	call Cranky_FarCopySprites
 	push hl
 	call Cranky_WaitLineAndUpdateSound
 	pop hl
 	ld d, $10
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	call Cranky_FarCopySprites
 	push hl
 	call Cranky_WaitLineAndUpdateSound
 	pop hl
 	ld d, $10
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	call Cranky_FarCopySprites
 	push hl
 	call Cranky_WaitLineAndUpdateSound
 	pop hl
 	ld d, $10
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	call Cranky_FarCopySprites
 	push hl
 	call Cranky_WaitLineAndUpdateSound
 	pop hl
 	ld d, $10
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	call Cranky_FarCopySprites
 	ret
 
@@ -4819,15 +4819,15 @@ Cranky_ActorType00::
 
 
 Cranky_ActorType01::
-	jp Cranky_Actor_BuddiesBeware_Pop
+	jp Cranky_Actor_BuddiesBeware_Buddy
 
 
 Cranky_ActorType02::
-	jp Cranky_Actor_BuddiesBeware_Pop
+	jp Cranky_Actor_BuddiesBeware_Buddy
 
 
 Cranky_ActorType03::
-	jp Cranky_Actor_BuddiesBeware_Pop
+	jp Cranky_Actor_BuddiesBeware_Buddy
 
 
 Cranky_ActorType04::
@@ -4843,27 +4843,27 @@ Cranky_ActorType06::
 
 
 Cranky_ActorType07::
-	jp Cranky_Actor_Kremling_Appear
+	jp Cranky_Actor_Kremling_Leave
 
 
 Cranky_ActorType08::
-	jp Cranky_Actor_Kremling
+	jp Cranky_Actor_Kremling_Arrive
 
 
 Cranky_ActorType09::
-	jp Cranky_Actor_Kremling_Hide
+	jp Cranky_Actor_Kremling_Steal
 
 
 Cranky_ActorType10::
-	jp Cranky_Actor_Kong
+	jp Cranky_Actor_Kong_Leave
 
 
 Cranky_ActorType11::
-	jp Cranky_Actor_Kong_Hide
+	jp Cranky_Actor_Kong_Arrive
 
 
 Cranky_ActorType12::
-	jp Cranky_Actor_Kong_Appear
+	jp Cranky_Actor_Kong_Sit
 
 
 Cranky_ActorType13::
@@ -4871,7 +4871,7 @@ Cranky_ActorType13::
 
 
 Cranky_ActorType14::
-	jp Cranky_Actor_GalleonShip
+	jp Cranky_Actor_GalleonPort
 
 
 Cranky_ActorType15::
@@ -4890,7 +4890,7 @@ Cranky_ActorType18::
 	jp Cranky_Actor_Type18
 
 
-Cranky_Actor_BuddiesBeware_Pop::
+Cranky_Actor_BuddiesBeware_Buddy::
 	ld hl, wCranky_ActorTimer
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -4909,11 +4909,11 @@ Cranky_Actor_BuddiesBeware_Pop::
 	bit 2, [hl]
 	jr nz, .falling
 	call Cranky_MoveActor
-	call Cranky_Actor_BuddiesBeware_Move
-	call Cranky_Actor_BuddiesBeware_AtEdge
+	call Cranky_Actor_BuddiesBeware_CheckRowEnd
+	call Cranky_Actor_BuddiesBeware_FindHole
 	jr z, Cranky_NextActor
 	dec a
-	call Cranky_Actor_BuddiesBeware_Shot
+	call Cranky_Actor_BuddiesBeware_AtHole
 	jr Cranky_NextActor
 
 .falling:
@@ -4940,9 +4940,9 @@ Cranky_Actor_BuddiesBeware_Pop::
 	ld l, a
 	pop af
 	ld [hl], a
-	ld a, [wCranky_Result]
+	ld a, [wCranky_LivesLeft]
 	dec a
-	ld [wCranky_Result], a
+	ld [wCranky_LivesLeft], a
 	jp nz, Cranky_NextActor
 	jp Cranky_CheckWon.lose
 
@@ -4950,8 +4950,8 @@ Cranky_Actor_BuddiesBeware_Pop::
 Cranky_Actor_BuddiesBeware_Run::
 	call Cranky_AnimateActor
 	call Cranky_MoveActor
-	call Cranky_Actor_BuddiesBeware_Move
-	call Cranky_Actor_BuddiesBeware_AtEdge
+	call Cranky_Actor_BuddiesBeware_CheckRowEnd
+	call Cranky_Actor_BuddiesBeware_FindHole
 	jp z, Cranky_NextActor
 	ld b, a
 	ld hl, wCranky_ActorTimer
@@ -4986,7 +4986,7 @@ Cranky_Actor_BuddiesBeware_Run::
 	jp Cranky_NextActor
 
 
-Cranky_Actor_BuddiesBeware_Shot::
+Cranky_Actor_BuddiesBeware_AtHole::
 	ld b, a
 	ld hl, wCranky_TargetHits
 	add a, l
@@ -5088,7 +5088,7 @@ Cranky_Actor_BuddiesBeware_Shot::
 	ret
 
 
-Cranky_Actor_BuddiesBeware_Move::
+Cranky_Actor_BuddiesBeware_CheckRowEnd::
 	ld hl, wCranky_ActorDir
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -5198,7 +5198,7 @@ Cranky_Actor_BuddiesBeware_Move::
 	ret
 
 
-Cranky_Actor_BuddiesBeware_AtEdge::
+Cranky_Actor_BuddiesBeware_FindHole::
 	ld hl, wCranky_ActorX
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -5343,7 +5343,7 @@ Cranky_Actor_Type6::
 	jp Cranky_NextActor
 
 
-Cranky_Actor_Kremling::
+Cranky_Actor_Kremling_Arrive::
 	call Cranky_MoveActor
 	call Cranky_AnimateActor
 	ld hl, wCranky_ActorFrame
@@ -5427,7 +5427,7 @@ Cranky_Actor_Kremling::
 	jp Cranky_NextActor
 
 
-Cranky_Actor_Kremling_Hide::
+Cranky_Actor_Kremling_Steal::
 	call Cranky_AnimateActor
 	ld hl, wCranky_ActorTimer
 	ldh a, [hCranky_Actor]
@@ -5550,7 +5550,7 @@ Cranky_Actor_Kremling_Hide::
 	jp Cranky_NextActor
 
 
-Cranky_Actor_Kremling_Appear::
+Cranky_Actor_Kremling_Leave::
 	ld hl, wCranky_ActorFrame
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -5581,7 +5581,7 @@ Cranky_Actor_Kremling_Appear::
 	jp Cranky_NextActor
 
 
-Cranky_Actor_Kong_Hide::
+Cranky_Actor_Kong_Arrive::
 	call Cranky_MoveActor
 	ld hl, wCranky_ActorTimer
 	ldh a, [hCranky_Actor]
@@ -5668,7 +5668,7 @@ Cranky_Actor_Kong_Hide::
 	jp Cranky_NextActor
 
 
-Cranky_Actor_Kong::
+Cranky_Actor_Kong_Leave::
 	call Cranky_MoveActor
 	ld hl, wCranky_ActorTimer
 	ldh a, [hCranky_Actor]
@@ -5689,7 +5689,7 @@ Cranky_Actor_Kong::
 	jp Cranky_NextActor
 
 
-Cranky_Actor_Kong_Appear::
+Cranky_Actor_Kong_Sit::
 	call Cranky_AnimateActor
 	ld hl, wCranky_ActorTimer
 	ldh a, [hCranky_Actor]
@@ -5768,7 +5768,7 @@ Cranky_Actor_Galleon13::
 	jp Cranky_NextActor
 
 
-Cranky_Actor_GalleonShip::
+Cranky_Actor_GalleonPort::
 	ldh a, [hCranky_Actor]
 	ld hl, wCranky_TargetHits
 	add a, l
@@ -5841,16 +5841,16 @@ Cranky_Actor_GalleonShip::
 	inc hl
 	inc hl
 	ld [hl], $14
-	ld a, [wCranky_Result]
+	ld a, [wCranky_LivesLeft]
 	dec a
 	jr z, .lose
-	ld [wCranky_Result], a
+	ld [wCranky_LivesLeft], a
 	jp Cranky_NextActor
 
 .lose:
 	ld a, $02
 	ld [wCranky_ScreenFlash], a
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	call Cranky_FlashScreen
 	ld d, $80
 	ld a, $ff
@@ -7944,9 +7944,9 @@ Cranky_Spawn_Wanted_Body::
 	ld a, [wCranky_Wanted + $0a]
 	or a
 	jr z, .check_actors_gone
-	ld a, [wCranky_Result]
+	ld a, [wCranky_LivesLeft]
 	dec a
-	ld [wCranky_Result], a
+	ld [wCranky_LivesLeft], a
 	jp z, Cranky_CheckWon.lose
 .clear_escaped:
 	xor a
@@ -8130,10 +8130,10 @@ Cranky_Wanted_ShowPoster::
 .wait_other:
 	call Cranky_CheckQuit
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	ld a, [wCranky_LinkIn + 2]
 	cp $06
-	call z, Cranky_ResumeFromPause
+	call z, Cranky_PartnerPaused
 	ld a, [wCranky_LinkIn + 2]
 	cp $05
 	jr nz, .wait_other
@@ -8174,7 +8174,7 @@ Cranky_Wanted_ShowPoster::
 	ld hl, FE_ReadJoypadPressed
 	call FarCall_A_HL
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	call Cranky_AnimateBackgroundTiles
 	ld b, HIGH(wCranky_OAMBuffer)
 	ld a, BANK(Cranky_CopyOAM)
@@ -8205,7 +8205,7 @@ Cranky_Wanted_PosterFrames::
 	call Cranky_DrawScore
 	call Cranky_DrawPlayerIcon
 	call Cranky_WaitLineAndUpdateSound
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	call Cranky_AnimateBackgroundTiles
 	ld b, HIGH(wCranky_OAMBuffer)
 	ld a, BANK(Cranky_CopyOAM)
@@ -8554,7 +8554,7 @@ Cranky_Spawn_Kremlings_Body::
 	ld [hl], a
 	ldh a, [hFE_RandomState + 1]
 	bit 4, a
-	jr z, Cranky_Kremlings_SpawnWave.spawn_kremling
+	jr z, Cranky_Kremlings_SpawnWave.other_kong
 	ld a, $25
 	ld hl, wCranky_ActorSprite
 	push af
@@ -8623,7 +8623,7 @@ Cranky_Kremlings_SpawnWave::
 	ld [wCranky_SpawnRate2], a
 	ret
 
-.spawn_kremling:
+.other_kong:
 	ld a, $27
 	ld hl, wCranky_ActorSprite
 	push af
@@ -9030,7 +9030,7 @@ Cranky_GalleonGunner_PickPort::
 	ld [hl], a
 	ret
 
-.next_wave:
+.copy_partner_wave:
 	ld a, [wCranky_Game]
 	cp $02
 	ret z
@@ -9072,7 +9072,7 @@ Cranky_SaveRandomState::
 Cranky_NextWave::
 	ldh a, [hCranky_LinkMode]
 	cp $bb
-	jp z, Cranky_GalleonGunner_PickPort.next_wave
+	jp z, Cranky_GalleonGunner_PickPort.copy_partner_wave
 	call Cranky_SaveRandomState
 	ld hl, wCranky_Spawned
 	inc [hl]
@@ -9247,7 +9247,7 @@ Cranky_InstallLinkRoutines::
 	ld a, [wCranky_LinkIn + 2]
 	cp $07
 	jr z, .other_ready
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
 	pop af
 	dec a
 	jr nz, .wait_other
@@ -9267,9 +9267,9 @@ Cranky_InstallLinkRoutines::
 
 .other_ready:
 	pop af
-	call Cranky_UpdateTileAnims
-	call Cranky_UpdateTileAnims
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
+	call Cranky_LinkAndWaitVBlank
+	call Cranky_LinkAndWaitVBlank
 	ret
 
 .role_66:
@@ -9298,9 +9298,9 @@ Cranky_InstallLinkRoutines::
 	ldh [hCranky_LinkDelay], a
 	call FE_VBlank_MenuBody
 	ei
-	call Cranky_UpdateTileAnims
-	call Cranky_UpdateTileAnims
-	call Cranky_UpdateTileAnims
+	call Cranky_LinkAndWaitVBlank
+	call Cranky_LinkAndWaitVBlank
+	call Cranky_LinkAndWaitVBlank
 	ld a, $00
 	ld [wCranky_State], a
 	ret
@@ -9453,12 +9453,12 @@ Cranky_LinkSendState::
 .write_state:
 	ld hl, $0000
 	ld d, h
-	ld a, [wCranky_CursorX]
+	ld a, [wCranky_CrosshairTarget]
 	ldh [c], a
 	inc c
 	ld e, a
 	add hl, de
-	ld a, [wCranky_CursorY]
+	ld a, [wCranky_CrosshairTarget2]
 	ldh [c], a
 	inc c
 	ld e, a
@@ -9599,7 +9599,7 @@ Cranky_LinkReceiveState::
 	ret
 
 
-Cranky_UpdateTileAnims::
+Cranky_LinkAndWaitVBlank::
 	ld a, [wCranky_Mode]
 	cp $01
 	jr z, .wait_not_vblank_2

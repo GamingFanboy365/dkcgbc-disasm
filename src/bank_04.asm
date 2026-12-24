@@ -1710,27 +1710,27 @@ Anim_MankyKong_2::
 	anim_frame Frame_MankyKong
 	anim_jump Anim_MankyKong_2
 
-Anim_Mincer_1::
+Anim_MankyKong_Throw::
 	anim_speed 5
 	anim_var38 $00f4
 	anim_frame Frame_MankyKong
-	anim_frame Frame_Mincer_9
-	anim_frame Frame_Mincer_10
-	anim_frame Frame_Mincer_11
+	anim_frame Frame_MankyKong_Throw_1
+	anim_frame Frame_MankyKong_Throw_2
+	anim_frame Frame_MankyKong_Throw_3
 	anim_var38 $fdf3
-	anim_frame Frame_Mincer_12
+	anim_frame Frame_MankyKong_Throw_4
 	anim_var38 $fcee
-	anim_frame Frame_Mincer_13
+	anim_frame Frame_MankyKong_Throw_5
 	anim_var38 $fbed
-	anim_frame Frame_Mincer_14
+	anim_frame Frame_MankyKong_Throw_6
 	anim_var38 $fceb
-	anim_frame Frame_Mincer_15
+	anim_frame Frame_MankyKong_Throw_7
 	anim_var38 $fd0d
-	anim_frame Frame_Mincer_16
+	anim_frame Frame_MankyKong_Throw_8
 	anim_clear_flag
-	anim_frame Frame_Mincer_17
-	anim_frame Frame_Mincer_18
-	anim_frame Frame_Mincer_19
+	anim_frame Frame_MankyKong_Throw_9
+	anim_frame Frame_MankyKong_Throw_10
+	anim_frame Frame_MankyKong_Throw_11
 	anim_jump Anim_MankyKong_1
 
 Anim_Enemy_HandleContact_9::
@@ -2088,11 +2088,11 @@ Anim_Unused_12::
 	anim_frame Frame_Unused_21
 	anim_jump Anim_Unused_12
 
-Anim_Croctopus_SetMoveAnim_1::
+Anim_Croctopus_Rest_1::
 	anim_speed 6
 	anim_hitbox $48
 
-Anim_Croctopus_SetMoveAnim_2::
+Anim_Croctopus_Rest_2::
 	anim_frame Frame_Croctopus_SetMoveAnim_1
 	anim_frame Frame_Croctopus_SetMoveAnim_2
 	anim_frame Frame_Croctopus_SetMoveAnim_3
@@ -2101,7 +2101,7 @@ Anim_Croctopus_SetMoveAnim_2::
 	anim_frame Frame_Croctopus_SetMoveAnim_6
 	anim_frame Frame_Croctopus_SetMoveAnim_7
 	anim_frame Frame_Croctopus_SetMoveAnim_8
-	anim_jump Anim_Croctopus_SetMoveAnim_2
+	anim_jump Anim_Croctopus_Rest_2
 
 Anim_Unused_13::
 	anim_speed 6
@@ -2392,52 +2392,52 @@ Anim_TireHalf_Touch_3::
 	anim_frame Frame_TireHalf_Touch_7
 	anim_jump Anim_TireHalf_Touch_3
 
-Anim_SpawnCollectedBanana_1::
+Anim_SteelKeg_Stand::
 	anim_speed 3
 
-Anim_SpawnCollectedBanana_2::
-	anim_frame Frame_SpawnCollectedBanana_17
-	anim_jump Anim_SpawnCollectedBanana_2
+Anim_SteelKeg_Stand_Loop::
+	anim_frame Frame_SteelKeg_1
+	anim_jump Anim_SteelKeg_Stand_Loop
 
-Anim_SpawnCollectedBanana_3::
+Anim_SteelKeg_PickUp::
 	anim_hitbox $46
 	anim_speed 3
-	anim_frame Frame_SpawnCollectedBanana_17
-	anim_frame Frame_SpawnCollectedBanana_18
-	anim_frame Frame_SpawnCollectedBanana_19
-	anim_frame Frame_SpawnCollectedBanana_20
+	anim_frame Frame_SteelKeg_1
+	anim_frame Frame_SteelKeg_2
+	anim_frame Frame_SteelKeg_3
+	anim_frame Frame_SteelKeg_4
 
-Anim_SpawnCollectedBanana_4::
-	anim_frame Frame_SpawnCollectedBanana_21
-	anim_jump Anim_SpawnCollectedBanana_4
+Anim_SteelKeg_Held::
+	anim_frame Frame_SteelKeg_5
+	anim_jump Anim_SteelKeg_Held
 
-Anim_SpawnCollectedBanana_5::
+Anim_SteelKeg_PutDown::
 	anim_speed 3
-	anim_frame Frame_SpawnCollectedBanana_21
-	anim_frame Frame_SpawnCollectedBanana_20
-	anim_frame Frame_SpawnCollectedBanana_19
-	anim_frame Frame_SpawnCollectedBanana_18
+	anim_frame Frame_SteelKeg_5
+	anim_frame Frame_SteelKeg_4
+	anim_frame Frame_SteelKeg_3
+	anim_frame Frame_SteelKeg_2
 	anim_clear_flag
-	anim_jump Anim_SpawnCollectedBanana_1
+	anim_jump Anim_SteelKeg_Stand
 
-Anim_SpawnCollectedBanana_6::
+Anim_SteelKeg_Roll::
 	anim_speed 3
 
-Anim_SpawnCollectedBanana_7::
-	anim_frame Frame_SpawnCollectedBanana_22
-	anim_frame Frame_SpawnCollectedBanana_23
-	anim_frame Frame_SpawnCollectedBanana_24
-	anim_frame Frame_SpawnCollectedBanana_25
-	anim_frame Frame_SpawnCollectedBanana_26
-	anim_frame Frame_SpawnCollectedBanana_27
-	anim_jump Anim_SpawnCollectedBanana_7
+Anim_SteelKeg_Roll_Loop::
+	anim_frame Frame_SteelKeg_Roll_1
+	anim_frame Frame_SteelKeg_Roll_2
+	anim_frame Frame_SteelKeg_Roll_3
+	anim_frame Frame_SteelKeg_Roll_4
+	anim_frame Frame_SteelKeg_Roll_5
+	anim_frame Frame_SteelKeg_Roll_6
+	anim_jump Anim_SteelKeg_Roll_Loop
 
-Anim_SpawnCollectedBanana_8::
+Anim_Barrel_Stand::
 	anim_speed 3
 
-Anim_SpawnCollectedBanana_9::
-	anim_frame Frame_SpawnCollectedBanana_28
-	anim_jump Anim_SpawnCollectedBanana_9
+Anim_Barrel_Stand_Loop::
+	anim_frame Frame_Barrel_1
+	anim_jump Anim_Barrel_Stand_Loop
 
 Anim_MankyBarrel::
 	anim_speed 3
@@ -2445,106 +2445,106 @@ Anim_MankyBarrel::
 	anim_frame Frame_MankyBarrel_2
 	anim_frame Frame_MankyBarrel_3
 	anim_frame Frame_MankyBarrel_4
-	anim_jump Anim_SpawnCollectedBanana_8
+	anim_jump Anim_Barrel_Stand
 
-Anim_SpawnCollectedBanana_10::
+Anim_Barrel_PickUp::
 	anim_hitbox $46
 	anim_speed 3
-	anim_frame Frame_SpawnCollectedBanana_28
-	anim_frame Frame_SpawnCollectedBanana_1
-	anim_frame Frame_SpawnCollectedBanana_2
-	anim_frame Frame_SpawnCollectedBanana_3
+	anim_frame Frame_Barrel_1
+	anim_frame Frame_Barrel_2
+	anim_frame Frame_Barrel_3
+	anim_frame Frame_Barrel_4
 
-Anim_SpawnCollectedBanana_11::
-	anim_frame Frame_SpawnCollectedBanana_4
-	anim_jump Anim_SpawnCollectedBanana_11
+Anim_Barrel_Held::
+	anim_frame Frame_Barrel_5
+	anim_jump Anim_Barrel_Held
 
-Anim_SpawnCollectedBanana_12::
+Anim_Barrel_PutDown::
 	anim_speed 3
-	anim_frame Frame_SpawnCollectedBanana_4
-	anim_frame Frame_SpawnCollectedBanana_3
-	anim_frame Frame_SpawnCollectedBanana_2
-	anim_frame Frame_SpawnCollectedBanana_1
+	anim_frame Frame_Barrel_5
+	anim_frame Frame_Barrel_4
+	anim_frame Frame_Barrel_3
+	anim_frame Frame_Barrel_2
 	anim_clear_flag
-	anim_jump Anim_SpawnCollectedBanana_8
+	anim_jump Anim_Barrel_Stand
 
-Anim_Mincer_2::
+Anim_Barrel_Roll::
 	anim_speed 3
 
-Anim_Mincer_3::
-	anim_frame Frame_Mincer_1
-	anim_frame Frame_Mincer_2
-	anim_frame Frame_Mincer_3
-	anim_frame Frame_Mincer_4
-	anim_frame Frame_Mincer_5
-	anim_frame Frame_Mincer_6
-	anim_frame Frame_Mincer_7
-	anim_frame Frame_Mincer_8
-	anim_jump Anim_Mincer_3
+Anim_Barrel_Roll_Loop::
+	anim_frame Frame_Barrel_Roll_1
+	anim_frame Frame_Barrel_Roll_2
+	anim_frame Frame_Barrel_Roll_3
+	anim_frame Frame_Barrel_Roll_4
+	anim_frame Frame_Barrel_Roll_5
+	anim_frame Frame_Barrel_Roll_6
+	anim_frame Frame_Barrel_Roll_7
+	anim_frame Frame_Barrel_Roll_8
+	anim_jump Anim_Barrel_Roll_Loop
 
-Anim_SpawnCollectedBanana_13::
+Anim_DKBarrel_Stand::
 	anim_speed 5
 
-Anim_SpawnCollectedBanana_14::
-	anim_frame Frame_SpawnCollectedBanana_5
-	anim_frame Frame_SpawnCollectedBanana_6
-	anim_frame Frame_SpawnCollectedBanana_7
-	anim_frame Frame_SpawnCollectedBanana_8
-	anim_frame Frame_SpawnCollectedBanana_9
-	anim_frame Frame_SpawnCollectedBanana_10
-	anim_frame Frame_SpawnCollectedBanana_11
-	anim_frame Frame_SpawnCollectedBanana_12
-	anim_jump Anim_SpawnCollectedBanana_14
+Anim_DKBarrel_Stand_Loop::
+	anim_frame Frame_DKBarrel_1
+	anim_frame Frame_DKBarrel_2
+	anim_frame Frame_DKBarrel_3
+	anim_frame Frame_DKBarrel_4
+	anim_frame Frame_DKBarrel_5
+	anim_frame Frame_DKBarrel_6
+	anim_frame Frame_DKBarrel_7
+	anim_frame Frame_DKBarrel_8
+	anim_jump Anim_DKBarrel_Stand_Loop
 
-Anim_SpawnCollectedBanana_15::
+Anim_DKBarrel_PickUp::
 	anim_hitbox $46
 	anim_speed 3
-	anim_frame Frame_SpawnCollectedBanana_13
-	anim_frame Frame_SpawnCollectedBanana_14
-	anim_frame Frame_SpawnCollectedBanana_15
+	anim_frame Frame_DKBarrel_PickUp_1
+	anim_frame Frame_DKBarrel_PickUp_2
+	anim_frame Frame_DKBarrel_PickUp_3
 
-Anim_SpawnCollectedBanana_16::
-	anim_frame Frame_SpawnCollectedBanana_16
-	anim_jump Anim_SpawnCollectedBanana_16
+Anim_DKBarrel_Held::
+	anim_frame Frame_DKBarrel_PickUp_4
+	anim_jump Anim_DKBarrel_Held
 
-Anim_SpawnCollectedBanana_17::
+Anim_DKBarrel_PutDown::
 	anim_speed 3
-	anim_frame Frame_SpawnCollectedBanana_16
-	anim_frame Frame_SpawnCollectedBanana_15
-	anim_frame Frame_SpawnCollectedBanana_14
-	anim_frame Frame_SpawnCollectedBanana_13
+	anim_frame Frame_DKBarrel_PickUp_4
+	anim_frame Frame_DKBarrel_PickUp_3
+	anim_frame Frame_DKBarrel_PickUp_2
+	anim_frame Frame_DKBarrel_PickUp_1
 	anim_clear_flag
-	anim_jump Anim_SpawnCollectedBanana_13
+	anim_jump Anim_DKBarrel_Stand
 
-Anim_SpawnCollectedBanana_18::
+Anim_TNTBarrel_Stand::
 	anim_speed 3
 
-Anim_SpawnCollectedBanana_19::
-	anim_frame Frame_SpawnCollectedBanana_29
-	anim_jump Anim_SpawnCollectedBanana_19
+Anim_TNTBarrel_Stand_Loop::
+	anim_frame Frame_TNTBarrel_1
+	anim_jump Anim_TNTBarrel_Stand_Loop
 
-Anim_SpawnCollectedBanana_20::
+Anim_TNTBarrel_PickUp::
 	anim_hitbox $46
 	anim_speed 3
-	anim_frame Frame_SpawnCollectedBanana_29
-	anim_frame Frame_SpawnCollectedBanana_30
-	anim_frame Frame_SpawnCollectedBanana_31
-	anim_frame Frame_SpawnCollectedBanana_32
+	anim_frame Frame_TNTBarrel_1
+	anim_frame Frame_TNTBarrel_2
+	anim_frame Frame_TNTBarrel_3
+	anim_frame Frame_TNTBarrel_4
 
-Anim_SpawnCollectedBanana_21::
-	anim_frame Frame_SpawnCollectedBanana_33
-	anim_jump Anim_SpawnCollectedBanana_21
+Anim_TNTBarrel_Held::
+	anim_frame Frame_TNTBarrel_5
+	anim_jump Anim_TNTBarrel_Held
 
-Anim_SpawnCollectedBanana_22::
+Anim_TNTBarrel_PutDown::
 	anim_speed 3
-	anim_frame Frame_SpawnCollectedBanana_33
-	anim_frame Frame_SpawnCollectedBanana_32
-	anim_frame Frame_SpawnCollectedBanana_31
-	anim_frame Frame_SpawnCollectedBanana_30
+	anim_frame Frame_TNTBarrel_5
+	anim_frame Frame_TNTBarrel_4
+	anim_frame Frame_TNTBarrel_3
+	anim_frame Frame_TNTBarrel_2
 
-Anim_SpawnCollectedBanana_23::
-	anim_frame Frame_SpawnCollectedBanana_29
-	anim_jump Anim_SpawnCollectedBanana_23
+Anim_TNTBarrel_PutDown_Loop::
+	anim_frame Frame_TNTBarrel_1
+	anim_jump Anim_TNTBarrel_PutDown_Loop
 
 Anim_SpawnBarrelDebris_1::
 	anim_speed 3

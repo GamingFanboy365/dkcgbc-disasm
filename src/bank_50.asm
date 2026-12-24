@@ -1028,6 +1028,28 @@ Fishing_InitLevels::
 	ld a, $01
 	ld [wFishing_Level], a
 	ld hl, wFishing_LevelMeters
+IF DEF(BUGFIX) ; the Japanese version's table, for the corrected index in Fishing_CheckNextLevel
+	ld a, $41
+	ld [wFishing_LevelMeter], a
+	ld [wFishing_MeterStart], a
+	ld [hli], a
+	ld a, $3c
+	ld [hli], a
+	ld a, $37
+	ld [hli], a
+	ld a, $32
+	ld [hli], a
+	ld a, $2d
+	ld [hli], a
+	ld a, $28
+	ld [hli], a
+	ld a, $23
+	ld [hli], a
+	ld a, $1e
+	ld [hli], a
+	ld a, $19
+	ld [hli], a
+ELSE
 	ld a, $46
 	ld [wFishing_LevelMeter], a
 	ld [wFishing_MeterStart], a
@@ -1048,6 +1070,7 @@ Fishing_InitLevels::
 	ld [hli], a
 	ld a, $1e
 	ld [hli], a
+ENDC
 	ld a, $cb
 	ld [wFishing_MessageTiles + 3], a
 	ld a, $f0
@@ -4265,7 +4288,11 @@ Fishing_CheckNextLevel::
 	ld [wFishing_Level], a
 	ld c, a
 	ld b, $00
+IF DEF(BUGFIX) ; level 1 is the first entry of the table
+	ld hl, wFishing_LevelMeters - 1
+ELSE
 	ld hl, wFishing_LevelMeters
+ENDC
 	add hl, bc
 	ld a, [hl]
 	ld [wFishing_LevelMeter], a

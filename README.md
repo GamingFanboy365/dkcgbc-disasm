@@ -21,7 +21,7 @@ The ROM is built as `dkc.gbc` and checked against `rom.sha1`. Set `RGBDS=/path/t
 
 You can also check the sources without RGBDS. `make check` re-assembles every file with a small Python assembler (`tools/check_asm.py`) and compares the result with `baserom.gbc` byte by byte. It only understands the syntax the generator writes, so it catches layout and label mistakes; it is no substitute for a real RGBDS build.
 
-`make bugfix` builds `dkc_bugfix.gbc`, the same game with five bugs of the original fixed. It is optional and leaves `dkc.gbc` alone; [`docs/bugs.md`](docs/bugs.md) describes the bugs and the fixes.
+`make bugfix` builds `dkc_bugfix.gbc`, the same game with six bugs of the original fixed. It is optional and leaves `dkc.gbc` alone; [`docs/bugs.md`](docs/bugs.md) describes the bugs and the fixes.
 
 ## How the sources are produced
 

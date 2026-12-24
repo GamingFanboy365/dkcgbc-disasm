@@ -1,4 +1,4 @@
-"""Optional fixes for five bugs of the original game (docs: docs/bugs.md).
+"""Optional fixes for six bugs of the original game (docs: docs/bugs.md).
 
 The normal build reproduces the original ROM, bugs included. "make bugfix"
 assembles the same sources with BUGFIX defined and writes dkc_bugfix.gbc.
@@ -14,6 +14,15 @@ Every fix takes exactly as many bytes as the code it replaces, so nothing else
 in the ROM moves. The original lines are compared with what the generator
 writes, so a fix can't end up at the wrong place unnoticed.
 """
+
+
+def _fishing_levels(steps):
+    """Funky's Fishing's table of frames per step, one entry a level."""
+    lines = ["ld a, $%02x" % steps[0], "ld [wFishing_LevelMeter], a", "ld [wFishing_MeterStart], a", "ld [hli], a"]
+    for n in steps[1:]:
+        lines += ["ld a, $%02x" % n, "ld [hli], a"]
+    return lines
+
 
 # (bank, address): (what it fixes, original lines, fixed lines)
 FIXES = {
@@ -35,6 +44,12 @@ FIXES = {
                      ["ld a, BANK(FE_EnableInterrupts_Printer)", "ld hl, FE_EnableInterrupts_Printer"], ["jp .last_strip", "nop", "nop"]),
     (0xF0, 0x6BAE): ("put the start of the line back on the stack",
                      ["jr .next_char"], ["jr .next_line"]),
+    # both halves of the fishing timer fix are what the Japanese version does
+    (0x50, 0x470F): ("the Japanese version's table, for the corrected index in Fishing_CheckNextLevel",
+                     _fishing_levels([70, 65, 60, 55, 50, 45, 40, 35, 30]),
+                     _fishing_levels([65, 60, 55, 50, 45, 40, 35, 30, 25])),
+    (0x50, 0x595F): ("level 1 is the first entry of the table",
+                     ["ld hl, wFishing_LevelMeters"], ["ld hl, wFishing_LevelMeters - 1"]),
 }
 
 # extra labels the fixes jump to: (bank, address): label

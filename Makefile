@@ -1,7 +1,7 @@
 # Donkey Kong Country (GBC) disassembly
 #
 #   make          build dkc.gbc and compare it with the original ROM
-#   make bugfix   build dkc_bugfix.gbc: the same game with five bugs fixed (tools/bugfixes.py)
+#   make bugfix   build dkc_bugfix.gbc: the same game with six bugs fixed (tools/bugfixes.py)
 #   make check    re-assemble with tools/check_asm.py (no RGBDS needed)
 #   make generate regenerate src/ from baserom.gbc with tools/emit.py
 #   make extract  write missing PNGs (gfx/) and level data (data/) from baserom.gbc

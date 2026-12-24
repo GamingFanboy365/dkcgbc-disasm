@@ -416,7 +416,7 @@ DEF wFishing_PartnerScore  EQU $dea4 ; (5 bytes) link play: the other player's s
 DEF wFishing_ScoreRow      EQU $dea9 ; (8 bytes) tiles of the score row, uploaded by Fishing_UploadScoreRow
 DEF wFishing_Meter         EQU $deb1 ; line meter; it rises with catches and falls over time
 DEF wFishing_PartnerMeter  EQU $deb2 ; link play: the other player's meter
-DEF wFishing_MeterStart    EQU $deb3 ; the meter's value at the start of the level
+DEF wFishing_MeterStart    EQU $deb3 ; frames until the meter next falls a step
 DEF wFishing_MeterRow      EQU $deb4 ; (10 bytes) tiles of the meter
 DEF wFishing_PartnerMeterRow EQU $debe ; (10 bytes) 
 DEF wFishing_CatchArea     EQU $dec8 ; (6 bytes) rectangle that moves with the scrolling water (Fishing_ScrollWater), tested with Fishing_IsInRect: left and right edge (words), the top it starts from, the top now
@@ -425,7 +425,7 @@ DEF wFishing_PauseFade     EQU $ded0
 DEF wFishing_PauseTextPalettes EQU $ded1 ; (2 bytes) object palettes of the pause text: 5, and 1 for the line selected
 DEF wFishing_Unused_ded3   EQU $ded3 ; (2 bytes) set by Fishing_InitPause, never read
 DEF wFishing_MeterTimer    EQU $ded5
-DEF wFishing_LevelMeter    EQU $ded6 ; meter value the level starts with
+DEF wFishing_LevelMeter    EQU $ded6 ; frames the meter takes to fall a step at this level
 DEF wFishing_PointsByKind  EQU $ded7 ; (5 bytes) points for each fish kind
 DEF wFishing_CatchSample   EQU $dedc ; speech sample (Fishing_PlaySample number, 4-7) to play when the catch is scored
 DEF wFishing_HookTimer     EQU $dedd
@@ -439,7 +439,7 @@ DEF wFishing_MessagePointer EQU $deec ; (2 bytes) message that blinks between le
 DEF wFishing_MessageTimers EQU $deee ; (4 bytes) 
 DEF wFishing_MessageTiles  EQU $def2 ; (8 bytes) 
 DEF wFishing_Level         EQU $defa
-DEF wFishing_LevelMeters   EQU $defb ; (9 bytes) meter start of each level ($46, $41, ..., $1e)
+DEF wFishing_LevelMeters   EQU $defb ; (9 bytes) wFishing_LevelMeter of each level ($46, $41, ..., $1e)
 DEF wFishing_LinkComboSprite EQU $df04 ; (12 bytes) link play: the combo sprite
 DEF wFishing_EndState      EQU $df10 ; (5 bytes) end of the game: who finished, and the meter drain in link play
 DEF wFishing_WaterAnim     EQU $df15 ; (9 bytes) water tile animation (Fishing_AnimateWater)

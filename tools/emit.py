@@ -449,6 +449,7 @@ class Emitter:
                     elif o in self.locals:
                         out.append("%s%s\n" % (self.locals[o][1], "::" if o in self.exported else ":"))
                     where = (bank, o - base + vbase)
+                    self.fixes_left.discard(where)
                     if where in bugfixes.LABELS:
                         out.append("%s: ; for tools/bugfixes.py\n" % bugfixes.LABELS[where])
                     if where in bugfixes.FIXES:
@@ -885,8 +886,12 @@ class Emitter:
         import music
         music.write_include(os.path.join(ROOT, "include", "music.inc"))
         code = self.code_banks()
+        self.fixes_left = set(bugfixes.FIXES) | set(bugfixes.LABELS)
         for b in code:  # first pass only collects cross-file references
             self.emit_bank(b)
+        if self.fixes_left:
+            raise SystemExit("tools/bugfixes.py: no instruction starts at " + ", ".join(
+                "$%02x:%04x" % x for x in sorted(self.fixes_left)))
         objs = []
         for b in code:
             path = os.path.join(ROOT, "src", "bank_%02x.asm" % b)

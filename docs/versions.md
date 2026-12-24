@@ -68,7 +68,7 @@ The first two look like one decision. Both remove or soften a full-screen flash,
 | Retail, frames per step | 70 | 60 | 55 | 50 | 45 | 40 | 35 | 30 | 0, so 256 |
 | Japan | 65 | 60 | 55 | 50 | 45 | 40 | 35 | 30 | 25 |
 
-So the last level of the retail game, meant to be the hardest, drains the bar more than eight times slower than level 8. The Japanese build subtracts the one and rewrites the table to start at 65 and end at 25. Both rows were measured in PyBoy by giving the game a high score and calling the routine; in retail the bar then lost one step every 256 frames.
+So the last level of the retail game, meant to be the hardest, drains the bar more than eight times slower than level 8. The Japanese build subtracts the one and rewrites the table to start at 65 and end at 25. Both rows were measured in PyBoy by giving the game a high score and calling the routine; in retail the bar then lost one step every 256 frames. `make bugfix` builds a copy of the retail game with the Japanese numbers (see [`bugs.md`](bugs.md#fixing-them)).
 
 Both games have since been played through to level 9 with button presses alone, by a script in mGBA that saves the state before a cast, tries several plans and keeps the best one. So these are tool-assisted runs, not a measure of what a person can do; a simpler script without the look-ahead got no further than level 8. Replaying the recorded buttons from the start gave the same scores and levels.
 

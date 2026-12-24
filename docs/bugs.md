@@ -1,12 +1,13 @@
 # Bugs in the original game
 
-Mistakes found while reading the code, each then tested in an emulator. The normal build keeps all of them, because it reproduces the retail ROM byte for byte; `make bugfix` builds a copy with all five [fixed](#fixing-them). The Japanese version and the kiosk demo contain the same five mistakes, and the same tests gave the same results in all three. The measurements below are from the retail ROM; the [last section](#the-other-two-versions) says how the other two were tested.
+Mistakes found while reading the code, each then tested in an emulator. The normal build keeps all of them, because it reproduces the retail ROM byte for byte; `make bugfix` builds a copy with all six [fixed](#fixing-them). The fishing timer is wrong only in the retail game. The Japanese version and the kiosk demo contain the other five mistakes, and the same tests gave the same results in all three. The measurements below are from the retail ROM; the [last section](#the-other-two-versions) says how the other two were tested.
 
-Three more are described where they belong: the fishing timer in [`versions.md`](versions.md), and the dropped points and the letter ring that never turns back in [`unused.md`](unused.md#code).
+Two more are described in [`unused.md`](unused.md#code): the dropped points and the letter ring that never turns back.
 
 | Bug | Where | What a player sees |
 |---|---|---|
 | Barrel cannons halve a speed wrongly | `BarrelCannon_Fire` | four cannons shoot a little too steeply or too flat |
+| The fishing timer reads the wrong entry | `Fishing_CheckNextLevel` | in Funky's Fishing, the time bar all but stops at level 9, the last |
 | Klaptraps speed up unevenly | `StompBonus_Klaptrap_Stomped` | in the stomping bonus game, a Klaptrap sent left gains twice as much speed |
 | A printer error goes unreported | `FE_MakeFlag_PrintNextStrip` | no message if the last strip of a flag without a border fails |
 | Opened walls are noted under the wrong number | `BreakableWall`, `Entrance` and their touch handlers | nothing |
@@ -26,6 +27,10 @@ Few cannons are affected. When the player fires a turning or swinging cannon, `B
 | Snow Barrel Blast, object `$90` | 7 | 3.996 up | 3.5 up |
 
 Speeds are in pixels per frame. The largest error is at the last cannon of Barrel Cannon Canyon. With no buttons held, the Kong lands on top of a palm tree. In a test copy with `rr e`, the same shot carries on past the tree and comes down beside the EXIT sign. The levels were presumably tuned by playing them, so the shots as they are may well be what the designers settled on.
+
+## The fishing timer reads the wrong entry
+
+In the one-player game of Funky's Fishing, the time bar loses a step every so many frames, and each level has its own number in a nine-entry table. `Fishing_CheckNextLevel` looks the number up with the level itself, which starts at 1, so it is always one entry too far. Level 9 reads past the end of the table and gets 0, which counts as 256. The last level is therefore by far the slowest: a full bar left alone lasted 5 minutes 35 seconds there. [`versions.md`](versions.md) has the numbers for every level and a playthrough of both versions.
 
 ## Klaptraps speed up unevenly
 
@@ -55,7 +60,7 @@ Nothing in the ROM calls it, so this can't happen in the game. In a test copy th
 
 ## Fixing them
 
-`make` builds the original game with the bugs in it. `make bugfix` builds the same game with all five fixed, as a separate file, `dkc_bugfix.gbc`:
+`make` builds the original game with the bugs in it. `make bugfix` builds the same game with all six fixed, as a separate file, `dkc_bugfix.gbc`:
 
 ```bash
 make bugfix
@@ -66,6 +71,8 @@ The fixes are listed in [`tools/bugfixes.py`](../tools/bugfixes.py), and the gen
 | Fix | Original | Fixed | Retail | Japanese |
 |---|---|---|---|---|
 | Cannon speeds | `rl e` (`CB 13`) | `rr e` (`CB 1B`) | `$08:52AE`, `$08:52D9` | the same |
+| Fishing timer: look-up | `ld hl, wFishing_LevelMeters` (`21 FB DE`) | `ld hl, wFishing_LevelMeters - 1` (`21 FA DE`) | `$50:595F` | already right |
+| Fishing timer: table | 70, 65, 60 … 30 | 65, 60, 55 … 25 | the nine `ld a` from `$50:470F` | already right |
 | Klaptraps | `sub $40` (`D6 40`) | `sub $20` (`D6 20`) | `$08:4AD0` | the same |
 | Printer error | `ld a, $F1` and `ld hl, FE_EnableInterrupts_Printer` (`3E F1 21`…) | `jp .last_strip`, `nop`, `nop` (`C3 74 51 00 00`, Japanese `C3 A0 51 00 00`) | `$F2:50DF` | `$F2:510B` |
 | Opened walls | `ld l, a` (`6F`) | `ld l, [hl]` (`6E`) | `$08:55CA`, `$08:562D`, `$09:7492`, `$09:7501` | `$08:55CA`, `$08:562D`, `$09:7498`, `$09:7507` |
@@ -73,9 +80,13 @@ The fixes are listed in [`tools/bugfixes.py`](../tools/bugfixes.py), and the gen
 
 The printer fix doesn't add the missing test. The end of a banner with a border is the same code with the right test, so the banner without one now ends there too. The line break now jumps one instruction further back, to the `push bc` that puts the start of the line on the stack.
 
+The fishing timer is fixed the way the Japanese version did it. Correcting only the look-up would also have worked, but it would have made levels 2 to 8 each 5 frames a step slower than they are. With the table moved down as well, those levels keep the speed they have, level 1 goes from 70 frames a step to 65, and level 9 from 256 to 25.
+
 Slowing the Klaptraps down on the left was a choice; speeding them up on the right to `$40` would make them just as even. The cannon fix changes how four shots fly, and at the end of Barrel Cannon Canyon that is easy to notice.
 
-The tests on this page were repeated on `dkc_bugfix.gbc`, on a Japanese ROM with the bytes above changed, and on the demo's own `make bugfix` build. In each, the four cannons had the correct speeds, every stomp added 32 to a Klaptrap's speed in either direction, a failed last strip showed its message with and without a border, all 31 walls used their own number, and the text routine came back from a message with several line breaks. (It drew wrong letters on the Make Flag screen, as it does without the fix.) A flag printed without errors was the same, byte for byte, as from the original.
+The fishing fix was measured in mGBA, in a scratch copy of `dkc_bugfix.gbc` that also checks for the next level on every frame, with the score raised by hand. The nine levels took 65, 60, 55, 50, 45, 40, 35, 30 and 25 frames a step, as in the Japanese version. A full bar left alone at level 9 lasted 33 seconds, and Game Over and the high-score table followed as usual. The same test on the original gave 70, 60, 55, 50, 45, 40, 35, 30 and 256.
+
+For the other five, the tests on this page were repeated on `dkc_bugfix.gbc`, on a Japanese ROM with the bytes above changed, and on the demo's own `make bugfix` build. In each, the four cannons had the correct speeds, every stomp added 32 to a Klaptrap's speed in either direction, a failed last strip showed its message with and without a border, all 31 walls used their own number, and the text routine came back from a message with several line breaks. (It drew wrong letters on the Make Flag screen, as it does without the fix.) A flag printed without errors was the same, byte for byte, as from the original.
 
 ## The other two versions
 

@@ -465,9 +465,9 @@ EXCEPTIONS = {
 # (routine, local label) -> type that bc points to from that label on: the
 # games' setup loops, which fill in new items
 PARTS = {
-    ("SpellBonus", ".loop"): "SPELL_ITEM", ("SpellBonus_Main", ".run"): "SPELL_ITEM",
-    ("MatchBonus", ".loop"): "MATCH_ITEM", ("ShuffleBonus", ".loop"): "SHUFFLE_ITEM",
-    ("StompBonus", ".loop"): "STOMP_ITEM",
+    ("SpellBonus", ".next_item"): "SPELL_ITEM", ("SpellBonus_Main", ".run"): "SPELL_ITEM",
+    ("MatchBonus", ".next_item"): "MATCH_ITEM", ("ShuffleBonus", ".next_spot"): "SHUFFLE_ITEM",
+    ("StompBonus", ".next_klaptrap"): "STOMP_ITEM",
 }
 
 

@@ -69,27 +69,27 @@ Title_Init::
 	ld e, a
 	ld hl, wObjectFreeList
 	ld bc, $1448
-.loop_407e:
+.next_row:
 	push bc
-.loop_407f:
+.copy:
 	ld a, [de]
 	inc de
 	ld [hli], a
 	dec b
-	jr nz, .loop_407f
+	jr nz, .copy
 	ld bc, $000c
 	add hl, bc
 	pop bc
 	dec c
-	jr nz, .loop_407e
-.loop_408d:
+	jr nz, .next_row
+.wait_hblank:
 	ldh a, [rSTAT]
 	and $03
-	jr nz, .loop_408d
-.loop_4093:
+	jr nz, .wait_hblank
+.wait_not_hblank:
 	ldh a, [rSTAT]
 	and $03
-	jr z, .loop_4093
+	jr z, .wait_not_hblank
 	ld a, [sTitlePicture]
 	and $03
 	ld e, a
@@ -105,21 +105,21 @@ Title_Init::
 	ld d, [hl]
 	ld e, a
 	call LoadTileset
-.loop_40b0:
+.wait_hblank_2:
 	ldh a, [rSTAT]
 	and $03
-	jr nz, .loop_40b0
-.loop_40b6:
+	jr nz, .wait_hblank_2
+.wait_not_hblank_2:
 	ldh a, [rSTAT]
 	and $03
-	jr z, .loop_40b6
+	jr z, .wait_not_hblank_2
 	ld c, $12
-.loop_40be:
+.upload_row:
 	ld a, $12
 	sub c
 	call Title_StartHDMA
 	dec c
-	jr nz, .loop_40be
+	jr nz, .upload_row
 	xor a
 	ldh [rVBK], a
 	ld b, $28
@@ -217,15 +217,15 @@ Title_UpdatePalettes::
 	ld a, [wTitleScrollY]
 	ld d, a
 	ld hl, wTitlePaletteSwaps
-.loop_41a8:
+.next_swap:
 	ld a, [hl]
 	cp $ff
-	jr z, .else_41d6
+	jr z, .store_swap_start
 	sub d
-	jr z, .skip
+	jr z, .apply_swap
 	rlca
-	jr nc, .else_41d6
-.skip:
+	jr nc, .store_swap_start
+.apply_swap:
 	inc l
 	ld a, [hli]
 	ld e, a
@@ -242,67 +242,67 @@ Title_UpdatePalettes::
 	ld a, $00
 	add a, b
 	ld e, a
-.loop_41c9:
+.copy:
 	ld a, [hli]
 	ld [de], a
 	inc de
 	dec c
-	jr nz, .loop_41c9
+	jr nz, .copy
 	pop hl
 	ld a, [wTitleScrollY]
 	ld d, a
-	jr .loop_41a8
+	jr .next_swap
 
-.else_41d6:
+.store_swap_start:
 	ld a, l
 	ld [wTitleSwapStart], a
 	ld a, [wTitleStep]
 	or a
-	jr z, .else_41f5
+	jr z, .fade_in
 	dec a
-	jr z, .else_4214
+	jr z, .wait_timer
 	dec a
-	jr z, .else_4224
+	jr z, .scroll
 	dec a
-	jr z, .else_4214
+	jr z, .wait_timer
 	dec a
-	jr z, .else_4242
+	jr z, .load_sprite_palettes
 	dec a
-	jr z, .else_424a
+	jr z, .wait_button
 	dec a
-	jr z, .else_4205
+	jr z, .fade_out
 	jp RunFlowScript
 
-.else_41f5:
+.fade_in:
 	ld a, [wTitleBrightness]
 	cp $80
-	jr z, .done
+	jr z, .next_step
 	add a, $08
 	ld [wTitleBrightness], a
 	call FadePalettesToBlack
 	ret
 
-.else_4205:
+.fade_out:
 	ld a, [wTitleBrightness]
 	or a
-	jr z, .done
+	jr z, .next_step
 	sub $08
 	ld [wTitleBrightness], a
 	call FadePalettesToBlack
 	ret
 
-.else_4214:
+.wait_timer:
 	ld a, [wTitleTimer]
 	dec a
 	ld [wTitleTimer], a
 	ret nz
-.done:
+.next_step:
 	ld a, [wTitleStep]
 	inc a
 	ld [wTitleStep], a
 	ret
 
-.else_4224:
+.scroll:
 	ld a, [wTitleScrollY]
 	inc a
 	ld [wTitleScrollY], a
@@ -317,14 +317,14 @@ Title_UpdatePalettes::
 	ret nz
 	ld a, $78
 	ld [wTitleTimer], a
-	jr .done
+	jr .next_step
 
-.else_4242:
+.load_sprite_palettes:
 	ld hl, wOBJPalettes + $40
 	call LoadOBJPalettesInHBlank
-	jr .done
+	jr .next_step
 
-.else_424a:
+.wait_button:
 	ld a, [wTitleTimer]
 	inc a
 	ld [wTitleTimer], a
@@ -349,7 +349,7 @@ Title_UpdatePalettes::
 	ld a, $24
 	ld [wSFXQueue + 1], a
 	call ClearOAM
-	jr .done
+	jr .next_step
 
 
 TitleSpriteFrames::
@@ -470,10 +470,10 @@ Title_StartHDMA::
 	ldh [rVBK], a
 	ld a, $81
 	ldh [rHDMA5], a
-.loop_43dd:
+.wait_tile_row:
 	ldh a, [rHDMA5]
 	rlca
-	jr nc, .loop_43dd
+	jr nc, .wait_tile_row
 	ld a, h
 	ldh [rHDMA1], a
 	ld a, l
@@ -487,10 +487,10 @@ Title_StartHDMA::
 	ldh [rVBK], a
 	ld a, $81
 	ldh [rHDMA5], a
-.loop_43f8:
+.wait_attr_row:
 	ldh a, [rHDMA5]
 	rlca
-	jr nc, .loop_43f8
+	jr nc, .wait_attr_row
 	ret
 
 

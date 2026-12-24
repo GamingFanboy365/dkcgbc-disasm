@@ -8,9 +8,9 @@ CrosshairCranky::
 
 
 CrosshairCrankyLink::
-	jp .else
+	jp .set_up
 
-.else:
+.set_up:
 	di
 	ld [wCranky_SavedSP], sp
 	ld a, $01
@@ -37,16 +37,16 @@ CrosshairCrankyLink::
 	ld a, BANK(FE_ClearOAM)
 	ld hl, FE_ClearOAM
 	call FarCall_A_HL
-.loop_4041:
+.wait_not_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_4041
-.loop_4048:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_4048
+	jr nz, .wait_vblank
 	call FE_OAMDMA
 	ld a, BANK(Cranky_LoadFont)
 	ld hl, Cranky_LoadFont
@@ -94,9 +94,9 @@ CrankyModeToGame_Unused::
 	ld hl, $40be
 	add a, l
 	ld l, a
-	jr nc, .done
+	jr nc, .read_game
 	inc h
-.done:
+.read_game:
 	ld a, [hl]
 	ld [wCranky_Game], a
 	ret
@@ -163,16 +163,16 @@ Cranky_MainLoop::
 	ld a, BANK(FE_ClearOAM)
 	ld hl, FE_ClearOAM
 	call FarCall_A_HL
-.loop_414d:
+.wait_not_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_414d
-.loop_4154:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_4154
+	jr nz, .wait_vblank
 	call FE_OAMDMA
 	ld a, BANK(Cranky_LoadFont)
 	ld hl, Cranky_LoadFont
@@ -218,9 +218,9 @@ CrankyModeToGame::
 	ld hl, $41c5
 	add a, l
 	ld l, a
-	jr nc, .done
+	jr nc, .read_game
 	inc h
-.done:
+.read_game:
 	ld a, [hl]
 	ld [wCranky_Game], a
 	ret
@@ -248,16 +248,16 @@ Cranky_EndingFrame::
 	call Cranky_DrawPlayerIcon
 	call Cranky_DrawActors
 	call Cranky_WaitLineAndUpdateSound
-.loop_41fb:
+.wait_not_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_41fb
-.loop_4202:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_4202
+	jr nz, .wait_vblank
 	call Cranky_AnimateBackgroundTiles
 	call Cranky_DrawAmmo
 	call Cranky_FlashScreen
@@ -408,12 +408,12 @@ Cranky_CheckWon::
 .wait_end:
 	ld a, $03
 	ld [wCranky_State], a
-.loop_4323:
+.wait_other_end:
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
 	ld a, [wCranky_LinkIn + 2]
 	cp $03
-	jr nz, .loop_4323
+	jr nz, .wait_other_end
 	call Cranky_LoseEffect
 	ld a, [wCranky_Score]
 	and $0f
@@ -445,21 +445,21 @@ Cranky_CheckWon::
 .quit:
 	ld a, [wCranky_Mode]
 	cp $02
-	jr z, .else
+	jr z, .link_quit
 	call Cranky_WaitLineAndUpdateSound
 	ld a, BANK(FE_ClearOAM)
 	ld hl, FE_ClearOAM
 	call FarCall_A_HL
-.loop_437f:
+.wait_not_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_437f
-.loop_4386:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_4386
+	jr nz, .wait_vblank
 	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
@@ -481,15 +481,15 @@ Cranky_CheckWon::
 	ldh [rIE], a
 	ret
 
-.else:
+.link_quit:
 	ld a, $04
 	ld [wCranky_State], a
-.loop_43ba:
+.wait_other_quit:
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
 	ld a, [wCranky_LinkIn + 2]
 	cp $03
-	jr nz, .loop_43ba
+	jr nz, .wait_other_quit
 .finish:
 	ld a, $03
 	ld [wCranky_State], a
@@ -497,16 +497,16 @@ Cranky_CheckWon::
 	ld a, BANK(FE_ClearOAM)
 	ld hl, FE_ClearOAM
 	call FarCall_A_HL
-.loop_43d7:
+.wait_not_vblank_2:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_43d7
-.loop_43de:
+	jr z, .wait_not_vblank_2
+.wait_vblank_2:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_43de
+	jr nz, .wait_vblank_2
 	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
@@ -557,27 +557,27 @@ CrankyShowInstructions::
 	ld a, BANK(Cranky_FadeIn)
 	ld hl, Cranky_FadeIn
 	call FarCall_A_HL
-.loop_444e:
+.wait_button:
 	ldh a, [hFE_FrameCounter]
 	inc a
 	ldh [hFE_FrameCounter], a
 	call Cranky_WaitLineAndUpdateSound
-.loop_4456:
+.wait_not_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_4456
-.loop_445d:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_445d
+	jr nz, .wait_vblank
 	ld a, BANK(FE_ReadJoypadPressed)
 	ld hl, FE_ReadJoypadPressed
 	call FarCall_A_HL
 	ldh a, [hFE_JoyInput]
 	and $0f
-	jr z, .loop_444e
+	jr z, .wait_button
 	ldh a, [hFE_FrameCounter]
 	ld b, a
 	ld a, BANK(FE_SeedRandom)
@@ -619,9 +619,9 @@ Cranky_WinEffect::
 	ld hl, $44b9
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .jump_to_entry
 	inc h
-.skip:
+.jump_to_entry:
 	jp hl
 
 
@@ -706,7 +706,7 @@ Cranky_GalleonGunner_WinEffectBody::
 	ld l, a
 	pop af
 	ld [hl], a
-.loop:
+.next_frame:
 	ldh a, [hFE_FrameCounter]
 	inc a
 	ldh [hFE_FrameCounter], a
@@ -730,7 +730,7 @@ Cranky_GalleonGunner_WinEffectBody::
 	call Cranky_SwapTileBuffer
 	ld a, [wCranky_ActorType + 6]
 	or a
-	jr nz, .loop
+	jr nz, .next_frame
 	ret
 
 
@@ -744,9 +744,9 @@ Cranky_LoseEffect::
 	ld hl, $4570
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .jump_to_entry
 	inc h
-.skip:
+.jump_to_entry:
 	jp hl
 
 
@@ -781,19 +781,19 @@ Cranky_TallyBonus::
 	ld b, a
 	ld [wCranky_PointsToGive], a
 	sub b
-	jr c, .else
+	jr c, .more_to_take
 	ld [wCranky_PointsToGive], a
 	xor a
 	ld [wCranky_PointsToTake], a
-	jr .loop_45a3
+	jr .next_frame
 
-.else:
+.more_to_take:
 	cpl
 	inc a
 	ld [wCranky_PointsToTake], a
 	xor a
 	ld [wCranky_PointsToGive], a
-.loop_45a3:
+.next_frame:
 	ldh a, [hFE_FrameCounter]
 	inc a
 	ldh [hFE_FrameCounter], a
@@ -818,9 +818,9 @@ Cranky_TallyBonus::
 	call FarCall_A_HL
 	call Cranky_SwapTileBuffer
 	call Cranky_AreActorsGone
-	jr nz, .loop_45a3
+	jr nz, .next_frame
 	call Cranky_IsTallyDone
-	jr nz, .loop_45a3
+	jr nz, .next_frame
 	call Cranky_TallyFrame
 	call Cranky_TallyFrame
 	ld a, [wCranky_Mode]
@@ -828,12 +828,12 @@ Cranky_TallyBonus::
 	ret z
 	ld a, $03
 	ld [wCranky_State], a
-.loop_45fb:
+.wait_other_end:
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
 	ld a, [wCranky_LinkIn + 2]
 	cp $03
-	jr nz, .loop_45fb
+	jr nz, .wait_other_end
 	ret
 
 
@@ -847,12 +847,12 @@ Cranky_AreActorsGone::
 	ld d, $20
 	ld hl, wCranky_ActorType
 	xor a
-.loop:
+.next_actor:
 	cp [hl]
 	ret nz
 	inc l
 	dec d
-	jr nz, .loop
+	jr nz, .next_actor
 	ret
 
 
@@ -910,17 +910,17 @@ Cranky_Input::
 	call Cranky_AutoRepeatLeftRight
 	ld a, [wCranky_Mode]
 	cp $01
-	jr z, .skip_4686
+	jr z, .check_start
 	ld a, [wCranky_LinkIn + 2]
 	cp $06
 	jp z, Cranky_ResumeFromPause
-.skip_4686:
+.check_start:
 	ldh a, [hFE_JoyInput]
 	bit 3, a
 	call nz, Cranky_Pause
 	ld a, [wCranky_CrosshairBlink]
 	or a
-	jr nz, .continue
+	jr nz, .check_other_shot
 	ldh a, [hFE_JoyInput]
 	bit 4, a
 	call nz, Cranky_CursorRight
@@ -937,15 +937,15 @@ Cranky_Input::
 	ld e, a
 	ldh a, [hCranky_LinkMode]
 	cp $66
-	jr z, .skip_46bd
+	jr z, .set_target
 	ld a, [wCranky_CursorY]
 	ld e, a
-.skip_46bd:
+.set_target:
 	ld a, e
 	ld [wCranky_TargetHit], a
 	call Cranky_Reload
 	call Cranky_Shoot
-.continue:
+.check_other_shot:
 	ld a, [wCranky_Mode]
 	cp $01
 	ret z
@@ -956,28 +956,28 @@ Cranky_Input::
 Cranky_CursorUp::
 	ldh a, [hCranky_LinkMode]
 	cp $bb
-	jr z, .else
+	jr z, .role_bb
 	call Cranky_GetTargetRecord
 	ld a, $02
 	add a, l
 	ld l, a
-	jr nc, .skip_46e1
+	jr nc, .read_neighbour
 	inc h
-.skip_46e1:
+.read_neighbour:
 	ld a, [hl]
 	cp $ff
 	ret z
 	ld [wCranky_CursorX], a
 	ret
 
-.else:
+.role_bb:
 	call Cranky_GetOtherTargetRecord
 	ld a, $02
 	add a, l
 	ld l, a
-	jr nc, .skip_46f3
+	jr nc, .read_neighbour_2
 	inc h
-.skip_46f3:
+.read_neighbour_2:
 	ld a, [hl]
 	cp $ff
 	ret z
@@ -988,28 +988,28 @@ Cranky_CursorUp::
 Cranky_CursorDown::
 	ldh a, [hCranky_LinkMode]
 	cp $bb
-	jr z, .else
+	jr z, .role_bb
 	call Cranky_GetTargetRecord
 	ld a, $03
 	add a, l
 	ld l, a
-	jr nc, .skip_470b
+	jr nc, .read_neighbour
 	inc h
-.skip_470b:
+.read_neighbour:
 	ld a, [hl]
 	cp $ff
 	ret z
 	ld [wCranky_CursorX], a
 	ret
 
-.else:
+.role_bb:
 	call Cranky_GetOtherTargetRecord
 	ld a, $03
 	add a, l
 	ld l, a
-	jr nc, .skip_471d
+	jr nc, .read_neighbour_2
 	inc h
-.skip_471d:
+.read_neighbour_2:
 	ld a, [hl]
 	cp $ff
 	ret z
@@ -1022,28 +1022,28 @@ Cranky_CursorLeft::
 	ld [wCranky_RepeatTimer], a
 	ldh a, [hCranky_LinkMode]
 	cp $bb
-	jr z, .else
+	jr z, .role_bb
 	call Cranky_GetTargetRecord
 	ld a, $04
 	add a, l
 	ld l, a
-	jr nc, .skip_4739
+	jr nc, .read_neighbour
 	inc h
-.skip_4739:
+.read_neighbour:
 	ld a, [hl]
 	cp $ff
 	ret z
 	ld [wCranky_CursorX], a
 	ret
 
-.else:
+.role_bb:
 	call Cranky_GetOtherTargetRecord
 	ld a, $04
 	add a, l
 	ld l, a
-	jr nc, .skip_474b
+	jr nc, .read_neighbour_2
 	inc h
-.skip_474b:
+.read_neighbour_2:
 	ld a, [hl]
 	cp $ff
 	ret z
@@ -1056,28 +1056,28 @@ Cranky_CursorRight::
 	ld [wCranky_RepeatTimer], a
 	ldh a, [hCranky_LinkMode]
 	cp $bb
-	jr z, .else
+	jr z, .role_bb
 	call Cranky_GetTargetRecord
 	ld a, $05
 	add a, l
 	ld l, a
-	jr nc, .skip_4767
+	jr nc, .read_neighbour
 	inc h
-.skip_4767:
+.read_neighbour:
 	ld a, [hl]
 	cp $ff
 	ret z
 	ld [wCranky_CursorX], a
 	ret
 
-.else:
+.role_bb:
 	call Cranky_GetOtherTargetRecord
 	ld a, $05
 	add a, l
 	ld l, a
-	jr nc, .skip_4779
+	jr nc, .read_neighbour_2
 	inc h
-.skip_4779:
+.read_neighbour_2:
 	ld a, [hl]
 	cp $ff
 	ret z
@@ -1141,7 +1141,7 @@ Cranky_Shoot::
 	ret z
 	ld a, [wCranky_Ammo]
 	or a
-	jr z, .else
+	jr z, .no_ammo
 	ld hl, wCranky_Shots
 	inc [hl]
 	ld a, [wCranky_Game]
@@ -1151,12 +1151,12 @@ Cranky_Shoot::
 	ld hl, $47fb
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .jump_to_entry
 	inc h
-.skip:
+.jump_to_entry:
 	jp hl
 
-.else:
+.no_ammo:
 	ld a, [$00f6]
 	ld l, a
 	ld a, [$00f7]
@@ -1198,9 +1198,9 @@ Cranky_Shoot_BuddiesBeware_Body::
 	ld hl, wCranky_TargetHits
 	add a, l
 	ld l, a
-	jr nc, .skip_4819
+	jr nc, .check_plugged
 	inc h
-.skip_4819:
+.check_plugged:
 	ld a, [hl]
 	cp $01
 	ret z
@@ -1209,9 +1209,9 @@ Cranky_Shoot_BuddiesBeware_Body::
 	ld hl, wCranky_TargetTimers
 	add a, l
 	ld l, a
-	jr nc, .skip_4828
+	jr nc, .set_timer
 	inc h
-.skip_4828:
+.set_timer:
 	ld [hl], $b4
 	ld a, b
 	ld hl, wCranky_ShotMask
@@ -1249,7 +1249,7 @@ Cranky_Shoot_BarrelOKremlings_Body::
 	xor a
 	ldh [hCranky_Actor], a
 	ld a, $20
-.loop:
+.check_actor:
 	push af
 	ld hl, wCranky_ActorType
 	ldh a, [hCranky_Actor]
@@ -1257,7 +1257,7 @@ Cranky_Shoot_BarrelOKremlings_Body::
 	ld l, a
 	ld a, [hl]
 	cp $05
-	jr nz, .else
+	jr nz, .next_actor
 	ld hl, wCranky_ActorTarget
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -1266,7 +1266,7 @@ Cranky_Shoot_BarrelOKremlings_Body::
 	ld b, a
 	ld a, [wCranky_TargetHit]
 	cp b
-	jr nz, .else
+	jr nz, .next_actor
 	ld hl, wCranky_ActorAttr
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -1276,9 +1276,9 @@ Cranky_Shoot_BarrelOKremlings_Body::
 	ld hl, $47c4
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .add_points
 	inc h
-.skip:
+.add_points:
 	ld a, [wCranky_PointsToTake]
 	add a, [hl]
 	ld [wCranky_PointsToTake], a
@@ -1292,12 +1292,12 @@ Cranky_Shoot_BarrelOKremlings_Body::
 	pop af
 	ret
 
-.else:
+.next_actor:
 	ld hl, hCranky_Actor
 	inc [hl]
 	pop af
 	dec a
-	jp nz, .loop
+	jp nz, .check_actor
 	ld a, [wCranky_Result]
 	dec a
 	ld [wCranky_Result], a
@@ -1321,7 +1321,7 @@ Cranky_Shoot_Wanted_Body::
 	xor a
 	ldh [hCranky_Actor], a
 	ld a, $20
-.loop:
+.check_actor:
 	push af
 	ld hl, wCranky_ActorType
 	ldh a, [hCranky_Actor]
@@ -1329,7 +1329,7 @@ Cranky_Shoot_Wanted_Body::
 	ld l, a
 	ld a, [hl]
 	cp $05
-	jp nz, .else_4932
+	jp nz, .next_actor
 	ld hl, wCranky_ActorTarget
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -1338,7 +1338,7 @@ Cranky_Shoot_Wanted_Body::
 	ld b, a
 	ld a, [wCranky_TargetHit]
 	cp b
-	jp nz, .else_4932
+	jp nz, .next_actor
 	ld hl, wCranky_ActorAttr
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -1347,7 +1347,7 @@ Cranky_Shoot_Wanted_Body::
 	ld b, a
 	ld a, [wCranky_Wanted + 8]
 	cp b
-	jr z, .else_491f
+	jr z, .hit_wanted
 	ld a, [$00f6]
 	ld l, a
 	ld a, [$00f7]
@@ -1362,7 +1362,7 @@ Cranky_Shoot_Wanted_Body::
 	pop af
 	ret
 
-.else_491f:
+.hit_wanted:
 	ld a, [$00f6]
 	ld l, a
 	ld a, [$00f7]
@@ -1374,12 +1374,12 @@ Cranky_Shoot_Wanted_Body::
 	pop af
 	ret
 
-.else_4932:
+.next_actor:
 	ld hl, hCranky_Actor
 	inc [hl]
 	pop af
 	dec a
-	jp nz, .loop
+	jp nz, .check_actor
 	ld a, [wCranky_Result]
 	dec a
 	ld [wCranky_Result], a
@@ -1490,7 +1490,7 @@ Cranky_Shoot_Kremlings_Body::
 	xor a
 	ldh [hCranky_Actor], a
 	ld a, $20
-.loop:
+.check_actor:
 	push af
 	ld hl, wCranky_ActorType
 	ldh a, [hCranky_Actor]
@@ -1498,19 +1498,19 @@ Cranky_Shoot_Kremlings_Body::
 	ld l, a
 	ld a, [hl]
 	cp $0c
-	jr z, .else_4a35
+	jr z, .check_kong_target
 	cp $09
-	jr z, .continue
+	jr z, .check_kremling_target
 	cp $07
-	jr nz, .else_4a63
+	jr nz, .next_actor
 	ld hl, wCranky_ActorFrame
 	ldh a, [hCranky_Actor]
 	add a, l
 	ld l, a
 	ld a, [hl]
 	cp $02
-	jr z, .else_4a63
-.continue:
+	jr z, .next_actor
+.check_kremling_target:
 	ld hl, wCranky_ActorTarget
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -1519,7 +1519,7 @@ Cranky_Shoot_Kremlings_Body::
 	ld b, a
 	ld a, [wCranky_TargetHit]
 	cp b
-	jr nz, .else_4a63
+	jr nz, .next_actor
 	ld hl, wCranky_TargetsUp
 	call Cranky_ResBitN
 	ld a, [$00f6]
@@ -1541,7 +1541,7 @@ Cranky_Shoot_Kremlings_Body::
 	pop af
 	ret
 
-.else_4a35:
+.check_kong_target:
 	ld hl, wCranky_ActorTarget
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -1550,7 +1550,7 @@ Cranky_Shoot_Kremlings_Body::
 	ld b, a
 	ld a, [wCranky_TargetHit]
 	cp b
-	jr nz, .else_4a63
+	jr nz, .next_actor
 	ld hl, wCranky_TargetsUp
 	call Cranky_ResBitN
 	ld a, $78
@@ -1567,12 +1567,12 @@ Cranky_Shoot_Kremlings_Body::
 	pop af
 	ret
 
-.else_4a63:
+.next_actor:
 	ld hl, hCranky_Actor
 	inc [hl]
 	pop af
 	dec a
-	jp nz, .loop
+	jp nz, .check_actor
 	ret
 
 
@@ -1608,14 +1608,14 @@ Cranky_Shoot_GalleonGunner_Body::
 	ld l, a
 	ld a, [hl]
 	dec [hl]
-	jr z, .else
+	jr z, .plug_port
 	ldh a, [hCranky_Actor]
 	ld hl, wCranky_TargetHits
 	add a, l
 	ld l, a
-	jr nc, .skip_4ab2
+	jr nc, .shut_port
 	inc h
-.skip_4ab2:
+.shut_port:
 	ld [hl], $00
 	ld a, $0d
 	ld hl, wCranky_ActorType
@@ -1628,14 +1628,14 @@ Cranky_Shoot_GalleonGunner_Body::
 	call Cranky_SpawnHitEffect
 	ret
 
-.else:
+.plug_port:
 	ldh a, [hCranky_Actor]
 	ld hl, wCranky_TargetHits
 	add a, l
 	ld l, a
-	jr nc, .skip_4ace
+	jr nc, .show_plugged
 	inc h
-.skip_4ace:
+.show_plugged:
 	ld [hl], $02
 	ld a, $0f
 	ld hl, wCranky_ActorType
@@ -1663,9 +1663,9 @@ Cranky_SpawnHitEffect::
 	add a, b
 	add a, l
 	ld l, a
-	jr nc, .skip_4afb
+	jr nc, .read_position
 	inc h
-.skip_4afb:
+.read_position:
 	ld a, [hli]
 	ld b, a
 	ld a, [hl]
@@ -1761,7 +1761,7 @@ Cranky_SpawnHitEffect::
 	ret z
 	ld a, [wCranky_Ammo]
 	or a
-	jr z, .else
+	jr z, .no_ammo
 	ld hl, wCranky_Shots
 	inc [hl]
 	ld a, [wCranky_Game]
@@ -1771,12 +1771,12 @@ Cranky_SpawnHitEffect::
 	ld hl, $4ba7
 	add a, l
 	ld l, a
-	jr nc, .skip_4b98
+	jr nc, .jump_to_entry
 	inc h
-.skip_4b98:
+.jump_to_entry:
 	jp hl
 
-.else:
+.no_ammo:
 	ld a, [$00f6]
 	ld l, a
 	ld a, [$00f7]
@@ -1814,9 +1814,9 @@ Cranky_LinkShoot_BuddiesBeware_Body::
 	ld hl, wCranky_TargetHits
 	add a, l
 	ld l, a
-	jr nc, .skip_4bc2
+	jr nc, .check_plugged
 	inc h
-.skip_4bc2:
+.check_plugged:
 	ld a, [hl]
 	cp $01
 	ret z
@@ -1825,9 +1825,9 @@ Cranky_LinkShoot_BuddiesBeware_Body::
 	ld hl, wCranky_TargetTimers
 	add a, l
 	ld l, a
-	jr nc, .skip_4bd1
+	jr nc, .set_timer
 	inc h
-.skip_4bd1:
+.set_timer:
 	ld [hl], $b4
 	ld a, b
 	ld hl, wCranky_ShotMask
@@ -1864,7 +1864,7 @@ Cranky_LinkShoot_BarrelOKremlings_Body::
 	xor a
 	ldh [hCranky_Actor], a
 	ld a, $20
-.loop:
+.check_actor:
 	push af
 	ld hl, wCranky_ActorType
 	ldh a, [hCranky_Actor]
@@ -1872,7 +1872,7 @@ Cranky_LinkShoot_BarrelOKremlings_Body::
 	ld l, a
 	ld a, [hl]
 	cp $05
-	jr nz, .else
+	jr nz, .next_actor
 	ld hl, wCranky_ActorTarget
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -1881,7 +1881,7 @@ Cranky_LinkShoot_BarrelOKremlings_Body::
 	ld b, a
 	ld a, [wCranky_TargetHit]
 	cp b
-	jr nz, .else
+	jr nz, .next_actor
 	ld hl, wCranky_ActorAttr
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -1891,9 +1891,9 @@ Cranky_LinkShoot_BarrelOKremlings_Body::
 	ld hl, $47c4
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .add_points
 	inc h
-.skip:
+.add_points:
 	ld a, [wCranky_PointsToGive]
 	add a, [hl]
 	ld [wCranky_PointsToGive], a
@@ -1907,12 +1907,12 @@ Cranky_LinkShoot_BarrelOKremlings_Body::
 	pop af
 	ret
 
-.else:
+.next_actor:
 	ld hl, hCranky_Actor
 	inc [hl]
 	pop af
 	dec a
-	jp nz, .loop
+	jp nz, .check_actor
 	ld hl, wCranky_PointsToTake
 	inc [hl]
 	ret
@@ -1934,7 +1934,7 @@ Cranky_LinkShoot_Wanted_Body::
 	xor a
 	ldh [hCranky_Actor], a
 	ld a, $20
-.loop:
+.check_actor:
 	push af
 	ld hl, wCranky_ActorType
 	ldh a, [hCranky_Actor]
@@ -1942,7 +1942,7 @@ Cranky_LinkShoot_Wanted_Body::
 	ld l, a
 	ld a, [hl]
 	cp $05
-	jp nz, .else_4ccd
+	jp nz, .next_actor
 	ld hl, wCranky_ActorTarget
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -1951,7 +1951,7 @@ Cranky_LinkShoot_Wanted_Body::
 	ld b, a
 	ld a, [wCranky_TargetHit]
 	cp b
-	jp nz, .else_4ccd
+	jp nz, .next_actor
 	ld hl, wCranky_ActorAttr
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -1960,7 +1960,7 @@ Cranky_LinkShoot_Wanted_Body::
 	ld b, a
 	ld a, [wCranky_Wanted + 8]
 	cp b
-	jr z, .else_4cb9
+	jr z, .hit_wanted
 	ld hl, wCranky_PointsToTake
 	inc [hl]
 	ld a, [$00f6]
@@ -1973,7 +1973,7 @@ Cranky_LinkShoot_Wanted_Body::
 	pop af
 	ret
 
-.else_4cb9:
+.hit_wanted:
 	ld a, [$00f6]
 	ld l, a
 	ld a, [$00f7]
@@ -1986,12 +1986,12 @@ Cranky_LinkShoot_Wanted_Body::
 	pop af
 	ret
 
-.else_4ccd:
+.next_actor:
 	ld hl, hCranky_Actor
 	inc [hl]
 	pop af
 	dec a
-	jp nz, .loop
+	jp nz, .check_actor
 	ret
 
 
@@ -2098,7 +2098,7 @@ Cranky_LinkShoot_Kremlings_Body::
 	xor a
 	ldh [hCranky_Actor], a
 	ld a, $20
-.loop:
+.check_actor:
 	push af
 	ld hl, wCranky_ActorType
 	ldh a, [hCranky_Actor]
@@ -2106,19 +2106,19 @@ Cranky_LinkShoot_Kremlings_Body::
 	ld l, a
 	ld a, [hl]
 	cp $0c
-	jr z, .else_4dc6
+	jr z, .check_kong_target
 	cp $09
-	jr z, .continue
+	jr z, .check_kremling_target
 	cp $07
-	jr nz, .else_4df4
+	jr nz, .next_actor
 	ld hl, wCranky_ActorFrame
 	ldh a, [hCranky_Actor]
 	add a, l
 	ld l, a
 	ld a, [hl]
 	cp $02
-	jr z, .else_4df4
-.continue:
+	jr z, .next_actor
+.check_kremling_target:
 	ld hl, wCranky_ActorTarget
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -2127,7 +2127,7 @@ Cranky_LinkShoot_Kremlings_Body::
 	ld b, a
 	ld a, [wCranky_TargetHit]
 	cp b
-	jr nz, .else_4df4
+	jr nz, .next_actor
 	ld hl, wCranky_TargetsUp
 	call Cranky_ResBitN
 	ld a, [$00f6]
@@ -2149,7 +2149,7 @@ Cranky_LinkShoot_Kremlings_Body::
 	pop af
 	ret
 
-.else_4dc6:
+.check_kong_target:
 	ld hl, wCranky_ActorTarget
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -2158,7 +2158,7 @@ Cranky_LinkShoot_Kremlings_Body::
 	ld b, a
 	ld a, [wCranky_TargetHit]
 	cp b
-	jr nz, .else_4df4
+	jr nz, .next_actor
 	ld hl, wCranky_TargetsUp
 	call Cranky_ResBitN
 	xor a
@@ -2175,41 +2175,41 @@ Cranky_LinkShoot_Kremlings_Body::
 	pop af
 	ret
 
-.else_4df4:
+.next_actor:
 	ld hl, hCranky_Actor
 	inc [hl]
 	pop af
 	dec a
-	jp nz, .loop
+	jp nz, .check_actor
 	ret
 
 
 Cranky_LinkReceiveShot::
 	ld a, [wCranky_LinkIn + 4]
 	or a
-	jr nz, .else
+	jr nz, .compare_shots
 	ld b, a
 	ld a, [wCranky_RemoteShot]
 	or a
-	jr nz, .skip_4e12
+	jr nz, .new_shot
 	ret
 
-.else:
+.compare_shots:
 	ld b, a
 	ld a, [wCranky_RemoteShot]
 	cp b
 	ret nc
-.skip_4e12:
+.new_shot:
 	ld a, b
 	ld [wCranky_RemoteShot], a
 	ld a, [wCranky_LinkIn]
 	ld [wCranky_TargetHit], a
 	ldh a, [hCranky_LinkMode]
 	cp $66
-	jr nz, .skip_4e28
+	jr nz, .find_handler
 	ld a, [wCranky_LinkIn + 1]
 	ld [wCranky_TargetHit], a
-.skip_4e28:
+.find_handler:
 	ld a, [wCranky_Game]
 	ld b, a
 	add a, a
@@ -2217,9 +2217,9 @@ Cranky_LinkReceiveShot::
 	ld hl, $4e38
 	add a, l
 	ld l, a
-	jr nc, .skip_4e36
+	jr nc, .jump_to_entry
 	inc h
-.skip_4e36:
+.jump_to_entry:
 	jp hl
 
 .unreached_4e37:
@@ -2251,9 +2251,9 @@ Cranky_LinkHit_BuddiesBeware_Body::
 	ld hl, wCranky_TargetHits
 	add a, l
 	ld l, a
-	jr nc, .skip_4e53
+	jr nc, .check_plugged
 	inc h
-.skip_4e53:
+.check_plugged:
 	ld a, [hl]
 	cp $01
 	ret z
@@ -2262,9 +2262,9 @@ Cranky_LinkHit_BuddiesBeware_Body::
 	ld hl, wCranky_TargetTimers
 	add a, l
 	ld l, a
-	jr nc, .skip_4e62
+	jr nc, .set_timer
 	inc h
-.skip_4e62:
+.set_timer:
 	ld [hl], $b4
 	ld a, b
 	ld hl, wCranky_ShotMask
@@ -2276,7 +2276,7 @@ Cranky_LinkHit_BarrelOKremlings_Body::
 	xor a
 	ldh [hCranky_Actor], a
 	ld a, $20
-.loop:
+.check_actor:
 	push af
 	ld hl, wCranky_ActorType
 	ldh a, [hCranky_Actor]
@@ -2284,7 +2284,7 @@ Cranky_LinkHit_BarrelOKremlings_Body::
 	ld l, a
 	ld a, [hl]
 	cp $05
-	jr nz, .else
+	jr nz, .next_actor
 	ld hl, wCranky_ActorTarget
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -2293,17 +2293,17 @@ Cranky_LinkHit_BarrelOKremlings_Body::
 	ld b, a
 	ld a, [wCranky_TargetHit]
 	cp b
-	jr nz, .else
+	jr nz, .next_actor
 	call Cranky_RemoveActorLinkHit
 	pop af
 	ret
 
-.else:
+.next_actor:
 	ld hl, hCranky_Actor
 	inc [hl]
 	pop af
 	dec a
-	jp nz, .loop
+	jp nz, .check_actor
 	ret
 
 
@@ -2311,7 +2311,7 @@ Cranky_LinkHit_Wanted_Body::
 	xor a
 	ldh [hCranky_Actor], a
 	ld a, $20
-.loop:
+.check_actor:
 	push af
 	ld hl, wCranky_ActorType
 	ldh a, [hCranky_Actor]
@@ -2319,7 +2319,7 @@ Cranky_LinkHit_Wanted_Body::
 	ld l, a
 	ld a, [hl]
 	cp $05
-	jp nz, .else
+	jp nz, .next_actor
 	ld hl, wCranky_ActorTarget
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -2328,17 +2328,17 @@ Cranky_LinkHit_Wanted_Body::
 	ld b, a
 	ld a, [wCranky_TargetHit]
 	cp b
-	jp nz, .else
+	jp nz, .next_actor
 	call Cranky_RemoveActorLinkHit
 	pop af
 	ret
 
-.else:
+.next_actor:
 	ld hl, hCranky_Actor
 	inc [hl]
 	pop af
 	dec a
-	jp nz, .loop
+	jp nz, .check_actor
 	ret
 
 
@@ -2433,7 +2433,7 @@ Cranky_LinkHit_Kremlings_Body::
 	xor a
 	ldh [hCranky_Actor], a
 	ld a, $20
-.loop:
+.check_actor:
 	push af
 	ld hl, wCranky_ActorType
 	ldh a, [hCranky_Actor]
@@ -2441,19 +2441,19 @@ Cranky_LinkHit_Kremlings_Body::
 	ld l, a
 	ld a, [hl]
 	cp $0c
-	jr z, .else_4fa1
+	jr z, .check_kong_target
 	cp $09
-	jr z, .continue
+	jr z, .check_kremling_target
 	cp $07
-	jr nz, .else_4fc7
+	jr nz, .next_actor
 	ld hl, wCranky_ActorFrame
 	ldh a, [hCranky_Actor]
 	add a, l
 	ld l, a
 	ld a, [hl]
 	cp $02
-	jr z, .else_4fc7
-.continue:
+	jr z, .next_actor
+.check_kremling_target:
 	ld hl, wCranky_ActorTarget
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -2462,7 +2462,7 @@ Cranky_LinkHit_Kremlings_Body::
 	ld b, a
 	ld a, [wCranky_TargetHit]
 	cp b
-	jr nz, .else_4fc7
+	jr nz, .next_actor
 	ld hl, wCranky_ActorTarget
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -2481,7 +2481,7 @@ Cranky_LinkHit_Kremlings_Body::
 	pop af
 	ret
 
-.else_4fa1:
+.check_kong_target:
 	ld hl, wCranky_ActorTarget
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -2490,7 +2490,7 @@ Cranky_LinkHit_Kremlings_Body::
 	ld b, a
 	ld a, [wCranky_TargetHit]
 	cp b
-	jr nz, .else_4fc7
+	jr nz, .next_actor
 	xor a
 	ld [wCranky_KongShown], a
 	ld hl, wCranky_ActorTarget
@@ -2504,12 +2504,12 @@ Cranky_LinkHit_Kremlings_Body::
 	pop af
 	ret
 
-.else_4fc7:
+.next_actor:
 	ld hl, hCranky_Actor
 	inc [hl]
 	pop af
 	dec a
-	jp nz, .loop
+	jp nz, .check_actor
 
 Cranky_Reload::
 	ldh a, [hFE_JoyInput]
@@ -2522,9 +2522,9 @@ Cranky_Reload::
 	ld hl, $4fe4
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .jump_to_entry
 	inc h
-.skip:
+.jump_to_entry:
 	jp hl
 
 
@@ -2626,9 +2626,9 @@ Cranky_GetTargetRecord::
 	ld hl, $789b
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .read_pointer
 	inc h
-.skip:
+.read_pointer:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -2651,9 +2651,9 @@ Cranky_GetOtherTargetRecord::
 	ld hl, $789b
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .read_pointer
 	inc h
-.skip:
+.read_pointer:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -2678,9 +2678,9 @@ Cranky_UpdateTargets::
 	ld hl, $50ac
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .jump_to_entry
 	inc h
-.skip:
+.jump_to_entry:
 	jp hl
 
 
@@ -2713,14 +2713,14 @@ Cranky_UpdateTargets_BuddiesBeware_Body::
 	ld bc, wCranky_TargetHits
 	ld a, $06
 	ld d, $00
-.loop:
+.check_target:
 	push af
 	push hl
 	ld a, [bc]
 	or a
-	jr z, .skip_50fd
+	jr z, .next_target
 	dec [hl]
-	jr nz, .skip_50fd
+	jr nz, .next_target
 	xor a
 	ld [bc], a
 	ld hl, wCranky_TargetsUp
@@ -2730,30 +2730,30 @@ Cranky_UpdateTargets_BuddiesBeware_Body::
 	call Cranky_SetBitN
 	ld a, [wCranky_Mode]
 	cp $01
-	jr z, .skip_50fd
+	jr z, .next_target
 	ld a, [wCranky_ReloadTimer]
 	or a
-	jr z, .skip_50fd
+	jr z, .next_target
 	dec a
 	ld hl, wCranky_TargetHits
 	add a, l
 	ld l, a
-	jr nc, .skip_50f4
+	jr nc, .check_last_hole
 	inc h
-.skip_50f4:
+.check_last_hole:
 	ld a, [hl]
 	or a
-	jr nz, .skip_50fd
+	jr nz, .next_target
 	ld a, $01
 	ld [wCranky_Ammo], a
-.skip_50fd:
+.next_target:
 	pop hl
 	inc d
 	inc hl
 	inc bc
 	pop af
 	dec a
-	jr nz, .loop
+	jr nz, .check_target
 	ret
 
 
@@ -2767,9 +2767,9 @@ Cranky_TestBitN::
 	ld hl, $5112
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .jump_to_entry
 	inc h
-.skip:
+.jump_to_entry:
 	jp hl
 
 
@@ -2802,7 +2802,7 @@ Cranky_TestBitN_6::
 
 
 Cranky_TestBitN_Body::
-	jr .done
+	jr .test_bit7
 
 .test_bit0:
 	pop hl
@@ -2839,7 +2839,7 @@ Cranky_TestBitN_Body::
 	bit 6, [hl]
 	ret
 
-.done:
+.test_bit7:
 	pop hl
 	bit 7, [hl]
 	ret
@@ -2851,9 +2851,9 @@ Cranky_ResBitN::
 	ld hl, $514d
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .jump_to_entry
 	inc h
-.skip:
+.jump_to_entry:
 	jp hl
 
 
@@ -2886,7 +2886,7 @@ Cranky_ResBitN_6::
 
 
 Cranky_ResBitN_Body::
-	jr .done
+	jr .res_bit7
 
 .res_bit0:
 	pop hl
@@ -2923,7 +2923,7 @@ Cranky_ResBitN_Body::
 	res 6, [hl]
 	ret
 
-.done:
+.res_bit7:
 	pop hl
 	res 7, [hl]
 	ret
@@ -2935,9 +2935,9 @@ Cranky_SetBitN::
 	ld hl, $5188
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .jump_to_entry
 	inc h
-.skip:
+.jump_to_entry:
 	jp hl
 
 
@@ -2970,7 +2970,7 @@ Cranky_SetBitN_6::
 
 
 Cranky_SetBitN_Body::
-	jr .done
+	jr .set_bit7
 
 .set_bit0:
 	pop hl
@@ -3007,7 +3007,7 @@ Cranky_SetBitN_Body::
 	set 6, [hl]
 	ret
 
-.done:
+.set_bit7:
 	pop hl
 	set 7, [hl]
 	ret
@@ -3019,7 +3019,7 @@ Cranky_DrawCrosshair::
 	jr z, Cranky_DrawCrosshairBlinking
 	ldh a, [hCranky_LinkMode]
 	cp $66
-	jr z, .else
+	jr z, .role_66
 	ld a, [wCranky_LinkIn]
 	ld [wCranky_CursorX], a
 	ldh a, [hFE_FrameCounter]
@@ -3030,7 +3030,7 @@ Cranky_DrawCrosshair::
 	call Cranky_DrawCrosshairAt
 	jr Cranky_DrawCrosshairBlinking.blink
 
-.else:
+.role_66:
 	call Cranky_DrawCrosshairBlinking
 	ld a, [wCranky_LinkIn + 1]
 	ld [wCranky_CursorY], a
@@ -3045,12 +3045,12 @@ Cranky_DrawCrosshair::
 Cranky_DrawCrosshairBlinking::
 	ld a, [wCranky_CrosshairBlink]
 	or a
-	jr z, .skip_51fc
+	jr z, .pick_frame
 	dec a
 	ld [wCranky_CrosshairBlink], a
 	bit 4, a
 	ret z
-.skip_51fc:
+.pick_frame:
 	ldh a, [hFE_FrameCounter]
 	and $0c
 	srl a
@@ -3067,12 +3067,12 @@ Cranky_DrawCrosshairBlinking::
 .blink:
 	ld a, [wCranky_CrosshairBlink]
 	or a
-	jr z, .skip_521f
+	jr z, .pick_frame_2
 	dec a
 	ld [wCranky_CrosshairBlink], a
 	bit 4, a
 	ret z
-.skip_521f:
+.pick_frame_2:
 	ldh a, [hFE_FrameCounter]
 	and $0c
 	srl a
@@ -3093,9 +3093,9 @@ Cranky_DrawCrosshairAt::
 	add a, a
 	add a, l
 	ld l, a
-	jr nc, .skip_5241
+	jr nc, .read_offset
 	inc h
-.skip_5241:
+.read_offset:
 	ld b, [hl]
 	inc hl
 	ld c, [hl]
@@ -3123,9 +3123,9 @@ Cranky_DrawCrosshairAt::
 	add a, a
 	add a, l
 	ld l, a
-	jr nc, .skip_526b
+	jr nc, .read_offset_2
 	inc h
-.skip_526b:
+.read_offset_2:
 	ld b, [hl]
 	inc hl
 	ld c, [hl]
@@ -3154,13 +3154,13 @@ Cranky_BeginOAM::
 	call FarCall_A_HL
 	ld a, [wCranky_TileBuffer]
 	or $00
-	jr nz, .done
+	jr nz, .second_buffer
 	xor a
 	ldh [hFE_Scratch2], a
 	ld e, $00
 	ret
 
-.done:
+.second_buffer:
 	ld a, $50
 	ldh [hFE_Scratch2], a
 	ld e, $00
@@ -3250,7 +3250,7 @@ Cranky_CopyOAMBuffer::
 	ld hl, wFE_ShadowOAM
 	ld bc, wCranky_OAMBuffer
 	ld d, $28
-.loop:
+.copy:
 	ld a, [hli]
 	ld [bc], a
 	inc c
@@ -3264,7 +3264,7 @@ Cranky_CopyOAMBuffer::
 	ld [bc], a
 	inc c
 	dec d
-	jr nz, .loop
+	jr nz, .copy
 	ret
 
 
@@ -3272,11 +3272,11 @@ Cranky_ClearOAMTileBank::
 	ld hl, wFE_ShadowOAM + 3
 	ld bc, $0004
 	ld d, $28
-.loop:
+.next_sprite:
 	res 3, [hl]
 	add hl, bc
 	dec d
-	jr nz, .loop
+	jr nz, .next_sprite
 	ret
 
 
@@ -3284,14 +3284,14 @@ Cranky_ShiftOAMTiles::
 	ld hl, wFE_ShadowOAM + 2
 	ld bc, $0003
 	ld d, $28
-.loop:
+.next_sprite:
 	ld a, [hl]
 	sub $50
 	ld [hli], a
 	set 3, [hl]
 	add hl, bc
 	dec d
-	jr nz, .loop
+	jr nz, .next_sprite
 	ret
 
 
@@ -3303,9 +3303,9 @@ Cranky_AnimateBackgroundTiles::
 	ld hl, $79cf
 	add a, l
 	ld l, a
-	jr nc, .skip_5362
+	jr nc, .read_game_tiles
 	inc h
-.skip_5362:
+.read_game_tiles:
 	ld a, [hli]
 	ld [wFE_FarBank], a
 	ld a, [hli]
@@ -3315,75 +3315,75 @@ Cranky_AnimateBackgroundTiles::
 	ldh [rVBK], a
 	ld a, [wCranky_ShotMask]
 	bit 0, a
-	jr z, .else_5382
+	jr z, .test_target_1
 	res 0, a
 	ld [wCranky_ShotMask], a
 	ld a, [wCranky_TargetHits]
 	ld c, a
 	ld b, $00
-	jp .else_53ff
+	jp .find_target
 
-.else_5382:
+.test_target_1:
 	bit 1, a
-	jr z, .else_5394
+	jr z, .test_target_2
 	res 1, a
 	ld [wCranky_ShotMask], a
 	ld a, [wCranky_TargetHits + 1]
 	ld c, a
 	ld b, $01
-	jp .else_53ff
+	jp .find_target
 
-.else_5394:
+.test_target_2:
 	bit 2, a
-	jr z, .else_53a6
+	jr z, .test_target_3
 	res 2, a
 	ld [wCranky_ShotMask], a
 	ld a, [wCranky_TargetHits + 2]
 	ld c, a
 	ld b, $02
-	jp .else_53ff
+	jp .find_target
 
-.else_53a6:
+.test_target_3:
 	bit 3, a
-	jr z, .else_53b8
+	jr z, .test_target_4
 	res 3, a
 	ld [wCranky_ShotMask], a
 	ld a, [wCranky_TargetHits + 3]
 	ld c, a
 	ld b, $03
-	jp .else_53ff
+	jp .find_target
 
-.else_53b8:
+.test_target_4:
 	bit 4, a
-	jr z, .else_53ca
+	jr z, .test_target_5
 	res 4, a
 	ld [wCranky_ShotMask], a
 	ld a, [wCranky_TargetHits + 4]
 	ld c, a
 	ld b, $04
-	jp .else_53ff
+	jp .find_target
 
-.else_53ca:
+.test_target_5:
 	bit 5, a
-	jr z, .else_53dc
+	jr z, .test_target_6
 	res 5, a
 	ld [wCranky_ShotMask], a
 	ld a, [wCranky_TargetHits + 5]
 	ld c, a
 	ld b, $05
-	jp .else_53ff
+	jp .find_target
 
-.else_53dc:
+.test_target_6:
 	bit 6, a
-	jr z, .else_53ee
+	jr z, .test_target_7
 	res 6, a
 	ld [wCranky_ShotMask], a
 	ld a, [wCranky_TargetHits + 6]
 	ld c, a
 	ld b, $06
-	jp .else_53ff
+	jp .find_target
 
-.else_53ee:
+.test_target_7:
 	bit 7, a
 	ret z
 	res 7, a
@@ -3391,16 +3391,16 @@ Cranky_AnimateBackgroundTiles::
 	ld a, [wCranky_TargetHits + 7]
 	ld c, a
 	ld b, $07
-	jp .else_53ff
+	jp .find_target
 
-.else_53ff:
+.find_target:
 	ld a, b
 	add a, a
 	add a, l
 	ld l, a
-	jr nc, .skip_5406
+	jr nc, .read_target
 	inc h
-.skip_5406:
+.read_target:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -3414,9 +3414,9 @@ Cranky_AnimateBackgroundTiles::
 	add a, a
 	add a, l
 	ld l, a
-	jr nc, .skip_5416
+	jr nc, .read_source
 	inc h
-.skip_5416:
+.read_source:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -3426,10 +3426,10 @@ Cranky_AnimateBackgroundTiles::
 Cranky_DrawAmmo::
 	ld a, [wCranky_Mode]
 	cp $01
-	jr z, .continue
+	jr z, .draw
 	ld a, [wCranky_Game]
 	or a
-	jr nz, .continue
+	jr nz, .draw
 	ld a, [wCranky_Ammo]
 	ld b, a
 	ld a, [wCranky_LinkIn + $0d]
@@ -3438,7 +3438,7 @@ Cranky_DrawAmmo::
 	ld a, $07
 	sub b
 	ld [wCranky_AmmoMax], a
-.continue:
+.draw:
 	ld a, $f5
 	ld [wFE_FarBank], a
 	ld hl, $4df0
@@ -3498,7 +3498,7 @@ Cranky_SubtractPoint::
 	ld [wCranky_ScoreFlash + 2], a
 	ld a, [wCranky_Score + 2]
 	or a
-	jr nz, .done_54ce
+	jr nz, .dec_units
 	ld a, $09
 	add a, $20
 	ld [wCranky_Score + 2], a
@@ -3506,7 +3506,7 @@ Cranky_SubtractPoint::
 	ld [wCranky_ScoreFlash + 1], a
 	ld a, [wCranky_Score + 1]
 	or a
-	jr nz, .done_54c7
+	jr nz, .dec_tens
 	ld a, $09
 	add a, $20
 	ld [wCranky_Score + 1], a
@@ -3518,13 +3518,13 @@ Cranky_SubtractPoint::
 	ld [wCranky_Score], a
 	ret
 
-.done_54c7:
+.dec_tens:
 	dec a
 	add a, $20
 	ld [wCranky_Score + 1], a
 	ret
 
-.done_54ce:
+.dec_units:
 	dec a
 	add a, $20
 	ld [wCranky_Score + 2], a
@@ -3540,55 +3540,55 @@ Cranky_DrawScore::
 	ldh a, [hFE_FrameCounter]
 .draw_now:
 	and $03
-	jr nz, .continue_5541
+	jr nz, .draw_digits
 	ld a, [wCranky_Score]
 	swap a
 	and $0f
-	jr z, .continue_54ff
+	jr z, .check_tens
 	cp $01
-	jr z, .else_54f6
+	jr z, .hundreds_up
 	ld hl, wCranky_Score
 	ld bc, wCranky_ScoreFlash
 	call Cranky_DigitBlinkDown
-	jr .continue_54ff
+	jr .check_tens
 
-.else_54f6:
+.hundreds_up:
 	ld hl, wCranky_Score
 	ld bc, wCranky_ScoreFlash
 	call Cranky_DigitRollUp
-.continue_54ff:
+.check_tens:
 	ld a, [wCranky_Score + 1]
 	swap a
 	and $0f
-	jr z, .continue_5520
+	jr z, .check_units
 	cp $01
-	jr z, .else_5517
+	jr z, .tens_up
 	ld hl, wCranky_Score + 1
 	ld bc, wCranky_ScoreFlash + 1
 	call Cranky_DigitBlinkDown
-	jr .continue_5520
+	jr .check_units
 
-.else_5517:
+.tens_up:
 	ld hl, wCranky_Score + 1
 	ld bc, wCranky_ScoreFlash + 1
 	call Cranky_DigitRollUp
-.continue_5520:
+.check_units:
 	ld a, [wCranky_Score + 2]
 	swap a
 	and $0f
-	jr z, .continue_5541
+	jr z, .draw_digits
 	cp $01
-	jr z, .else_5538
+	jr z, .units_up
 	ld hl, wCranky_Score + 2
 	ld bc, wCranky_ScoreFlash + 2
 	call Cranky_DigitBlinkDown
-	jr .continue_5541
+	jr .draw_digits
 
-.else_5538:
+.units_up:
 	ld hl, wCranky_Score + 2
 	ld bc, wCranky_ScoreFlash + 2
 	call Cranky_DigitRollUp
-.continue_5541:
+.draw_digits:
 	ld a, $07
 	ldh [hFE_Scratch2 + 1], a
 	ld a, [wCranky_Score]
@@ -3670,9 +3670,9 @@ Cranky_SetAmmoIcon::
 	ld hl, $55c1
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .jump_to_entry
 	inc h
-.skip:
+.jump_to_entry:
 	jp hl
 
 
@@ -3711,7 +3711,7 @@ Cranky_SetAmmoIcon_Common::
 Cranky_DrawPlayerIcon::
 	ldh a, [hCranky_LinkMode]
 	cp $bb
-	jr z, .else
+	jr z, .role_bb
 	ld a, $00
 	ldh [hFE_Scratch2 + 1], a
 	ld a, [wCranky_AmmoTile]
@@ -3723,7 +3723,7 @@ Cranky_DrawPlayerIcon::
 	call FarCall_A_HL
 	ret
 
-.else:
+.role_bb:
 	ld a, $21
 	ldh [hFE_Scratch2 + 1], a
 	ld a, [wCranky_AmmoTile]
@@ -3759,14 +3759,14 @@ Cranky_TakePendingPoint::
 	ld [wCranky_PointsToTake], a
 	ld a, [wCranky_Score + 2]
 	or a
-	jr nz, .skip
+	jr nz, .take_point
 	ld a, [wCranky_Score + 1]
 	or a
-	jr nz, .skip
+	jr nz, .take_point
 	ld a, [wCranky_Score]
 	or a
 	ret z
-.skip:
+.take_point:
 	call Cranky_SubtractPoint
 	ret
 
@@ -3827,18 +3827,18 @@ Cranky_ResumeFromPause::
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
-.loop:
+.wait_other:
 	ld a, [wCranky_LinkIn + 2]
 	cp $06
-	jr nz, .else
+	jr nz, .unpause
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
 	ld a, [wCranky_LinkIn + 2]
 	cp $04
 	jp z, Cranky_CheckWon.finish
-	jr .loop
+	jr .wait_other
 
-.else:
+.unpause:
 	xor a
 	ld [wCranky_DimLevel], a
 	ld [wCranky_State], a
@@ -3883,11 +3883,11 @@ Cranky_Pause::
 	call Cranky_SetPausePalettes
 	ldh a, [hCranky_LinkMode]
 	cp $bb
-	jr nz, .loop
+	jr nz, .show_menu
 	ld a, [wCranky_LinkIn + 2]
 	cp $06
 	jp z, Cranky_ResumeFromPause.resume
-.loop:
+.show_menu:
 	ld a, $00
 	ldh [hFE_Scratch2 + 1], a
 	ld e, $00
@@ -3906,7 +3906,7 @@ Cranky_Pause::
 	call Cranky_PauseLoop
 	ld a, [wCranky_PauseItem]
 	or $00
-	jp z, .else
+	jp z, .unpause
 	ld a, BANK(FE_ClearOAM)
 	ld hl, FE_ClearOAM
 	call FarCall_A_HL
@@ -3946,9 +3946,9 @@ Cranky_Pause::
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
 	call FarCall_A_HL
-	jp .loop
+	jp .show_menu
 
-.else:
+.unpause:
 	xor a
 	ld [wCranky_DimLevel], a
 	ld [wCranky_State], a
@@ -3973,7 +3973,7 @@ Cranky_Pause::
 
 Cranky_PauseLoop::
 	call Cranky_PauseShowCursor
-.loop:
+.wait_button:
 	call Cranky_WaitLineAndUpdateSound
 	ld a, BANK(FE_ReadJoypadPressed)
 	ld hl, FE_ReadJoypadPressed
@@ -3987,7 +3987,7 @@ Cranky_PauseLoop::
 	ldh a, [hFE_JoyInput]
 	and $09
 	ret nz
-	jr .loop
+	jr .wait_button
 
 
 Cranky_PauseNext::
@@ -3997,9 +3997,9 @@ Cranky_PauseNext::
 	ld a, [wCranky_PauseItem]
 	inc a
 	cp b
-	jr nz, .skip
+	jr nz, .set_item
 	xor a
-.skip:
+.set_item:
 	ld [wCranky_PauseItem], a
 	call Cranky_PauseShowCursor
 	ret
@@ -4010,10 +4010,10 @@ Cranky_PausePrevious::
 	ld a, [wCranky_PauseItem]
 	dec a
 	cp $ff
-	jr nz, .skip
+	jr nz, .set_item
 	ld a, [wCranky_PauseItems]
 	dec a
-.skip:
+.set_item:
 	ld [wCranky_PauseItem], a
 	call Cranky_PauseShowCursor
 	ret
@@ -4024,9 +4024,9 @@ Cranky_PauseShowCursor::
 	ld hl, wCranky_PauseCursorX
 	add a, l
 	ld l, a
-	jr nc, .skip_5865
+	jr nc, .read_first_sprite
 	inc h
-.skip_5865:
+.read_first_sprite:
 	ld e, [hl]
 	inc e
 	inc e
@@ -4036,19 +4036,19 @@ Cranky_PauseShowCursor::
 	ld hl, wCranky_PauseCursorY
 	add a, l
 	ld l, a
-	jr nc, .skip_5876
+	jr nc, .read_sprite_count
 	inc h
-.skip_5876:
+.read_sprite_count:
 	ld b, [hl]
 	ld a, $01
-.loop:
+.fill:
 	ld [de], a
 	inc e
 	inc e
 	inc e
 	inc e
 	dec b
-	jr nz, .loop
+	jr nz, .fill
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
 	ld b, HIGH(wFE_ShadowOAM)
@@ -4063,9 +4063,9 @@ Cranky_PauseHideCursor::
 	ld hl, wCranky_PauseCursorX
 	add a, l
 	ld l, a
-	jr nc, .skip_589d
+	jr nc, .read_first_sprite
 	inc h
-.skip_589d:
+.read_first_sprite:
 	ld e, [hl]
 	inc e
 	inc e
@@ -4075,19 +4075,19 @@ Cranky_PauseHideCursor::
 	ld hl, wCranky_PauseCursorY
 	add a, l
 	ld l, a
-	jr nc, .skip_58ae
+	jr nc, .read_sprite_count
 	inc h
-.skip_58ae:
+.read_sprite_count:
 	ld b, [hl]
 	ld a, $00
-.loop:
+.fill:
 	ld [de], a
 	inc e
 	inc e
 	inc e
 	inc e
 	dec b
-	jr nz, .loop
+	jr nz, .fill
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
 	ld b, HIGH(wFE_ShadowOAM)
@@ -4102,17 +4102,17 @@ Cranky_PauseSetItem::
 	ld hl, wCranky_PauseCursorX
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .store_first_sprite
 	inc h
-.skip:
+.store_first_sprite:
 	ld [hl], c
 	pop af
 	ld hl, wCranky_PauseCursorY
 	add a, l
 	ld l, a
-	jr nc, .done
+	jr nc, .store_sprite_count
 	inc h
-.done:
+.store_sprite_count:
 	ld [hl], b
 	ret
 
@@ -4123,9 +4123,9 @@ Cranky_DrawPauseText::
 	add a, a
 	add a, l
 	ld l, a
-	jr nc, .skip_58eb
+	jr nc, .read_text_list
 	inc h
-.skip_58eb:
+.read_text_list:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -4133,9 +4133,9 @@ Cranky_DrawPauseText::
 	add a, a
 	add a, l
 	ld l, a
-	jr nc, .skip_58f5
+	jr nc, .read_text
 	inc h
-.skip_58f5:
+.read_text:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -4150,10 +4150,10 @@ Cranky_DrawPauseText::
 	ld [wFE_FarBank], a
 	push de
 	ld d, HIGH(wFE_ShadowOAM)
-.loop:
+.next_letter:
 	ld a, [hli]
 	cp $87
-	jr z, .done
+	jr z, .end_of_text
 	push af
 	ld a, c
 	ld [de], a
@@ -4170,9 +4170,9 @@ Cranky_DrawPauseText::
 	ld hl, $6ca7
 	add a, l
 	ld l, a
-	jr nc, .skip_5923
+	jr nc, .read_tile
 	inc h
-.skip_5923:
+.read_tile:
 	call FE_FarReadByte
 	ld a, c
 	add a, a
@@ -4183,9 +4183,9 @@ Cranky_DrawPauseText::
 	ldh a, [hFE_Scratch2 + 1]
 	ld [de], a
 	inc e
-	jr .loop
+	jr .next_letter
 
-.done:
+.end_of_text:
 	pop bc
 	ret
 
@@ -4201,11 +4201,11 @@ Cranky_SetPausePalettes::
 	ld a, $80
 	ldh [rOCPS], a
 	ld d, $10
-.loop:
+.copy:
 	ld a, [hli]
 	ldh [rOCPD], a
 	dec d
-	jr nz, .loop
+	jr nz, .copy
 	ret
 
 
@@ -4213,13 +4213,13 @@ Cranky_ClearPauseScreen::
 	ld hl, wCranky_ScreenBuffer
 	ld bc, $0a00
 	xor a
-.loop:
+.fill:
 	ld [hli], a
 	dec bc
 	cp c
-	jr nz, .loop
+	jr nz, .fill
 	cp b
-	jr nz, .loop
+	jr nz, .fill
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
 	xor a
@@ -4294,7 +4294,7 @@ Cranky_FlashScreen::
 	or a
 	ret z
 	cp $01
-	jr z, .else
+	jr z, .restore_palettes
 	ld a, $80
 	ldh [rOCPS], a
 	ldh [rBCPS], a
@@ -4302,7 +4302,7 @@ Cranky_FlashScreen::
 	ld bc, $ff69
 	ld a, $ff
 	ld d, $08
-.loop:
+.fill:
 	ld [hl], a
 	ld [bc], a
 	ld [hl], a
@@ -4320,12 +4320,12 @@ Cranky_FlashScreen::
 	ld [hl], a
 	ld [bc], a
 	dec d
-	jr nz, .loop
+	jr nz, .fill
 	ld hl, wCranky_ScreenFlash
 	dec [hl]
 	ret
 
-.else:
+.restore_palettes:
 	ld a, BANK(Cranky_UploadPalettes)
 	ld hl, Cranky_UploadPalettes
 	call FarCall_A_HL
@@ -4358,9 +4358,9 @@ Cranky_HandleRemoteEvent::
 	ld hl, $5a39
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .jump_to_entry
 	inc h
-.skip:
+.jump_to_entry:
 	jp hl
 
 
@@ -4377,19 +4377,19 @@ Cranky_RemoteEvent_ActorShot::
 	ld b, a
 	xor a
 	ldh [hCranky_Actor], a
-.loop:
+.check_actor:
 	ld hl, wCranky_ActorID
 	ldh a, [hCranky_Actor]
 	add a, l
 	ld l, a
 	ld a, [hl]
 	cp b
-	jr z, .else
+	jr z, .found_actor
 	ld hl, hCranky_Actor
 	inc [hl]
-	jr .loop
+	jr .check_actor
 
-.else:
+.found_actor:
 	ld hl, wCranky_ActorAnimFlags
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -4450,9 +4450,9 @@ Cranky_RemoteEvent_ActorShot::
 	ld hl, wCranky_ActorAnimFlags
 	add a, l
 	ld l, a
-	jr nc, .done
+	jr nc, .flag_linked_actor
 	inc h
-.done:
+.flag_linked_actor:
 	set 3, [hl]
 	ret
 
@@ -4469,9 +4469,9 @@ Cranky_RemoteEvent_TargetHit::
 	ld b, a
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .add_hit
 	inc h
-.skip:
+.add_hit:
 	ld a, [hl]
 	inc a
 	cp $04
@@ -4489,9 +4489,9 @@ Cranky_DrawTargets::
 	ld hl, $795b
 	add a, l
 	ld l, a
-	jr nc, .skip_5aeb
+	jr nc, .read_targets
 	inc h
-.skip_5aeb:
+.read_targets:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -4503,8 +4503,8 @@ Cranky_DrawTargets::
 	ld a, [hli]
 	ld [wCranky_TargetIcon], a
 	cp $00
-	jr z, .continue
-.loop_5afe:
+	jr z, .draw_ammo
+.draw_target:
 	push af
 	push hl
 	call Cranky_DrawTarget
@@ -4512,120 +4512,120 @@ Cranky_DrawTargets::
 	ld a, $04
 	add a, l
 	ld l, a
-	jr nc, .skip_5b0b
+	jr nc, .next_target
 	inc h
-.skip_5b0b:
+.next_target:
 	pop af
 	dec a
-	jr nz, .loop_5afe
-.continue:
+	jr nz, .draw_target
+.draw_ammo:
 	ld d, $fc
 	call Cranky_DrawTarget
 	ld a, $01
 	ldh [rSVBK], a
 	pop af
 	ld [wCranky_ShotMask], a
-.loop_5b1c:
+.wait_not_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_5b1c
-.loop_5b23:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_5b23
+	jr nz, .wait_vblank
 	ld a, BANK(Cranky_AnimateBackgroundTiles)
 	ld hl, Cranky_AnimateBackgroundTiles
 	call FarCall_A_HL
-.loop_5b32:
+.wait_not_vblank_2:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_5b32
-.loop_5b39:
+	jr z, .wait_not_vblank_2
+.wait_vblank_2:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_5b39
+	jr nz, .wait_vblank_2
 	ld a, BANK(Cranky_AnimateBackgroundTiles)
 	ld hl, Cranky_AnimateBackgroundTiles
 	call FarCall_A_HL
-.loop_5b48:
+.wait_not_vblank_3:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_5b48
-.loop_5b4f:
+	jr z, .wait_not_vblank_3
+.wait_vblank_3:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_5b4f
+	jr nz, .wait_vblank_3
 	ld a, BANK(Cranky_AnimateBackgroundTiles)
 	ld hl, Cranky_AnimateBackgroundTiles
 	call FarCall_A_HL
-.loop_5b5e:
+.wait_not_vblank_4:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_5b5e
-.loop_5b65:
+	jr z, .wait_not_vblank_4
+.wait_vblank_4:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_5b65
+	jr nz, .wait_vblank_4
 	ld a, BANK(Cranky_AnimateBackgroundTiles)
 	ld hl, Cranky_AnimateBackgroundTiles
 	call FarCall_A_HL
-.loop_5b74:
+.wait_not_vblank_5:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_5b74
-.loop_5b7b:
+	jr z, .wait_not_vblank_5
+.wait_vblank_5:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_5b7b
+	jr nz, .wait_vblank_5
 	ld a, BANK(Cranky_AnimateBackgroundTiles)
 	ld hl, Cranky_AnimateBackgroundTiles
 	call FarCall_A_HL
-.loop_5b8a:
+.wait_not_vblank_6:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_5b8a
-.loop_5b91:
+	jr z, .wait_not_vblank_6
+.wait_vblank_6:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_5b91
+	jr nz, .wait_vblank_6
 	ld a, BANK(Cranky_AnimateBackgroundTiles)
 	ld hl, Cranky_AnimateBackgroundTiles
 	call FarCall_A_HL
-.loop_5ba0:
+.wait_not_vblank_7:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_5ba0
-.loop_5ba7:
+	jr z, .wait_not_vblank_7
+.wait_vblank_7:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_5ba7
+	jr nz, .wait_vblank_7
 	ld a, BANK(Cranky_AnimateBackgroundTiles)
 	ld hl, Cranky_AnimateBackgroundTiles
 	call FarCall_A_HL
-.loop_5bb6:
+.wait_not_vblank_8:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_5bb6
-.loop_5bbd:
+	jr z, .wait_not_vblank_8
+.wait_vblank_8:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_5bbd
+	jr nz, .wait_vblank_8
 	ld a, BANK(Cranky_AnimateBackgroundTiles)
 	ld hl, Cranky_AnimateBackgroundTiles
 	call FarCall_A_HL
@@ -4658,27 +4658,27 @@ Cranky_DrawTarget::
 	ld a, b
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .first_tile
 	inc h
-.skip:
+.first_tile:
 	pop af
-.loop_5bf5:
+.next_row:
 	ld b, d
 	push hl
-.loop_5bf7:
+.next_tile:
 	res 2, h
 	set 3, [hl]
 	set 2, h
 	ld [hli], a
 	inc a
 	dec d
-	jr nz, .loop_5bf7
+	jr nz, .next_tile
 	pop hl
 	ld d, b
 	ld bc, $0020
 	add hl, bc
 	dec e
-	jr nz, .loop_5bf5
+	jr nz, .next_row
 	ld d, a
 	ret
 
@@ -4691,12 +4691,12 @@ Cranky_LoadPalettes::
 	ld de, $7ba9
 	add a, e
 	ld e, a
-	jr nc, .skip_5c1b
+	jr nc, .set_destination
 	inc d
-.skip_5c1b:
+.set_destination:
 	ld bc, wFE_OBJPalettes
 	ld a, $08
-.loop_5c20:
+.next_palette:
 	push af
 	ld a, [de]
 	inc de
@@ -4706,21 +4706,21 @@ Cranky_LoadPalettes::
 	ld hl, $77e1
 	add a, l
 	ld l, a
-	jr nc, .skip_5c2e
+	jr nc, .copy_palette
 	inc h
-.skip_5c2e:
+.copy_palette:
 	ld a, $08
-.loop_5c30:
+.copy:
 	push af
 	ld a, [hli]
 	ld [bc], a
 	inc bc
 	pop af
 	dec a
-	jr nz, .loop_5c30
+	jr nz, .copy
 	pop af
 	dec a
-	jr nz, .loop_5c20
+	jr nz, .next_palette
 	ret
 
 
@@ -4790,18 +4790,18 @@ Cranky_RunActors::
 	ld l, a
 	ld a, [hl]
 	cp $13
-	jr c, .skip_5cc2
+	jr c, .type_ok
 	rst $38
-.skip_5cc2:
+.type_ok:
 	ld b, a
 	add a, a
 	add a, b
 	ld hl, $5cd8
 	add a, l
 	ld l, a
-	jr nc, .skip_5ccd
+	jr nc, .jump_to_entry
 	inc h
-.skip_5ccd:
+.jump_to_entry:
 	jp hl
 
 
@@ -4897,9 +4897,9 @@ Cranky_Actor_BuddiesBeware_Pop::
 	ld l, a
 	ld a, [hl]
 	or a
-	jr z, .skip
+	jr z, .animate
 	dec [hl]
-.skip:
+.animate:
 	call Cranky_AnimateActor
 	ld hl, wCranky_ActorAnimFlags
 	ldh a, [hCranky_Actor]
@@ -4907,7 +4907,7 @@ Cranky_Actor_BuddiesBeware_Pop::
 	ld l, a
 	ld a, [hl]
 	bit 2, [hl]
-	jr nz, .else
+	jr nz, .falling
 	call Cranky_MoveActor
 	call Cranky_Actor_BuddiesBeware_Move
 	call Cranky_Actor_BuddiesBeware_AtEdge
@@ -4916,7 +4916,7 @@ Cranky_Actor_BuddiesBeware_Pop::
 	call Cranky_Actor_BuddiesBeware_Shot
 	jr Cranky_NextActor
 
-.else:
+.falling:
 	ld hl, wCranky_ActorFrame
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -4960,11 +4960,11 @@ Cranky_Actor_BuddiesBeware_Run::
 	ld l, a
 	ld a, [hl]
 	or a
-	jr z, .else
+	jr z, .check_hole
 	dec [hl]
 	jp Cranky_NextActor
 
-.else:
+.check_hole:
 	dec b
 	ld hl, wCranky_ActorTarget
 	ldh a, [hCranky_Actor]
@@ -4991,12 +4991,12 @@ Cranky_Actor_BuddiesBeware_Shot::
 	ld hl, wCranky_TargetHits
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .check_plugged
 	inc h
-.skip:
+.check_plugged:
 	ld a, [hl]
 	cp $01
-	jr z, .else
+	jr z, .hole_plugged
 	ld hl, wCranky_ActorTimer
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -5070,20 +5070,20 @@ Cranky_Actor_BuddiesBeware_Shot::
 	ld hl, wCranky_ActorAnimFlags
 	add a, l
 	ld l, a
-	jr nc, .done_5e34
+	jr nc, .flag_linked_actor
 	inc h
-.done_5e34:
+.flag_linked_actor:
 	set 3, [hl]
 	ret
 
-.else:
+.hole_plugged:
 	ld a, b
 	ld hl, wCranky_TargetTimers
 	add a, l
 	ld l, a
-	jr nc, .done_5e40
+	jr nc, .set_hole_timer
 	inc h
-.done_5e40:
+.set_hole_timer:
 	ld [hl], $18
 	ret
 
@@ -5095,34 +5095,34 @@ Cranky_Actor_BuddiesBeware_Move::
 	ld l, a
 	ld a, [hl]
 	cp $02
-	jr z, .else_5e5d
+	jr z, .moving_right
 	ld hl, wCranky_ActorX
 	ldh a, [hCranky_Actor]
 	add a, l
 	ld l, a
 	ld a, [hl]
 	cp $f0
-	jp z, .else_5e6b
+	jp z, .end_of_row
 	ret
 
-.else_5e5d:
+.moving_right:
 	ld hl, wCranky_ActorX
 	ldh a, [hCranky_Actor]
 	add a, l
 	ld l, a
 	ld a, [hl]
 	cp $d0
-	jp z, .else_5e6b
+	jp z, .end_of_row
 	ret
 
-.else_5e6b:
+.end_of_row:
 	ld hl, wCranky_ActorY
 	ldh a, [hCranky_Actor]
 	add a, l
 	ld l, a
 	ld a, [hl]
 	cp $74
-	jr z, .else_5ebc
+	jr z, .end_of_last_row
 	add a, $20
 	ld [hl], a
 	ld hl, wCranky_ActorDir
@@ -5146,7 +5146,7 @@ Cranky_Actor_BuddiesBeware_Move::
 	ld l, a
 	ld a, [hl]
 	bit 5, a
-	jr z, .else_5eac
+	jr z, .set_flip
 	res 5, [hl]
 	ld hl, wCranky_ActorAnimFlags
 	ldh a, [hCranky_Actor]
@@ -5158,7 +5158,7 @@ Cranky_Actor_BuddiesBeware_Move::
 	set 0, [hl]
 	ret
 
-.else_5eac:
+.set_flip:
 	set 5, [hl]
 	ld hl, wCranky_ActorAnimFlags
 	ldh a, [hCranky_Actor]
@@ -5170,7 +5170,7 @@ Cranky_Actor_BuddiesBeware_Move::
 	set 0, [hl]
 	ret
 
-.else_5ebc:
+.end_of_last_row:
 	ld hl, wCranky_ActorType
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -5206,14 +5206,14 @@ Cranky_Actor_BuddiesBeware_AtEdge::
 	ld a, [hl]
 	ld b, $00
 	cp $38
-	jp z, .else
+	jp z, .find_row
 	ld b, $01
 	cp $78
-	jp z, .else
+	jp z, .find_row
 	xor a
 	ret
 
-.else:
+.find_row:
 	ld hl, wCranky_ActorY
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -5221,12 +5221,12 @@ Cranky_Actor_BuddiesBeware_AtEdge::
 	ld a, [hl]
 	ld c, $00
 	cp $34
-	jr z, .done
+	jr z, .hole_number
 	ld c, $02
 	cp $54
-	jr z, .done
+	jr z, .hole_number
 	ld c, $04
-.done:
+.hole_number:
 	ld a, c
 	add a, b
 	inc a
@@ -5240,18 +5240,18 @@ Cranky_Actor_Barrel::
 	ld l, a
 	ld a, [hl]
 	bit 1, a
-	jr z, .else_5f77
+	jr z, .animate_forward
 	ld hl, wCranky_ActorTimer
 	ldh a, [hCranky_Actor]
 	add a, l
 	ld l, a
 	ld a, [hl]
 	or a
-	jr z, .else_5f34
+	jr z, .animate_back
 	dec [hl]
 	jp Cranky_NextActor
 
-.else_5f34:
+.animate_back:
 	call Cranky_AnimateActor
 	ld hl, wCranky_ActorFrame
 	ldh a, [hCranky_Actor]
@@ -5277,10 +5277,10 @@ Cranky_Actor_Barrel::
 	ld b, a
 	ld a, [wCranky_Wanted + 8]
 	cp b
-	jr nz, .skip
+	jr nz, .remove
 	ld a, $01
 	ld [wCranky_Wanted + $0a], a
-.skip:
+.remove:
 	xor a
 	ld hl, wCranky_ActorType
 	push af
@@ -5291,7 +5291,7 @@ Cranky_Actor_Barrel::
 	ld [hl], a
 	jp Cranky_NextActor
 
-.else_5f77:
+.animate_forward:
 	call Cranky_AnimateActor
 	ld hl, wCranky_ActorFrame
 	ldh a, [hCranky_Actor]
@@ -5352,7 +5352,7 @@ Cranky_Actor_Kremling::
 	ld l, a
 	ld a, [hl]
 	cp $03
-	jr nz, .continue
+	jr nz, .count_down
 	xor a
 	ld hl, wCranky_ActorAnimSpeed
 	push af
@@ -5361,7 +5361,7 @@ Cranky_Actor_Kremling::
 	ld l, a
 	pop af
 	ld [hl], a
-.continue:
+.count_down:
 	ld hl, wCranky_ActorTimer
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -5444,7 +5444,7 @@ Cranky_Actor_Kremling_Hide::
 	ld [hl], $46
 	ldh a, [hCranky_LinkMode]
 	cp $bb
-	jr z, .continue
+	jr z, .free_target
 	ld a, $01
 	ld [wCranky_EventKind], a
 	ld hl, wCranky_ActorTarget
@@ -5458,9 +5458,9 @@ Cranky_Actor_Kremling_Hide::
 	ld hl, wCranky_TargetHits
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .add_hit
 	inc h
-.skip:
+.add_hit:
 	inc [hl]
 	ld hl, wCranky_ActorTarget
 	ldh a, [hCranky_Actor]
@@ -5469,7 +5469,7 @@ Cranky_Actor_Kremling_Hide::
 	ld a, [hl]
 	ld hl, wCranky_ShotMask
 	call Cranky_SetBitN
-.continue:
+.free_target:
 	ld hl, wCranky_ActorTarget
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -5557,11 +5557,11 @@ Cranky_Actor_Kremling_Appear::
 	ld l, a
 	ld a, [hl]
 	cp $02
-	jr z, .else
+	jr z, .move
 	call Cranky_AnimateActor
 	jp Cranky_NextActor
 
-.else:
+.move:
 	call Cranky_MoveActor
 	ld hl, wCranky_ActorTimer
 	ldh a, [hCranky_Actor]
@@ -5627,7 +5627,7 @@ Cranky_Actor_Kong_Hide::
 	ld l, a
 	ld a, [hl]
 	cp $25
-	jr nz, .else
+	jr nz, .other_kong
 	inc [hl]
 	ld a, $06
 	ld hl, wCranky_ActorFrames
@@ -5647,7 +5647,7 @@ Cranky_Actor_Kong_Hide::
 	ld [hl], a
 	jp Cranky_NextActor
 
-.else:
+.other_kong:
 	inc [hl]
 	ld a, $08
 	ld hl, wCranky_ActorFrames
@@ -5773,12 +5773,12 @@ Cranky_Actor_GalleonShip::
 	ld hl, wCranky_TargetHits
 	add a, l
 	ld l, a
-	jr nc, .skip_6256
+	jr nc, .check_open
 	inc h
-.skip_6256:
+.check_open:
 	ld a, [hl]
 	cp $01
-	jr z, .else_6289
+	jr z, .port_open
 	ld hl, wCranky_ActorTimer
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -5795,9 +5795,9 @@ Cranky_Actor_GalleonShip::
 	ld hl, wCranky_TargetHits
 	add a, l
 	ld l, a
-	jr nc, .skip_627d
+	jr nc, .next_port_frame
 	inc h
-.skip_627d:
+.next_port_frame:
 	inc [hl]
 	ld a, [hl]
 	cp $0b
@@ -5805,7 +5805,7 @@ Cranky_Actor_GalleonShip::
 	ld [hl], $01
 	jp Cranky_NextActor
 
-.else_6289:
+.port_open:
 	ld hl, wCranky_ActorTimer
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -5828,9 +5828,9 @@ Cranky_Actor_GalleonShip::
 	ld hl, wCranky_TargetHits
 	add a, l
 	ld l, a
-	jr nc, .skip_62b3
+	jr nc, .fire
 	inc h
-.skip_62b3:
+.fire:
 	ld [hl], $00
 	call Cranky_Actor_GalleonSpawnShot
 	ld a, [$00f6]
@@ -5843,11 +5843,11 @@ Cranky_Actor_GalleonShip::
 	ld [hl], $14
 	ld a, [wCranky_Result]
 	dec a
-	jr z, .else_62d1
+	jr z, .lose
 	ld [wCranky_Result], a
 	jp Cranky_NextActor
 
-.else_62d1:
+.lose:
 	ld a, $02
 	ld [wCranky_ScreenFlash], a
 	call Cranky_UpdateTileAnims
@@ -5855,10 +5855,10 @@ Cranky_Actor_GalleonShip::
 	ld d, $80
 	ld a, $ff
 	ld hl, wFE_BGPalettes
-.loop:
+.fill:
 	ld [hli], a
 	dec d
-	jr nz, .loop
+	jr nz, .fill
 	ld a, $40
 	ldh [hFE_Scratch], a
 	ld de, wFE_BGPalettes
@@ -5903,9 +5903,9 @@ Cranky_Actor_GalleonSpawnShot::
 	add a, b
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .read_position
 	inc h
-.skip:
+.read_position:
 	ld a, [hli]
 	ld b, a
 	ld a, [hl]
@@ -6015,7 +6015,7 @@ Cranky_Actor_GalleonCannonball::
 	ld l, a
 	ld a, [hl]
 	or a
-	jr nz, .else
+	jr nz, .count_down
 	ld a, $2b
 	ld hl, wCranky_ActorSprite
 	push af
@@ -6042,7 +6042,7 @@ Cranky_Actor_GalleonCannonball::
 	ld [hl], a
 	jp Cranky_NextActor
 
-.else:
+.count_down:
 	dec [hl]
 	call Cranky_AnimateActor
 	call Cranky_MoveActor
@@ -6061,9 +6061,9 @@ Cranky_Actor_Type18::
 	ld hl, $640e
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .jump_to_entry
 	inc h
-.skip:
+.jump_to_entry:
 	jp hl
 
 
@@ -6707,9 +6707,9 @@ Cranky_Type18_ReachedTop::
 	ld a, e
 	sub $40
 	ld e, a
-	jr nc, .skip
+	jr nc, .store_speed
 	dec d
-.skip:
+.store_speed:
 	ld a, d
 	ld hl, wCranky_ActorSteps
 	push af
@@ -6749,9 +6749,9 @@ Cranky_Type18_ReachedBottom::
 	ld a, $40
 	add a, e
 	ld e, a
-	jr nc, .skip
+	jr nc, .store_speed
 	inc d
-.skip:
+.store_speed:
 	ld a, d
 	ld hl, wCranky_ActorSteps
 	push af
@@ -6829,14 +6829,14 @@ Cranky_AnimateActor::
 	ld l, a
 	ld a, [hl]
 	bit 1, a
-	jr z, .else
+	jr z, .forwards
 	ld hl, wCranky_ActorFrame
 	ldh a, [hCranky_Actor]
 	add a, l
 	ld l, a
 	ld a, [hl]
 	sub $01
-	jr nc, .skip
+	jr nc, .store_frame
 	ld hl, wCranky_ActorFrames
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -6852,7 +6852,7 @@ Cranky_AnimateActor::
 	ld [hl], a
 	ret
 
-.else:
+.forwards:
 	ld hl, wCranky_ActorFrames
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -6866,9 +6866,9 @@ Cranky_AnimateActor::
 	ld a, [hl]
 	inc a
 	cp d
-	jr nz, .skip
+	jr nz, .store_frame
 	xor a
-.skip:
+.store_frame:
 	ld hl, wCranky_ActorFrame
 	push af
 	ldh a, [hCranky_Actor]
@@ -6886,13 +6886,13 @@ Cranky_MoveActor::
 	ld l, a
 	ld a, [hl]
 	or a
-	jr z, .skip
+	jr z, .add_speed
 	ld d, a
-.loop:
+.next_step:
 	call Cranky_MoveActorStep
 	dec d
-	jr nz, .loop
-.skip:
+	jr nz, .next_step
+.add_speed:
 	ld hl, wCranky_ActorSpeed
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -6921,9 +6921,9 @@ Cranky_MoveActorStep::
 	ld hl, $682f
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .jump_to_entry
 	inc h
-.skip:
+.jump_to_entry:
 	jp hl
 
 
@@ -6956,7 +6956,7 @@ Cranky_MoveActorDir6::
 
 
 Cranky_MoveActorDir_Body::
-	jr .else
+	jr .dir7
 
 .dir0:
 	ld hl, wCranky_ActorY
@@ -7039,7 +7039,7 @@ Cranky_MoveActorDir_Body::
 	dec [hl]
 	ret
 
-.else:
+.dir7:
 	ld hl, wCranky_ActorY
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -7058,14 +7058,14 @@ Cranky_MoveActorDir_Body::
 Cranky_DrawActors::
 	xor a
 	ldh [hCranky_Actor], a
-.loop:
+.check_actor:
 	ld hl, wCranky_ActorType
 	ldh a, [hCranky_Actor]
 	add a, l
 	ld l, a
 	ld a, [hl]
 	or a
-	jr z, .continue
+	jr z, .next_actor
 	ld hl, wCranky_ActorAnimFlags
 	ldh a, [hCranky_Actor]
 	add a, l
@@ -7073,12 +7073,12 @@ Cranky_DrawActors::
 	ld a, [hl]
 	bit 0, a
 	call z, Cranky_DrawActor
-.continue:
+.next_actor:
 	ldh a, [hCranky_Actor]
 	inc a
 	ldh [hCranky_Actor], a
 	cp $20
-	jr nz, .loop
+	jr nz, .check_actor
 	ret
 
 
@@ -7123,7 +7123,7 @@ Cranky_FindFreeActor::
 	ld hl, wCranky_ActorType
 	xor a
 	ld e, a
-.loop:
+.check_eight:
 	cp [hl]
 	ret z
 	inc l
@@ -7151,11 +7151,11 @@ Cranky_FindFreeActor::
 	inc e
 	ld a, e
 	cp $04
-	jr nz, .skip
+	jr nz, .keep_looking
 	rst $38
-.skip:
+.keep_looking:
 	xor a
-	jr .loop
+	jr .check_eight
 
 
 Cranky_Spawn::
@@ -7166,9 +7166,9 @@ Cranky_Spawn::
 	ld hl, $6946
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .jump_to_entry
 	inc h
-.skip:
+.jump_to_entry:
 	jp hl
 
 
@@ -7208,18 +7208,18 @@ Cranky_Spawn_BuddiesBeware_Body::
 	call Cranky_BuddiesBeware_CountActors
 	ld a, [wCranky_SpawnRate]
 	cp $00
-	jr z, .else_6979
+	jr z, .check_spawn
 	dec a
 	ld [wCranky_SpawnRate], a
 	ret
 
-.else_6979:
+.check_spawn:
 	ld a, [wCranky_SpawnRate2]
 	or a
-	jr nz, .loop_6980
+	jr nz, .next_spawn
 	ret
 
-.loop_6980:
+.next_spawn:
 	xor a
 	ld [wCranky_SpawnRate2], a
 	ld a, [wCranky_ActorsUp]
@@ -7227,24 +7227,24 @@ Cranky_Spawn_BuddiesBeware_Body::
 	ld hl, $7bd9
 	add a, l
 	ld l, a
-	jr nc, .skip_6990
+	jr nc, .read_order
 	inc h
-.skip_6990:
+.read_order:
 	ld a, [hli]
 	cp $ff
-	jr nz, .else_69ac
+	jr nz, .find_entrance
 	xor a
 	ld [wCranky_ActorsUp], a
 	ld a, [wCranky_BuddyCounts]
 	add a, $20
 	ld [wCranky_BuddyCounts], a
 	add a, $55
-	jr nc, .loop_6980
+	jr nc, .next_spawn
 	ld a, $aa
 	ld [wCranky_BuddyCounts], a
-	jr .loop_6980
+	jr .next_spawn
 
-.else_69ac:
+.find_entrance:
 	ld d, [hl]
 	push de
 	ld b, a
@@ -7253,9 +7253,9 @@ Cranky_Spawn_BuddiesBeware_Body::
 	ld hl, $6958
 	add a, l
 	ld l, a
-	jr nc, .skip_69b9
+	jr nc, .read_entrance
 	inc h
-.skip_69b9:
+.read_entrance:
 	ld d, [hl]
 	inc hl
 	ld b, [hl]
@@ -7263,7 +7263,7 @@ Cranky_Spawn_BuddiesBeware_Body::
 	ld c, [hl]
 	push bc
 	push de
-.loop_69c0:
+.pick_kind:
 	ld b, $02
 	ld a, BANK(FE_RandomBelow)
 	ld hl, FE_RandomBelow
@@ -7271,18 +7271,18 @@ Cranky_Spawn_BuddiesBeware_Body::
 	ld a, b
 	ld hl, wCranky_BuddyCounts + 1
 	call Cranky_TestBitN
-	jr nz, .loop_69c0
+	jr nz, .pick_kind
 	ld a, b
 	ld hl, wCranky_BuddyCounts + 1
 	call Cranky_SetBitN
 	ld a, b
 	or a
-	jr z, .else_69e4
+	jr z, .spawn_buddy
 	cp $02
-	jr z, .else_69f2
-	jr .else_6a00
+	jr z, .spawn_kremling
+	jr .spawn_other
 
-.else_69e4:
+.spawn_buddy:
 	pop de
 	pop bc
 	pop af
@@ -7292,7 +7292,7 @@ Cranky_Spawn_BuddiesBeware_Body::
 	ld [wCranky_ActorsUp], a
 	ret
 
-.else_69f2:
+.spawn_kremling:
 	pop de
 	pop bc
 	pop af
@@ -7302,7 +7302,7 @@ Cranky_Spawn_BuddiesBeware_Body::
 	ld [wCranky_ActorsUp], a
 	ret
 
-.else_6a00:
+.spawn_other:
 	pop de
 	pop bc
 	pop af
@@ -7317,7 +7317,7 @@ Cranky_BuddiesBeware_CountActors::
 	xor a
 	ldh [hCranky_Actor], a
 	ld a, $20
-.loop:
+.check_actor:
 	push af
 	ld hl, wCranky_ActorType
 	ldh a, [hCranky_Actor]
@@ -7325,29 +7325,29 @@ Cranky_BuddiesBeware_CountActors::
 	ld l, a
 	ld a, [hl]
 	or a
-	jr z, .else_6a33
+	jr z, .next_actor
 	cp $04
-	jr z, .else_6a25
+	jr z, .check_hidden
 	pop af
 	ret
 
-.else_6a25:
+.check_hidden:
 	ld hl, wCranky_ActorAnimFlags
 	ldh a, [hCranky_Actor]
 	add a, l
 	ld l, a
 	ld a, [hl]
 	bit 0, a
-	jr nz, .else_6a33
+	jr nz, .next_actor
 	pop af
 	ret
 
-.else_6a33:
+.next_actor:
 	ld hl, hCranky_Actor
 	inc [hl]
 	pop af
 	dec a
-	jr nz, .loop
+	jr nz, .check_actor
 	ld a, BANK(Cranky_ClearGradient)
 	ld hl, Cranky_ClearGradient
 	call FarCall_A_HL
@@ -7551,17 +7551,17 @@ Cranky_BuddiesBeware_SpawnOther::
 	push af
 	ld a, d
 	cp $02
-	jr z, .else
+	jr z, .moving_right
 	ld a, b
 	add a, $20
 	ld b, a
-	jr .continue
+	jr .spawn_second
 
-.else:
+.moving_right:
 	ld a, b
 	sub $20
 	ld b, a
-.continue:
+.spawn_second:
 	call Cranky_FindFreeActor
 	ld a, l
 	ld hl, wCranky_ActorLink
@@ -7724,48 +7724,48 @@ Cranky_InitActor::
 Cranky_Spawn_BarrelOKremlings_Body::
 	ld a, [wCranky_Mode]
 	cp $02
-	jr z, .skip_6c74
+	jr z, .check_role
 	ld a, [wCranky_Score]
 	or a
-	jr nz, .skip_6c74
+	jr nz, .check_role
 	ld a, [wCranky_Score + 1]
 	or a
-	jr nz, .skip_6c74
+	jr nz, .check_role
 	ld a, [wCranky_Score + 2]
 	or a
 	jp z, Cranky_CheckWon.win
-.skip_6c74:
+.check_role:
 	ldh a, [hCranky_LinkMode]
 	cp $bb
-	jr nz, .else_6c94
+	jr nz, .count_down
 	ld a, [wCranky_LinkIn + 3]
 	or a
-	jr nz, .else_6c88
+	jr nz, .compare_spawned
 	ld b, a
 	ld a, [wCranky_Spawned]
 	or a
-	jr nz, .skip_6c8e
+	jr nz, .store_spawned
 	ret
 
-.else_6c88:
+.compare_spawned:
 	ld b, a
 	ld a, [wCranky_Spawned]
 	cp b
 	ret nc
-.skip_6c8e:
+.store_spawned:
 	ld a, b
 	ld [wCranky_Spawned], a
-	jr .else_6c9f
+	jr .spawn
 
-.else_6c94:
+.count_down:
 	ld a, [wCranky_SpawnRate2]
 	or a
-	jr z, .else_6c9f
+	jr z, .spawn
 	dec a
 	ld [wCranky_SpawnRate2], a
 	ret
 
-.else_6c9f:
+.spawn:
 	call Cranky_NextWave
 	ld a, [wCranky_SpawnRate]
 	ld [wCranky_Wanted + 7], a
@@ -7783,9 +7783,9 @@ Cranky_Spawn_BarrelOKremlings_Body::
 	ld a, b
 	add a, l
 	ld l, a
-	jr nc, .skip_6cc9
+	jr nc, .read_kind
 	inc h
-.skip_6cc9:
+.read_kind:
 	ld e, [hl]
 	call Cranky_BarrelOKremlings_SpawnBarrel
 	ret
@@ -7799,7 +7799,7 @@ Cranky_BarrelOKremlings_SpawnBarrel::
 	call Cranky_FindFreeActor
 	ld a, l
 	ldh [hCranky_Actor], a
-.loop:
+.pick_target:
 	ld b, $07
 	ld a, BANK(FE_RandomBelow)
 	ld hl, FE_RandomBelow
@@ -7807,7 +7807,7 @@ Cranky_BarrelOKremlings_SpawnBarrel::
 	ld a, b
 	ld hl, wCranky_TargetsUp
 	call Cranky_TestBitN
-	jr nz, .loop
+	jr nz, .pick_target
 	ld a, b
 	ld hl, wCranky_ActorTarget
 	push af
@@ -7826,9 +7826,9 @@ Cranky_BarrelOKremlings_SpawnBarrel::
 	add a, b
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .read_position
 	inc h
-.skip:
+.read_position:
 	ld a, [hli]
 	add a, $0e
 	ld b, a
@@ -7930,28 +7930,28 @@ Cranky_BarrelOKremlings_SpawnBarrel::
 Cranky_Spawn_Wanted_Body::
 	ld a, [wCranky_Mode]
 	cp $02
-	jr z, .continue_6dc1
+	jr z, .clear_escaped
 	ld a, [wCranky_Score]
 	or a
-	jr nz, .skip_6db1
+	jr nz, .check_escaped
 	ld a, [wCranky_Score + 1]
 	or a
-	jr nz, .skip_6db1
+	jr nz, .check_escaped
 	ld a, [wCranky_Score + 2]
 	or a
 	jp z, Cranky_CheckWon.win
-.skip_6db1:
+.check_escaped:
 	ld a, [wCranky_Wanted + $0a]
 	or a
-	jr z, .skip_6dc5
+	jr z, .check_actors_gone
 	ld a, [wCranky_Result]
 	dec a
 	ld [wCranky_Result], a
 	jp z, Cranky_CheckWon.lose
-.continue_6dc1:
+.clear_escaped:
 	xor a
 	ld [wCranky_Wanted + $0a], a
-.skip_6dc5:
+.check_actors_gone:
 	ld a, [wCranky_ActorType]
 	or a
 	ret nz
@@ -7983,8 +7983,8 @@ Cranky_Spawn_Wanted_Body::
 	jp z, Cranky_CheckWon.lose
 	ld a, [wCranky_Wanted + 5]
 	or a
-	jr z, .else
-.loop_6dfe:
+	jr z, .check_posters
+.next_wave:
 	ld hl, wCranky_Wanted + 2
 	inc [hl]
 	ld hl, wCranky_Wanted + 5
@@ -7994,9 +7994,9 @@ Cranky_Spawn_Wanted_Body::
 	ld hl, $7be6
 	add a, l
 	ld l, a
-	jr nc, .skip_6e12
+	jr nc, .read_level
 	inc h
-.skip_6e12:
+.read_level:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -8006,9 +8006,9 @@ Cranky_Spawn_Wanted_Body::
 	add a, a
 	add a, l
 	ld l, a
-	jr nc, .skip_6e20
+	jr nc, .read_poster
 	inc h
-.skip_6e20:
+.read_poster:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -8019,9 +8019,9 @@ Cranky_Spawn_Wanted_Body::
 	add a, a
 	add a, l
 	ld l, a
-	jr nc, .skip_6e2f
+	jr nc, .read_wave
 	inc h
-.skip_6e2f:
+.read_wave:
 	ld a, [hli]
 	ld [wCranky_Wanted + 6], a
 	ld a, [hli]
@@ -8029,24 +8029,24 @@ Cranky_Spawn_Wanted_Body::
 	xor a
 	ld [wCranky_TargetsUp], a
 	ld a, [wCranky_Wanted + 9]
-.loop_6e3e:
+.spawn_wanted:
 	push af
 	call Cranky_Wanted_SpawnWanted
 	pop af
 	dec a
-	jr nz, .loop_6e3e
+	jr nz, .spawn_wanted
 	ld a, [wCranky_Wanted + 6]
-.loop_6e49:
+.spawn_random:
 	push af
 	call Cranky_Wanted_SpawnRandom
 	pop af
 	dec a
 	ret z
-	jr .loop_6e49
+	jr .spawn_random
 
 .unreached_6e52:
 	db $c9 ; ret, never reached
-.loop_6e53:
+.next_level:
 	ld hl, wCranky_Wanted
 	inc [hl]
 	ld hl, wCranky_Wanted + 3
@@ -8056,9 +8056,9 @@ Cranky_Spawn_Wanted_Body::
 	ld hl, $7be6
 	add a, l
 	ld l, a
-	jr nc, .skip_6e67
+	jr nc, .read_level_2
 	inc h
-.skip_6e67:
+.read_level_2:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -8068,13 +8068,13 @@ Cranky_Spawn_Wanted_Body::
 	ld [wCranky_Wanted + 7], a
 	ld a, $ff
 	ld [wCranky_Wanted + 1], a
-	jr .continue_6e7f
+	jr .next_poster
 
-.else:
+.check_posters:
 	ld a, [wCranky_Wanted + 4]
 	or a
-	jr z, .loop_6e53
-.continue_6e7f:
+	jr z, .next_level
+.next_poster:
 	ld hl, wCranky_Wanted + 1
 	inc [hl]
 	ld hl, wCranky_Wanted + 4
@@ -8084,9 +8084,9 @@ Cranky_Spawn_Wanted_Body::
 	ld hl, $7be6
 	add a, l
 	ld l, a
-	jr nc, .skip_6e93
+	jr nc, .read_level_3
 	inc h
-.skip_6e93:
+.read_level_3:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -8096,9 +8096,9 @@ Cranky_Spawn_Wanted_Body::
 	add a, a
 	add a, l
 	ld l, a
-	jr nc, .skip_6ea1
+	jr nc, .read_poster_2
 	inc h
-.skip_6ea1:
+.read_poster_2:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -8118,16 +8118,16 @@ Cranky_Spawn_Wanted_Body::
 	add a, $02
 	ld [wCranky_Wanted + 8], a
 	call Cranky_Wanted_ShowPoster
-	jp .loop_6dfe
+	jp .next_wave
 
 
 Cranky_Wanted_ShowPoster::
 	ld a, [wCranky_Mode]
 	cp $01
-	jr z, .continue
+	jr z, .show
 	ld a, $05
 	ld [wCranky_State], a
-.loop_6ed7:
+.wait_other:
 	call Cranky_CheckQuit
 	call Cranky_WaitLineAndUpdateSound
 	call Cranky_UpdateTileAnims
@@ -8136,8 +8136,8 @@ Cranky_Wanted_ShowPoster::
 	call z, Cranky_ResumeFromPause
 	ld a, [wCranky_LinkIn + 2]
 	cp $05
-	jr nz, .loop_6ed7
-.continue:
+	jr nz, .wait_other
+.show:
 	ld a, BANK(Cranky_ClearGradient)
 	ld hl, Cranky_ClearGradient
 	call FarCall_A_HL
@@ -8147,7 +8147,7 @@ Cranky_Wanted_ShowPoster::
 	call FarCall_A_HL
 	ld a, [wCranky_Wanted + 9]
 	ld b, $00
-.loop_6f07:
+.next_suspect:
 	push af
 	push bc
 	call Cranky_Wanted_SpawnSuspect
@@ -8155,13 +8155,13 @@ Cranky_Wanted_ShowPoster::
 	inc b
 	ld a, $02
 	cp b
-	jr nz, .skip
+	jr nz, .count_suspect
 	ld b, $07
-.skip:
+.count_suspect:
 	pop af
 	dec a
-	jr nz, .loop_6f07
-.loop_6f19:
+	jr nz, .next_suspect
+.next_frame:
 	ldh a, [hFE_FrameCounter]
 	inc a
 	ldh [hFE_FrameCounter], a
@@ -8185,7 +8185,7 @@ Cranky_Wanted_ShowPoster::
 	ldh [rSVBK], a
 	ld a, [wCranky_ActorType]
 	or a
-	jr nz, .loop_6f19
+	jr nz, .next_frame
 	call Cranky_Wanted_PosterFrames
 	ld a, BANK(Cranky_UndimAfterPoster)
 	ld hl, Cranky_UndimAfterPoster
@@ -8199,7 +8199,7 @@ Cranky_Wanted_ShowPoster::
 
 Cranky_Wanted_PosterFrames::
 	ld a, $02
-.loop:
+.next_frame:
 	push af
 	call Cranky_BeginOAM
 	call Cranky_DrawScore
@@ -8214,7 +8214,7 @@ Cranky_Wanted_PosterFrames::
 	call Cranky_SwapTileBuffer
 	pop af
 	dec a
-	jr nz, .loop
+	jr nz, .next_frame
 	ret
 
 
@@ -8248,7 +8248,7 @@ Cranky_Wanted_SpawnRandom::
 	ldh [hCranky_Actor], a
 	ld a, [wCranky_Wanted + 8]
 	ld e, a
-.loop:
+.pick_kind:
 	ld a, [wCranky_WantedRange]
 	ld b, a
 	ld a, BANK(FE_RandomBelow)
@@ -8257,7 +8257,7 @@ Cranky_Wanted_SpawnRandom::
 	ld a, b
 	add a, $02
 	cp e
-	jr z, .loop
+	jr z, .pick_kind
 	ld e, a
 .pick:
 	ld b, $07
@@ -8287,9 +8287,9 @@ Cranky_Wanted_SpawnRandom::
 	add a, b
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .read_position
 	inc h
-.skip:
+.read_position:
 	ld a, [hli]
 	add a, $0e
 	ld b, a
@@ -8389,7 +8389,7 @@ Cranky_Spawn_Kremlings_Body::
 	call Cranky_Kremlings_CheckEnd
 	ldh a, [hCranky_LinkMode]
 	cp $bb
-	jr nz, .else_70a0
+	jr nz, .count_down
 	ld a, [wCranky_LinkIn + 3]
 	ld b, a
 	ld a, [wCranky_Spawned]
@@ -8399,17 +8399,17 @@ Cranky_Spawn_Kremlings_Body::
 	ld [wCranky_Spawned], a
 	xor a
 	ld [wCranky_SpawnDelay], a
-	jr .else_70ab
+	jr .spawn
 
-.else_70a0:
+.count_down:
 	ld a, [wCranky_SpawnRate2]
 	or a
-	jr z, .else_70ab
+	jr z, .spawn
 	dec a
 	ld [wCranky_SpawnRate2], a
 	ret
 
-.else_70ab:
+.spawn:
 	call Cranky_NextWave
 	call Cranky_Kremlings_SpeedUp
 	call Cranky_Kremlings_SpawnWave
@@ -8427,7 +8427,7 @@ Cranky_Spawn_Kremlings_Body::
 	call Cranky_FindFreeActor
 	ld a, l
 	ldh [hCranky_Actor], a
-.loop:
+.pick_target:
 	ld b, $07
 	ld a, BANK(FE_RandomBelow)
 	ld hl, FE_RandomBelow
@@ -8435,7 +8435,7 @@ Cranky_Spawn_Kremlings_Body::
 	ld a, b
 	ld hl, wCranky_TargetsUp
 	call Cranky_TestBitN
-	jr nz, .loop
+	jr nz, .pick_target
 	ld a, b
 	ld hl, wCranky_TargetsUp
 	call Cranky_SetBitN
@@ -8455,9 +8455,9 @@ Cranky_Spawn_Kremlings_Body::
 	add a, b
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .read_position
 	inc h
-.skip:
+.read_position:
 	ld a, [hli]
 	sub $80
 	add a, $20
@@ -8581,17 +8581,17 @@ Cranky_Kremlings_SpeedUp::
 	ld c, a
 	ld a, [wCranky_SpawnRate]
 	cp c
-	jr z, .skip
+	jr z, .check_mode
 	sub b
 	ld [wCranky_SpawnRate], a
-.skip:
+.check_mode:
 	ld a, [wCranky_Mode]
 	cp $01
-	jr z, .done
+	jr z, .set_delay
 	ld hl, wCranky_Barrels
 	dec [hl]
 	jp z, Cranky_CheckWon.win
-.done:
+.set_delay:
 	ld a, [wCranky_SpawnRate]
 	srl a
 	ld [wCranky_SpawnRate2], a
@@ -8601,7 +8601,7 @@ Cranky_Kremlings_SpeedUp::
 Cranky_Kremlings_SpawnWave::
 	ld a, [wCranky_Mode]
 	cp $02
-	jr z, .else
+	jr z, .link_game
 	ld a, [wCranky_Score]
 	or a
 	ret nz
@@ -8615,7 +8615,7 @@ Cranky_Kremlings_SpawnWave::
 	ld [wCranky_SpawnRate2], a
 	ret
 
-.else:
+.link_game:
 	ld a, [wCranky_Barrels]
 	cp $03
 	ret nc
@@ -8646,7 +8646,7 @@ Cranky_Kremlings_SpawnWave::
 	call Cranky_FindFreeActor
 	ld a, l
 	ldh [hCranky_Actor], a
-.loop:
+.pick_target:
 	ld b, $07
 	ld a, BANK(FE_RandomBelow)
 	ld hl, FE_RandomBelow
@@ -8654,7 +8654,7 @@ Cranky_Kremlings_SpawnWave::
 	ld a, b
 	ld hl, wCranky_TargetsUp
 	call Cranky_TestBitN
-	jr nz, .loop
+	jr nz, .pick_target
 	ld a, b
 	ld hl, wCranky_TargetsUp
 	call Cranky_SetBitN
@@ -8674,9 +8674,9 @@ Cranky_Kremlings_SpawnWave::
 	add a, b
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .read_position
 	inc h
-.skip:
+.read_position:
 	ld a, [hli]
 	sub $80
 	add a, $20
@@ -8803,20 +8803,20 @@ Cranky_Spawn_GalleonGunner_Body::
 	call Cranky_GalleonGunner_CheckWon
 	ld a, [wCranky_SpawnRate2]
 	or a
-	jr z, .else_7311
+	jr z, .check_ports_left
 	dec a
 	ld [wCranky_SpawnRate2], a
 	ret
 
-.else_7311:
+.check_ports_left:
 	ld a, [wCranky_Wanted + 5]
 	or a
-	jp z, .else_737d
+	jp z, .next_wave
 	dec a
 	ld [wCranky_Wanted + 5], a
 	ld a, $3c
 	ld [wCranky_SpawnRate2], a
-.loop:
+.pick_port:
 	ld b, $05
 	ld a, BANK(FE_RandomBelow)
 	ld hl, FE_RandomBelow
@@ -8824,17 +8824,17 @@ Cranky_Spawn_GalleonGunner_Body::
 	ld a, b
 	ld hl, wCranky_TargetsUp
 	call Cranky_TestBitN
-	jr nz, .loop
+	jr nz, .pick_port
 	ld hl, wCranky_ActorType
 	ld a, b
 	add a, l
 	ld l, a
-	jr nc, .skip_733d
+	jr nc, .check_plugged
 	inc h
-.skip_733d:
+.check_plugged:
 	ld a, [hl]
 	cp $0f
-	jr z, .loop
+	jr z, .pick_port
 	push bc
 	call Cranky_GalleonGunner_PickPort
 	pop bc
@@ -8848,9 +8848,9 @@ Cranky_Spawn_GalleonGunner_Body::
 	ld hl, wCranky_TargetHits
 	add a, l
 	ld l, a
-	jr nc, .skip_735e
+	jr nc, .open_port
 	inc h
-.skip_735e:
+.open_port:
 	ld [hl], $03
 	ld a, b
 	ldh [hCranky_Actor], a
@@ -8872,7 +8872,7 @@ Cranky_Spawn_GalleonGunner_Body::
 	ld [hl], a
 	ret
 
-.else_737d:
+.next_wave:
 	xor a
 	ld [wCranky_TargetsUp], a
 	ld a, $4e
@@ -8906,7 +8906,7 @@ Cranky_GalleonGunner_PickPort::
 	ld b, a
 	push hl
 	push bc
-.loop:
+.pick_port:
 	ld b, $05
 	ld a, BANK(FE_RandomBelow)
 	ld hl, FE_RandomBelow
@@ -8914,17 +8914,17 @@ Cranky_GalleonGunner_PickPort::
 	ld a, b
 	ld hl, wCranky_TargetsUp
 	call Cranky_TestBitN
-	jr nz, .loop
+	jr nz, .pick_port
 	ld hl, wCranky_ActorType
 	ld a, b
 	add a, l
 	ld l, a
-	jr nc, .skip_73d3
+	jr nc, .check_plugged
 	inc h
-.skip_73d3:
+.check_plugged:
 	ld a, [hl]
 	cp $0f
-	jr z, .loop
+	jr z, .pick_port
 	ld a, b
 	ld hl, $792b
 	add a, a
@@ -8933,9 +8933,9 @@ Cranky_GalleonGunner_PickPort::
 	add a, b
 	add a, l
 	ld l, a
-	jr nc, .skip_73e5
+	jr nc, .read_x
 	inc h
-.skip_73e5:
+.read_x:
 	ld d, [hl]
 	pop bc
 	pop hl
@@ -8959,7 +8959,7 @@ Cranky_GalleonGunner_PickPort::
 	ld a, [hl]
 	sub b
 	ret z
-	jr c, .else
+	jr c, .move_right
 	ld hl, wCranky_ActorTimer
 	push af
 	ldh a, [hCranky_Actor]
@@ -8994,7 +8994,7 @@ Cranky_GalleonGunner_PickPort::
 	ld [hl], a
 	ret
 
-.else:
+.move_right:
 	cpl
 	inc a
 	ld hl, wCranky_ActorTimer
@@ -9086,18 +9086,18 @@ Cranky_LinkPacket_Code::
 	ld c, LOW(hCranky_LinkOut)
 	ld hl, $0000
 	ld b, $0e
-.loop:
+.next_byte:
 	ldh a, [c]
 	inc c
 	ld [de], a
 	inc e
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .count_byte
 	inc h
-.skip:
+.count_byte:
 	dec b
-	jr nz, .loop
+	jr nz, .next_byte
 	ldh a, [c]
 	inc c
 	cp l
@@ -9118,9 +9118,9 @@ Cranky_LinkSendPacket_Code::
 	ld c, LOW(hCranky_LinkIn)
 	ldh a, [hCranky_LinkSending]
 	or a
-	jr z, .skip
+	jr z, .start_transfer
 	ld c, LOW(hCranky_LinkIn2)
-.skip:
+.start_transfer:
 	ld a, c
 	ldh [hCranky_LinkPos], a
 	ld a, $10
@@ -9139,38 +9139,38 @@ Cranky_LinkSendPacket_Code::
 Cranky_LinkExchangeByte_Code::
 	xor a
 	ldh [hCranky_LinkTimer], a
-.loop_750d:
+.send_byte:
 	ld d, $0e
-.loop_750f:
+.delay:
 	dec d
-	jr nz, .loop_750f
+	jr nz, .delay
 	ld a, b
 	ldh [rSB], a
 	ld a, $03
 	ldh [rSC], a
 	ld a, $83
 	ldh [rSC], a
-.loop_751d:
+.wait_byte:
 	ldh a, [hCranky_LinkGotByte]
 	or a
-	jr z, .loop_751d
+	jr z, .wait_byte
 	xor a
 	ldh [hCranky_LinkGotByte], a
 	ldh a, [rSB]
 	cp $ea
-	jr nz, .else
+	jr nz, .no_answer
 	xor a
 	ldh [hCranky_LinkTimer], a
 	dec c
-	jr nz, .loop_750d
+	jr nz, .send_byte
 	ret
 
-.else:
+.no_answer:
 	ldh a, [hCranky_LinkTimer]
 	inc a
 	ldh [hCranky_LinkTimer], a
 	cp $96
-	jr nz, .loop_750d
+	jr nz, .send_byte
 	ld a, $11
 	jp Init
 
@@ -9196,30 +9196,30 @@ Cranky_InstallLinkRoutines::
 	ld hl, $761b
 	ld bc, Cranky_SerialHandler
 	ld d, $86
-.loop_7562:
+.copy:
 	ld a, [hli]
 	ld [bc], a
 	inc bc
 	dec d
-	jr nz, .loop_7562
+	jr nz, .copy
 	ld hl, $74c2
 	ld bc, Cranky_LinkPacket
 	ld d, $28
-.loop_7570:
+.copy_2:
 	ld a, [hli]
 	ld [bc], a
 	inc bc
 	dec d
-	jr nz, .loop_7570
+	jr nz, .copy_2
 	ld hl, $74ea
 	ld bc, FE_VBlank_MenuBody
 	ld d, $20
-.loop_757e:
+.copy_3:
 	ld a, [hli]
 	ld [bc], a
 	inc bc
 	dec d
-	jr nz, .loop_757e
+	jr nz, .copy_3
 	xor a
 	ldh [hCranky_LinkReceivePos + 1], a
 	ldh [hCranky_LinkReceivePos], a
@@ -9230,7 +9230,7 @@ Cranky_InstallLinkRoutines::
 	ldh [hCranky_LinkCount], a
 	ldh a, [hCranky_LinkRole]
 	cp $66
-	jr z, .else_75de
+	jr z, .role_66
 	ld a, $ea
 	ldh [rSB], a
 	xor a
@@ -9242,15 +9242,15 @@ Cranky_InstallLinkRoutines::
 	call Cranky_EnableSerial
 	ei
 	ld a, $1e
-.loop_75ae:
+.wait_other:
 	push af
 	ld a, [wCranky_LinkIn + 2]
 	cp $07
-	jr z, .else_75d3
+	jr z, .other_ready
 	call Cranky_UpdateTileAnims
 	pop af
 	dec a
-	jr nz, .loop_75ae
+	jr nz, .wait_other
 	ld a, [wCranky_SavedSP]
 	ld l, a
 	ld a, [wCranky_SavedSP + 1]
@@ -9265,27 +9265,27 @@ Cranky_InstallLinkRoutines::
 	ldh [rIE], a
 	ret
 
-.else_75d3:
+.other_ready:
 	pop af
 	call Cranky_UpdateTileAnims
 	call Cranky_UpdateTileAnims
 	call Cranky_UpdateTileAnims
 	ret
 
-.else_75de:
+.role_66:
 	ld b, $0a
-.loop_75e0:
+.wait_not_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_75e0
-.loop_75e7:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_75e7
+	jr nz, .wait_vblank
 	dec b
-	jr nz, .loop_75e0
+	jr nz, .wait_not_vblank
 	ld a, $07
 	ld [wCranky_State], a
 	call Cranky_LinkSendState
@@ -9448,9 +9448,9 @@ Cranky_LinkSendState::
 	ld c, $ad
 	ldh a, [hCranky_LinkSending]
 	xor $01
-	jr z, .skip
+	jr z, .write_state
 	ld c, $bd
-.skip:
+.write_state:
 	ld hl, $0000
 	ld d, h
 	ld a, [wCranky_CursorX]
@@ -9539,7 +9539,7 @@ Cranky_LinkReceiveState::
 	ld l, a
 	ldh a, [hCranky_LinkReceivePos + 1]
 	cp l
-	jr z, .else
+	jr z, .no_packet
 	sub $10
 	ldh [hCranky_LinkReceivePos], a
 	ld a, $1e
@@ -9549,17 +9549,17 @@ Cranky_LinkReceiveState::
 	ld c, a
 	ld b, HIGH(wCranky_LinkBuffer)
 	ld d, $10
-.loop_7760:
+.copy:
 	ld a, [bc]
 	inc c
 	ld [hli], a
 	dec d
-	jr nz, .loop_7760
+	jr nz, .copy
 	ld a, c
 	ldh [hCranky_LinkReceivePos], a
 	ret
 
-.else:
+.no_packet:
 	ld hl, hCranky_LinkDelay
 	dec [hl]
 	ret nz
@@ -9567,16 +9567,16 @@ Cranky_LinkReceiveState::
 	ld a, BANK(FE_ClearOAM)
 	ld hl, FE_ClearOAM
 	call FarCall_A_HL
-.loop_777a:
+.wait_not_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_777a
-.loop_7781:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_7781
+	jr nz, .wait_vblank
 	ld b, HIGH(wFE_ShadowOAM)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
@@ -9602,37 +9602,37 @@ Cranky_LinkReceiveState::
 Cranky_UpdateTileAnims::
 	ld a, [wCranky_Mode]
 	cp $01
-	jr z, .loop_77d2
+	jr z, .wait_not_vblank_2
 	push hl
 	push de
 	push bc
 	call Cranky_LinkSendState
 	call Cranky_LinkReceiveState
-.loop_77c0:
+.wait_not_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_77c0
-.loop_77c7:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_77c7
+	jr nz, .wait_vblank
 	pop bc
 	pop de
 	pop hl
 	ret
 
-.loop_77d2:
+.wait_not_vblank_2:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_77d2
-.loop_77d9:
+	jr z, .wait_not_vblank_2
+.wait_vblank_2:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_77d9
+	jr nz, .wait_vblank_2
 	ret
 
 

@@ -4336,7 +4336,7 @@ CheckPlayerAttack::
 HurtPlayer::
 	ld a, [wPlayer + PLAYER_BLINK_TIMER]
 	or a
-	jr nz, .done
+	jr nz, .return_zero
 	xor a
 	ldh [hContactMask], a
 	ld a, [wPlayer + PLAYER_HOLD_KIND]
@@ -4382,7 +4382,7 @@ HurtPlayer::
 	ld a, $0a
 	call PlaySong
 	pop bc
-.done:
+.return_zero:
 	xor a
 	ret
 
@@ -4538,7 +4538,7 @@ HurtPlayer::
 	inc l
 	ld [hl], $07
 	pop bc
-	jp .done
+	jp .return_zero
 
 .lose_animal:
 	push bc
@@ -4551,7 +4551,7 @@ HurtPlayer::
 	ld [wPlayer + OBJ_YVEL], a
 	ld a, $fb
 	ld [wPlayer + OBJ_YVEL + 1], a
-	jp .done
+	jp .return_zero
 
 
 ObjInit_Player_Defeated_Fall::

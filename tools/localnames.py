@@ -21,7 +21,7 @@ A name used once in a routine is written as it is; when a routine has
 several labels of a kind, each gets its address (.loop_44f5, .loop_4502),
 which also keeps them easy to find in a debugger. Labels named by hand come
 first: HAND_NAMES below for those other routines jump to, and
-tools/locallabels.py for the engine and the player code.
+tools/locallabels.py for all the others.
 """
 
 DONE_MAX = 6     # instructions from the label to the ret for .done
@@ -66,7 +66,7 @@ HAND_NAMES = {
     (0x00, 0x3FDC): "far_jump",
     (0x08, 0x4486): "run",
     (0x08, 0x46DD): "stop",
-    (0x08, 0x54DB): "swing_back",
+    (0x08, 0x54DB): "fire",
     (0x09, 0x44F5): "next_object",
     (0x09, 0x55FF): "bounced",
     (0x09, 0x5CA4): "common_update",

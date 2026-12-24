@@ -16,7 +16,7 @@ WorldMap_DrawMetasprite::
 	ld d, [hl]
 	ld e, a
 	pop hl
-.loop:
+.next_sprite:
 	ld a, [de]
 	cp $80
 	ret z
@@ -35,7 +35,7 @@ WorldMap_DrawMetasprite::
 	ld a, [de]
 	ld [hli], a
 	inc de
-	jr .loop
+	jr .next_sprite
 
 
 WorldMapMetasprites::
@@ -186,22 +186,22 @@ WorldMapMetasprite_Arrow::
 WorldMap_DrawKong::
 	ld a, [wMapFlags]
 	rlca
-	jr nc, .else
+	jr nc, .not_flying
 	ld e, $0c
-	jr .skip_4182
+	jr .got_kong
 
-.else:
+.not_flying:
 	ld a, [wKongs]
 	rrca
 	ld e, $08
-	jr nc, .skip_4182
+	jr nc, .got_kong
 	ld e, $0a
-.skip_4182:
+.got_kong:
 	ld a, [wMapKongFlags]
 	bit 1, a
-	jr z, .skip_418a
+	jr z, .got_metasprite
 	inc e
-.skip_418a:
+.got_metasprite:
 	ld a, [wMapScrollX]
 	ld c, a
 	ld a, [wMapKongX + 1]
@@ -222,7 +222,7 @@ WorldMap_DrawKong::
 
 WorldMap_DrawLevelMarkers::
 	ld bc, $0000
-.loop_41a9:
+.next_node:
 	push bc
 	push hl
 	ld h, HIGH(wMapNodeState)
@@ -246,10 +246,10 @@ WorldMap_DrawLevelMarkers::
 	ld c, a
 	ld a, [hli]
 	sbc a, $00
-	jr nz, .else
+	jr nz, .off_screen
 	ld a, c
 	cp $b0
-	jr nc, .else
+	jr nc, .off_screen
 	ld a, [hli]
 	ld b, a
 	pop hl
@@ -257,9 +257,9 @@ WorldMap_DrawLevelMarkers::
 	or a
 	call nz, WorldMap_DrawMetasprite
 	pop bc
-.loop_41da:
+.advance:
 	inc c
-	jr nz, .loop_41a9
+	jr nz, .next_node
 	ret
 
 .done:
@@ -267,19 +267,19 @@ WorldMap_DrawLevelMarkers::
 	pop bc
 	ret
 
-.else:
+.off_screen:
 	pop hl
 	pop bc
-	jr .loop_41da
+	jr .advance
 
 
 WorldMap_DrawGalleon::
 	ld a, [wWorld]
 	cp $07
-	jr z, .skip
+	jr z, .has_galleon
 	or a
 	ret nz
-.skip:
+.has_galleon:
 	ld a, [wMapBossesBeaten]
 	or a
 	ret z
@@ -326,9 +326,9 @@ WorldMap_DrawCursor::
 	ld b, [hl]
 	pop hl
 	xor a
-.loop:
+.next_path:
 	bit 0, e
-	jr z, .continue
+	jr z, .no_path
 	push de
 	push af
 	add a, a
@@ -353,10 +353,10 @@ WorldMap_DrawCursor::
 	ld [hli], a
 	pop af
 	pop de
-.continue:
+.no_path:
 	inc a
 	srl e
-	jr nz, .loop
+	jr nz, .next_path
 	ret
 
 .done:
@@ -377,10 +377,10 @@ WorldMapSpriteOffsets::
 WorldMap_LoadGalleonTiles::
 	ld a, [wWorld]
 	cp $07
-	jr z, .skip
+	jr z, .has_galleon
 	or a
 	ret nz
-.skip:
+.has_galleon:
 	ld a, [wMapBossesBeaten]
 	add a, a
 	ret z
@@ -420,12 +420,12 @@ WorldMap_SetUpMarkers::
 	adc a, $00
 	ld b, a
 	ld e, $00
-.loop_42bc:
+.next_node:
 	ld a, [bc]
 	cp $ff
-	jr z, .done_42f3
+	jr z, .end_list
 	or a
-	jr z, .loop_42f9
+	jr z, .clear_node
 	ld l, a
 	ld h, $00
 	add hl, hl
@@ -439,81 +439,81 @@ WorldMap_SetUpMarkers::
 	ld a, [hli]
 	and $7f
 	cp $01
-	jr z, .else_4304
+	jr z, .level_node
 	cp $02
-	jr z, .else_433c
+	jr z, .world_node
 	cp $04
-	jp z, .else_4383
+	jp z, .shop_node
 	cp $05
-	jp z, .else_4432
+	jp z, .flight_node
 	cp $06
-	jp z, .else_43b4
-.loop_42eb:
+	jp z, .cranky_node
+.advance:
 	inc bc
 	inc bc
 	inc bc
 	inc bc
 	inc e
-	jr .loop_42bc
+	jr .next_node
 
-.done_42f2:
+.last_node:
 	inc e
-.done_42f3:
+.end_list:
 	ld a, $ff
 	ld d, HIGH(wMapNodeState)
 	ld [de], a
 	ret
 
-.loop_42f9:
+.clear_node:
 	ld d, HIGH(wMapNodeState)
 	ld [de], a
 	ld d, HIGH(wMapNodeExits)
 	ld [de], a
 	ld d, HIGH(wMapNodePaths)
 	ld [de], a
-	jr .loop_42eb
+	jr .advance
 
-.else_4304:
+.level_node:
 	ld l, [hl]
 	call WorldMap_GetLevelState
 	ld a, [wGameModeBit]
 	and [hl]
 	push hl
 	ld a, [bc]
-	jr z, .else_4320
+	jr z, .level_not_cleared
 	ld l, a
 	ld h, $00
 	add hl, hl
 	add hl, hl
 	ld a, [wMapFlags]
 	bit 7, a
-	jr z, .continue_4326
+	jr z, .level_paths
 	inc hl
 	inc hl
-	jr .continue_4326
+	jr .level_paths
 
-.else_4320:
+.level_not_cleared:
 	ld l, a
 	ld h, $00
 	add hl, hl
 	add hl, hl
 	inc hl
-.continue_4326:
+.level_paths:
 	call WorldMap_GetPathBits
 	pop hl
 	bit 4, [hl]
-	jr z, .skip
+	jr z, .check_cleared
 	ld d, HIGH(wMapNodeExits)
 	ld a, [de]
 	or $01
 	ld [de], a
-.skip:
+.check_cleared:
 	ld a, [wGameModeBit]
 	and [hl]
-	jr z, .done_42f2
-	jr .loop_42eb
+	jr z, .last_node
+	jr .advance
 
-.else_433c:
+.world_node:
 	ld l, [hl]
 	ld h, $00
 	add hl, hl
@@ -532,36 +532,36 @@ WorldMap_SetUpMarkers::
 	and [hl]
 	push hl
 	ld a, [bc]
-	jr z, .else_4368
+	jr z, .world_not_cleared
 	ld l, a
 	ld h, $00
 	add hl, hl
 	add hl, hl
 	ld a, [wMapFlags]
 	bit 7, a
-	jr z, .continue_436e
+	jr z, .world_paths
 	inc hl
 	inc hl
-	jr .continue_436e
+	jr .world_paths
 
-.else_4368:
+.world_not_cleared:
 	ld l, a
 	ld h, $00
 	add hl, hl
 	add hl, hl
 	inc hl
-.continue_436e:
+.world_paths:
 	call WorldMap_GetPathBits
 	pop hl
 	ld a, [wGameModeBit]
 	and [hl]
-	jp z, .done_42f2
+	jp z, .last_node
 	ld a, [wMapBossesBeaten]
 	inc a
 	ld [wMapBossesBeaten], a
-	jp .loop_42eb
+	jp .advance
 
-.else_4383:
+.shop_node:
 	ld a, [hl]
 	push af
 	add a, $04
@@ -575,7 +575,7 @@ WorldMap_SetUpMarkers::
 	call WorldMap_GetPathBits
 	pop af
 	cp $02
-	jp nz, .loop_42eb
+	jp nz, .advance
 	ld a, [wWorld]
 	ld l, a
 	ld a, [wSaveFile]
@@ -585,28 +585,28 @@ WorldMap_SetUpMarkers::
 	ld l, a
 	ld h, HIGH(sSaveFile0)
 	bit 6, [hl]
-	jp z, .loop_42eb
+	jp z, .advance
 	ld d, HIGH(wMapNodeExits)
 	ld a, [de]
 	or $01
 	ld [de], a
-	jp .loop_42eb
+	jp .advance
 
-.else_43b4:
+.cranky_node:
 	ld a, [hl]
 	or a
-	jr z, .else_43f2
+	jr z, .check_galleon
 	cp $06
-	jr z, .else_4422
+	jr z, .galleon_node
 	ld a, [sCrankyUnlock]
 	inc a
 	cp [hl]
-	jr z, .else_440c
-.loop_43c3:
+	jr z, .cranky_not_cleared
+.check_node_5:
 	ld a, $05
 	cp [hl]
-	jr z, .else_43d9
-.loop_43c8:
+	jr z, .cranky_node_5
+.open_node:
 	ld a, $01
 	ld d, HIGH(wMapNodeState)
 	ld [de], a
@@ -616,12 +616,12 @@ WorldMap_SetUpMarkers::
 	add hl, hl
 	add hl, hl
 	call WorldMap_GetPathBits
-	jp .loop_42eb
+	jp .advance
 
-.else_43d9:
+.cranky_node_5:
 	ld a, [wMapBossesBeaten]
 	cp $06
-	jr z, .loop_43c8
+	jr z, .open_node
 	ld a, $01
 	ld d, HIGH(wMapNodeState)
 	ld [de], a
@@ -632,9 +632,9 @@ WorldMap_SetUpMarkers::
 	add hl, hl
 	inc hl
 	call WorldMap_GetPathBits
-	jp .loop_42eb
+	jp .advance
 
-.else_43f2:
+.check_galleon:
 	xor a
 	push hl
 	ld hl, sSaveFile0 + $29
@@ -645,14 +645,14 @@ WorldMap_SetUpMarkers::
 	or [hl]
 	pop hl
 	and $07
-	jr z, .loop_43c3
+	jr z, .check_node_5
 	ld a, $06
 	ld [wMapBossesBeaten], a
-	jr .loop_43c3
+	jr .check_node_5
 
-.else_440c:
+.cranky_not_cleared:
 	cp $06
-	jr z, .else_4422
+	jr z, .galleon_node
 	ld a, $03
 	ld d, HIGH(wMapNodeState)
 	ld [de], a
@@ -663,9 +663,9 @@ WorldMap_SetUpMarkers::
 	add hl, hl
 	inc hl
 	call WorldMap_GetPathBits
-	jp .done_42f2
+	jp .last_node
 
-.else_4422:
+.galleon_node:
 	xor a
 	ld d, HIGH(wMapNodeState)
 	ld [de], a
@@ -675,13 +675,13 @@ WorldMap_SetUpMarkers::
 	add hl, hl
 	add hl, hl
 	call WorldMap_GetPathBits
-	jp .loop_42eb
+	jp .advance
 
-.else_4432:
+.flight_node:
 	ld a, [wMapFlags]
 	rlca
 	ld a, $00
-	jp nc, .loop_42f9
+	jp nc, .clear_node
 	ld a, $14
 	ld d, HIGH(wMapNodeState)
 	ld [de], a
@@ -691,7 +691,7 @@ WorldMap_SetUpMarkers::
 	add hl, hl
 	add hl, hl
 	call WorldMap_GetPathBits
-	jp .loop_42eb
+	jp .advance
 
 
 WorldMap_GetLevelState::
@@ -703,16 +703,16 @@ WorldMap_GetLevelState::
 	ld h, HIGH(sSaveFile0)
 	ld a, [wGameModeBit]
 	and [hl]
-	jr z, .done_4464
+	jr z, .not_cleared
 	ld a, $01
 	bit 3, [hl]
-	jr z, .done_4466
+	jr z, .store_state
 	inc a
-	jr .done_4466
+	jr .store_state
 
-.done_4464:
+.not_cleared:
 	ld a, $03
-.done_4466:
+.store_state:
 	ld d, HIGH(wMapNodeState)
 	ld [de], a
 	ret
@@ -732,24 +732,24 @@ WorldMap_GetPathBits::
 	ld h, $00
 	ld a, l
 	and $83
-	jr z, .skip_4480
+	jr z, .check_right
 	set 6, h
-.skip_4480:
+.check_right:
 	ld a, l
 	and $0e
-	jr z, .skip_4487
+	jr z, .check_down
 	set 4, h
-.skip_4487:
+.check_down:
 	ld a, l
 	and $38
-	jr z, .skip_448e
+	jr z, .check_left
 	set 7, h
-.skip_448e:
+.check_left:
 	ld a, l
 	and $e0
-	jr z, .done
+	jr z, .store_exits
 	set 5, h
-.done:
+.store_exits:
 	ld d, HIGH(wMapNodeExits)
 	ld a, h
 	ld [de], a

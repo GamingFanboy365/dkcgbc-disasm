@@ -14,27 +14,27 @@ Fishing_Start::
 	push de
 	push bc
 	ld c, $41
-.loop_400f:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_400f
-.loop_4015:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_4015
+	jr nz, .wait_vblank
 	pop bc
 	ld a, $c7
 	ldh [rLCDC], a
 	ld b, $a0
 	xor a
 	ld hl, $fe00
-.loop_4026:
+.fill:
 	ld [hl], a
 	inc l
 	dec b
-	jr nz, .loop_4026
+	jr nz, .fill
 	ld a, $50
 	ldh [hFishing_ROMBank], a
 	ld a, $01
@@ -42,27 +42,27 @@ Fishing_Start::
 	ld bc, $0022
 	ld de, wFishing_OAMBuffer
 	ld hl, $429c
-.loop_403c:
+.copy:
 	ld a, [hli]
 	ld [de], a
 	inc de
 	dec bc
 	ld a, b
 	or c
-	jr nz, .loop_403c
+	jr nz, .copy
 	call wFishing_OAMBuffer
 	push bc
 	ld c, $41
-.loop_404a:
+.wait_not_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_404a
-.loop_4050:
+	jr z, .wait_not_vblank_2
+.wait_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_4050
+	jr nz, .wait_vblank_2
 	pop bc
 	ldh a, [rLCDC]
 	set 1, a
@@ -121,24 +121,24 @@ Fishing_LinkGame::
 	ei
 	ldh a, [hFishing_LinkRole]
 	cp $bb
-	jr z, .else_40d5
+	jr z, .use_external_clock
 	push bc
 	ld c, $41
-.loop_40c3:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_40c3
-.loop_40c9:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_40c9
+	jr nz, .wait_vblank
 	pop bc
 	call Fishing_LinkSendNext
-	jr .loop_40ea
+	jr .main_loop
 
-.else_40d5:
+.use_external_clock:
 	ld hl, hFishing_LinkOut
 	ld a, l
 	ldh [hFishing_LinkPos], a
@@ -150,32 +150,32 @@ Fishing_LinkGame::
 	ldh [rSC], a
 	ld a, $80
 	ldh [rSC], a
-.loop_40ea:
+.main_loop:
 	call Fishing_LinkFrame
-	jr c, .else_4130
+	jr c, .game_over
 	push bc
 	ld c, $41
-.loop_40f2:
+.wait_not_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_40f2
-.loop_40f8:
+	jr z, .wait_not_vblank_2
+.wait_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_40f8
+	jr nz, .wait_vblank_2
 	pop bc
 	call Fishing_LinkVBlankWork
-.loop_4102:
+.wait_vblank_end:
 	ldh a, [rLY]
 	cp $90
-	jr c, .else_410a
-	jr .loop_4102
+	jr c, .check_end
+	jr .wait_vblank_end
 
-.else_410a:
+.check_end:
 	call Fishing_CheckEnd
-	jr c, .else_4130
+	jr c, .game_over
 	ld a, [wFishing_TileBufferHalf]
 	or $d0
 	ldh [rHDMA1], a
@@ -188,13 +188,13 @@ Fishing_LinkGame::
 	ldh [rHDMA4], a
 	ldh a, [hFishing_TileCount]
 	or a
-	jr z, .loop_40ea
+	jr z, .main_loop
 	dec a
 	or $80
 	ldh [rHDMA5], a
-	jp .loop_40ea
+	jp .main_loop
 
-.else_4130:
+.game_over:
 	di
 	ld a, $02
 	ldh [rIE], a
@@ -223,11 +223,11 @@ Fishing_LinkGame::
 	ld b, a
 	ld a, [wFishing_PartnerScore]
 	cp b
-	jr c, .continue
-	jr z, .else_4168
-	jr .else_41a8
+	jr c, .won
+	jr z, .compare_scores
+	jr .lost
 
-.else_4168:
+.compare_scores:
 	ld a, [wFishing_PartnerScore + 1]
 	ldh [hFishing_FinalPartnerScore], a
 	ld a, [wFishing_PartnerScore + 2]
@@ -250,19 +250,19 @@ Fishing_LinkGame::
 	ld b, a
 	ld hl, hFishing_FinalPartnerScore
 	call Fishing_Compare24
-	jr z, .else_41a3
-	jr c, .else_41a8
-.continue:
+	jr z, .tied
+	jr c, .lost
+.won:
 	ld hl, $0001
-	jr .done
+	jr .return_result
 
-.else_41a3:
+.tied:
 	ld hl, $0002
-	jr .done
+	jr .return_result
 
-.else_41a8:
+.lost:
 	ld hl, $0000
-.done:
+.return_result:
 	ld bc, hFishing_FinalScore
 	di
 	xor a
@@ -291,25 +291,25 @@ Fishing_OnePlayerGame::
 	ldh [rNR51], a
 	push bc
 	ld c, $41
-.loop_41d5:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_41d5
-.loop_41db:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_41db
+	jr nz, .wait_vblank
 	pop bc
 	ld b, $a0
 	xor a
 	ld hl, $fe00
-.loop_41e8:
+.fill:
 	ld [hl], a
 	inc l
 	dec b
-	jr nz, .loop_41e8
+	jr nz, .fill
 	ld e, $01
 	call Fishing_FadeIn
 	ld d, $ff
@@ -334,31 +334,31 @@ Fishing_OnePlayerGame::
 	ld a, $cb
 	ld [hli], a
 	ei
-.loop_4212:
+.main_loop:
 	call Fishing_OnePlayerFrame
 	push bc
 	ld c, $41
-.loop_4218:
+.wait_not_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_4218
-.loop_421e:
+	jr z, .wait_not_vblank_2
+.wait_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_421e
+	jr nz, .wait_vblank_2
 	pop bc
 	call Fishing_VBlankWork
-.loop_4228:
+.wait_vblank_end:
 	ldh a, [rLY]
 	cp $90
-	jr c, .else_4230
-	jr .loop_4228
+	jr c, .check_meter
+	jr .wait_vblank_end
 
-.else_4230:
+.check_meter:
 	call Fishing_PlayMeterSample
-	jr c, .else_4252
+	jr c, .game_over
 	ld a, [wFishing_TileBufferHalf]
 	or $d0
 	ldh [rHDMA1], a
@@ -373,9 +373,9 @@ Fishing_OnePlayerGame::
 	dec a
 	or $80
 	ldh [rHDMA5], a
-	jr .loop_4212
+	jr .main_loop
 
-.else_4252:
+.game_over:
 	xor a
 	ldh [hFishing_SampleFrames], a
 	ld hl, Fishing_STATPatch
@@ -401,13 +401,13 @@ Fishing_OnePlayerGame::
 	ei
 	ld a, [wFishing_PointsToAdd]
 	or a
-	jr z, .else_4289
+	jr z, .return_score
 	ld bc, $9999
 	ld de, $9999
 	ld h, $00
 	ret
 
-.else_4289:
+.return_score:
 	ld h, $00
 	ld a, [wFishing_Score]
 	ld e, a
@@ -429,14 +429,14 @@ Fishing_InstallRuntime::
 	ld bc, $01fd
 	ld de, Fishing_SerialHandler
 	ld hl, $42f4
-.loop:
+.copy:
 	ld a, [hli]
 	ld [de], a
 	inc de
 	dec bc
 	ld a, b
 	or c
-	jr nz, .loop
+	jr nz, .copy
 	pop af
 	ldh [hFishing_ROMBank], a
 	ld [rROMB0], a
@@ -449,7 +449,7 @@ Fishing_LinkFrame::
 	call nz, Fishing_PartnerPaused
 	ldh a, [hFishing_LinkRole2]
 	cp $bb
-	jp z, .else
+	jp z, .role_bb
 	ld hl, wFishing_JoyHeld
 	ld de, wFishing_JoyPressed
 	call Fishing_ReadJoypad
@@ -484,9 +484,9 @@ Fishing_LinkFrame::
 	ldh [hFishing_Scroll + 3], a
 	call Fishing_ComboTextTimer
 	call Fishing_AnimateAll
-	jp .continue
+	jp .begin_frame
 
-.else:
+.role_bb:
 	ld hl, wFishing_JoyHeld
 	ld de, wFishing_JoyPressed
 	call Fishing_ReadJoypad
@@ -521,7 +521,7 @@ Fishing_LinkFrame::
 	ldh [hFishing_Scroll + 3], a
 	call Fishing_ComboTextTimer
 	call Fishing_AnimateAll
-.continue:
+.begin_frame:
 	ldh [hFishing_FarA], a
 	ld a, h
 	ldh [hFishing_FarHL + 1], a
@@ -667,10 +667,10 @@ Fishing_CheckScore5Million::
 	ld de, $0000
 	ld hl, hFishing_Scratch
 	call Fishing_Compare24
-	jr c, .done
+	jr c, .passed_5_million
 	ret
 
-.done:
+.passed_5_million:
 	ld a, $01
 	ld [wFishing_Reached5Million], a
 	ret
@@ -684,20 +684,20 @@ Fishing_LinkCheckEnd::
 	ret z
 	ld a, [wFishing_EndState]
 	or a
-	jr nz, .else_44bd
+	jr nz, .own_game_ended
 	call Fishing_LinkDrainMeter
-	jr c, .else_44c5
+	jr c, .both_ended
 	scf
 	ret
 
-.else_44bd:
+.own_game_ended:
 	ld a, [wFishing_EndState + 1]
 	or a
-	jr nz, .else_44c5
+	jr nz, .both_ended
 	scf
 	ret
 
-.else_44c5:
+.both_ended:
 	ld a, [wFishing_EndState + 2]
 	or a
 	jr nz, .done
@@ -715,20 +715,20 @@ Fishing_LinkCheckEnd::
 Fishing_LinkDrainMeter::
 	ld a, [wFishing_Meter]
 	or a
-	jr nz, .else_44e4
+	jr nz, .not_empty
 	scf
 	ret
 
-.else_44e4:
+.not_empty:
 	ld a, [wFishing_EndState + 4]
 	or a
-	jr z, .else_44f0
+	jr z, .drain_one
 	dec a
 	ld [wFishing_EndState + 4], a
 	or a
 	ret
 
-.else_44f0:
+.drain_one:
 	ld a, $03
 	ld [wFishing_EndState + 4], a
 	ld c, $ff
@@ -845,10 +845,10 @@ Fishing_InitSound::
 	ldh [rNR33], a
 	ld a, $ff
 	ld hl, $ff30
-.loop:
+.fill_wave_ram:
 	ld [hli], a
 	bit 4, l
-	jr nz, .loop
+	jr nz, .fill_wave_ram
 	ld a, $20
 	ldh [rNR32], a
 	ld a, $ff
@@ -994,10 +994,10 @@ Fishing_ClearCatchList::
 	ld a, $ff
 	ld hl, wFishing_Catch
 	ld b, $08
-.loop:
+.fill:
 	ld [hli], a
 	dec b
-	jr nz, .loop
+	jr nz, .fill
 	ret
 
 
@@ -1179,7 +1179,7 @@ Fishing_Init::
 	ld [wFishing_PartnerMeter], a
 	ldh a, [hFishing_LinkRole]
 	cp $ff
-	jr z, .else
+	jr z, .one_player
 	ld a, $3c
 	ld [wFishing_MeterStart], a
 	ld [wFishing_LevelMeter], a
@@ -1197,9 +1197,9 @@ Fishing_Init::
 	ld [wFishing_Unused_df74], a
 	ld a, $04
 	ld [wFishing_Unused_df74 + 1], a
-	jr .continue
+	jr .init_rows
 
-.else:
+.one_player:
 	call Fishing_InitLevels
 	ld a, $01
 	ld [wFishing_PointsByKind], a
@@ -1215,7 +1215,7 @@ Fishing_Init::
 	ld [wFishing_Unused_df74], a
 	ld a, $06
 	ld [wFishing_Unused_df74 + 1], a
-.continue:
+.init_rows:
 	ld a, $ca
 	ld hl, wFishing_ScoreRow
 	ld [hli], a
@@ -1261,16 +1261,16 @@ Fishing_Init::
 	push af
 	push bc
 	ld c, $41
-.loop_48ff:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_48ff
-.loop_4905:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_4905
+	jr nz, .wait_vblank
 	pop bc
 	ld a, $01
 	ldh [hFishing_VRAMBank], a
@@ -1301,13 +1301,13 @@ Fishing_Init::
 Fishing_LinkSendState::
 	ldh a, [hFishing_LinkBuffer]
 	xor $01
-	jr z, .else
+	jr z, .buffer_a
 	ld hl, hFishing_LinkInB
-	jr .continue
+	jr .build_packet
 
-.else:
+.buffer_a:
 	ld hl, hFishing_LinkInA
-.continue:
+.build_packet:
 	push hl
 	xor a
 	ld [hli], a
@@ -1340,13 +1340,13 @@ Fishing_LinkSendState::
 	ld hl, $0000
 	ld b, $0e
 	ld d, l
-.loop:
+.add_byte:
 	ldh a, [c]
 	inc c
 	ld e, a
 	add hl, de
 	dec b
-	jr nz, .loop
+	jr nz, .add_byte
 	ld a, l
 	ldh [c], a
 	inc c
@@ -1360,13 +1360,13 @@ Fishing_LinkReceiveState::
 	ld b, a
 	ld a, [wFishing_LinkFrameIn]
 	cp b
-	jr nz, .else
+	jr nz, .packet_arrived
 	ld hl, wFishing_LinkTimeout
 	dec [hl]
 	ret nz
 	jp Fishing_RestartMainLoop
 
-.else:
+.packet_arrived:
 	ld b, a
 	ld a, $1e
 	ld [wFishing_LinkTimeout], a
@@ -1438,7 +1438,7 @@ Fishing_LinkCheckPacket::
 	ld hl, $0000
 	ld c, $0e
 	ld b, $00
-.loop:
+.add_byte:
 	push bc
 	ld a, [de]
 	inc de
@@ -1446,25 +1446,25 @@ Fishing_LinkCheckPacket::
 	add hl, bc
 	pop bc
 	dec c
-	jr nz, .loop
+	jr nz, .add_byte
 	ld a, [de]
 	inc de
 	ld c, a
 	ld a, [de]
 	ld b, a
 	or c
-	jr z, .done_4a1d
+	jr z, .bad_packet
 	ld a, b
 	xor h
-	jr nz, .done_4a1d
+	jr nz, .bad_packet
 	ld a, c
 	xor l
-	jr z, .done_4a22
-.done_4a1d:
+	jr z, .done
+.bad_packet:
 	ld a, $01
 	ldh [hFishing_PacketOK], a
 	scf
-.done_4a22:
+.done:
 	pop hl
 	ret
 
@@ -1480,10 +1480,10 @@ Fishing_LinkVBlankWork::
 	call Fishing_UploadWaterTiles
 	ldh a, [hFishing_SampleFrames]
 	or a
-	jr z, .done
+	jr z, .flip_tile_buffer
 	dec a
 	ldh [hFishing_SampleFrames], a
-	jr z, .else
+	jr z, .stop_sample
 	ld hl, Fishing_SamplePos
 	ld a, [hl]
 	add a, $04
@@ -1491,15 +1491,15 @@ Fishing_LinkVBlankWork::
 	ld a, [hl]
 	adc a, $00
 	ld [hl], a
-	jr .done
+	jr .flip_tile_buffer
 
-.else:
+.stop_sample:
 	ld hl, Fishing_STATPatch
 	xor a
 	ld [hli], a
 	ld [hl], a
 	ld [wFishing_SamplePlaying], a
-.done:
+.flip_tile_buffer:
 	ld a, [wFishing_TileBufferHalf]
 	xor $04
 	ld [wFishing_TileBufferHalf], a
@@ -1525,10 +1525,10 @@ Fishing_VBlankWork::
 	call Fishing_UploadWaterTiles
 	ldh a, [hFishing_SampleFrames]
 	or a
-	jr z, .done
+	jr z, .flip_tile_buffer
 	dec a
 	ldh [hFishing_SampleFrames], a
-	jr z, .else
+	jr z, .stop_sample
 	ld hl, Fishing_SamplePos
 	ld a, [hl]
 	add a, $04
@@ -1536,15 +1536,15 @@ Fishing_VBlankWork::
 	ld a, [hl]
 	adc a, $00
 	ld [hl], a
-	jr .done
+	jr .flip_tile_buffer
 
-.else:
+.stop_sample:
 	ld hl, Fishing_STATPatch
 	xor a
 	ld [hli], a
 	ld [hl], a
 	ld [wFishing_SamplePlaying], a
-.done:
+.flip_tile_buffer:
 	ld a, [wFishing_TileBufferHalf]
 	xor $04
 	ld [wFishing_TileBufferHalf], a
@@ -2265,11 +2265,11 @@ Fishing_MoveRod::
 	ret z
 	ld a, [wFishing_FacingLeft]
 	or a
-	jr z, .else
+	jr z, .move_right
 	ld a, [wFishing_RodX]
 	cp $18
-	jr c, .done
-	jr z, .done
+	jr c, .stop_at_edge
+	jr z, .stop_at_edge
 	ld hl, wFishing_KongAnim + 7
 	ld a, [hl]
 	sub c
@@ -2283,13 +2283,13 @@ Fishing_MoveRod::
 	ld [wFishing_HookTargetX], a
 	ret
 
-.else:
+.move_right:
 	ld a, [wFishing_RodX]
 	ld d, a
 	ld a, $97
 	cp d
-	jr c, .done
-	jr z, .done
+	jr c, .stop_at_edge
+	jr z, .stop_at_edge
 	ld hl, wFishing_KongAnim + 7
 	ld a, [hl]
 	add a, c
@@ -2303,7 +2303,7 @@ Fishing_MoveRod::
 	ld [wFishing_HookTargetX], a
 	ret
 
-.done:
+.stop_at_edge:
 	xor a
 	ld [wFishing_RodMove], a
 	ld [wFishing_RodMove + 1], a
@@ -2336,10 +2336,10 @@ Fishing_MoveHook::
 	ld b, [hl]
 	ld c, a
 	or b
-	jr z, .continue
+	jr z, .check_y_speed
 	ld a, [wFishing_Reeling]
 	or a
-	jr z, .else_4e39
+	jr z, .move_right
 	ld hl, wFishing_HookAnim + 7
 	ld a, [hl]
 	sub c
@@ -2348,9 +2348,9 @@ Fishing_MoveHook::
 	sbc a, b
 	ld [hl], a
 	ld [wFishing_HookX], a
-	jr .continue
+	jr .check_y_speed
 
-.else_4e39:
+.move_right:
 	ld hl, wFishing_HookAnim + 7
 	ld a, [hl]
 	add a, c
@@ -2359,7 +2359,7 @@ Fishing_MoveHook::
 	adc a, b
 	ld [hl], a
 	ld [wFishing_HookX], a
-.continue:
+.check_y_speed:
 	ld hl, wFishing_HookYSpeed
 	ld a, [hli]
 	ld b, [hl]
@@ -2368,15 +2368,15 @@ Fishing_MoveHook::
 	ret z
 	ld a, [wFishing_HookInWater]
 	or a
-	jr z, .else_4e6f
+	jr z, .going_down
 	ld a, [wFishing_HookState]
 	or a
-	jr nz, .skip_4e62
+	jr nz, .move_up
 	ld a, [wFishing_HookY]
 	cp $5f
-	jr c, .done
-	jr z, .done
-.skip_4e62:
+	jr c, .stop_at_limit
+	jr z, .stop_at_limit
+.move_up:
 	ld hl, wFishing_HookAnim + 9
 	ld a, [hl]
 	sub c
@@ -2387,17 +2387,17 @@ Fishing_MoveHook::
 	ld [wFishing_HookY], a
 	ret
 
-.else_4e6f:
+.going_down:
 	ld a, [wFishing_HookState]
 	or a
-	jr nz, .skip_4e80
+	jr nz, .move_down
 	ld a, [wFishing_HookY]
 	ld d, a
 	ld a, $98
 	cp d
-	jr c, .done
-	jr z, .done
-.skip_4e80:
+	jr c, .stop_at_limit
+	jr z, .stop_at_limit
+.move_down:
 	ld hl, wFishing_HookAnim + 9
 	ld a, [hl]
 	add a, c
@@ -2408,7 +2408,7 @@ Fishing_MoveHook::
 	ld [wFishing_HookY], a
 	ret
 
-.done:
+.stop_at_limit:
 	xor a
 	ld [wFishing_HookYSpeed], a
 	ld [wFishing_HookYSpeed + 1], a
@@ -2436,7 +2436,7 @@ Fishing_HookFollowScroll::
 Fishing_ScrollWater::
 	ldh a, [hFishing_Scroll + 8]
 	or a
-	jr z, .else_4ede
+	jr z, .scroll_back
 	ld hl, hFishing_Scroll + 6
 	ld a, [hli]
 	ld b, [hl]
@@ -2464,13 +2464,13 @@ Fishing_ScrollWater::
 	sbc a, b
 	ld [hli], a
 	bit 7, d
-	jr nz, .skip
+	jr nz, .bob_up_and_down
 	ld a, $38
 	cp d
-	jr c, .else_4f0b
-	jr .skip
+	jr c, .turn_round
+	jr .bob_up_and_down
 
-.else_4ede:
+.scroll_back:
 	ld hl, hFishing_Scroll + 6
 	ld a, [hli]
 	ld b, [hl]
@@ -2499,16 +2499,16 @@ Fishing_ScrollWater::
 	ld [hli], a
 	ld a, d
 	bit 7, a
-	jr z, .skip
+	jr z, .bob_up_and_down
 	cp $d0
-	jr c, .else_4f0b
-	jr .skip
+	jr c, .turn_round
+	jr .bob_up_and_down
 
-.else_4f0b:
+.turn_round:
 	ldh a, [hFishing_Scroll + 8]
 	xor $01
 	ldh [hFishing_Scroll + 8], a
-.skip:
+.bob_up_and_down:
 	ld hl, hFishing_Scroll + 4
 	ld a, [hli]
 	ld b, [hl]
@@ -2545,10 +2545,10 @@ Fishing_AnimateFish::
 	ld de, $0010
 	ld b, $08
 	ld c, $00
-.loop:
+.check_slot:
 	ld a, [hl]
 	or a
-	jr z, .continue
+	jr z, .next_slot
 	push hl
 	push de
 	push bc
@@ -2562,10 +2562,10 @@ Fishing_AnimateFish::
 	ld a, [wFishing_FishCount]
 	cp c
 	ret z
-.continue:
+.next_slot:
 	add hl, de
 	dec b
-	jr nz, .loop
+	jr nz, .check_slot
 	ret
 
 
@@ -2574,19 +2574,19 @@ Fishing_UpdateHookedFish::
 	or a
 	ret z
 	cp $08
-	jr z, .else
-	jr c, .else
+	jr z, .update_fish
+	jr c, .update_fish
 	ret
 
-.else:
+.update_fish:
 	ld hl, wFishing_Hooked
 	ld de, $000c
 	ld b, $08
 	ld c, $00
-.loop:
+.check_slot:
 	ld a, [hl]
 	cp $ff
-	jr z, .continue
+	jr z, .next_slot
 	push bc
 	push de
 	call Fishing_UpdateHookedOne
@@ -2596,10 +2596,10 @@ Fishing_UpdateHookedFish::
 	ld a, [wFishing_HookedCount]
 	cp c
 	ret z
-.continue:
+.next_slot:
 	add hl, de
 	dec b
-	jr nz, .loop
+	jr nz, .check_slot
 	ret
 
 
@@ -2612,14 +2612,14 @@ Fishing_UpdateHookedOne::
 	ld c, a
 	pop hl
 	or b
-	jr z, .continue
+	jr z, .check_y_speed
 	ld de, $000a
 	push hl
 	add hl, de
 	ld a, [hl]
 	pop hl
 	or a
-	jr z, .else_4fbe
+	jr z, .move_right
 	ld de, $0005
 	push hl
 	add hl, de
@@ -2633,9 +2633,9 @@ Fishing_UpdateHookedOne::
 	sbc a, b
 	ld [hl], a
 	pop hl
-	jr .continue
+	jr .check_y_speed
 
-.else_4fbe:
+.move_right:
 	ld de, $0005
 	push hl
 	add hl, de
@@ -2649,7 +2649,7 @@ Fishing_UpdateHookedOne::
 	adc a, b
 	ld [hl], a
 	pop hl
-.continue:
+.check_y_speed:
 	ld de, $0003
 	push hl
 	add hl, de
@@ -2665,7 +2665,7 @@ Fishing_UpdateHookedOne::
 	ld a, [hl]
 	pop hl
 	or a
-	jr z, .else_4ff2
+	jr z, .move_down
 	ld de, $0007
 	push hl
 	add hl, de
@@ -2681,7 +2681,7 @@ Fishing_UpdateHookedOne::
 	pop hl
 	ret
 
-.else_4ff2:
+.move_down:
 	ld de, $0007
 	push hl
 	add hl, de
@@ -2713,10 +2713,10 @@ Fishing_MoveFish::
 	ld de, $0010
 	ld b, $08
 	ld c, $00
-.loop:
+.check_slot:
 	ld a, [hl]
 	or a
-	jr z, .continue_5075
+	jr z, .next_slot
 	push hl
 	push de
 	push bc
@@ -2732,7 +2732,7 @@ Fishing_MoveFish::
 	add hl, bc
 	ldh a, [hFishing_Scratch]
 	or a
-	jr nz, .else_5049
+	jr nz, .move_left
 	xor a
 	ldh [hFishing_Scratch + 1], a
 	ld a, [hl]
@@ -2744,12 +2744,12 @@ Fishing_MoveFish::
 	ld b, a
 	ld a, $aa
 	cp b
-	jr nc, .skip
+	jr nc, .check_gone
 	ld a, $01
 	ldh [hFishing_Scratch + 1], a
-	jr .skip
+	jr .check_gone
 
-.else_5049:
+.move_left:
 	xor a
 	ldh [hFishing_Scratch + 1], a
 	ld a, [hl]
@@ -2761,33 +2761,33 @@ Fishing_MoveFish::
 	ld b, a
 	ld a, $f0
 	cp b
-	jr nc, .skip
+	jr nc, .check_gone
 	ld a, $01
 	ldh [hFishing_Scratch + 1], a
-.skip:
+.check_gone:
 	pop bc
 	pop de
 	pop hl
 	ldh a, [hFishing_Scratch + 1]
 	or a
-	jr z, .else_506f
+	jr z, .still_swimming
 	xor a
 	ld [hl], a
 	ld a, [wFishing_FishCount]
 	dec a
 	ld [wFishing_FishCount], a
-	jr .continue_5073
+	jr .check_count
 
-.else_506f:
+.still_swimming:
 	inc c
 	ld a, [wFishing_FishCount]
-.continue_5073:
+.check_count:
 	cp c
 	ret z
-.continue_5075:
+.next_slot:
 	add hl, de
 	dec b
-	jr nz, .loop
+	jr nz, .check_slot
 	ret
 
 
@@ -2814,13 +2814,13 @@ Fishing_LinkComboTimer::
 Fishing_LinkStartCombo::
 	ld a, [wFishing_LinkCombo]
 	or a
-	jr z, .skip
+	jr z, .check_partner_combo
 	ld a, [wFishing_LinkCombo + 3]
 	or a
-	jr z, .skip
+	jr z, .check_partner_combo
 	xor a
 	ld [wFishing_LinkCombo], a
-.skip:
+.check_partner_combo:
 	ld a, [wFishing_LinkCombo + 1]
 	or a
 	ret z
@@ -3044,28 +3044,28 @@ FishingWordTable_51f8::
 Fishing_HookPhysics::
 	ld a, [wFishing_HookInWater]
 	or a
-	jr z, .else_523a
+	jr z, .going_down
 	ld b, $10
 	ld a, [wFishing_HookY]
 	cp b
-	jr z, .done_5286
-	jr .else_5265
+	jr z, .at_top
+	jr .going_up
 
-.else_523a:
+.going_down:
 	ld a, [wFishing_HookY]
 	ld b, a
 	ld a, $4b
 	cp b
-	jr c, .else_5295
-	jr z, .else_5295
+	jr c, .back_at_surface
+	jr z, .back_at_surface
 	ld b, $10
 	ld a, [wFishing_HookY]
 	sub b
 	ld b, a
 	ld a, $19
 	cp b
-	jr c, .done_52d0
-	jr z, .done_52d0
+	jr c, .full_speed
+	jr z, .full_speed
 	ld a, b
 	add a, a
 	ld c, a
@@ -3078,7 +3078,7 @@ Fishing_HookPhysics::
 	ld [wFishing_HookYSpeed + 1], a
 	ret
 
-.else_5265:
+.going_up:
 	ld a, $10
 	ld b, a
 	ld a, [wFishing_HookY]
@@ -3086,8 +3086,8 @@ Fishing_HookPhysics::
 	ld b, a
 	ld a, $19
 	cp b
-	jr c, .done_52d0
-	jr z, .done_52d0
+	jr c, .full_speed
+	jr z, .full_speed
 	ld a, b
 	add a, a
 	ld c, a
@@ -3100,7 +3100,7 @@ Fishing_HookPhysics::
 	ld [wFishing_HookYSpeed + 1], a
 	ret
 
-.done_5286:
+.at_top:
 	xor a
 	ld [wFishing_HookInWater], a
 	ld a, [wFishing_HookY]
@@ -3109,7 +3109,7 @@ Fishing_HookPhysics::
 	ld [wFishing_HookAnim + $0a], a
 	ret
 
-.else_5295:
+.back_at_surface:
 	xor a
 	ld [wFishing_HookState], a
 	ld [wFishing_LineOut], a
@@ -3120,28 +3120,28 @@ Fishing_HookPhysics::
 	ld [wFishing_HookYSpeed + 1], a
 	ld a, [wFishing_HookTimer]
 	or a
-	jr nz, .skip
+	jr nz, .clear_timer
 	ld a, [wFishing_CatchSample]
 	ld c, a
 	call Fishing_PlaySample
-.skip:
+.clear_timer:
 	xor a
 	ld [wFishing_HookTimer], a
 	ld a, [wFishing_FacingLeft]
 	or a
-	jr nz, .else_52c7
+	jr nz, .facing_left
 	ld b, $0d
 	ld hl, wFishing_KongAnim
 	call Fishing_SetAnim
 	ret
 
-.else_52c7:
+.facing_left:
 	ld b, $0c
 	ld hl, wFishing_KongAnim
 	call Fishing_SetAnim
 	ret
 
-.done_52d0:
+.full_speed:
 	ld hl, wFishing_HookYSpeed
 	ld bc, $01cc
 	ld a, c
@@ -3163,27 +3163,27 @@ Fishing_ReelInHookedFish::
 	or a
 	ret z
 	cp $08
-	jr z, .else
-	jr c, .else
+	jr z, .reel_in_fish
+	jr c, .reel_in_fish
 	ret
 
-.else:
+.reel_in_fish:
 	ld hl, wFishing_Hooked
 	ld de, $000c
 	ld b, $08
-.loop:
+.check_slot:
 	ld a, [hl]
 	cp $ff
-	jr z, .skip
+	jr z, .next_slot
 	push bc
 	push de
 	call Fishing_ReelInOne
 	pop de
 	pop bc
-.skip:
+.next_slot:
 	add hl, de
 	dec b
-	jr nz, .loop
+	jr nz, .check_slot
 	ld a, [wFishing_HookedCount]
 	or a
 	ret nz
@@ -3215,8 +3215,8 @@ Fishing_ReelInOne::
 	ld b, a
 	ld a, c
 	cp b
-	jr z, .continue
-	jr c, .else_53ac
+	jr z, .check_y_direction
+	jr c, .go_right
 	ld de, $000a
 	push hl
 	add hl, de
@@ -3227,8 +3227,8 @@ Fishing_ReelInOne::
 	ld b, a
 	ld a, $28
 	cp b
-	jr c, .else_53d7
-	jr z, .else_53d7
+	jr c, .full_x_speed
+	jr z, .full_x_speed
 	ld a, b
 	add a, a
 	ld c, a
@@ -3247,9 +3247,9 @@ Fishing_ReelInOne::
 	ld [hli], a
 	ld [hl], b
 	pop hl
-	jr .continue
+	jr .check_y_direction
 
-.else_53ac:
+.go_right:
 	ld de, $000a
 	push hl
 	add hl, de
@@ -3260,8 +3260,8 @@ Fishing_ReelInOne::
 	ld b, a
 	ld a, $28
 	cp b
-	jr c, .else_53d7
-	jr z, .else_53d7
+	jr c, .full_x_speed
+	jr z, .full_x_speed
 	ld a, b
 	add a, a
 	ld c, a
@@ -3280,9 +3280,9 @@ Fishing_ReelInOne::
 	ld [hli], a
 	ld [hl], b
 	pop hl
-	jr .continue
+	jr .check_y_direction
 
-.else_53d7:
+.full_x_speed:
 	ld de, $0001
 	push hl
 	add hl, de
@@ -3291,7 +3291,7 @@ Fishing_ReelInOne::
 	ld [hli], a
 	ld [hl], d
 	pop hl
-.continue:
+.check_y_direction:
 	ld de, $0007
 	push hl
 	add hl, de
@@ -3309,20 +3309,20 @@ Fishing_ReelInOne::
 	ld a, [hl]
 	pop hl
 	or a
-	jr z, .else_5403
+	jr z, .falling
 	ld b, $10
 	ld a, c
 	cp b
-	jr z, .done
-	jr .else_5453
+	jr z, .at_top
+	jr .rising
 
-.else_5403:
+.falling:
 	ld a, [wFishing_WaterScroll + 5]
 	add a, $04
 	cp c
-	jr c, .else_5428
+	jr c, .not_caught
 	call Fishing_IsInRect
-	jr nc, .else_5428
+	jr nc, .not_caught
 	ld de, $000b
 	push hl
 	add hl, de
@@ -3336,21 +3336,21 @@ Fishing_ReelInOne::
 	ld hl, wFishing_CatchCount
 	inc [hl]
 	pop hl
-	jr .else_5481
+	jr .remove_fish
 
-.else_5428:
+.not_caught:
 	ld a, $4b
 	cp c
-	jr c, .else_5481
-	jr z, .else_5481
+	jr c, .remove_fish
+	jr z, .remove_fish
 	ld b, $10
 	ld a, c
 	sub b
 	ld b, a
 	ld a, $19
 	cp b
-	jr c, .else_5492
-	jr z, .else_5492
+	jr c, .full_y_speed
+	jr z, .full_y_speed
 	ld a, b
 	add a, a
 	ld c, a
@@ -3371,7 +3371,7 @@ Fishing_ReelInOne::
 	pop hl
 	ret
 
-.else_5453:
+.rising:
 	ld a, $10
 	ld b, a
 	ld a, c
@@ -3379,8 +3379,8 @@ Fishing_ReelInOne::
 	ld b, a
 	ld a, $19
 	cp b
-	jr c, .else_5492
-	jr z, .else_5492
+	jr c, .full_y_speed
+	jr z, .full_y_speed
 	ld a, b
 	add a, a
 	ld c, a
@@ -3401,7 +3401,7 @@ Fishing_ReelInOne::
 	pop hl
 	ret
 
-.done:
+.at_top:
 	ld de, $0009
 	push hl
 	add hl, de
@@ -3409,7 +3409,7 @@ Fishing_ReelInOne::
 	pop hl
 	ret
 
-.else_5481:
+.remove_fish:
 	ld de, $0000
 	push hl
 	add hl, de
@@ -3421,7 +3421,7 @@ Fishing_ReelInOne::
 	pop hl
 	ret
 
-.else_5492:
+.full_y_speed:
 	ld de, $0003
 	push hl
 	add hl, de
@@ -3438,29 +3438,29 @@ Fishing_IsInRect::
 	ld d, a
 	ld a, [wFishing_WaterScroll + 1]
 	cp d
-	jr c, .else_54ab
-	jr z, .else_54ab
+	jr c, .check_right
+	jr z, .check_right
 	ret
 
-.else_54ab:
+.check_right:
 	ld a, [wFishing_WaterScroll + 3]
 	ld e, a
 	ld a, d
 	cp e
-	jr c, .else_54b6
-	jr z, .else_54b6
+	jr c, .check_y
+	jr z, .check_y
 	ret
 
-.else_54b6:
+.check_y:
 	ldh a, [hFishing_Scratch + 1]
 	ld e, a
 	ld a, [wFishing_WaterScroll + 5]
 	cp e
-	jr c, .done
-	jr z, .done
+	jr c, .inside
+	jr z, .inside
 	ret
 
-.done:
+.inside:
 	scf
 	ret
 
@@ -3470,8 +3470,8 @@ Fishing_ReelHook::
 	ld b, a
 	ld a, [wFishing_HookX]
 	cp b
-	jr z, .continue
-	jr c, .else_54f8
+	jr z, .check_hook_state
+	jr c, .go_right
 	ld a, $01
 	ld [wFishing_Reeling], a
 	ld a, [wFishing_HookTargetX]
@@ -3481,8 +3481,8 @@ Fishing_ReelHook::
 	ld b, a
 	ld a, $28
 	cp b
-	jr c, .else_551f
-	jr z, .else_551f
+	jr c, .full_x_speed
+	jr z, .full_x_speed
 	ld a, b
 	add a, a
 	ld c, a
@@ -3493,9 +3493,9 @@ Fishing_ReelHook::
 	ld [wFishing_HookXSpeed], a
 	ld a, [hl]
 	ld [wFishing_HookXSpeed + 1], a
-	jr .continue
+	jr .check_hook_state
 
-.else_54f8:
+.go_right:
 	xor a
 	ld [wFishing_Reeling], a
 	ld a, [wFishing_HookX]
@@ -3505,8 +3505,8 @@ Fishing_ReelHook::
 	ld b, a
 	ld a, $28
 	cp b
-	jr c, .else_551f
-	jr z, .else_551f
+	jr c, .full_x_speed
+	jr z, .full_x_speed
 	ld a, b
 	add a, a
 	ld c, a
@@ -3517,31 +3517,31 @@ Fishing_ReelHook::
 	ld [wFishing_HookXSpeed], a
 	ld a, [hl]
 	ld [wFishing_HookXSpeed + 1], a
-	jr .continue
+	jr .check_hook_state
 
-.else_551f:
+.full_x_speed:
 	ld hl, wFishing_HookXSpeed
 	ld bc, $00b3
 	ld a, c
 	ld [hli], a
 	ld a, b
 	ld [hli], a
-.continue:
+.check_hook_state:
 	ld a, [wFishing_HookState]
 	or a
-	jr z, .else_5533
+	jr z, .read_buttons
 	call Fishing_HookPhysics
 	ret
 
-.else_5533:
+.read_buttons:
 	ld a, [wFishing_JoyHeld]
 	or a
-	jr z, .else_5565
+	jr z, .slow_down
 	bit 6, a
-	jr z, .else_5550
+	jr z, .check_down
 	ld a, [wFishing_HookInWater]
 	or a
-	jr nz, .else_5581
+	jr nz, .speed_up
 	ld a, $01
 	ld [wFishing_HookInWater], a
 	xor a
@@ -3549,19 +3549,19 @@ Fishing_ReelHook::
 	ld [wFishing_HookYSpeed + 1], a
 	ret
 
-.else_5550:
+.check_down:
 	bit 7, a
-	jr z, .else_5565
+	jr z, .slow_down
 	ld a, [wFishing_HookInWater]
 	or a
-	jr z, .else_5581
+	jr z, .speed_up
 	xor a
 	ld [wFishing_HookInWater], a
 	ld [wFishing_HookYSpeed], a
 	ld [wFishing_HookYSpeed + 1], a
 	ret
 
-.else_5565:
+.slow_down:
 	ld hl, wFishing_HookYSpeed
 	ld a, [hli]
 	ld b, [hl]
@@ -3576,18 +3576,18 @@ Fishing_ReelHook::
 	sbc a, d
 	ld b, a
 	bit 7, b
-	jr nz, .done_557d
+	jr nz, .stop
 	ld [hld], a
 	ld [hl], c
 	ret
 
-.done_557d:
+.stop:
 	xor a
 	ld [hld], a
 	ld [hl], a
 	ret
 
-.else_5581:
+.speed_up:
 	ld de, $0080
 	ld hl, wFishing_HookYSpeed
 	ld a, [hli]
@@ -3604,22 +3604,22 @@ Fishing_ReelHook::
 	ld b, a
 	ld de, $0080
 	cp d
-	jr c, .done_55ab
-	jr z, .else_55a1
-	jr .done_55a7
+	jr c, .store_speed
+	jr z, .check_low_byte
+	jr .full_y_speed
 
-.else_55a1:
+.check_low_byte:
 	ld a, c
 	cp e
-	jr c, .done_55ab
-	jr z, .done_55ab
-.done_55a7:
+	jr c, .store_speed
+	jr z, .store_speed
+.full_y_speed:
 	ld a, d
 	ld [hld], a
 	ld [hl], e
 	ret
 
-.done_55ab:
+.store_speed:
 	ld a, b
 	ld [hld], a
 	ld [hl], c
@@ -3629,53 +3629,53 @@ Fishing_ReelHook::
 Fishing_Input::
 	ld a, [wFishing_JoyHeld]
 	or a
-	jp z, .else_568a
+	jp z, .slow_down
 	ld a, [wFishing_JoyPressed]
 	bit 0, a
-	jr z, .continue_5605
+	jr z, .check_left
 	ld a, [wFishing_CastEnabled]
 	or a
-	jr z, .continue_5605
+	jr z, .check_left
 	ld a, [wFishing_HookState]
 	or a
-	jr nz, .continue_5605
+	jr nz, .check_left
 	ld a, $01
 	ld [wFishing_HookState], a
 	ld [wFishing_HookInWater], a
 	ld [wFishing_HookArmed], a
 	ld a, [wFishing_FacingLeft]
 	or a
-	jr nz, .else_55e9
+	jr nz, .cast_left
 	ld b, $0b
 	ld hl, wFishing_KongAnim
 	call Fishing_SetAnim
 	ld a, $01
 	ld [wFishing_KongAnim + 4], a
-	jr .continue_55f6
+	jr .play_cast_sample
 
-.else_55e9:
+.cast_left:
 	ld b, $0a
 	ld hl, wFishing_KongAnim
 	call Fishing_SetAnim
 	ld a, $01
 	ld [wFishing_KongAnim + 4], a
-.continue_55f6:
+.play_cast_sample:
 	ld c, $08
 	call Fishing_PlaySample
 	ld a, $07
 	ld [wFishing_CatchSample], a
 	ld a, $01
 	ld [wFishing_LineOut], a
-.continue_5605:
+.check_left:
 	ld a, [wFishing_JoyHeld]
 	bit 5, a
-	jr z, .else_5649
+	jr z, .check_right
 	ld a, [wFishing_FacingLeft]
 	or a
-	jp nz, .else_56a6
+	jp nz, .speed_up
 	ld a, [wFishing_LineOut]
 	or a
-	jr z, .else_562c
+	jr z, .turn_left
 	ld a, [wFishing_KongAnim + 1]
 	ld c, a
 	ld b, $0a
@@ -3683,13 +3683,13 @@ Fishing_Input::
 	call Fishing_SetAnimKeepFrame
 	ld a, $01
 	ld [wFishing_KongAnim + 4], a
-	jr .continue_5634
+	jr .turn_enguarde_left
 
-.else_562c:
+.turn_left:
 	ld b, $0c
 	ld hl, wFishing_KongAnim
 	call Fishing_SetAnim
-.continue_5634:
+.turn_enguarde_left:
 	ld b, $08
 	ld hl, wFishing_EnguardeAnim
 	call Fishing_SetAnim
@@ -3700,16 +3700,16 @@ Fishing_Input::
 	ld [wFishing_RodMove + 1], a
 	ret
 
-.else_5649:
+.check_right:
 	ld a, [wFishing_JoyHeld]
 	bit 4, a
-	jr z, .else_568a
+	jr z, .slow_down
 	ld a, [wFishing_FacingLeft]
 	or a
-	jr z, .else_56a6
+	jr z, .speed_up
 	ld a, [wFishing_LineOut]
 	or a
-	jr z, .else_566f
+	jr z, .turn_right
 	ld a, [wFishing_KongAnim + 1]
 	ld c, a
 	ld b, $0b
@@ -3717,13 +3717,13 @@ Fishing_Input::
 	call Fishing_SetAnimKeepFrame
 	ld a, $01
 	ld [wFishing_KongAnim + 4], a
-	jr .continue_5677
+	jr .turn_enguarde_right
 
-.else_566f:
+.turn_right:
 	ld b, $0d
 	ld hl, wFishing_KongAnim
 	call Fishing_SetAnim
-.continue_5677:
+.turn_enguarde_right:
 	ld b, $09
 	ld hl, wFishing_EnguardeAnim
 	call Fishing_SetAnim
@@ -3733,7 +3733,7 @@ Fishing_Input::
 	ld [wFishing_RodMove + 1], a
 	ret
 
-.else_568a:
+.slow_down:
 	ld hl, wFishing_RodMove
 	ld a, [hli]
 	ld b, [hl]
@@ -3748,18 +3748,18 @@ Fishing_Input::
 	sbc a, d
 	ld b, a
 	bit 7, b
-	jr nz, .done_56a2
+	jr nz, .stop
 	ld [hld], a
 	ld [hl], c
 	ret
 
-.done_56a2:
+.stop:
 	xor a
 	ld [hld], a
 	ld [hl], a
 	ret
 
-.else_56a6:
+.speed_up:
 	ld de, $0126
 	ld hl, wFishing_RodMove
 	ld a, [hli]
@@ -3776,22 +3776,22 @@ Fishing_Input::
 	ld b, a
 	ld de, $0126
 	cp d
-	jr c, .done_56d0
-	jr z, .else_56c6
-	jr .done_56cc
+	jr c, .store_speed
+	jr z, .check_low_byte
+	jr .full_speed
 
-.else_56c6:
+.check_low_byte:
 	ld a, c
 	cp e
-	jr c, .done_56d0
-	jr z, .done_56d0
-.done_56cc:
+	jr c, .store_speed
+	jr z, .store_speed
+.full_speed:
 	ld a, d
 	ld [hld], a
 	ld [hl], e
 	ret
 
-.done_56d0:
+.store_speed:
 	ld a, b
 	ld [hld], a
 	ld [hl], c
@@ -3804,15 +3804,15 @@ Fishing_CheckHookOnFish::
 	ret z
 	ld a, [wFishing_HookY]
 	cp $4b
-	jr c, .done
+	jr c, .disarm_hook
 	ld hl, wFishing_Fish
 	ld de, $0010
 	ld b, $08
 	ld c, $00
-.loop:
+.check_slot:
 	ld a, [hl]
 	or a
-	jr z, .continue_572a
+	jr z, .next_slot
 	push bc
 	push de
 	push hl
@@ -3827,7 +3827,7 @@ Fishing_CheckHookOnFish::
 	ld d, [hl]
 	pop hl
 	or d
-	jr z, .else
+	jr z, .not_hooked
 	ld a, c
 	ld de, $000c
 	add hl, de
@@ -3841,27 +3841,27 @@ Fishing_CheckHookOnFish::
 	ld a, [wFishing_HookY]
 	ld l, a
 	call Fishing_IsPointInBox
-	jr nc, .else
+	jr nc, .not_hooked
 	pop hl
 	call Fishing_HookFish
-	jr .continue_5722
+	jr .check_count
 
-.else:
+.not_hooked:
 	pop hl
-.continue_5722:
+.check_count:
 	pop de
 	pop bc
 	inc c
 	ld a, [wFishing_FishCount]
 	cp c
 	ret z
-.continue_572a:
+.next_slot:
 	add hl, de
 	dec b
-	jr nz, .loop
+	jr nz, .check_slot
 	ret
 
-.done:
+.disarm_hook:
 	xor a
 	ld [wFishing_HookArmed], a
 	ret
@@ -3945,20 +3945,20 @@ Fishing_HookFish::
 
 Fishing_FishHitbox::
 	cp $01
-	jr z, .else_57bb
+	jr z, .kinds_1_to_3
 	cp $02
-	jr z, .else_57bb
+	jr z, .kinds_1_to_3
 	cp $03
-	jr z, .else_57bb
+	jr z, .kinds_1_to_3
 	cp $04
-	jr z, .else_57cf
+	jr z, .kind_4
 	cp $05
-	jr z, .else_57e3
+	jr z, .kind_5
 	cp $06
-	jr z, .else_57f7
+	jr z, .kind_6
 	ret
 
-.else_57bb:
+.kinds_1_to_3:
 	ld d, c
 	ld c, b
 	ld e, d
@@ -3976,7 +3976,7 @@ Fishing_FishHitbox::
 	ld e, a
 	ret
 
-.else_57cf:
+.kind_4:
 	ld d, c
 	ld c, b
 	ld e, d
@@ -3994,7 +3994,7 @@ Fishing_FishHitbox::
 	ld e, a
 	ret
 
-.else_57e3:
+.kind_5:
 	ld d, c
 	ld c, b
 	ld e, d
@@ -4012,7 +4012,7 @@ Fishing_FishHitbox::
 	ld e, a
 	ret
 
-.else_57f7:
+.kind_6:
 	ld d, c
 	ld c, b
 	ld e, d
@@ -4035,90 +4035,90 @@ Fishing_FindFreeFishSlot::
 	ld hl, wFishing_Fish
 	ld de, $0010
 	ld b, $08
-.loop:
+.next_slot:
 	ld a, [hl]
 	or a
 	ret z
 	add hl, de
 	dec b
-	jr nz, .loop
+	jr nz, .next_slot
 	scf
 	ret
 
 
 Fishing_SetFishType::
 	cp $01
-	jr z, .else_5835
+	jr z, .kind_1
 	cp $02
-	jr z, .else_5845
+	jr z, .kind_2
 	cp $03
-	jr z, .else_5855
+	jr z, .kind_3
 	cp $04
-	jr z, .else_5865
+	jr z, .kind_4
 	cp $05
-	jr z, .else_5875
+	jr z, .kind_5
 	cp $06
-	jr z, .else_587b
+	jr z, .kind_6
 	ret
 
-.else_5835:
+.kind_1:
 	ld a, b
 	or a
-	jr nz, .else_583f
+	jr nz, .kind_1_left
 	ld b, $01
 	call Fishing_SetAnim
 	ret
 
-.else_583f:
+.kind_1_left:
 	ld b, $00
 	call Fishing_SetAnim
 	ret
 
-.else_5845:
+.kind_2:
 	ld a, b
 	or a
-	jr nz, .else_584f
+	jr nz, .kind_2_left
 	ld b, $03
 	call Fishing_SetAnim
 	ret
 
-.else_584f:
+.kind_2_left:
 	ld b, $02
 	call Fishing_SetAnim
 	ret
 
-.else_5855:
+.kind_3:
 	ld a, b
 	or a
-	jr nz, .else_585f
+	jr nz, .kind_3_left
 	ld b, $05
 	call Fishing_SetAnim
 	ret
 
-.else_585f:
+.kind_3_left:
 	ld b, $04
 	call Fishing_SetAnim
 	ret
 
-.else_5865:
+.kind_4:
 	ld a, b
 	or a
-	jr nz, .else_586f
+	jr nz, .kind_4_left
 	ld b, $07
 	call Fishing_SetAnim
 	ret
 
-.else_586f:
+.kind_4_left:
 	ld b, $06
 	call Fishing_SetAnim
 	ret
 
-.else_5875:
+.kind_5:
 	ld b, $0f
 	call Fishing_SetAnim
 	ret
 
-.else_587b:
+.kind_6:
 	ld b, $10
 	call Fishing_SetAnim
 	ret
@@ -4129,10 +4129,10 @@ Fishing_SpawnFish::
 	cp $08
 	ret z
 	call Fishing_FindFreeFishSlot
-	jr nc, .else_588d
+	jr nc, .spawn
 	ret
 
-.else_588d:
+.spawn:
 	push hl
 	ld bc, $00ff
 	call Fishing_RandomRange
@@ -4183,13 +4183,13 @@ Fishing_SpawnFish::
 	ld [hli], a
 	ldh a, [hFishing_Scratch]
 	or a
-	jr nz, .else_58ea
+	jr nz, .from_right
 	ld b, $00
-	jr .continue
+	jr .set_position
 
-.else_58ea:
+.from_right:
 	ld b, $a8
-.continue:
+.set_position:
 	ldh a, [hFishing_Scratch + 3]
 	ld c, a
 	ld de, $0007
@@ -4251,11 +4251,11 @@ Fishing_CheckNextLevel::
 	ldh [hFishing_Scratch], a
 	ld hl, hFishing_Scratch
 	call Fishing_Compare24
-	jr z, .else_594b
-	jr c, .else_594b
+	jr z, .next_level
+	jr c, .next_level
 	ret
 
-.else_594b:
+.next_level:
 	ld c, $0a
 	call Fishing_PlaySample
 	ld a, $01
@@ -4290,12 +4290,12 @@ Fishing_CheckNextLevel::
 	ld [wFishing_MessageTimers + 3], a
 	ld a, [wFishing_Level]
 	cp $03
-	jr z, .else_59a2
+	jr z, .level_3
 	cp $05
-	jr z, .else_59b3
+	jr z, .level_5
 	ret
 
-.else_59a2:
+.level_3:
 	ld bc, $781b
 	ld a, c
 	ld [wFishing_SpawnTimer], a
@@ -4305,7 +4305,7 @@ Fishing_CheckNextLevel::
 	ld [wFishing_SpawnTimer + 2], a
 	ret
 
-.else_59b3:
+.level_5:
 	ld bc, $782f
 	ld a, c
 	ld [wFishing_SpawnTimer], a
@@ -4319,33 +4319,33 @@ Fishing_CheckNextLevel::
 Fishing_Compare24::
 	ld a, b
 	cp [hl]
-	jr z, .else_59cd
+	jr z, .compare_c
 	inc hl
 	inc hl
 	inc hl
 	inc hl
 	ret
 
-.else_59cd:
+.compare_c:
 	inc hl
 	ld a, c
 	cp [hl]
-	jr z, .else_59d6
+	jr z, .compare_d
 	inc hl
 	inc hl
 	inc hl
 	ret
 
-.else_59d6:
+.compare_d:
 	inc hl
 	ld a, d
 	cp [hl]
-	jr z, .done
+	jr z, .compare_e
 	inc hl
 	inc hl
 	ret
 
-.done:
+.compare_e:
 	inc hl
 	ld a, e
 	cp [hl]
@@ -4372,24 +4372,24 @@ Fishing_DrawMeter::
 	srl a
 	srl a
 	or a
-	jr z, .skip
+	jr z, .last_tile
 	ld b, a
 	ld a, $dc
-.loop:
+.fill:
 	ld [hli], a
 	dec b
-	jr nz, .loop
-.skip:
+	jr nz, .fill
+.last_tile:
 	ld a, [wFishing_Meter]
 	and $07
 	ld b, a
-	jr z, .done
+	jr z, .empty_tile
 	ld a, $d5
 	add a, b
 	ld [hl], a
 	ret
 
-.done:
+.empty_tile:
 	ld a, $d4
 	add a, b
 	ld [hl], a
@@ -4415,24 +4415,24 @@ Fishing_DrawLinkMeter::
 	srl a
 	srl a
 	or a
-	jr z, .skip
+	jr z, .last_tile
 	ld b, a
 	ld a, $e5
-.loop:
+.fill:
 	ld [hli], a
 	dec b
-	jr nz, .loop
-.skip:
+	jr nz, .fill
+.last_tile:
 	ld a, [wFishing_PartnerMeter]
 	and $07
 	ld b, a
-	jr z, .done
+	jr z, .empty_tile
 	ld a, $de
 	add a, b
 	ld [hl], a
 	ret
 
-.done:
+.empty_tile:
 	ld a, $dd
 	add a, b
 	ld [hl], a
@@ -4579,11 +4579,11 @@ Fishing_ScoreCatch::
 	call Fishing_PointsByType
 	ldh a, [hFishing_LinkRole]
 	cp $ff
-	jr nz, .else_5b5e
+	jr nz, .link_game
 	call Fishing_CheckCombo
 	ld a, [wFishing_ComboKind]
 	or a
-	jr z, .else_5b59
+	jr z, .no_combo
 	ld de, $77f3
 	ld hl, wFishing_ScoreDigits
 	ld a, [de]
@@ -4611,17 +4611,17 @@ Fishing_ScoreCatch::
 	ld [wFishing_CatchSample], a
 	ld c, $19
 	call Fishing_AddToMeter
-	jr .continue_5b94
+	jr .add_kind_1
 
-.else_5b59:
+.no_combo:
 	call Fishing_DrawComboText
-	jr .continue_5b94
+	jr .add_kind_1
 
-.else_5b5e:
+.link_game:
 	call Fishing_CheckCombo
 	ld a, [wFishing_ComboKind]
 	or a
-	jr z, .else_5b91
+	jr z, .no_link_combo
 	ld a, $01
 	ld [wFishing_LinkCombo], a
 	ld de, $77f3
@@ -4649,14 +4649,14 @@ Fishing_ScoreCatch::
 	ld [wFishing_ComboTextTimer], a
 	ld a, $04
 	ld [wFishing_CatchSample], a
-	jr .continue_5b94
+	jr .add_kind_1
 
-.else_5b91:
+.no_link_combo:
 	call Fishing_DrawComboText
-.continue_5b94:
+.add_kind_1:
 	ld a, [wFishing_CatchByKind]
 	or a
-	jr z, .continue_5bbc
+	jr z, .add_kind_2
 	dec a
 	add a, a
 	add a, a
@@ -4686,10 +4686,10 @@ Fishing_ScoreCatch::
 	adc a, [hl]
 	daa
 	ld [hli], a
-.continue_5bbc:
+.add_kind_2:
 	ld a, [wFishing_CatchByKind + 1]
 	or a
-	jr z, .continue_5be4
+	jr z, .add_kind_3
 	dec a
 	add a, a
 	add a, a
@@ -4719,10 +4719,10 @@ Fishing_ScoreCatch::
 	adc a, [hl]
 	daa
 	ld [hli], a
-.continue_5be4:
+.add_kind_3:
 	ld a, [wFishing_CatchByKind + 2]
 	or a
-	jr z, .continue_5c0c
+	jr z, .add_kind_4
 	dec a
 	add a, a
 	add a, a
@@ -4752,10 +4752,10 @@ Fishing_ScoreCatch::
 	adc a, [hl]
 	daa
 	ld [hli], a
-.continue_5c0c:
+.add_kind_4:
 	ld a, [wFishing_CatchByKind + 3]
 	or a
-	jr z, .continue_5c34
+	jr z, .subtract_kinds_5_6
 	dec a
 	add a, a
 	add a, a
@@ -4785,10 +4785,10 @@ Fishing_ScoreCatch::
 	adc a, [hl]
 	daa
 	ld [hli], a
-.continue_5c34:
+.subtract_kinds_5_6:
 	ld a, [wFishing_CatchByKind + 4]
 	or a
-	jr z, .continue_5c61
+	jr z, .add_to_score
 	dec a
 	add a, a
 	add a, a
@@ -4820,8 +4820,8 @@ Fishing_ScoreCatch::
 	daa
 	ld [de], a
 	cp $99
-	jr z, .continue_5cc8
-.continue_5c61:
+	jr z, .clear_catch
+.add_to_score:
 	ld hl, wFishing_Score
 	ld de, wFishing_ScoreDigits
 	ld a, [de]
@@ -4894,7 +4894,7 @@ Fishing_ScoreCatch::
 	and $0f
 	add a, $ca
 	ld [bc], a
-.continue_5cc8:
+.clear_catch:
 	call Fishing_ClearCatchList
 	call Fishing_CheckNextLevel
 	ret
@@ -4904,30 +4904,30 @@ Fishing_PointsByType::
 	ld a, $06
 	ld [wFishing_CatchSample], a
 	ld b, $08
-.loop:
+.next_fish:
 	ld a, [hli]
 	cp $01
-	jr z, .else_5cf8
+	jr z, .kind_1
 	cp $02
-	jr z, .else_5d0a
+	jr z, .kind_2
 	cp $03
-	jr z, .else_5d1c
+	jr z, .kind_3
 	cp $04
-	jr z, .else_5d2e
+	jr z, .kind_4
 	cp $05
-	jr z, .else_5d40
+	jr z, .kind_5
 	cp $06
-	jr z, .else_5d58
+	jr z, .kind_6
 	cp $ff
-	jr z, .else_5cf4
+	jr z, .empty_slot
 	ret
 
-.else_5cf4:
+.empty_slot:
 	dec b
-	jr nz, .loop
+	jr nz, .next_fish
 	ret
 
-.else_5cf8:
+.kind_1:
 	ld a, [wFishing_PointsByKind]
 	ld c, a
 	call Fishing_AddToMeter
@@ -4935,10 +4935,10 @@ Fishing_PointsByType::
 	inc a
 	ld [wFishing_CatchByKind], a
 	dec b
-	jr nz, .loop
+	jr nz, .next_fish
 	ret
 
-.else_5d0a:
+.kind_2:
 	ld a, [wFishing_PointsByKind + 1]
 	ld c, a
 	call Fishing_AddToMeter
@@ -4946,10 +4946,10 @@ Fishing_PointsByType::
 	inc a
 	ld [wFishing_CatchByKind + 1], a
 	dec b
-	jr nz, .loop
+	jr nz, .next_fish
 	ret
 
-.else_5d1c:
+.kind_3:
 	ld a, [wFishing_PointsByKind + 2]
 	ld c, a
 	call Fishing_AddToMeter
@@ -4957,10 +4957,10 @@ Fishing_PointsByType::
 	inc a
 	ld [wFishing_CatchByKind + 2], a
 	dec b
-	jr nz, .loop
+	jr nz, .next_fish
 	ret
 
-.else_5d2e:
+.kind_4:
 	ld a, [wFishing_PointsByKind + 3]
 	ld c, a
 	call Fishing_AddToMeter
@@ -4968,10 +4968,10 @@ Fishing_PointsByType::
 	inc a
 	ld [wFishing_CatchByKind + 3], a
 	dec b
-	jr nz, .loop
+	jr nz, .next_fish
 	ret
 
-.else_5d40:
+.kind_5:
 	ld a, $05
 	ld [wFishing_CatchSample], a
 	ld a, [wFishing_PointsByKind + 4]
@@ -4981,10 +4981,10 @@ Fishing_PointsByType::
 	inc a
 	ld [wFishing_CatchByKind + 4], a
 	dec b
-	jp nz, .loop
+	jp nz, .next_fish
 	ret
 
-.else_5d58:
+.kind_6:
 	ld a, $05
 	ld [wFishing_CatchSample], a
 	ld a, [wFishing_PointsByKind + 4]
@@ -4994,7 +4994,7 @@ Fishing_PointsByType::
 	inc a
 	ld [wFishing_CatchByKind + 4], a
 	dec b
-	jp nz, .loop
+	jp nz, .next_fish
 	ret
 
 
@@ -5002,21 +5002,21 @@ Fishing_AddToMeter::
 	ld a, [wFishing_Meter]
 	add a, c
 	bit 7, a
-	jr nz, .done_5d89
+	jr nz, .meter_empty
 	ld c, a
 	ld a, $4f
 	cp c
-	jr c, .done_5d83
+	jr c, .meter_full
 	ld a, c
 	ld [wFishing_Meter], a
 	ret
 
-.done_5d83:
+.meter_full:
 	ld a, $4f
 	ld [wFishing_Meter], a
 	ret
 
-.done_5d89:
+.meter_empty:
 	xor a
 	ld [wFishing_Meter], a
 	ret
@@ -5031,19 +5031,19 @@ Fishing_CheckCombo::
 	ret nz
 	ld a, [wFishing_CatchByKind]
 	call Fishing_ComboByCount
-	jr nc, .skip_5da5
+	jr nc, .check_kind_2
 	ld a, $01
 	ld [wFishing_ComboKind], a
-.skip_5da5:
+.check_kind_2:
 	ld a, [wFishing_CatchByKind + 1]
 	call Fishing_ComboByCount
-	jr nc, .skip_5db8
+	jr nc, .check_kind_3
 	ld a, [wFishing_ComboKind]
 	or a
-	jr nz, .skip_5db8
+	jr nz, .check_kind_3
 	ld a, $01
 	ld [wFishing_ComboKind], a
-.skip_5db8:
+.check_kind_3:
 	ld a, [wFishing_CatchByKind + 2]
 	call Fishing_ComboByCount
 	ret nc
@@ -5061,10 +5061,10 @@ Fishing_ComboByCount::
 	cp $01
 	ret z
 	cp $02
-	jr z, .else_5de9
+	jr z, .two_fish
 	cp $03
-	jr z, .else_5dfc
-.loop:
+	jr z, .three_fish
+.full_combo:
 	ld a, [wFishing_Combo]
 	push af
 	ld a, $05
@@ -5075,57 +5075,57 @@ Fishing_ComboByCount::
 	scf
 	ret
 
-.else_5de9:
+.two_fish:
 	ld a, [wFishing_Combo]
 	inc a
 	cp $05
-	jr nz, .done
+	jr nz, .store_combo
 	xor a
 	ld [wFishing_Combo], a
-	jr .loop
+	jr .full_combo
 
-.done:
+.store_combo:
 	ld [wFishing_Combo], a
 	or a
 	ret
 
-.else_5dfc:
+.three_fish:
 	ld a, [wFishing_Combo]
 	add a, $03
 	ld b, a
 	ld a, $05
 	cp b
-	jr c, .else_5e0f
-	jr z, .else_5e0f
+	jr c, .keep_rest
+	jr z, .keep_rest
 	ld a, b
 	ld [wFishing_Combo], a
 	or a
 	ret
 
-.else_5e0f:
+.keep_rest:
 	ld a, b
 	sub $05
 	ld [wFishing_Combo], a
-	jr .loop
+	jr .full_combo
 
 
 Fishing_DrawComboText::
 	ld a, [wFishing_Combo]
 	or a
-	jr z, .else_5e32
+	jr z, .no_letters
 	cp $01
-	jr z, .else_5e41
+	jr z, .one_letter
 	cp $02
-	jr z, .else_5e51
+	jr z, .two_letters
 	cp $03
-	jr z, .else_5e61
+	jr z, .three_letters
 	cp $04
-	jr z, .else_5e71
+	jr z, .four_letters
 	cp $05
-	jr z, .else_5e81
+	jr z, .all_letters
 	ret
 
-.else_5e32:
+.no_letters:
 	ld hl, wFishing_ComboText
 	ld a, $e6
 	ld [hli], a
@@ -5139,7 +5139,7 @@ Fishing_DrawComboText::
 	ld [hli], a
 	ret
 
-.else_5e41:
+.one_letter:
 	ld hl, wFishing_ComboText
 	ld a, $eb
 	ld [hli], a
@@ -5153,7 +5153,7 @@ Fishing_DrawComboText::
 	ld [hli], a
 	ret
 
-.else_5e51:
+.two_letters:
 	ld hl, wFishing_ComboText
 	ld a, $eb
 	ld [hli], a
@@ -5167,7 +5167,7 @@ Fishing_DrawComboText::
 	ld [hli], a
 	ret
 
-.else_5e61:
+.three_letters:
 	ld hl, wFishing_ComboText
 	ld a, $eb
 	ld [hli], a
@@ -5181,7 +5181,7 @@ Fishing_DrawComboText::
 	ld [hli], a
 	ret
 
-.else_5e71:
+.four_letters:
 	ld hl, wFishing_ComboText
 	ld a, $eb
 	ld [hli], a
@@ -5195,7 +5195,7 @@ Fishing_DrawComboText::
 	ld [hli], a
 	ret
 
-.else_5e81:
+.all_letters:
 	ld hl, wFishing_ComboText
 	ld a, $eb
 	ld [hli], a
@@ -5216,12 +5216,12 @@ Fishing_ComboTextTimer::
 	ret z
 	ld a, [wFishing_ComboTextTimer]
 	or a
-	jr z, .else
+	jr z, .time_up
 	dec a
 	ld [wFishing_ComboTextTimer], a
 	ret
 
-.else:
+.time_up:
 	xor a
 	ld [wFishing_ComboKind], a
 	call Fishing_DrawComboText
@@ -5231,22 +5231,22 @@ Fishing_ComboTextTimer::
 Fishing_IsPointInBox::
 	ld a, b
 	cp h
-	jr c, .else_5ead
+	jr c, .check_right
 	ret
 
-.else_5ead:
+.check_right:
 	ld a, h
 	cp c
-	jr c, .else_5eb2
+	jr c, .check_top
 	ret
 
-.else_5eb2:
+.check_top:
 	ld a, d
 	cp l
-	jr c, .done
+	jr c, .check_bottom
 	ret
 
-.done:
+.check_bottom:
 	ld a, l
 	cp e
 	ret
@@ -5269,15 +5269,15 @@ Fishing_StartHDMA::
 Fishing_PlayMeterSample::
 	ld a, [wFishing_SampleMeter]
 	or a
-	jr z, .else
+	jr z, .sample_due
 	dec a
 	ld [wFishing_SampleMeter], a
-	jr .continue
+	jr .drain_meter
 
-.else:
+.sample_due:
 	ldh a, [hFishing_SampleFrames]
 	or a
-	jr nz, .done_5f0c
+	jr nz, .done
 	ld c, $00
 	call Fishing_PlaySample
 	ld a, [wFishing_Meter]
@@ -5287,26 +5287,26 @@ Fishing_PlayMeterSample::
 	add hl, bc
 	ld a, [hl]
 	ld [wFishing_SampleMeter], a
-.continue:
+.drain_meter:
 	ld a, [wFishing_MeterTimer]
 	or a
 	ret z
 	ld a, [wFishing_MeterStart]
 	dec a
 	ld [wFishing_MeterStart], a
-	jr nz, .done_5f0c
+	jr nz, .done
 	ld a, [wFishing_LevelMeter]
 	ld [wFishing_MeterStart], a
 	ld a, [wFishing_Meter]
 	or a
-	jr z, .done_5f0e
+	jr z, .meter_empty
 	dec a
 	ld [wFishing_Meter], a
-.done_5f0c:
+.done:
 	or a
 	ret
 
-.done_5f0e:
+.meter_empty:
 	scf
 	ret
 
@@ -5314,34 +5314,34 @@ Fishing_PlayMeterSample::
 Fishing_CheckEnd::
 	ld a, [wFishing_EndState]
 	or a
-	jr z, .else_5f29
+	jr z, .still_fishing
 	ld a, [wFishing_EndState + 2]
 	or a
 	ret z
 	ld a, [wFishing_EndState + 3]
 	or a
-	jr z, .done_5f27
+	jr z, .game_over
 	dec a
 	ld [wFishing_EndState + 3], a
 	or a
 	ret
 
-.done_5f27:
+.game_over:
 	scf
 	ret
 
-.else_5f29:
+.still_fishing:
 	ld a, [wFishing_SampleMeter]
 	or a
-	jr z, .else_5f35
+	jr z, .sample_due
 	dec a
 	ld [wFishing_SampleMeter], a
-	jr .continue
+	jr .drain_meter
 
-.else_5f35:
+.sample_due:
 	ldh a, [hFishing_SampleFrames]
 	or a
-	jr nz, .done_5f6b
+	jr nz, .done
 	ld c, $00
 	call Fishing_PlaySample
 	ld a, [wFishing_Meter]
@@ -5351,26 +5351,26 @@ Fishing_CheckEnd::
 	add hl, bc
 	ld a, [hl]
 	ld [wFishing_SampleMeter], a
-.continue:
+.drain_meter:
 	ld a, [wFishing_MeterTimer]
 	or a
 	ret z
 	ld a, [wFishing_MeterStart]
 	dec a
 	ld [wFishing_MeterStart], a
-	jr nz, .done_5f6b
+	jr nz, .done
 	ld a, [wFishing_LevelMeter]
 	ld [wFishing_MeterStart], a
 	ld a, [wFishing_Meter]
 	or a
-	jr z, .done_5f6d
+	jr z, .meter_empty
 	dec a
 	ld [wFishing_Meter], a
-.done_5f6b:
+.done:
 	or a
 	ret
 
-.done_5f6d:
+.meter_empty:
 	ld a, $01
 	ld [wFishing_EndState], a
 	ret
@@ -5384,22 +5384,22 @@ FishingByteTable_5f73::
 Fishing_AnimateWater::
 	ld a, [wFishing_WaterAnim + 1]
 	or a
-	jr z, .else_5fa4
+	jr z, .step_anim_1
 	dec a
 	ld [wFishing_WaterAnim + 1], a
-	jr .continue_5fc5
+	jr .count_anim_2
 
-.else_5fa4:
+.step_anim_1:
 	ld a, $08
 	ld [wFishing_WaterAnim + 1], a
 	ld a, [wFishing_WaterAnim]
 	inc a
 	ld [wFishing_WaterAnim], a
 	cp $25
-	jr nz, .skip_5fb8
+	jr nz, .set_tiles_1
 	xor a
 	ld [wFishing_WaterAnim], a
-.skip_5fb8:
+.set_tiles_1:
 	ld c, a
 	ld b, $00
 	ld hl, $5f73
@@ -5407,46 +5407,46 @@ Fishing_AnimateWater::
 	ld a, [hl]
 	add a, $80
 	ld [wFishing_WaterAnim + 6], a
-.continue_5fc5:
+.count_anim_2:
 	ld a, [wFishing_WaterAnim + 3]
 	or a
-	jr z, .else_5fd1
+	jr z, .step_anim_2
 	dec a
 	ld [wFishing_WaterAnim + 3], a
-	jr .continue_5fea
+	jr .count_anim_3
 
-.else_5fd1:
+.step_anim_2:
 	ld a, $0c
 	ld [wFishing_WaterAnim + 3], a
 	ld a, [wFishing_WaterAnim + 2]
 	inc a
 	ld [wFishing_WaterAnim + 2], a
 	cp $03
-	jr nz, .skip_5fe5
+	jr nz, .set_tiles_2
 	xor a
 	ld [wFishing_WaterAnim + 2], a
-.skip_5fe5:
+.set_tiles_2:
 	add a, $90
 	ld [wFishing_WaterAnim + 7], a
-.continue_5fea:
+.count_anim_3:
 	ld a, [wFishing_WaterAnim + 5]
 	or a
-	jr z, .else_5ff5
+	jr z, .step_anim_3
 	dec a
 	ld [wFishing_WaterAnim + 5], a
 	ret
 
-.else_5ff5:
+.step_anim_3:
 	ld a, $0e
 	ld [wFishing_WaterAnim + 5], a
 	ld a, [wFishing_WaterAnim + 4]
 	inc a
 	ld [wFishing_WaterAnim + 4], a
 	cp $0c
-	jr nz, .done
+	jr nz, .set_tiles_3
 	xor a
 	ld [wFishing_WaterAnim + 4], a
-.done:
+.set_tiles_3:
 	add a, a
 	add a, $93
 	ld [wFishing_WaterAnim + 8], a
@@ -5483,24 +5483,24 @@ Fishing_BlinkMessage::
 	ret z
 	ld a, [wFishing_MessageTimers + 2]
 	or a
-	jr z, .else_6044
+	jr z, .blink
 	dec a
 	ld [wFishing_MessageTimers + 2], a
 	ret
 
-.else_6044:
+.blink:
 	ld a, $0f
 	ld [wFishing_MessageTimers + 2], a
 	ld a, [wFishing_MessageTimers + 1]
 	or a
-	jr z, .else_6076
+	jr z, .stop_blinking
 	dec a
 	ld [wFishing_MessageTimers + 1], a
 	ld a, [wFishing_MessageTimers + 3]
 	xor $01
 	ld [wFishing_MessageTimers + 3], a
 	or a
-	jr z, .done
+	jr z, .first_text
 	ld bc, wFishing_MessageTiles + 4
 	ld a, c
 	ld [wFishing_MessagePointer], a
@@ -5508,7 +5508,7 @@ Fishing_BlinkMessage::
 	ld [wFishing_MessagePointer + 1], a
 	ret
 
-.done:
+.first_text:
 	ld bc, wFishing_MessageTiles
 	ld a, c
 	ld [wFishing_MessagePointer], a
@@ -5516,7 +5516,7 @@ Fishing_BlinkMessage::
 	ld [wFishing_MessagePointer + 1], a
 	ret
 
-.else_6076:
+.stop_blinking:
 	xor a
 	ld [wFishing_MessageTimers], a
 	ld bc, wFishing_MessageTiles
@@ -5531,9 +5531,9 @@ Fishing_FadeIn::
 	ld hl, $00ff
 	ld a, e
 	cp $00
-	jr z, .skip
+	jr z, .fade
 	ld hl, $ff00
-.skip:
+.fade:
 	ld b, $0f
 	ld c, $01
 	ld de, wFishing_BGPalettes
@@ -5545,9 +5545,9 @@ Fishing_FadeOut::
 	ld hl, $00ff
 	ld a, e
 	cp $00
-	jr z, .skip
+	jr z, .fade
 	ld hl, $ff00
-.skip:
+.fade:
 	ld b, $0f
 	ld c, $01
 	call Fishing_FadeAllPalettes
@@ -5559,10 +5559,10 @@ Fishing_ClearRestOfOAM::
 	sub l
 	ld b, a
 	xor a
-.loop:
+.fill:
 	ld [hli], a
 	dec b
-	jr nz, .loop
+	jr nz, .fill
 	ret
 
 
@@ -5760,13 +5760,13 @@ Fishing_FindButton::
 	ld c, a
 	and b
 	cp c
-	jr z, .done
+	jr z, .found
 	dec d
 	jr nz, Fishing_FindButton
 	or a
 	ret
 
-.done:
+.found:
 	scf
 	ret
 
@@ -5778,7 +5778,7 @@ Fishing_SetDoubleSpeed::
 	push af
 	ld hl, rKEY1
 	bit 7, [hl]
-	jr nz, .done
+	jr nz, .restore_interrupts
 	set 0, [hl]
 	xor a
 	ldh [rIF], a
@@ -5786,7 +5786,7 @@ Fishing_SetDoubleSpeed::
 	ld a, $30
 	ldh [rP1], a
 	stop
-.done:
+.restore_interrupts:
 	pop af
 	ldh [rIE], a
 	xor a
@@ -5827,12 +5827,12 @@ Fishing_InitLCD::
 	ld c, $80
 	ld b, $0a
 	ld hl, $626c
-.loop:
+.copy:
 	ld a, [hli]
 	ldh [c], a
 	inc c
 	dec b
-	jr nz, .loop
+	jr nz, .copy
 	xor a
 	ldh [hFishing_VBlankDone], a
 	ret
@@ -5841,13 +5841,13 @@ Fishing_InitLCD::
 Fishing_ClearWRAM::
 	ld de, $0000
 	ld hl, wFishing_OAMBuffer
-.loop:
+.clear:
 	xor a
 	ld [hli], a
 	dec de
 	ld a, d
 	or e
-	jr nz, .loop
+	jr nz, .clear
 	ret
 
 
@@ -5857,19 +5857,19 @@ Fishing_ClearVRAM::
 	ldh [rVBK], a
 	ld hl, $8000
 	xor a
-.loop_623b:
+.clear_bank_0:
 	ld [hli], a
 	bit 5, h
-	jr z, .loop_623b
+	jr z, .clear_bank_0
 	ld a, $01
 	ldh [hFishing_VRAMBank], a
 	ldh [rVBK], a
 	ld hl, $8000
 	xor a
-.loop_624a:
+.clear_bank_1:
 	ld [hli], a
 	bit 5, h
-	jr z, .loop_624a
+	jr z, .clear_bank_1
 	ld a, $00
 	ldh [hFishing_VRAMBank], a
 	ldh [rVBK], a
@@ -5880,10 +5880,10 @@ Fishing_ClearHRAM::
 	ld hl, _HRAM
 	ld b, $71
 	xor a
-.loop:
+.fill:
 	ld [hli], a
 	dec b
-	jr nz, .loop
+	jr nz, .fill
 	ret
 
 
@@ -5891,10 +5891,10 @@ Fishing_ClearOAMBuffer::
 	ld hl, wFishing_OAMBuffer
 	ld d, $a0
 	xor a
-.loop:
+.fill:
 	ld [hli], a
 	dec d
-	jr nz, .loop
+	jr nz, .fill
 	ret
 
 
@@ -5902,61 +5902,61 @@ Fishing_OAMDMA_Code::
 	ld a, $c8
 	ldh [rDMA], a
 	ld a, $28
-.loop:
+.delay:
 	dec a
-	jr nz, .loop
+	jr nz, .delay
 	ret
 
 
 Fishing_HighestBitMask::
 	bit 7, b
-	jr nz, .done_6299
+	jr nz, .bit_7
 	bit 6, b
-	jr nz, .done_629c
+	jr nz, .bit_6
 	bit 5, b
-	jr nz, .done_629f
+	jr nz, .bit_5
 	bit 4, b
-	jr nz, .done_62a2
+	jr nz, .bit_4
 	bit 3, b
-	jr nz, .done_62a5
+	jr nz, .bit_3
 	bit 2, b
-	jr nz, .done_62a8
+	jr nz, .bit_2
 	bit 1, b
-	jr nz, .done_62ab
+	jr nz, .bit_1
 	bit 0, b
-	jr nz, .done_62ae
+	jr nz, .bit_0
 	ld c, $00
 	ret
 
-.done_6299:
+.bit_7:
 	ld c, $ff
 	ret
 
-.done_629c:
+.bit_6:
 	ld c, $7f
 	ret
 
-.done_629f:
+.bit_5:
 	ld c, $3f
 	ret
 
-.done_62a2:
+.bit_4:
 	ld c, $1f
 	ret
 
-.done_62a5:
+.bit_3:
 	ld c, $0f
 	ret
 
-.done_62a8:
+.bit_2:
 	ld c, $07
 	ret
 
-.done_62ab:
+.bit_1:
 	ld c, $03
 	ret
 
-.done_62ae:
+.bit_0:
 	ld c, $01
 	ret
 
@@ -5964,13 +5964,13 @@ Fishing_HighestBitMask::
 Fishing_RangeMask16::
 	ld a, b
 	or a
-	jr z, .else
+	jr z, .low_byte_only
 	call Fishing_HighestBitMask
 	ld b, c
 	ld c, $ff
 	ret
 
-.else:
+.low_byte_only:
 	ld b, c
 	call Fishing_HighestBitMask
 	ld b, $00
@@ -5980,20 +5980,20 @@ Fishing_RangeMask16::
 Fishing_InitRandomFromDIV::
 	push hl
 	push bc
-.loop_62c5:
+.copy:
 	ld a, [de]
 	ld [hli], a
 	inc de
 	dec bc
 	ld a, b
 	or c
-	jr nz, .loop_62c5
+	jr nz, .copy
 	pop bc
 	call Fishing_RandomSeedFromDIV
 	ld e, l
 	ld d, h
 	pop hl
-.loop_62d4:
+.mix_seed:
 	ld a, [de]
 	xor [hl]
 	ld [hli], a
@@ -6001,7 +6001,7 @@ Fishing_InitRandomFromDIV::
 	dec bc
 	ld a, b
 	or c
-	jr nz, .loop_62d4
+	jr nz, .mix_seed
 	ld a, $00
 	ld [wFishing_RandomState], a
 	ld a, $85
@@ -6012,21 +6012,21 @@ Fishing_InitRandomFromDIV::
 Fishing_InitRandom::
 	push hl
 	push bc
-.loop_62ea:
+.copy:
 	ld a, [de]
 	ld [hli], a
 	inc de
 	dec bc
 	ld a, b
 	or c
-	jr nz, .loop_62ea
+	jr nz, .copy
 	ldh a, [hFishing_Scratch]
 	ld e, a
 	ldh a, [hFishing_Scratch + 1]
 	ld d, a
 	pop bc
 	pop hl
-.loop_62fa:
+.mix_seed:
 	ld a, [de]
 	xor [hl]
 	ld [hli], a
@@ -6034,7 +6034,7 @@ Fishing_InitRandom::
 	dec bc
 	ld a, b
 	or c
-	jr nz, .loop_62fa
+	jr nz, .mix_seed
 	ld a, $00
 	ld [wFishing_RandomState], a
 	ld a, $85
@@ -6157,7 +6157,7 @@ Fishing_RandomRange::
 	ld b, a
 	call Fishing_HighestBitMask
 	ld l, c
-.loop:
+.try_again:
 	push hl
 	ld bc, wFishing_RandomState
 	ld de, wFishing_RandomState + 1
@@ -6167,24 +6167,24 @@ Fishing_RandomRange::
 	ld a, e
 	and l
 	cp h
-	jr c, .done
-	jr z, .done
+	jr c, .in_range
+	jr z, .in_range
 	ld a, d
 	and l
 	cp h
-	jr c, .done
-	jr z, .done
+	jr c, .in_range
+	jr z, .in_range
 	ld a, c
 	and l
 	cp h
-	jr c, .done
-	jr z, .done
+	jr c, .in_range
+	jr z, .in_range
 	ld a, b
 	and l
 	cp h
-	jr c, .done
-	jr nz, .loop
-.done:
+	jr c, .in_range
+	jr nz, .try_again
+.in_range:
 	pop bc
 	add a, b
 	ld b, a
@@ -6204,7 +6204,7 @@ Fishing_RandomRange16::
 	call Fishing_RangeMask16
 	ld e, c
 	ld d, b
-.loop:
+.try_again:
 	push de
 	push hl
 	ld bc, wFishing_RandomState
@@ -6224,9 +6224,9 @@ Fishing_RandomRange16::
 	ld e, l
 	call Fishing_SignedDifference2
 	pop de
-	jr c, .done
-	jr nz, .loop
-.done:
+	jr c, .in_range
+	jr nz, .try_again
+.in_range:
 	ld l, c
 	ld h, b
 	pop bc
@@ -6261,7 +6261,7 @@ Fishing_MultiplySigned::
 	ld a, b
 	and $80
 	ld h, a
-	jr z, .continue_6430
+	jr z, .check_de_sign
 	ld a, c
 	cpl
 	add a, $01
@@ -6270,11 +6270,11 @@ Fishing_MultiplySigned::
 	cpl
 	adc a, $00
 	ld b, a
-.continue_6430:
+.check_de_sign:
 	ld a, d
 	and $80
 	ld l, a
-	jr z, .continue_6440
+	jr z, .store_sign
 	ld a, e
 	cpl
 	add a, $01
@@ -6283,7 +6283,7 @@ Fishing_MultiplySigned::
 	cpl
 	adc a, $00
 	ld d, a
-.continue_6440:
+.store_sign:
 	ld a, h
 	xor l
 	ld [wFishing_ProductSign], a
@@ -6292,12 +6292,12 @@ Fishing_MultiplySigned::
 	ld a, e
 	ld [wFishing_Multiplier], a
 	ld de, $0000
-.loop:
+.next_bit:
 	ld hl, wFishing_Multiplier + 1
 	srl [hl]
 	dec l
 	rr [hl]
-	jr nc, .continue_6469
+	jr nc, .check_rest
 	ld hl, wFishing_Product
 	ld a, c
 	add a, [hl]
@@ -6311,18 +6311,18 @@ Fishing_MultiplySigned::
 	ld a, d
 	adc a, [hl]
 	ld [hl], a
-.continue_6469:
+.check_rest:
 	ld hl, wFishing_Multiplier
 	ld a, [hli]
 	or [hl]
-	jr z, .else
+	jr z, .apply_sign
 	sla c
 	rl b
 	rl e
 	rl d
-	jr .loop
+	jr .next_bit
 
-.else:
+.apply_sign:
 	ld a, [wFishing_ProductSign]
 	and $80
 	ret z
@@ -6358,12 +6358,12 @@ Fishing_Multiply16::
 	ld a, e
 	ld [wFishing_Multiplier], a
 	ld de, $0000
-.loop:
+.next_bit:
 	ld hl, wFishing_Multiplier + 1
 	srl [hl]
 	dec l
 	rr [hl]
-	jr nc, .continue
+	jr nc, .check_rest
 	ld hl, wFishing_Product
 	ld a, c
 	add a, [hl]
@@ -6377,7 +6377,7 @@ Fishing_Multiply16::
 	ld a, d
 	adc a, [hl]
 	ld [hl], a
-.continue:
+.check_rest:
 	ld hl, wFishing_Multiplier
 	ld a, [hli]
 	or [hl]
@@ -6386,7 +6386,7 @@ Fishing_Multiply16::
 	rl b
 	rl e
 	rl d
-	jr .loop
+	jr .next_bit
 
 
 Fishing_Multiply8::
@@ -6394,51 +6394,51 @@ Fishing_Multiply8::
 	ld h, b
 	ld l, b
 	srl a
-	jr nc, .skip_64dd
+	jr nc, .bit_0_done
 	add hl, bc
-.skip_64dd:
+.bit_0_done:
 	ret z
 	sla c
 	rl b
 	srl a
-	jr nc, .skip_64e7
+	jr nc, .bit_1_done
 	add hl, bc
-.skip_64e7:
+.bit_1_done:
 	ret z
 	sla c
 	rl b
 	srl a
-	jr nc, .skip_64f1
+	jr nc, .bit_2_done
 	add hl, bc
-.skip_64f1:
+.bit_2_done:
 	ret z
 	sla c
 	rl b
 	srl a
-	jr nc, .skip_64fb
+	jr nc, .bit_3_done
 	add hl, bc
-.skip_64fb:
+.bit_3_done:
 	ret z
 	sla c
 	rl b
 	srl a
-	jr nc, .skip_6505
+	jr nc, .bit_4_done
 	add hl, bc
-.skip_6505:
+.bit_4_done:
 	ret z
 	sla c
 	rl b
 	srl a
-	jr nc, .skip_650f
+	jr nc, .bit_5_done
 	add hl, bc
-.skip_650f:
+.bit_5_done:
 	ret z
 	sla c
 	rl b
 	srl a
-	jr nc, .skip_6519
+	jr nc, .bit_6_done
 	add hl, bc
-.skip_6519:
+.bit_6_done:
 	ret z
 	sla c
 	rl b
@@ -6453,51 +6453,51 @@ Fishing_Divide::
 	rl c
 	rla
 	sub b
-	jr nc, .skip_652b
+	jr nc, .bit_7_done
 	add a, b
-.skip_652b:
+.bit_7_done:
 	rl c
 	rla
 	sub b
-	jr nc, .skip_6532
+	jr nc, .bit_6_done
 	add a, b
-.skip_6532:
+.bit_6_done:
 	rl c
 	rla
 	sub b
-	jr nc, .skip_6539
+	jr nc, .bit_5_done
 	add a, b
-.skip_6539:
+.bit_5_done:
 	rl c
 	rla
 	sub b
-	jr nc, .skip_6540
+	jr nc, .bit_4_done
 	add a, b
-.skip_6540:
+.bit_4_done:
 	rl c
 	rla
 	sub b
-	jr nc, .skip_6547
+	jr nc, .bit_3_done
 	add a, b
-.skip_6547:
+.bit_3_done:
 	rl c
 	rla
 	sub b
-	jr nc, .skip_654e
+	jr nc, .bit_2_done
 	add a, b
-.skip_654e:
+.bit_2_done:
 	rl c
 	rla
 	sub b
-	jr nc, .skip_6555
+	jr nc, .bit_1_done
 	add a, b
-.skip_6555:
+.bit_1_done:
 	rl c
 	rla
 	sub b
-	jr nc, .done
+	jr nc, .return_result
 	add a, b
-.done:
+.return_result:
 	ld b, a
 	ld a, c
 	rla
@@ -6510,27 +6510,27 @@ Fishing_IsWithin::
 	sub d
 	ret z
 	bit 7, a
-	jr z, .else
+	jr z, .above
 	cpl
 	inc a
 	ld b, a
 	cp c
-	jr c, .done_6570
+	jr c, .within_below
 	scf
 	ret
 
-.done_6570:
+.within_below:
 	xor a
 	scf
 	ret
 
-.else:
+.above:
 	ld b, a
 	cp c
-	jr c, .done_6578
+	jr c, .within_above
 	ret
 
-.done_6578:
+.within_above:
 	xor a
 	ret
 
@@ -6540,11 +6540,11 @@ Fishing_IsBelow::
 	sub d
 	ret z
 	bit 7, a
-	jr z, .done
+	jr z, .not_below
 	scf
 	ret
 
-.done:
+.not_below:
 	or a
 	ret
 
@@ -6599,7 +6599,7 @@ Fishing_SubDEFromBC::
 Fishing_LoadPalette::
 	ld a, e
 	cp $01
-	jr z, .else
+	jr z, .bg_palette
 	ld a, $80
 	sla d
 	sla d
@@ -6624,7 +6624,7 @@ Fishing_LoadPalette::
 	ldh [rOCPD], a
 	ret
 
-.else:
+.bg_palette:
 	ld a, $80
 	sla d
 	sla d
@@ -7056,11 +7056,11 @@ Fishing_UploadOBJPalettes::
 	ldh [rOCPS], a
 	ld d, $40
 	ld c, $6b
-.loop:
+.copy:
 	ld a, [hli]
 	ldh [c], a
 	dec d
-	jr nz, .loop
+	jr nz, .copy
 	ret
 
 
@@ -7071,11 +7071,11 @@ Fishing_UploadOBJPalettesN::
 	sla d
 	sla d
 	ld c, $6b
-.loop:
+.copy:
 	ld a, [hli]
 	ldh [c], a
 	dec d
-	jr nz, .loop
+	jr nz, .copy
 	ret
 
 
@@ -7086,11 +7086,11 @@ Fishing_UploadBGPalettesN::
 	sla d
 	sla d
 	ld c, $69
-.loop:
+.copy:
 	ld a, [hli]
 	ldh [c], a
 	dec d
-	jr nz, .loop
+	jr nz, .copy
 	ret
 
 
@@ -7102,29 +7102,29 @@ Fishing_MultiplyFade::
 	rla
 	rla
 	rla
-	jr nc, .skip_67c0
+	jr nc, .bit_4_done
 	add hl, bc
-.skip_67c0:
+.bit_4_done:
 	add hl, hl
 	rla
-	jr nc, .skip_67c5
+	jr nc, .bit_3_done
 	add hl, bc
-.skip_67c5:
+.bit_3_done:
 	add hl, hl
 	rla
-	jr nc, .skip_67ca
+	jr nc, .bit_2_done
 	add hl, bc
-.skip_67ca:
+.bit_2_done:
 	add hl, hl
 	rla
-	jr nc, .skip_67cf
+	jr nc, .bit_1_done
 	add hl, bc
-.skip_67cf:
+.bit_1_done:
 	add hl, hl
 	rla
-	jr nc, .done
+	jr nc, .round
 	add hl, bc
-.done:
+.round:
 	ld c, $80
 	add hl, bc
 	ret
@@ -7132,9 +7132,9 @@ Fishing_MultiplyFade::
 
 Fishing_ScalePalettes::
 	ldh [hFishing_Scratch], a
-.loop_67da:
+.next_palette:
 	ld c, $04
-.loop_67dc:
+.next_colour:
 	push bc
 	push hl
 	ldh a, [hFishing_Scratch]
@@ -7183,16 +7183,16 @@ Fishing_ScalePalettes::
 	inc l
 	pop bc
 	dec c
-	jp nz, .loop_67dc
+	jp nz, .next_colour
 	dec b
-	jp nz, .loop_67da
+	jp nz, .next_palette
 	ret
 
 
 Fishing_UnpackPalettes::
 	sla b
 	sla b
-.loop:
+.next_colour:
 	push bc
 	ld a, [de]
 	ld c, a
@@ -7231,14 +7231,14 @@ Fishing_UnpackPalettes::
 	pop de
 	pop bc
 	dec b
-	jr nz, .loop
+	jr nz, .next_colour
 	ret
 
 
 Fishing_FadePalettes::
 	ld a, c
 	or a
-	jr z, .continue_6870
+	jr z, .check_direction
 	push bc
 	push hl
 	ld b, $08
@@ -7246,36 +7246,36 @@ Fishing_FadePalettes::
 	call Fishing_UnpackPalettes
 	pop hl
 	pop bc
-.continue_6870:
+.check_direction:
 	ld a, h
 	cp l
-	jr c, .skip
+	jr c, .store_levels
 	set 7, b
-.skip:
+.store_levels:
 	ld a, l
 	ldh [hFishing_Scratch + 3], a
 	ld c, h
-.loop_687a:
+.next_step:
 	bit 7, b
-	jr z, .else_688c
+	jr z, .brighter
 	ld d, b
 	res 7, d
 	ld a, c
 	sub d
-	jr c, .else_68bd
+	jr c, .last_step
 	cp l
-	jr c, .else_68bd
-	jr z, .else_68bd
-	jr .continue_6895
+	jr c, .last_step
+	jr z, .last_step
+	jr .show_step
 
-.else_688c:
+.brighter:
 	ld a, c
 	add a, b
-	jr c, .else_68bd
+	jr c, .last_step
 	cp l
-	jr z, .else_68bd
-	jr nc, .else_68bd
-.continue_6895:
+	jr z, .last_step
+	jr nc, .last_step
+.show_step:
 	ld c, a
 	push bc
 	push hl
@@ -7285,24 +7285,24 @@ Fishing_FadePalettes::
 	call Fishing_ScalePalettes
 	push bc
 	ld c, $41
-.loop_68a6:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_68a6
-.loop_68ac:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_68ac
+	jr nz, .wait_vblank
 	pop bc
 	ld hl, wFishing_BGPalettes
 	call Fishing_UploadBGPalettes
 	pop hl
 	pop bc
-	jr .loop_687a
+	jr .next_step
 
-.else_68bd:
+.last_step:
 	ldh a, [hFishing_Scratch + 3]
 	ld b, $08
 	ld de, wFishing_BGRGB
@@ -7310,16 +7310,16 @@ Fishing_FadePalettes::
 	call Fishing_ScalePalettes
 	push bc
 	ld c, $41
-.loop_68cd:
+.wait_not_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_68cd
-.loop_68d3:
+	jr z, .wait_not_vblank_2
+.wait_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_68d3
+	jr nz, .wait_vblank_2
 	pop bc
 	ld hl, wFishing_BGPalettes
 	call Fishing_UploadBGPalettes
@@ -7329,7 +7329,7 @@ Fishing_FadePalettes::
 Fishing_FadeAllPalettes::
 	ld a, c
 	or a
-	jr z, .continue_68ff
+	jr z, .check_direction
 	push bc
 	push hl
 	ld b, $08
@@ -7342,36 +7342,36 @@ Fishing_FadeAllPalettes::
 	call Fishing_UnpackPalettes
 	pop hl
 	pop bc
-.continue_68ff:
+.check_direction:
 	ld a, h
 	cp l
-	jr c, .skip
+	jr c, .store_levels
 	set 7, b
-.skip:
+.store_levels:
 	ld a, l
 	ldh [hFishing_Scratch + 3], a
 	ld c, h
-.loop_6909:
+.next_step:
 	bit 7, b
-	jr z, .else_691b
+	jr z, .brighter
 	ld d, b
 	res 7, d
 	ld a, c
 	sub d
-	jr c, .else_695f
+	jr c, .last_step
 	cp l
-	jr c, .else_695f
-	jr z, .else_695f
-	jr .continue_6924
+	jr c, .last_step
+	jr z, .last_step
+	jr .show_step
 
-.else_691b:
+.brighter:
 	ld a, c
 	add a, b
-	jr c, .else_695f
+	jr c, .last_step
 	cp l
-	jr z, .else_695f
-	jr nc, .else_695f
-.continue_6924:
+	jr z, .last_step
+	jr nc, .last_step
+.show_step:
 	ld c, a
 	push bc
 	push hl
@@ -7387,16 +7387,16 @@ Fishing_FadeAllPalettes::
 	call Fishing_ScalePalettes
 	push bc
 	ld c, $41
-.loop_6942:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_6942
-.loop_6948:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_6948
+	jr nz, .wait_vblank
 	pop bc
 	ld hl, wFishing_BGPalettes
 	call Fishing_UploadBGPalettes
@@ -7404,9 +7404,9 @@ Fishing_FadeAllPalettes::
 	call Fishing_UploadOBJPalettes
 	pop hl
 	pop bc
-	jr .loop_6909
+	jr .next_step
 
-.else_695f:
+.last_step:
 	ldh a, [hFishing_Scratch + 3]
 	ld b, $08
 	ld de, wFishing_BGRGB
@@ -7419,16 +7419,16 @@ Fishing_FadeAllPalettes::
 	call Fishing_ScalePalettes
 	push bc
 	ld c, $41
-.loop_697c:
+.wait_not_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_697c
-.loop_6982:
+	jr z, .wait_not_vblank_2
+.wait_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_6982
+	jr nz, .wait_vblank_2
 	pop bc
 	ld hl, wFishing_BGPalettes
 	call Fishing_UploadBGPalettes
@@ -7447,7 +7447,7 @@ Fishing_SubClamped::
 	ld d, a
 	ld a, b
 	cp d
-	jr c, .done
+	jr c, .below_limit
 	pop de
 	ld [de], a
 	ld [hld], a
@@ -7456,7 +7456,7 @@ Fishing_SubClamped::
 	or a
 	ret
 
-.done:
+.below_limit:
 	pop bc
 	scf
 	ret
@@ -7470,7 +7470,7 @@ Fishing_AddClamped::
 	call Fishing_AddDEToBC
 	ldh a, [hFishing_Scratch]
 	cp b
-	jr c, .done
+	jr c, .above_limit
 	ld a, b
 	pop de
 	ld [de], a
@@ -7480,7 +7480,7 @@ Fishing_AddClamped::
 	or a
 	ret
 
-.done:
+.above_limit:
 	pop bc
 	scf
 	ret
@@ -7497,14 +7497,14 @@ Fishing_AnimTimer::
 	ld a, [hl]
 	inc a
 	cp c
-	jr z, .done
-	jr c, .done
+	jr z, .store_count
+	jr c, .store_count
 	xor a
 	ld [hl], a
 	scf
 	ret
 
-.done:
+.store_count:
 	ld [hl], a
 	or a
 	ret
@@ -7567,7 +7567,7 @@ Fishing_Animate::
 	ld a, [hl]
 	pop hl
 	or a
-	jr z, .continue
+	jr z, .count_up
 	ld de, $0000
 	push hl
 	add hl, de
@@ -7580,7 +7580,7 @@ Fishing_Animate::
 	pop hl
 	cp b
 	ret z
-.continue:
+.count_up:
 	ld de, $0002
 	push hl
 	add hl, de
@@ -7592,9 +7592,9 @@ Fishing_Animate::
 	ld a, [hl]
 	inc a
 	cp b
-	jr c, .skip
+	jr c, .store_count
 	xor a
-.skip:
+.store_count:
 	ld [hl], a
 	or a
 	pop hl
@@ -7625,20 +7625,20 @@ Fishing_DrawPauseWindow::
 	ld hl, $fe00
 	push bc
 	ld c, $41
-.loop_6b5e:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_6b5e
-.loop_6b64:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_6b64
+	jr nz, .wait_vblank
 	pop bc
 	ld a, b
 	or a
-	jr z, .else
+	jr z, .draw_paused
 	ld a, l
 	ldh [hFishing_Scratch + 2], a
 	ld a, h
@@ -7647,7 +7647,7 @@ Fishing_DrawPauseWindow::
 	call Fishing_DrawPauseText
 	ret
 
-.else:
+.draw_paused:
 	push hl
 	ld a, [wFishing_PauseWindow + $0a]
 	ld b, a
@@ -7658,7 +7658,7 @@ Fishing_DrawPauseWindow::
 	ld e, a
 	ld a, [wFishing_PauseTextInfo]
 	ldh [hFishing_Scratch + 5], a
-.loop_6b90:
+.next_sprite:
 	ld [hl], c
 	inc l
 	ld a, b
@@ -7675,20 +7675,20 @@ Fishing_DrawPauseWindow::
 	ldh a, [hFishing_Scratch + 5]
 	dec a
 	ldh [hFishing_Scratch + 5], a
-	jr nz, .loop_6b90
+	jr nz, .next_sprite
 	pop hl
 	inc l
 	inc l
 	ld bc, wFishing_PauseText
 	ld de, $0004
-.loop_6bae:
+.next_letter:
 	ld a, [bc]
 	or a
 	ret z
 	ld [hl], a
 	add hl, de
 	inc bc
-	jr .loop_6bae
+	jr .next_letter
 
 
 Fishing_DrawPauseText::
@@ -7696,44 +7696,44 @@ Fishing_DrawPauseText::
 	push hl
 	push bc
 	ld c, $41
-.loop_6bbb:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_6bbb
-.loop_6bc1:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_6bc1
+	jr nz, .wait_vblank
 	pop bc
 	ld b, $00
 	ld a, $a0
-.loop_6bcc:
+.clear_sprites:
 	ld [hl], b
 	inc l
 	cp l
-	jr nz, .loop_6bcc
+	jr nz, .clear_sprites
 	pop hl
 	pop bc
 	ld a, c
 	or a
-	jr z, .else_6be3
+	jr z, .first_line_selected
 	ld a, [wFishing_PauseTextPos]
 	ldh [hFishing_Scratch], a
 	ld a, [wFishing_PauseTextPos + 1]
 	ldh [hFishing_Scratch + 1], a
-	jr .continue
+	jr .check_page
 
-.else_6be3:
+.first_line_selected:
 	ld a, [wFishing_PauseTextPos + 1]
 	ldh [hFishing_Scratch], a
 	ld a, [wFishing_PauseTextPos]
 	ldh [hFishing_Scratch + 1], a
-.continue:
+.check_page:
 	ld a, b
 	or a
-	jp nz, .else_6c67
+	jp nz, .confirm_page
 	push hl
 	ld a, [wFishing_PauseWindow]
 	ld b, a
@@ -7744,7 +7744,7 @@ Fishing_DrawPauseText::
 	ld e, a
 	ld a, [wFishing_PauseTextInfo + 1]
 	ldh [hFishing_Scratch + 5], a
-.loop_6c05:
+.next_continue_sprite:
 	ld [hl], c
 	inc l
 	ld a, b
@@ -7761,22 +7761,22 @@ Fishing_DrawPauseText::
 	ldh a, [hFishing_Scratch + 5]
 	dec a
 	ldh [hFishing_Scratch + 5], a
-	jr nz, .loop_6c05
+	jr nz, .next_continue_sprite
 	pop hl
 	inc l
 	inc l
 	ld bc, wFishing_PauseText + $0b
 	ld de, $0004
-.loop_6c23:
+.next_continue_letter:
 	ld a, [bc]
 	or a
-	jr z, .else_6c2c
+	jr z, .draw_quit
 	ld [hl], a
 	add hl, de
 	inc bc
-	jr .loop_6c23
+	jr .next_continue_letter
 
-.else_6c2c:
+.draw_quit:
 	dec l
 	dec l
 	push hl
@@ -7789,7 +7789,7 @@ Fishing_DrawPauseText::
 	ld e, a
 	ld a, [wFishing_PauseTextInfo + 2]
 	ldh [hFishing_Scratch + 5], a
-.loop_6c41:
+.next_quit_sprite:
 	ld [hl], c
 	inc l
 	ld a, b
@@ -7806,22 +7806,22 @@ Fishing_DrawPauseText::
 	ldh a, [hFishing_Scratch + 5]
 	dec a
 	ldh [hFishing_Scratch + 5], a
-	jr nz, .loop_6c41
+	jr nz, .next_quit_sprite
 	pop hl
 	inc l
 	inc l
 	ld bc, wFishing_PauseText + $16
 	ld de, $0004
-.loop_6c5f:
+.next_quit_letter:
 	ld a, [bc]
 	or a
 	ret z
 	ld [hl], a
 	add hl, de
 	inc bc
-	jr .loop_6c5f
+	jr .next_quit_letter
 
-.else_6c67:
+.confirm_page:
 	push hl
 	ld a, [wFishing_PauseWindow + 4]
 	ld b, a
@@ -7832,7 +7832,7 @@ Fishing_DrawPauseText::
 	ld e, a
 	ld a, [wFishing_PauseTextInfo + 5]
 	ldh [hFishing_Scratch + 5], a
-.loop_6c7b:
+.next_question_sprite:
 	ld [hl], c
 	inc l
 	ld a, b
@@ -7849,22 +7849,22 @@ Fishing_DrawPauseText::
 	ldh a, [hFishing_Scratch + 5]
 	dec a
 	ldh [hFishing_Scratch + 5], a
-	jr nz, .loop_6c7b
+	jr nz, .next_question_sprite
 	pop hl
 	inc l
 	inc l
 	ld bc, wFishing_PauseText + $37
 	ld de, $0004
-.loop_6c99:
+.next_question_letter:
 	ld a, [bc]
 	or a
-	jr z, .else_6ca2
+	jr z, .draw_yes
 	ld [hl], a
 	add hl, de
 	inc bc
-	jr .loop_6c99
+	jr .next_question_letter
 
-.else_6ca2:
+.draw_yes:
 	dec l
 	dec l
 	push hl
@@ -7877,7 +7877,7 @@ Fishing_DrawPauseText::
 	ld e, a
 	ld a, [wFishing_PauseTextInfo + 3]
 	ldh [hFishing_Scratch + 5], a
-.loop_6cb7:
+.next_yes_sprite:
 	ld [hl], c
 	inc l
 	ld a, b
@@ -7894,22 +7894,22 @@ Fishing_DrawPauseText::
 	ldh a, [hFishing_Scratch + 5]
 	dec a
 	ldh [hFishing_Scratch + 5], a
-	jr nz, .loop_6cb7
+	jr nz, .next_yes_sprite
 	pop hl
 	inc l
 	inc l
 	ld bc, wFishing_PauseText + $21
 	ld de, $0004
-.loop_6cd5:
+.next_yes_letter:
 	ld a, [bc]
 	or a
-	jr z, .else_6cde
+	jr z, .draw_no
 	ld [hl], a
 	add hl, de
 	inc bc
-	jr .loop_6cd5
+	jr .next_yes_letter
 
-.else_6cde:
+.draw_no:
 	dec l
 	dec l
 	push hl
@@ -7922,7 +7922,7 @@ Fishing_DrawPauseText::
 	ld e, a
 	ld a, [wFishing_PauseTextInfo + 4]
 	ldh [hFishing_Scratch + 5], a
-.loop_6cf3:
+.next_no_sprite:
 	ld [hl], c
 	inc l
 	ld a, b
@@ -7939,40 +7939,40 @@ Fishing_DrawPauseText::
 	ldh a, [hFishing_Scratch + 5]
 	dec a
 	ldh [hFishing_Scratch + 5], a
-	jr nz, .loop_6cf3
+	jr nz, .next_no_sprite
 	pop hl
 	inc l
 	inc l
 	ld bc, wFishing_PauseText + $2c
 	ld de, $0004
-.loop_6d11:
+.next_no_letter:
 	ld a, [bc]
 	or a
 	ret z
 	ld [hl], a
 	add hl, de
 	inc bc
-	jr .loop_6d11
+	jr .next_no_letter
 
 
 Fishing_LinkDrawPauseWindow::
 	ld hl, $fe00
 	push bc
 	ld c, $41
-.loop_6d1f:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_6d1f
-.loop_6d25:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_6d25
+	jr nz, .wait_vblank
 	pop bc
 	ld a, b
 	or a
-	jr z, .else
+	jr z, .draw_paused
 	ld a, l
 	ldh [hFishing_Scratch + 2], a
 	ld a, h
@@ -7981,7 +7981,7 @@ Fishing_LinkDrawPauseWindow::
 	call Fishing_LinkDrawPauseText
 	ret
 
-.else:
+.draw_paused:
 	push hl
 	ld a, [wFishing_PauseWindow + $0a]
 	ld b, a
@@ -7992,7 +7992,7 @@ Fishing_LinkDrawPauseWindow::
 	ld e, a
 	ld a, [wFishing_PauseTextInfo]
 	ldh [hFishing_Scratch + 5], a
-.loop_6d51:
+.next_sprite:
 	ld [hl], c
 	inc l
 	ld a, b
@@ -8009,20 +8009,20 @@ Fishing_LinkDrawPauseWindow::
 	ldh a, [hFishing_Scratch + 5]
 	dec a
 	ldh [hFishing_Scratch + 5], a
-	jr nz, .loop_6d51
+	jr nz, .next_sprite
 	pop hl
 	inc l
 	inc l
 	ld bc, wFishing_PauseText
 	ld de, $0004
-.loop_6d6f:
+.next_letter:
 	ld a, [bc]
 	or a
 	ret z
 	ld [hl], a
 	add hl, de
 	inc bc
-	jr .loop_6d6f
+	jr .next_letter
 
 
 Fishing_LinkDrawPauseText::
@@ -8030,44 +8030,44 @@ Fishing_LinkDrawPauseText::
 	push hl
 	push bc
 	ld c, $41
-.loop_6d7c:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_6d7c
-.loop_6d82:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_6d82
+	jr nz, .wait_vblank
 	pop bc
 	ld b, $00
 	ld a, $a0
-.loop_6d8d:
+.clear_sprites:
 	ld [hl], b
 	inc l
 	cp l
-	jr nz, .loop_6d8d
+	jr nz, .clear_sprites
 	pop hl
 	pop bc
 	ld a, c
 	or a
-	jr z, .else_6da4
+	jr z, .first_line_selected
 	ld a, [wFishing_PauseTextPos]
 	ldh [hFishing_Scratch], a
 	ld a, [wFishing_PauseTextPos + 1]
 	ldh [hFishing_Scratch + 1], a
-	jr .continue
+	jr .check_page
 
-.else_6da4:
+.first_line_selected:
 	ld a, [wFishing_PauseTextPos + 1]
 	ldh [hFishing_Scratch], a
 	ld a, [wFishing_PauseTextPos]
 	ldh [hFishing_Scratch + 1], a
-.continue:
+.check_page:
 	ld a, b
 	or a
-	jp nz, .else_6e40
+	jp nz, .confirm_page
 	push hl
 	ld a, [wFishing_PauseWindow]
 	ld b, a
@@ -8080,7 +8080,7 @@ Fishing_LinkDrawPauseText::
 	ldh [hFishing_Scratch + 5], a
 	ld a, l
 	ld [wFishing_PauseCursorPos], a
-.loop_6dca:
+.next_continue_sprite:
 	ld [hl], c
 	inc l
 	ld a, b
@@ -8097,34 +8097,34 @@ Fishing_LinkDrawPauseText::
 	ldh a, [hFishing_Scratch + 5]
 	dec a
 	ldh [hFishing_Scratch + 5], a
-	jr nz, .loop_6dca
+	jr nz, .next_continue_sprite
 	pop hl
 	inc l
 	inc l
 	ld bc, wFishing_PauseText + $0b
 	ld de, $0004
-.loop_6de8:
+.next_continue_letter:
 	ld a, [bc]
 	or a
-	jr z, .else_6df1
+	jr z, .draw_quit
 	ld [hl], a
 	add hl, de
 	inc bc
-	jr .loop_6de8
+	jr .next_continue_letter
 
-.else_6df1:
+.draw_quit:
 	push bc
 	ld c, $41
-.loop_6df4:
+.wait_not_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_6df4
-.loop_6dfa:
+	jr z, .wait_not_vblank_2
+.wait_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_6dfa
+	jr nz, .wait_vblank_2
 	pop bc
 	dec l
 	dec l
@@ -8140,7 +8140,7 @@ Fishing_LinkDrawPauseText::
 	ldh [hFishing_Scratch + 5], a
 	ld a, l
 	ld [wFishing_PauseCursorPos + 1], a
-.loop_6e1a:
+.next_quit_sprite:
 	ld [hl], c
 	inc l
 	ld a, b
@@ -8157,34 +8157,34 @@ Fishing_LinkDrawPauseText::
 	ldh a, [hFishing_Scratch + 5]
 	dec a
 	ldh [hFishing_Scratch + 5], a
-	jr nz, .loop_6e1a
+	jr nz, .next_quit_sprite
 	pop hl
 	inc l
 	inc l
 	ld bc, wFishing_PauseText + $16
 	ld de, $0004
-.loop_6e38:
+.next_quit_letter:
 	ld a, [bc]
 	or a
 	ret z
 	ld [hl], a
 	add hl, de
 	inc bc
-	jr .loop_6e38
+	jr .next_quit_letter
 
-.else_6e40:
+.confirm_page:
 	push bc
 	ld c, $41
-.loop_6e43:
+.wait_not_vblank_3:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_6e43
-.loop_6e49:
+	jr z, .wait_not_vblank_3
+.wait_vblank_3:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_6e49
+	jr nz, .wait_vblank_3
 	pop bc
 	push hl
 	ld a, [wFishing_PauseWindow + 4]
@@ -8196,7 +8196,7 @@ Fishing_LinkDrawPauseText::
 	ld e, a
 	ld a, [wFishing_PauseTextInfo + 5]
 	ldh [hFishing_Scratch + 5], a
-.loop_6e64:
+.next_question_sprite:
 	ld [hl], c
 	inc l
 	ld a, b
@@ -8213,34 +8213,34 @@ Fishing_LinkDrawPauseText::
 	ldh a, [hFishing_Scratch + 5]
 	dec a
 	ldh [hFishing_Scratch + 5], a
-	jr nz, .loop_6e64
+	jr nz, .next_question_sprite
 	pop hl
 	inc l
 	inc l
 	ld bc, wFishing_PauseText + $37
 	ld de, $0004
-.loop_6e82:
+.next_question_letter:
 	ld a, [bc]
 	or a
-	jr z, .else_6e8b
+	jr z, .draw_yes
 	ld [hl], a
 	add hl, de
 	inc bc
-	jr .loop_6e82
+	jr .next_question_letter
 
-.else_6e8b:
+.draw_yes:
 	push bc
 	ld c, $41
-.loop_6e8e:
+.wait_not_vblank_4:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_6e8e
-.loop_6e94:
+	jr z, .wait_not_vblank_4
+.wait_vblank_4:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_6e94
+	jr nz, .wait_vblank_4
 	pop bc
 	dec l
 	dec l
@@ -8256,7 +8256,7 @@ Fishing_LinkDrawPauseText::
 	ldh [hFishing_Scratch + 5], a
 	ld a, l
 	ld [wFishing_PauseCursorPos], a
-.loop_6eb4:
+.next_yes_sprite:
 	ld [hl], c
 	inc l
 	ld a, b
@@ -8273,34 +8273,34 @@ Fishing_LinkDrawPauseText::
 	ldh a, [hFishing_Scratch + 5]
 	dec a
 	ldh [hFishing_Scratch + 5], a
-	jr nz, .loop_6eb4
+	jr nz, .next_yes_sprite
 	pop hl
 	inc l
 	inc l
 	ld bc, wFishing_PauseText + $21
 	ld de, $0004
-.loop_6ed2:
+.next_yes_letter:
 	ld a, [bc]
 	or a
-	jr z, .else_6edb
+	jr z, .draw_no
 	ld [hl], a
 	add hl, de
 	inc bc
-	jr .loop_6ed2
+	jr .next_yes_letter
 
-.else_6edb:
+.draw_no:
 	push bc
 	ld c, $41
-.loop_6ede:
+.wait_not_vblank_5:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_6ede
-.loop_6ee4:
+	jr z, .wait_not_vblank_5
+.wait_vblank_5:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_6ee4
+	jr nz, .wait_vblank_5
 	pop bc
 	dec l
 	dec l
@@ -8316,7 +8316,7 @@ Fishing_LinkDrawPauseText::
 	ldh [hFishing_Scratch + 5], a
 	ld a, l
 	ld [wFishing_PauseCursorPos + 1], a
-.loop_6f04:
+.next_no_sprite:
 	ld [hl], c
 	inc l
 	ld a, b
@@ -8333,41 +8333,41 @@ Fishing_LinkDrawPauseText::
 	ldh a, [hFishing_Scratch + 5]
 	dec a
 	ldh [hFishing_Scratch + 5], a
-	jr nz, .loop_6f04
+	jr nz, .next_no_sprite
 	pop hl
 	inc l
 	inc l
 	ld bc, wFishing_PauseText + $2c
 	ld de, $0004
-.loop_6f22:
+.next_no_letter:
 	ld a, [bc]
 	or a
 	ret z
 	ld [hl], a
 	add hl, de
 	inc bc
-	jr .loop_6f22
+	jr .next_no_letter
 
 
 Fishing_DrawPauseCursor::
 	ld a, c
 	or a
-	jr z, .else_6f3a
+	jr z, .first_line_selected
 	ld a, [wFishing_PauseTextPos]
 	ldh [hFishing_Scratch], a
 	ld a, [wFishing_PauseTextPos + 1]
 	ldh [hFishing_Scratch + 1], a
-	jr .continue
+	jr .check_page
 
-.else_6f3a:
+.first_line_selected:
 	ld a, [wFishing_PauseTextPos + 1]
 	ldh [hFishing_Scratch], a
 	ld a, [wFishing_PauseTextPos]
 	ldh [hFishing_Scratch + 1], a
-.continue:
+.check_page:
 	ld a, b
 	or a
-	jp nz, .else_6f9a
+	jp nz, .confirm_page
 	ld h, $fe
 	ld a, [wFishing_PauseCursorPos]
 	ld l, a
@@ -8381,22 +8381,22 @@ Fishing_DrawPauseCursor::
 	ld e, a
 	push bc
 	ld c, $41
-.loop_6f5f:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_6f5f
-.loop_6f65:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_6f65
+	jr nz, .wait_vblank
 	pop bc
-.loop_6f6c:
+.colour_continue:
 	ld [hl], d
 	add hl, bc
 	dec e
-	jr nz, .loop_6f6c
+	jr nz, .colour_continue
 	ld h, $fe
 	ld a, [wFishing_PauseCursorPos + 1]
 	ld l, a
@@ -8410,25 +8410,25 @@ Fishing_DrawPauseCursor::
 	ld e, a
 	push bc
 	ld c, $41
-.loop_6f87:
+.wait_not_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_6f87
-.loop_6f8d:
+	jr z, .wait_not_vblank_2
+.wait_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_6f8d
+	jr nz, .wait_vblank_2
 	pop bc
-.loop_6f94:
+.colour_quit:
 	ld [hl], d
 	add hl, bc
 	dec e
-	jr nz, .loop_6f94
+	jr nz, .colour_quit
 	ret
 
-.else_6f9a:
+.confirm_page:
 	ld h, $fe
 	ld a, [wFishing_PauseCursorPos]
 	ld l, a
@@ -8442,22 +8442,22 @@ Fishing_DrawPauseCursor::
 	ld e, a
 	push bc
 	ld c, $41
-.loop_6fb0:
+.wait_not_vblank_3:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_6fb0
-.loop_6fb6:
+	jr z, .wait_not_vblank_3
+.wait_vblank_3:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_6fb6
+	jr nz, .wait_vblank_3
 	pop bc
-.loop_6fbd:
+.colour_yes:
 	ld [hl], d
 	add hl, bc
 	dec e
-	jr nz, .loop_6fbd
+	jr nz, .colour_yes
 	ld h, $fe
 	ld a, [wFishing_PauseCursorPos + 1]
 	ld l, a
@@ -8471,29 +8471,29 @@ Fishing_DrawPauseCursor::
 	ld e, a
 	push bc
 	ld c, $41
-.loop_6fd8:
+.wait_not_vblank_4:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_6fd8
-.loop_6fde:
+	jr z, .wait_not_vblank_4
+.wait_vblank_4:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_6fde
+	jr nz, .wait_vblank_4
 	pop bc
-.loop_6fe5:
+.colour_no:
 	ld [hl], d
 	add hl, bc
 	dec e
-	jr nz, .loop_6fe5
+	jr nz, .colour_no
 	ret
 
 
 Fishing_LinkWaitForPartner::
 	or a
-	jr nz, .loop_7028
-.loop_6fee:
+	jr nz, .wait_to_resume
+.wait_to_pause:
 	ld hl, wFishing_JoyHeld
 	ld de, wFishing_JoyPressed
 	call Fishing_ReadJoypad
@@ -8504,7 +8504,7 @@ Fishing_LinkWaitForPartner::
 	jp z, Init
 	ldh a, [hFishing_LinkRole]
 	cp $66
-	jr z, .loop_6fee
+	jr z, .wait_to_pause
 	ld a, $bd
 	ldh [hFishing_LinkInA], a
 	ldh [hFishing_LinkInB], a
@@ -8522,7 +8522,7 @@ Fishing_LinkWaitForPartner::
 	ldh [hFishing_LinkInB + $0f], a
 	ret
 
-.loop_7028:
+.wait_to_resume:
 	ld hl, wFishing_JoyHeld
 	ld de, wFishing_JoyPressed
 	call Fishing_ReadJoypad
@@ -8533,7 +8533,7 @@ Fishing_LinkWaitForPartner::
 	jp z, Init
 	ldh a, [hFishing_LinkRole]
 	cp $66
-	jr z, .loop_7028
+	jr z, .wait_to_resume
 	xor a
 	ldh [hFishing_LinkInA], a
 	ldh [hFishing_LinkInB], a
@@ -8565,16 +8565,16 @@ Fishing_Pause::
 	ld [wFishing_SamplePlaying], a
 	push bc
 	ld c, $41
-.loop_7076:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_7076
-.loop_707c:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_707c
+	jr nz, .wait_vblank
 	pop bc
 	ld hl, wFishing_BGPalettes
 	call Fishing_ReadBGPalettes
@@ -8583,19 +8583,19 @@ Fishing_Pause::
 	xor a
 	ld [wFishing_PauseCursor], a
 	ld [wFishing_PauseConfirm], a
-.loop_7095:
+.pause_loop:
 	push bc
 	ld c, $41
-.loop_7098:
+.wait_not_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_7098
-.loop_709e:
+	jr z, .wait_not_vblank_2
+.wait_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_709e
+	jr nz, .wait_vblank_2
 	pop bc
 	ld hl, wFishing_JoyHeld
 	ld de, wFishing_JoyPressed
@@ -8606,7 +8606,7 @@ Fishing_Pause::
 	ld a, $11
 	jp z, Init
 	call Fishing_PauseInput
-	jr nc, .loop_7095
+	jr nc, .pause_loop
 	ld a, $01
 	call Fishing_LinkWaitForPartner
 	call Fishing_UndimAfterPause
@@ -8626,16 +8626,16 @@ Fishing_LinkPause::
 	ld [wFishing_SamplePlaying], a
 	push bc
 	ld c, $41
-.loop_70dd:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_70dd
-.loop_70e3:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_70e3
+	jr nz, .wait_vblank
 	pop bc
 	ld hl, wFishing_BGPalettes
 	call Fishing_ReadBGPalettes
@@ -8646,39 +8646,39 @@ Fishing_LinkPause::
 	xor a
 	ld [wFishing_PauseCursor], a
 	ld [wFishing_PauseConfirm], a
-.loop_7100:
+.pause_loop:
 	ld a, [wFishing_LinkFrameOut]
 	ld b, a
 	ld a, [wFishing_LinkFrameIn]
 	cp b
-	jr nz, .else
+	jr nz, .packet_arrived
 	ld hl, wFishing_LinkTimeout
 	dec [hl]
-	jr nz, .skip
+	jr nz, .read_buttons
 	ld a, [wFishing_PartnerPaused]
 	or a
-	jr nz, .skip
+	jr nz, .read_buttons
 	jp Fishing_RestartMainLoop
 
-.else:
+.packet_arrived:
 	ld a, $1e
 	ld [wFishing_LinkTimeout], a
 	ld a, [wFishing_LinkFrameIn]
 	add a, $10
 	ld [wFishing_LinkFrameIn], a
-.skip:
+.read_buttons:
 	push bc
 	ld c, $41
-.loop_7129:
+.wait_not_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_7129
-.loop_712f:
+	jr z, .wait_not_vblank_2
+.wait_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_712f
+	jr nz, .wait_vblank_2
 	pop bc
 	ld hl, wFishing_JoyHeld
 	ld de, wFishing_JoyPressed
@@ -8689,7 +8689,7 @@ Fishing_LinkPause::
 	ld a, $11
 	jp z, Init
 	call Fishing_LinkPauseInput
-	jr nc, .loop_7100
+	jr nc, .pause_loop
 	ld a, $01
 	call Fishing_LinkWaitForPartner
 	call Fishing_LinkUndimAfterPause
@@ -8699,61 +8699,61 @@ Fishing_LinkPause::
 Fishing_PauseInput::
 	ld a, [wFishing_JoyPressed]
 	bit 0, a
-	jr nz, .continue_7177
+	jr nz, .choose
 	bit 1, a
-	jr z, .else_7173
+	jr z, .check_start
 	ld a, [wFishing_PauseCursor]
 	or a
 	ret z
 	ld a, [wFishing_PauseCursor]
 	xor $01
 	ld [wFishing_PauseCursor], a
-	jr .else_71ac
+	jr .switch_line
 
-.else_7173:
+.check_start:
 	bit 3, a
-	jr z, .else_71a2
-.continue_7177:
+	jr z, .check_up_down
+.choose:
 	ld a, [wFishing_PauseCursor]
 	or a
-	jr z, .else_7190
+	jr z, .on_menu_page
 	ld a, [wFishing_PauseConfirm]
 	or a
-	jr nz, .else_7186
+	jr nz, .answered_no
 	jp Fishing_RestartMainLoop
 
-.else_7186:
+.answered_no:
 	ld a, [wFishing_PauseCursor]
 	xor $01
 	ld [wFishing_PauseCursor], a
-	jr .else_71ac
+	jr .switch_line
 
-.else_7190:
+.on_menu_page:
 	ld a, [wFishing_PauseConfirm]
 	or a
-	jr z, .done
+	jr z, .resume
 	ld a, [wFishing_PauseCursor]
 	xor $01
 	ld [wFishing_PauseCursor], a
-	jr .continue_71b4
+	jr .redraw
 
-.done:
+.resume:
 	scf
 	ret
 
-.else_71a2:
+.check_up_down:
 	bit 6, a
-	jr nz, .else_71ac
+	jr nz, .switch_line
 	bit 7, a
-	jr nz, .else_71ac
+	jr nz, .switch_line
 	or a
 	ret
 
-.else_71ac:
+.switch_line:
 	ld a, [wFishing_PauseConfirm]
 	xor $01
 	ld [wFishing_PauseConfirm], a
-.continue_71b4:
+.redraw:
 	ld hl, hFishing_Scratch + 2
 	ld a, [hli]
 	ld h, [hl]
@@ -8770,69 +8770,69 @@ Fishing_PauseInput::
 Fishing_LinkPauseInput::
 	ld a, [wFishing_JoyPressed]
 	bit 0, a
-	jr nz, .continue
+	jr nz, .choose
 	bit 1, a
-	jr z, .else_71e1
+	jr z, .check_start
 	ld a, [wFishing_PauseCursor]
 	or a
 	ret z
 	ld a, [wFishing_PauseCursor]
 	xor $01
 	ld [wFishing_PauseCursor], a
-	jr .else_722e
+	jr .redraw
 
-.else_71e1:
+.check_start:
 	bit 3, a
-	jr z, .else_7210
-.continue:
+	jr z, .check_up
+.choose:
 	ld a, [wFishing_PauseCursor]
 	or a
-	jr z, .else_71fe
+	jr z, .on_menu_page
 	ld a, [wFishing_PauseConfirm]
 	or a
-	jr nz, .else_71f4
+	jr nz, .answered_no
 	jp Fishing_RestartMainLoop
 
-.else_71f4:
+.answered_no:
 	ld a, [wFishing_PauseCursor]
 	xor $01
 	ld [wFishing_PauseCursor], a
-	jr .else_722e
+	jr .redraw
 
-.else_71fe:
+.on_menu_page:
 	ld a, [wFishing_PauseConfirm]
 	or a
-	jr z, .done_720e
+	jr z, .resume
 	ld a, [wFishing_PauseCursor]
 	xor $01
 	ld [wFishing_PauseCursor], a
-	jr .else_722e
+	jr .redraw
 
-.done_720e:
+.resume:
 	scf
 	ret
 
-.else_7210:
+.check_up:
 	bit 6, a
-	jr z, .else_721e
+	jr z, .check_down
 	ld a, [wFishing_PauseConfirm]
 	xor $01
 	ld [wFishing_PauseConfirm], a
-	jr .else_7241
+	jr .recolour_lines
 
-.else_721e:
+.check_down:
 	bit 7, a
-	jr z, .done_722c
+	jr z, .no_change
 	ld a, [wFishing_PauseConfirm]
 	xor $01
 	ld [wFishing_PauseConfirm], a
-	jr .else_7241
+	jr .recolour_lines
 
-.done_722c:
+.no_change:
 	or a
 	ret
 
-.else_722e:
+.redraw:
 	ld hl, hFishing_Scratch + 2
 	ld a, [hli]
 	ld h, [hl]
@@ -8845,7 +8845,7 @@ Fishing_LinkPauseInput::
 	or a
 	ret
 
-.else_7241:
+.recolour_lines:
 	ld a, [wFishing_PauseCursor]
 	ld b, a
 	ld a, [wFishing_PauseConfirm]
@@ -8865,51 +8865,51 @@ Fishing_PartnerPaused::
 	ld [wFishing_SamplePlaying], a
 	push bc
 	ld c, $41
-.loop_725d:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_725d
-.loop_7263:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_7263
+	jr nz, .wait_vblank
 	pop bc
 	ld hl, wFishing_BGPalettes
 	call Fishing_ReadBGPalettes
 	ld b, $00
 	call Fishing_LinkDimForPause
-.loop_7275:
+.pause_loop:
 	ld a, [wFishing_LinkFrameOut]
 	ld b, a
 	ld a, [wFishing_LinkFrameIn]
 	cp b
-	jr nz, .else
+	jr nz, .packet_arrived
 	ld hl, wFishing_LinkTimeout
 	dec [hl]
-	jr nz, .skip
+	jr nz, .read_buttons
 	jp Fishing_RestartMainLoop
 
-.else:
+.packet_arrived:
 	ld a, $1e
 	ld [wFishing_LinkTimeout], a
 	ld a, [wFishing_LinkFrameIn]
 	add a, $10
 	ld [wFishing_LinkFrameIn], a
-.skip:
+.read_buttons:
 	push bc
 	ld c, $41
-.loop_7298:
+.wait_not_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_7298
-.loop_729e:
+	jr z, .wait_not_vblank_2
+.wait_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_729e
+	jr nz, .wait_vblank_2
 	pop bc
 	ld hl, wFishing_JoyHeld
 	ld de, wFishing_JoyPressed
@@ -8921,7 +8921,7 @@ Fishing_PartnerPaused::
 	jp z, Init
 	ld a, [wFishing_LinkPacketIn]
 	or a
-	jr nz, .loop_7275
+	jr nz, .pause_loop
 	call Fishing_LinkUndimAfterPause
 	ret
 
@@ -8930,25 +8930,25 @@ Fishing_DimForPause::
 	push bc
 	push bc
 	ld c, $41
-.loop_72c8:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_72c8
-.loop_72ce:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_72ce
+	jr nz, .wait_vblank
 	pop bc
 	ld hl, $fe00
 	ld d, $a0
 	xor a
-.loop_72db:
+.fill:
 	ld [hl], a
 	inc l
 	dec d
-	jr nz, .loop_72db
+	jr nz, .fill
 	ld e, $01
 	call Fishing_PauseFade
 	pop bc
@@ -8959,25 +8959,25 @@ Fishing_DimForPause::
 Fishing_UndimAfterPause::
 	push bc
 	ld c, $41
-.loop_72ed:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_72ed
-.loop_72f3:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_72f3
+	jr nz, .wait_vblank
 	pop bc
 	ld hl, $fe00
 	ld d, $a0
 	xor a
-.loop_7300:
+.fill:
 	ld [hl], a
 	inc l
 	dec d
-	jr nz, .loop_7300
+	jr nz, .fill
 	ld e, $00
 	call Fishing_PauseFade
 	ret
@@ -8987,25 +8987,25 @@ Fishing_LinkDimForPause::
 	push bc
 	push bc
 	ld c, $41
-.loop_730f:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_730f
-.loop_7315:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_7315
+	jr nz, .wait_vblank
 	pop bc
 	ld hl, $fe00
 	ld d, $a0
 	xor a
-.loop_7322:
+.fill:
 	ld [hl], a
 	inc l
 	dec d
-	jr nz, .loop_7322
+	jr nz, .fill
 	ld e, $01
 	call Fishing_PauseFade
 	pop bc
@@ -9016,25 +9016,25 @@ Fishing_LinkDimForPause::
 Fishing_LinkUndimAfterPause::
 	push bc
 	ld c, $41
-.loop_7334:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_7334
-.loop_733a:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_733a
+	jr nz, .wait_vblank
 	pop bc
 	ld hl, $fe00
 	ld d, $a0
 	xor a
-.loop_7347:
+.fill:
 	ld [hl], a
 	inc l
 	dec d
-	jr nz, .loop_7347
+	jr nz, .fill
 	ld e, $00
 	call Fishing_PauseFade
 	ret
@@ -9043,7 +9043,7 @@ Fishing_LinkUndimAfterPause::
 Fishing_PauseFade::
 	ld a, e
 	cp $00
-	jr z, .else
+	jr z, .undim
 	ld h, $ff
 	ld a, [wFishing_PauseFade]
 	ld l, a
@@ -9053,7 +9053,7 @@ Fishing_PauseFade::
 	call Fishing_FadePalettes
 	ret
 
-.else:
+.undim:
 	ld a, [wFishing_PauseFade]
 	ld h, a
 	ld l, $ff
@@ -9082,18 +9082,18 @@ Fishing_InitPause::
 Fishing_SetUpPauseText::
 	ldh a, [hFishing_Language]
 	cp $00
-	jr z, .else_73b1
+	jr z, .english
 	cp $02
-	jp z, .else_7442
+	jp z, .french
 	cp $04
-	jp z, .else_74d3
+	jp z, .spanish
 	cp $03
-	jp z, .else_7564
+	jp z, .italian
 	cp $01
-	jp z, .else_75f5
+	jp z, .german
 	ret
 
-.else_73b1:
+.english:
 	ld hl, $769a
 	ld de, wFishing_PauseText
 	call Fishing_TextToTiles
@@ -9150,7 +9150,7 @@ Fishing_SetUpPauseText::
 	ld [wFishing_PauseTextInfo + 5], a
 	ret
 
-.else_7442:
+.french:
 	ld hl, $76bc
 	ld de, wFishing_PauseText
 	call Fishing_TextToTiles
@@ -9207,7 +9207,7 @@ Fishing_SetUpPauseText::
 	ld [wFishing_PauseTextInfo + 5], a
 	ret
 
-.else_74d3:
+.spanish:
 	ld hl, $76e5
 	ld de, wFishing_PauseText
 	call Fishing_TextToTiles
@@ -9264,7 +9264,7 @@ Fishing_SetUpPauseText::
 	ld [wFishing_PauseTextInfo + 5], a
 	ret
 
-.else_7564:
+.italian:
 	ld hl, $7709
 	ld de, wFishing_PauseText
 	call Fishing_TextToTiles
@@ -9321,7 +9321,7 @@ Fishing_SetUpPauseText::
 	ld [wFishing_PauseTextInfo + 5], a
 	ret
 
-.else_75f5:
+.german:
 	ld hl, $7729
 	ld de, wFishing_PauseText
 	call Fishing_TextToTiles
@@ -9382,7 +9382,7 @@ Fishing_SetUpPauseText::
 Fishing_TextToTiles::
 	ld a, [hli]
 	or a
-	jr z, .done
+	jr z, .end_of_text
 	push hl
 	ld c, a
 	ld b, $00
@@ -9394,7 +9394,7 @@ Fishing_TextToTiles::
 	inc de
 	jr Fishing_TextToTiles
 
-.done:
+.end_of_text:
 	ld [de], a
 	ret
 

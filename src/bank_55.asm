@@ -20,14 +20,14 @@ HiScore_Start::
 	ld bc, $0022
 	ld de, wHiScore_Loader
 	ld hl, $481e
-.loop_401e:
+.copy:
 	ld a, [hli]
 	ld [de], a
 	inc de
 	dec bc
 	ld a, b
 	or c
-	jr nz, .loop_401e
+	jr nz, .copy
 	call wHiScore_Loader
 	di
 	ld a, $46
@@ -50,39 +50,39 @@ HiScore_Start::
 	ei
 	push bc
 	ld c, $41
-.loop_404c:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_404c
-.loop_4052:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_4052
+	jr nz, .wait_vblank
 	pop bc
 	ld a, $c3
 	ldh [rLCDC], a
 	ld b, $a0
 	xor a
 	ld hl, $fe00
-.loop_4063:
+.fill:
 	ld [hl], a
 	inc l
 	dec b
-	jr nz, .loop_4063
+	jr nz, .fill
 	push bc
 	ld c, $41
-.loop_406b:
+.wait_not_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_406b
-.loop_4071:
+	jr z, .wait_not_vblank_2
+.wait_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_4071
+	jr nz, .wait_vblank_2
 	pop bc
 	ldh a, [rLCDC]
 	set 1, a
@@ -93,12 +93,12 @@ HiScore_Start::
 	pop bc
 	ld a, h
 	or a
-	jp z, .else_411e
+	jp z, .show_table
 	cp $01
-	jr z, .else_408e
+	jr z, .new_score
 	ret
 
-.else_408e:
+.new_score:
 	push bc
 	push de
 	ld b, $0e
@@ -108,7 +108,7 @@ HiScore_Start::
 	call HiScore_FindRank
 	ld a, h
 	cp $ff
-	jr z, .else_411e
+	jr z, .show_table
 	ld [wHiScoreNewRank], a
 	ld hl, wHiScoreNewName
 	ld a, $fd
@@ -144,7 +144,7 @@ HiScore_Start::
 	ld bc, wHiScoreNames
 	ld de, wHiScoreScores
 	ld a, $05
-.loop_40e4:
+.next_entry:
 	push af
 	ld a, [bc]
 	ld [hli], a
@@ -169,7 +169,7 @@ HiScore_Start::
 	inc de
 	pop af
 	dec a
-	jr nz, .loop_40e4
+	jr nz, .next_entry
 	call HiScore_SetChecksum
 	ld hl, sHiScoreTable1
 	ld de, wHiScoreRecord
@@ -182,22 +182,22 @@ HiScore_Start::
 	call HiScore_WriteCopy
 	jr .finish
 
-.else_411e:
+.show_table:
 	ld e, $00
 	call HiScore_FadeIn
 .finish:
 	push bc
 	ld c, $41
-.loop_4126:
+.wait_not_vblank_3:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_4126
-.loop_412c:
+	jr z, .wait_not_vblank_3
+.wait_vblank_3:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_412c
+	jr nz, .wait_vblank_3
 	pop bc
 	ld hl, wFishing_JoyHeld
 	ld de, wFishing_JoyPressed
@@ -232,14 +232,14 @@ HiScore_InsertScore::
 	call HiScore_FindRank
 	ld a, h
 	cp $ff
-	jr nz, .else_416c
+	jr nz, .ranked
 	pop hl
 	ret
 
-.else_416c:
+.ranked:
 	ld a, h
 	cp $04
-	jr z, .else_41e0
+	jr z, .last_place
 	push hl
 	push de
 	push bc
@@ -317,7 +317,7 @@ HiScore_InsertScore::
 	call Fishing_CopyBytes
 	ret
 
-.else_41e0:
+.last_place:
 	ld hl, wHiScoreScores + $10
 	ld a, b
 	ld [hli], a
@@ -344,45 +344,45 @@ HiScore_InsertScore::
 HiScore_FindRank::
 	ld hl, wHiScoreScores + $10
 	call HiScore_CompareScore
-	jr z, .done_4237
-	jr c, .done_423a
+	jr z, .fifth_place
+	jr c, .not_ranked
 	ld hl, wHiScoreScores + $0c
 	call HiScore_CompareScore
-	jr z, .done_4234
-	jr c, .done_4237
+	jr z, .fourth_place
+	jr c, .fifth_place
 	ld hl, wHiScoreScores + 8
 	call HiScore_CompareScore
-	jr z, .done_4231
-	jr c, .done_4234
+	jr z, .third_place
+	jr c, .fourth_place
 	ld hl, wHiScoreScores + 4
 	call HiScore_CompareScore
-	jr z, .done_422e
-	jr c, .done_4231
+	jr z, .second_place
+	jr c, .third_place
 	ld hl, wHiScoreScores
 	call HiScore_CompareScore
-	jr z, .done_422b
-	jr c, .done_422e
-.done_422b:
+	jr z, .first_place
+	jr c, .second_place
+.first_place:
 	ld h, $00
 	ret
 
-.done_422e:
+.second_place:
 	ld h, $01
 	ret
 
-.done_4231:
+.third_place:
 	ld h, $02
 	ret
 
-.done_4234:
+.fourth_place:
 	ld h, $03
 	ret
 
-.done_4237:
+.fifth_place:
 	ld h, $04
 	ret
 
-.done_423a:
+.not_ranked:
 	ld h, $ff
 	ret
 
@@ -390,33 +390,33 @@ HiScore_FindRank::
 HiScore_CompareScore::
 	ld a, b
 	cp [hl]
-	jr z, .else_4246
+	jr z, .compare_c
 	inc hl
 	inc hl
 	inc hl
 	inc hl
 	ret
 
-.else_4246:
+.compare_c:
 	inc hl
 	ld a, c
 	cp [hl]
-	jr z, .else_424f
+	jr z, .compare_d
 	inc hl
 	inc hl
 	inc hl
 	ret
 
-.else_424f:
+.compare_d:
 	inc hl
 	ld a, d
 	cp [hl]
-	jr z, .done
+	jr z, .compare_e
 	inc hl
 	inc hl
 	ret
 
-.done:
+.compare_e:
 	inc hl
 	ld a, e
 	cp [hl]
@@ -464,24 +464,24 @@ HiScore_LoadTable::
 	ld hl, sHiScoreTable1
 	ld de, wHiScoreRecord
 	call HiScore_ReadCopy
-	jr nc, .continue
+	jr nc, .unpack
 	ld hl, sHiScoreTable2
 	ld de, wHiScoreRecord
 	call HiScore_ReadCopy
-	jr nc, .continue
+	jr nc, .unpack
 	ld hl, sHiScoreTable3
 	ld de, wHiScoreRecord
 	call HiScore_ReadCopy
-	jr nc, .continue
+	jr nc, .unpack
 	ld hl, $4840
 	ld de, wHiScoreRecord + 2
 	ld b, $23
-.loop:
+.copy:
 	ld a, [hli]
 	ld [de], a
 	inc de
 	dec b
-	jr nz, .loop
+	jr nz, .copy
 	call HiScore_SetChecksum
 	ld hl, sHiScoreTable1
 	ld de, wHiScoreRecord
@@ -492,7 +492,7 @@ HiScore_LoadTable::
 	ld hl, sHiScoreTable3
 	ld de, wHiScoreRecord
 	call HiScore_WriteCopy
-.continue:
+.unpack:
 	call HiScore_UnpackTable
 	ld hl, wFishing_BGPalettes
 	ld de, wFishing_OBJPalettes
@@ -617,7 +617,7 @@ HiScore_ScoresToTiles::
 	ld hl, wHiScoreScores
 	ld de, wHiScoreDigits
 	ld c, $14
-.loop:
+.next_byte:
 	ld a, [hli]
 	ld b, a
 	swap a
@@ -631,7 +631,7 @@ HiScore_ScoresToTiles::
 	ld [de], a
 	inc de
 	dec c
-	jr nz, .loop
+	jr nz, .next_byte
 	ret
 
 
@@ -643,7 +643,7 @@ HiScore_SetChecksum::
 	ld b, $25
 	ld hl, $0000
 	ld de, wHiScoreRecord
-.loop:
+.add_byte:
 	ld a, [de]
 	add a, l
 	ld l, a
@@ -652,7 +652,7 @@ HiScore_SetChecksum::
 	ld h, a
 	inc de
 	dec b
-	jr nz, .loop
+	jr nz, .add_byte
 	ld a, l
 	ld [wHiScoreRecord + $25], a
 	ld a, h
@@ -662,33 +662,33 @@ HiScore_SetChecksum::
 
 HiScore_WriteCopy::
 	ld b, $27
-.loop:
+.copy:
 	ld a, [de]
 	ld [hli], a
 	inc de
 	dec b
-	jr nz, .loop
+	jr nz, .copy
 	ret
 
 
 HiScore_ReadCopy::
 	ld b, $27
-.loop_43b2:
+.copy:
 	ld a, [hli]
 	ld [de], a
 	inc de
 	dec b
-	jr nz, .loop_43b2
+	jr nz, .copy
 	ld a, [wHiScoreRecord]
 	cp $48
-	jr nz, .done
+	jr nz, .bad_copy
 	ld a, [wHiScoreRecord + 1]
 	cp $08
-	jr nz, .done
+	jr nz, .bad_copy
 	ld de, wHiScoreRecord
 	ld hl, $0000
 	ld b, $25
-.loop_43ce:
+.add_byte:
 	ld a, [de]
 	add a, l
 	ld l, a
@@ -697,20 +697,20 @@ HiScore_ReadCopy::
 	ld h, a
 	inc de
 	dec b
-	jr nz, .loop_43ce
+	jr nz, .add_byte
 	ld a, [wHiScoreRecord + $25]
 	ld c, a
 	ld a, [wHiScoreRecord + $26]
 	ld b, a
 	cp h
-	jr nz, .done
+	jr nz, .bad_copy
 	ld a, c
 	cp l
-	jr nz, .done
+	jr nz, .bad_copy
 	or a
 	ret
 
-.done:
+.bad_copy:
 	scf
 	ret
 
@@ -726,16 +726,16 @@ HiScore_LoadScreen::
 	call Fishing_CopyBytes
 	push bc
 	ld c, $41
-.loop_4403:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_4403
-.loop_4409:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_4409
+	jr nz, .wait_vblank
 	pop bc
 	ld hl, $60f0
 	call HiScore_UploadOBJPalettes
@@ -752,16 +752,16 @@ HiScore_DrawTable::
 	ldh [rVBK], a
 	push bc
 	ld c, $41
-.loop_442c:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_442c
-.loop_4432:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_4432
+	jr nz, .wait_vblank
 	pop bc
 	ld hl, wHiScoreNames
 	ld bc, $9883
@@ -1074,29 +1074,29 @@ HiScore_UploadMap::
 	ldh [rVBK], a
 	ld hl, $9800
 	ld d, $12
-.loop_458b:
+.next_attribute_row:
 	ld e, $14
 	push bc
 	push bc
 	ld c, $41
-.loop_4591:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_4591
-.loop_4597:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_4597
+	jr nz, .wait_vblank
 	pop bc
 	pop bc
-.loop_459f:
+.copy:
 	ld a, [bc]
 	ld [hli], a
 	inc bc
 	dec e
-	jr nz, .loop_459f
+	jr nz, .copy
 	ld a, $0c
 	add a, l
 	ld l, a
@@ -1104,35 +1104,35 @@ HiScore_UploadMap::
 	adc a, $00
 	ld h, a
 	dec d
-	jr nz, .loop_458b
+	jr nz, .next_attribute_row
 	ld a, $00
 	ldh [hFishing_VRAMBank], a
 	ldh [rVBK], a
 	ld hl, $9800
 	ld d, $12
-.loop_45bb:
+.next_tile_row:
 	ld e, $14
 	push bc
 	push bc
 	ld c, $41
-.loop_45c1:
+.wait_not_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_45c1
-.loop_45c7:
+	jr z, .wait_not_vblank_2
+.wait_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_45c7
+	jr nz, .wait_vblank_2
 	pop bc
 	pop bc
-.loop_45cf:
+.copy_2:
 	ld a, [bc]
 	ld [hli], a
 	inc bc
 	dec e
-	jr nz, .loop_45cf
+	jr nz, .copy_2
 	ld a, $0c
 	add a, l
 	ld l, a
@@ -1140,23 +1140,23 @@ HiScore_UploadMap::
 	adc a, $00
 	ld h, a
 	dec d
-	jr nz, .loop_45bb
+	jr nz, .next_tile_row
 	ret
 
 
 HiScore_LoadTiles::
 	push bc
 	ld c, $41
-.loop_45e4:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_45e4
-.loop_45ea:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_45ea
+	jr nz, .wait_vblank
 	pop bc
 	ld a, $00
 	ldh [hFishing_VRAMBank], a
@@ -1167,16 +1167,16 @@ HiScore_LoadTiles::
 	call HiScore_StartHDMA
 	push bc
 	ld c, $41
-.loop_4605:
+.wait_not_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_4605
-.loop_460b:
+	jr z, .wait_not_vblank_2
+.wait_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_460b
+	jr nz, .wait_vblank_2
 	pop bc
 	ld a, $00
 	ldh [hFishing_VRAMBank], a
@@ -1187,16 +1187,16 @@ HiScore_LoadTiles::
 	call HiScore_StartHDMA
 	push bc
 	ld c, $41
-.loop_4626:
+.wait_not_vblank_3:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_4626
-.loop_462c:
+	jr z, .wait_not_vblank_3
+.wait_vblank_3:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_462c
+	jr nz, .wait_vblank_3
 	pop bc
 	ld a, $01
 	ldh [hFishing_VRAMBank], a
@@ -1207,16 +1207,16 @@ HiScore_LoadTiles::
 	call HiScore_StartHDMA
 	push bc
 	ld c, $41
-.loop_4647:
+.wait_not_vblank_4:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_4647
-.loop_464d:
+	jr z, .wait_not_vblank_4
+.wait_vblank_4:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_464d
+	jr nz, .wait_vblank_4
 	pop bc
 	ld a, $01
 	ldh [hFishing_VRAMBank], a
@@ -1246,9 +1246,9 @@ HiScore_FadeIn::
 	ld hl, $00ff
 	ld a, e
 	cp $00
-	jr z, .skip
+	jr z, .fade
 	ld hl, $ff00
-.skip:
+.fade:
 	ld b, $0f
 	ld c, $01
 	ld de, wFishing_BGPalettes
@@ -1277,9 +1277,9 @@ HiScore_FadeInAll::
 	ld hl, $00ff
 	ld a, e
 	cp $00
-	jr z, .skip
+	jr z, .fade
 	ld hl, $ff00
-.skip:
+.fade:
 	ld b, $0f
 	ld c, $01
 	ldh [hFishing_FarA], a
@@ -1306,16 +1306,16 @@ HiScore_Return46D0::
 HiScore_EnterName::
 	push bc
 	ld c, $41
-.loop_46d4:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_46d4
-.loop_46da:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_46da
+	jr nz, .wait_vblank
 	pop bc
 	ld hl, $fe00
 	ld [hl], $80
@@ -1364,16 +1364,16 @@ HiScore_EnterName::
 	call HiScore_EnterName_Loop
 	push bc
 	ld c, $41
-.loop_472c:
+.wait_not_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_472c
-.loop_4732:
+	jr z, .wait_not_vblank_2
+.wait_vblank_2:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_4732
+	jr nz, .wait_vblank_2
 	pop bc
 	ld hl, wHiScoreNewName
 	ld a, [$fe0a]
@@ -1385,27 +1385,27 @@ HiScore_EnterName::
 	ld b, $a0
 	xor a
 	ld hl, $fe00
-.loop_474e:
+.fill:
 	ld [hl], a
 	inc l
 	dec b
-	jr nz, .loop_474e
+	jr nz, .fill
 	ret
 
 
 HiScore_EnterName_Loop::
 	push bc
 	ld c, $41
-.loop_4757:
+.wait_not_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr z, .loop_4757
-.loop_475d:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [c]
 	and $03
 	dec a
-	jr nz, .loop_475d
+	jr nz, .wait_vblank
 	pop bc
 	ld hl, wFishing_JoyHeld
 	ld de, wFishing_JoyPressed
@@ -1431,7 +1431,7 @@ HiScore_EnterName_Input::
 	bit 0, a
 	ret nz
 	bit 6, a
-	jr z, .else_47aa
+	jr z, .check_down
 	ld a, [wHiScoreLetter]
 	add a, a
 	add a, a
@@ -1441,19 +1441,19 @@ HiScore_EnterName_Input::
 	add hl, bc
 	ld a, [hl]
 	cp $fc
-	jr nz, .else_47a6
+	jr nz, .next_letter
 	ld a, $c9
 	ld [hl], a
 	jr HiScore_EnterName_Loop
 
-.else_47a6:
+.next_letter:
 	inc a
 	ld [hl], a
 	jr HiScore_EnterName_Loop
 
-.else_47aa:
+.check_down:
 	bit 7, a
-	jr z, .else_47c9
+	jr z, .check_left
 	ld a, [wHiScoreLetter]
 	add a, a
 	add a, a
@@ -1463,30 +1463,30 @@ HiScore_EnterName_Input::
 	add hl, bc
 	ld a, [hl]
 	cp $c9
-	jr nz, .else_47c4
+	jr nz, .previous_letter
 	ld a, $fc
 	ld [hl], a
 	jr HiScore_EnterName_Loop
 
-.else_47c4:
+.previous_letter:
 	dec a
 	ld [hl], a
 	jp HiScore_EnterName_Loop
 
-.else_47c9:
+.check_left:
 	bit 5, a
-	jr z, .else_47f3
+	jr z, .check_right
 	ld a, [wHiScoreLetter]
 	or a
-	jr nz, .else_47da
+	jr nz, .cursor_left
 	ld a, $02
 	ld [wHiScoreLetter], a
-	jr .continue_47de
+	jr .place_cursor_left
 
-.else_47da:
+.cursor_left:
 	dec a
 	ld [wHiScoreLetter], a
-.continue_47de:
+.place_cursor_left:
 	add a, a
 	add a, a
 	ld c, a
@@ -1500,20 +1500,20 @@ HiScore_EnterName_Input::
 	ld [hl], a
 	jp HiScore_EnterName_Loop
 
-.else_47f3:
+.check_right:
 	bit 4, a
 	jp z, HiScore_EnterName_Loop
 	ld a, [wHiScoreLetter]
 	cp $02
-	jr nz, .else_4805
+	jr nz, .cursor_right
 	xor a
 	ld [wHiScoreLetter], a
-	jr .continue_4809
+	jr .place_cursor_right
 
-.else_4805:
+.cursor_right:
 	inc a
 	ld [wHiScoreLetter], a
-.continue_4809:
+.place_cursor_right:
 	add a, a
 	add a, a
 	ld c, a
@@ -1537,14 +1537,14 @@ HiScore_InstallRuntime_Code::
 	ld bc, $01fd
 	ld de, Fishing_SerialHandler
 	ld hl, $42f4
-.loop:
+.copy:
 	ld a, [hli]
 	ld [de], a
 	inc de
 	dec bc
 	ld a, b
 	or c
-	jr nz, .loop
+	jr nz, .copy
 	pop af
 	ldh [hFishing_ROMBank], a
 	ld [rROMB0], a

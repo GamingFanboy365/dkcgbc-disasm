@@ -992,7 +992,7 @@ def parse_banks(t, rom):
     for k in range(5):
         p, r = words(0xF1, 0x69F0 + 4 * k, 2)
         rows.append(("dw", [ref(0xF1, p) if p else "$0000", "$%04x" % r], None))
-    t._claim(0xF1, 0x69F0, 20, "rows", rows, "=Columns_f1_69f0")  # by [$c96c] (FE_DrawRingExtras.else_545f)
+    t._claim(0xF1, 0x69F0, 20, "rows", rows, "=Columns_f1_69f0")  # by [$c96c] (FE_DrawRingExtras.options_ring)
     for a in range(0x6A04, 0x6A1D, 5):
         t._claim(0xF1, a, 5, "rows", [("db", ["%d" % v for v in bytes_(0xF1, a, 5)], "by language ([$c805])")], "LanguageColumns")
     lw = words(0xF1, 0x6A1D, 10)

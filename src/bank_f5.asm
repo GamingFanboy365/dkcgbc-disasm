@@ -137,7 +137,7 @@ Cranky_HDMAAcrossBanks::
 	ld bc, $8000
 	add hl, bc
 	bit 7, h
-	jr nz, .else
+	jr nz, .one_bank
 	srl h
 	rr l
 	srl h
@@ -172,13 +172,13 @@ Cranky_HDMAAcrossBanks::
 	dec a
 	ld [wFE_FarBank], a
 	call Cranky_FarCopySprites
-	jr .continue
+	jr .upload
 
-.else:
+.one_bank:
 	ld bc, wCranky_ScreenBuffer
 	pop hl
 	call Cranky_FarCopySprites
-.continue:
+.upload:
 	ld a, BANK(Cranky_WaitLineAndUpdateSound)
 	ld hl, Cranky_WaitLineAndUpdateSound
 	call FarCall_A_HL
@@ -277,12 +277,12 @@ Cranky_InstallSpriteCopy::
 	ld hl, $449c
 	ld bc, Cranky_FarCopySprites
 	ld d, $45
-.loop:
+.copy:
 	ld a, [hli]
 	ld [bc], a
 	inc bc
 	dec d
-	jr nz, .loop
+	jr nz, .copy
 	ret
 
 
@@ -299,16 +299,16 @@ Cranky_ClearPalettes::
 	ld hl, Cranky_UpdateTileAnims
 	call FarCall_A_HL
 	xor a
-.loop_420f:
+.fill:
 	ld [hl], a
 	dec d
-	jr nz, .loop_420f
+	jr nz, .fill
 	ld hl, rBCPD
 	ld d, $40
-.loop_4218:
+.fill_2:
 	ld [hl], a
 	dec d
-	jr nz, .loop_4218
+	jr nz, .fill_2
 	ret
 
 
@@ -321,7 +321,7 @@ Cranky_FadeIn::
 	ld hl, FE_UnpackPalettes
 	call FarCall_A_HL
 	xor a
-.loop:
+.next_level:
 	push af
 	ldh [hFE_Scratch], a
 	ld a, $40
@@ -340,13 +340,13 @@ Cranky_FadeIn::
 	call Cranky_UploadPalettes
 	pop af
 	add a, $08
-	jr nc, .loop
+	jr nc, .next_level
 	ret
 
 
 Cranky_FadeOut::
 	ld a, $ff
-.loop:
+.next_level:
 	push af
 	ldh [hFE_Scratch], a
 	ld a, $40
@@ -365,7 +365,7 @@ Cranky_FadeOut::
 	call Cranky_UploadPalettes
 	pop af
 	sub $08
-	jr nc, .loop
+	jr nc, .next_level
 	call Cranky_ClearPalettes
 	ret
 
@@ -889,7 +889,7 @@ Cranky_FarCopySprites_Code::
 	ld a, [wFE_FarBank]
 	ldh [hFE_ROMBank], a
 	ld [rROMB0], a
-.loop:
+.copy:
 	ld a, [hli]
 	ld [bc], a
 	inc c
@@ -939,7 +939,7 @@ Cranky_FarCopySprites_Code::
 	ld [bc], a
 	inc bc
 	dec d
-	jr nz, .loop
+	jr nz, .copy
 	pop af
 	ldh [hFE_ROMBank], a
 	ld [rROMB0], a
@@ -999,7 +999,7 @@ Cranky_SetWRAMBank1::
 
 Cranky_UndimAfterPoster::
 	ld a, $60
-.loop:
+.next_level:
 	push af
 	ldh [hFE_Scratch], a
 	ld a, $20
@@ -1019,13 +1019,13 @@ Cranky_UndimAfterPoster::
 	pop af
 	add a, $04
 	or a
-	jr nz, .loop
+	jr nz, .next_level
 	ret
 
 
 Cranky_DimForPoster::
 	ld a, $f8
-.loop:
+.next_level:
 	push af
 	ldh [hFE_Scratch], a
 	ld a, $20
@@ -1045,13 +1045,13 @@ Cranky_DimForPoster::
 	pop af
 	sub $04
 	cp $60
-	jr nz, .loop
+	jr nz, .next_level
 	ret
 
 
 Cranky_UndimBackground::
 	ld a, $60
-.loop:
+.next_level:
 	push af
 	ldh [hFE_Scratch], a
 	ld a, $40
@@ -1074,13 +1074,13 @@ Cranky_UndimBackground::
 	pop af
 	add a, $04
 	or a
-	jr nz, .loop
+	jr nz, .next_level
 	ret
 
 
 Cranky_DimBackground::
 	ld a, $f8
-.loop:
+.next_level:
 	push af
 	ldh [hFE_Scratch], a
 	ld a, $40
@@ -1103,7 +1103,7 @@ Cranky_DimBackground::
 	pop af
 	sub $04
 	cp $60
-	jr nz, .loop
+	jr nz, .next_level
 	ret
 
 
@@ -1184,21 +1184,21 @@ Cranky_ResetState::
 	ld hl, wCranky_LinkIn
 	ld c, $9d
 	ld b, $10
-.loop_46a2:
+.fill:
 	ld [hli], a
 	ldh [c], a
 	inc c
 	dec b
-	jr nz, .loop_46a2
+	jr nz, .fill
 	ld hl, hCranky_LinkIn
 	ld c, LOW(hCranky_LinkIn2)
 	ld b, $10
-.loop_46af:
+.fill_2:
 	ld [hli], a
 	ldh [c], a
 	inc c
 	dec b
-	jr nz, .loop_46af
+	jr nz, .fill_2
 	ld a, $00
 	ld [wCranky_State], a
 
@@ -1206,10 +1206,10 @@ Cranky_ClearGradient::
 	xor a
 	ld hl, wCranky_ActorType
 	ld d, $20
-.loop:
+.fill:
 	ld [hli], a
 	dec d
-	jr nz, .loop
+	jr nz, .fill
 	ret
 
 
@@ -1223,9 +1223,9 @@ Cranky_SetUpLinkGame::
 	ld hl, $46d8
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .jump_to_entry
 	inc h
-.skip:
+.jump_to_entry:
 	jp hl
 
 
@@ -1358,9 +1358,9 @@ Cranky_SetUpGame::
 	ld hl, $47c6
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .jump_to_entry
 	inc h
-.skip:
+.jump_to_entry:
 	jp hl
 
 
@@ -1562,9 +1562,9 @@ Cranky_LoadBackground::
 	ld hl, $45fb
 	add a, l
 	ld l, a
-	jr nc, .skip
+	jr nc, .read_pointer
 	inc h
-.skip:
+.read_pointer:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -1589,16 +1589,16 @@ Cranky_LoadFont::
 	ld hl, $6b20
 	ld bc, $8800
 	ld d, $7c
-.loop_4984:
+.wait_not_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_4984
-.loop_498b:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_498b
+	jr nz, .wait_vblank
 	ld a, $ff
 	call FE_HDMA
 	ld hl, $7aa0
@@ -1628,16 +1628,16 @@ Cranky_DrawScreen::
 	ld a, BANK(Cranky_WaitLineAndUpdateSound)
 	ld hl, Cranky_WaitLineAndUpdateSound
 	call FarCall_A_HL
-.loop_49d5:
+.wait_not_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_49d5
-.loop_49dc:
+	jr z, .wait_not_vblank
+.wait_vblank:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_49dc
+	jr nz, .wait_vblank
 	ld b, HIGH(wCranky_OAMBuffer)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM
@@ -1660,16 +1660,16 @@ Cranky_DrawScreen::
 	ld a, BANK(Cranky_WaitLineAndUpdateSound)
 	ld hl, Cranky_WaitLineAndUpdateSound
 	call FarCall_A_HL
-.loop_4a1d:
+.wait_not_vblank_2:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr z, .loop_4a1d
-.loop_4a24:
+	jr z, .wait_not_vblank_2
+.wait_vblank_2:
 	ldh a, [rSTAT]
 	and $03
 	dec a
-	jr nz, .loop_4a24
+	jr nz, .wait_vblank_2
 	ld b, HIGH(wCranky_OAMBuffer)
 	ld a, BANK(Cranky_CopyOAM)
 	ld hl, Cranky_CopyOAM

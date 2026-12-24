@@ -64,19 +64,19 @@ RareLogo_Init::
 	ld hl, wRareLogoBuffer + $66
 	ld de, $5f00
 	ld bc, $0b08
-.loop_419b:
+.next_attr_row:
 	push bc
 	push hl
-.loop_419d:
+.fill:
 	ld [hli], a
 	dec c
-	jr nz, .loop_419d
+	jr nz, .fill
 	pop hl
 	ld bc, $0020
 	add hl, bc
 	pop bc
 	dec b
-	jr nz, .loop_419b
+	jr nz, .next_attr_row
 	ld de, wRareLogoBuffer
 	ld hl, $1800
 	ld c, $23
@@ -91,20 +91,20 @@ RareLogo_Init::
 	ld hl, wRareLogoBuffer + $66
 	ld bc, $0b08
 	ld de, $0020
-.loop_41cd:
+.next_column:
 	push hl
 	push bc
-.loop_41cf:
+.next_tile:
 	ld [hl], a
 	add hl, de
 	inc a
 	dec b
-	jr nz, .loop_41cf
+	jr nz, .next_tile
 	pop bc
 	pop hl
 	inc hl
 	dec c
-	jr nz, .loop_41cd
+	jr nz, .next_column
 	ld de, wRareLogoBuffer
 	ld hl, $1800
 	ld c, $23
@@ -140,21 +140,21 @@ RareLogo_LoadAttributes::
 	ld hl, wRareLogoBuffer + $66
 	ld de, $5f00
 	ld bc, $0b08
-.loop_422f:
+.next_row:
 	push bc
 	push hl
-.loop_4231:
+.copy:
 	ld a, [de]
 	inc de
 	ld [hli], a
 	dec c
-	jr nz, .loop_4231
+	jr nz, .copy
 	pop hl
 	ld bc, $0020
 	add hl, bc
 	pop bc
 	dec b
-	jr nz, .loop_422f
+	jr nz, .next_row
 	ld de, wRareLogoBuffer
 	ld hl, $1800
 	ld c, $23
@@ -179,28 +179,28 @@ RareLogo_DecodeFrame::
 	ld d, a
 	ld b, $00
 	ld hl, wRareLogoBuffer
-.loop_4273:
+.next_run:
 	ld a, [de]
 	inc de
 	or a
-	jr z, .done
+	jr z, .save_position
 	ld c, a
 	rlca
-	jr c, .else
-.loop_427c:
+	jr c, .skip_bytes
+.copy:
 	ld a, [de]
 	inc de
 	ld [hli], a
 	dec c
-	jr nz, .loop_427c
-	jr .loop_4273
+	jr nz, .copy
+	jr .next_run
 
-.else:
+.skip_bytes:
 	res 7, c
 	add hl, bc
-	jr .loop_4273
+	jr .next_run
 
-.done:
+.save_position:
 	ld a, e
 	ld [wObjectFreeList], a
 	ld a, d

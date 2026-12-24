@@ -26,9 +26,9 @@ CallHL::
 OAMDMARoutine::
 	ldh [rDMA], a
 	ld a, $28
-.loop:
+.delay:
 	dec a
-	jr nz, .loop
+	jr nz, .delay
 	ret
 
 
@@ -45,13 +45,13 @@ CopyBytes::
 
 FillMemory::
 	ld d, a
-.loop:
+.fill:
 	ld a, d
 	ld [hli], a
 	dec bc
 	ld a, b
 	or c
-	jr nz, .loop
+	jr nz, .fill
 	ret
 
 
@@ -2476,13 +2476,13 @@ ClearOAM::
 	xor a
 	ld hl, wShadowOAM
 	ld c, $28
-.loop:
+.fill:
 	ld [hli], a
 	inc l
 	inc l
 	inc l
 	dec c
-	jr nz, .loop
+	jr nz, .fill
 	ret
 
 
@@ -3315,7 +3315,7 @@ DrawObject::
 	ld a, [hl]
 	ldh [hSpriteFrame + 1], a
 	or e
-	jr z, .done
+	jr z, .restore_bank
 	ld hl, wObjects + OBJ_LAYER
 	add hl, bc
 	ld a, LOW(hSpriteLayerFill)
@@ -3335,7 +3335,7 @@ DrawObject::
 	ld d, HIGH(hSpriteLayerFill)
 	ldh a, [hSpriteLayerPos]
 	ld [de], a
-.done:
+.restore_bank:
 	pop af
 	ld [rROMB0], a
 	ret
@@ -3432,7 +3432,7 @@ HUD_DrawLives::
 	ld [hli], a
 	ld a, [wLives]
 	cp $ff
-	jr z, .done
+	jr z, .store_layer_fill
 	ldh a, [hSpriteY]
 	ld [hli], a
 	ldh a, [hSpriteX]
@@ -3460,7 +3460,7 @@ HUD_DrawLives::
 	ld [hli], a
 	xor a
 	ld [hli], a
-.done:
+.store_layer_fill:
 	ld a, l
 	ldh [hSpriteLayerFill], a
 	ret
@@ -3722,7 +3722,7 @@ CheckObjectOnScreen::
 	ld l, a
 .next_piece:
 	bit 7, l
-	jr nz, .done
+	jr nz, .store_layer_fill
 	ldh a, [hSpriteY]
 	ld [hli], a
 	sub $10
@@ -3734,7 +3734,7 @@ CheckObjectOnScreen::
 	ldh a, [hSpriteAttr]
 	ld [hli], a
 	jr nc, .next_piece
-.done:
+.store_layer_fill:
 	ld a, l
 	ldh [hSpriteLayerFill + 2], a
 	ret
@@ -7633,12 +7633,12 @@ PreloadObjPalettes::
 	ld hl, wFreeObjPaletteSlots
 .list_free_slots:
 	cp $08
-	jr z, .done
+	jr z, .store_free_count
 	ld [hli], a
 	inc a
 	jr .list_free_slots
 
-.done:
+.store_free_count:
 	ld a, l
 	and $0f
 	ldh [hFreeObjPalettes], a
@@ -7778,11 +7778,11 @@ LoadBGPalettesHL::
 	ldh [rBCPS], a
 	ld b, $40
 	inc c
-.loop:
+.copy:
 	ld a, [hli]
 	ldh [c], a
 	dec b
-	jr nz, .loop
+	jr nz, .copy
 	ret
 
 
@@ -7823,11 +7823,11 @@ LoadOBJPalettesHL::
 	ldh [rOCPS], a
 	ld b, $40
 	ld c, $6b
-.loop:
+.copy:
 	ld a, [hli]
 	ldh [c], a
 	dec b
-	jr nz, .loop
+	jr nz, .copy
 	ret
 
 
@@ -8709,7 +8709,7 @@ Music_JumpHL::
 	ld l, $27
 	ld a, [hl]
 	and a
-	jr nz, .done
+	jr nz, .set_note_timer
 	ld l, $21
 	ld e, [hl]
 	inc l
@@ -8719,7 +8719,7 @@ Music_JumpHL::
 	ld [hl], d
 	dec l
 	ld [hl], e
-.done:
+.set_note_timer:
 	ld l, $20
 	ld [hl], a
 	ret
@@ -9397,12 +9397,12 @@ MusCmd_Loop::
 
 MusCmd_Loop2End::
 	ld l, $5e
-	jr MusCmd_LoopEnd.loop_end
+	jr MusCmd_LoopEnd.count_down
 
 
 MusCmd_LoopEnd::
 	ld l, $5b
-.loop_end:
+.count_down:
 	ld h, b
 	dec [hl]
 	ret z

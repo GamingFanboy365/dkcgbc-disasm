@@ -36,15 +36,18 @@ def round_(g, room, left, right, y=0, tint=None, **k):
     return np.clip(a, 0, 255).astype(np.uint8)
 
 
-def stall(g, room, sky, y, scale, x, floor, sign, at, **k):
+def stall(g, room, layers=(0, 1), sky=None, low=112, clear=False, y=40, scale=.7, x=145, floor=90, sign=(82, 0, 135, 30), at=(122, 0)):
     """Candy's stall as a whole picture: the room from line y on, and the stall
     (layer 2) made smaller, so that the game's barrel stands on it: column 137 of
     it at x, line 125 at floor. The sign is the Game Boy Color's, because there
     it is a challenge and not a dance studio."""
-    a = g.room(room, box=(0, y, W, y + H), layers=(0,), back=sky)
-    low = 168 - y                               # the room ends: more of its undergrowth, darker
-    a[low:] = g.room(room, box=(0, 112, W, 112 + H - low), layers=(0,), back=sky) * .45
-    a[66:103, 44:84] = a[66:103, 84:124]        # no red flower behind the red Kong
+    a = g.room(room, box=(0, y, W, y + H), layers=layers, back=sky)
+    end = 168 - y                               # of the room: from there on more of it, darker
+    a[end:] = g.room(room, box=(0, low, W, low + H - end), layers=layers, back=sky) * .45
+    if sky and len(layers) > 1:                 # one colour, for the one at the top
+        a[(abs(a.astype(int) - a[0, 100]) < 24).all(2)] = sky
+    if clear:
+        a[66:103, 44:84] = a[66:103, 84:124]    # no red flower behind the red Kong
     key = np.array([255, 0, 255])
     s = g.room(room, layers=(2,), back=tuple(key))
     mask = (s != key).any(2)
@@ -73,7 +76,13 @@ ART = {
     "game_over": (whole, dict(room=123, layers=(0,), back=(0, 0, 0)), dict(gamma=1.1)),
     "cranky": (whole, dict(room=130, y=8), dict(gamma=1.2, black=.06, colour=1.0, colours=28, tries=6)),
     "funky": (whole, dict(room=138, y=8), dict(gamma=1.05, black=.04, colour=1.7, colours=32, tries=6)),
-    "candy": (stall, dict(room=171, sky=(150, 215, 235), y=40, scale=.7, x=145, floor=90, sign=(82, 0, 135, 30), at=(122, 0)), dict(colour=1.2, tries=6)),
+    # Candy's stall, one for each world: art.c counts on their order
+    "candy1": (stall, dict(room=171, layers=(0,), sky=(150, 215, 235), clear=True), dict(colour=1.2, tries=6)),
+    "candy2": (stall, dict(room=172), dict(colour=1.2, colours=32, tries=6)),
+    "candy3": (stall, dict(room=173), dict(colour=1.2, tries=6)),
+    "candy4": (stall, dict(room=174, sky=(150, 215, 235)), dict(colour=1.2, tries=6)),
+    "candy5": (stall, dict(room=175), dict(colour=1.2, tries=6)),
+    "candy6": (stall, dict(room=176), dict(colours=32, tries=6)),
     "ship": (round_, dict(room=185, left=0, right=200), {}),
     "hoard": (round_, dict(room=152, left=0, right=200), {}),
     "fishing": (round_, dict(room=124, left=0, right=200), {}),

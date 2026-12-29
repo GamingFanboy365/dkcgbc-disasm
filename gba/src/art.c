@@ -28,9 +28,14 @@ static u8 shown = NONE, level = 16;              /* level: 0 bright - 16 black *
 static u8 dark;                                  /* the game faded out: stay so until it fades in */
 static u8 second;                                /* the menus' program runs, not the game's */
 
+static u32 is_shop(u32 n)
+{
+    return n == ART_CRANKY || n == ART_FUNKY || (n >= ART_CANDY1 && n <= ART_CANDY6);
+}
+
 static u32 is_whole(u32 n)
 {
-    return n == ART_GAME_OVER || n == ART_CRANKY || n == ART_FUNKY || n == ART_CANDY;
+    return n == ART_GAME_OVER || is_shop(n);
 }
 
 static void brightness(void)
@@ -81,7 +86,7 @@ void art_vblank(void)
             level -= level > 0;
     }
     brightness();
-    if (shown == ART_CRANKY || shown == ART_FUNKY || shown == ART_CANDY) {   /* hSplitTop, hSplitBottom */
+    if (is_shop(shown)) {                        /* hSplitTop, hSplitBottom */
         /* The box without its outer lines, which are blank: when it closes,
          * the game moves the edges by one before the picture is drawn. */
         u32 a = IO(0xc0) + 2, b = IO(0xc1);
@@ -131,13 +136,15 @@ static void screen(u32 bank, u32 at)
 {
     static const struct { u16 at; u8 bank, art; } own[] = {
         { 0x5be0, 0x44, ART_GAME_OVER }, { 0x5be6, 0x44, NONE }, { 0x5bec, 0x44, NONE },
-        { 0x6726, 0x43, ART_CRANKY }, { 0x75e0, 0x42, ART_FUNKY }, { 0x6720, 0x43, ART_CANDY },
+        { 0x6726, 0x43, ART_CRANKY }, { 0x75e0, 0x42, ART_FUNKY }, { 0x6720, 0x43, ART_CANDY1 },
         { 0x5490, 0x74, ART_HOARD },
     };
     u32 n = ART_SHIP;                            /* the credits */
     for (u32 i = 0; i < sizeof own / sizeof *own; i++)
         if (own[i].bank == bank && own[i].at == at)
             n = own[i].art;
+    if (n == ART_CANDY1 && wram0[0x30a] - 1u < 6)       /* wWorld: 1 Kongo Jungle - 6 Chimp Caverns */
+        n += wram0[0x30a] - 1;
     second = 0;
     dark = 1;
     show(n);

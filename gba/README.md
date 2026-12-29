@@ -31,8 +31,9 @@ drawn (four colours to a tile, only colours that game uses), and shows them:
 
 - Cranky's Cabin and Funky's Flights take place inside the GBA game's huts, with
   the Game Boy Color game's characters and text, and Candy's Challenge at the GBA
-  game's stall in the jungle, with the sign from the Game Boy Color. The blue A
-  button in the corner of all three is left out;
+  game's stall, with the sign from the Game Boy Color. The stall stands somewhere
+  else in each of the six worlds, as in the GBA game. The blue A button in the
+  corner of all three is left out;
 - Game Over is the GBA game's picture, on the whole screen;
 - the title, menus, maps, minigames and credits keep their
   own picture, with a room or a map of the GBA game round it. Each world's map has

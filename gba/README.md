@@ -31,7 +31,7 @@ GBA ROM of your own with `python3 gba/tools/header.py gba/dkcgbc.gba OTHER.gba`.
 | `src/gb.c` | Memory banks, buttons, sound, interrupts, and the effects that change on the way down the screen |
 | `src/video.c` | Tiles, maps, sprites and colours |
 | `src/hooks.c` | The native routines |
-| `src/interp.c` | Runs the little code that the game copies to RAM |
+| `src/interp.c` | Runs the code in RAM that was not translated: what the game changes while it is there |
 | `tools/gbcstyle.py` | Redraws a picture in the style of the Game Boy Color game: for 240x160 screens made from DKC on the GBA. With `--game baserom.gbc` it uses only colours the game itself uses |
 | `test/` | Runs both versions with the same buttons and compares them |
 

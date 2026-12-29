@@ -11,12 +11,14 @@ on a real GBA.
 | Jungle Hijinxs | Works at full speed |
 | Pausing, leaving a level, soft reset | Works |
 | Saving | The save memory is the same, byte for byte, and each version loads the other's file |
-| Sound | Every write to the sound hardware is the same in every song and all 72 effects of the sound test |
+| Sound | Every write to the sound hardware is the same in every song and all 72 effects of the sound test, and it is as loud |
+| Funky's Fishing | Works at full speed: from the same start the two versions stay the same for thousands of frames. Speech and effects use the GBA's sampled channel |
+| Hi-Score screen, entering a name | Works |
+| Crosshair Cranky: map, instructions, all six games, pause, losing, unlocks | Works at full speed; winning was tried in two of the six |
 
 Known differences:
 
-- Funky's Fishing runs at about half speed.
 - Menus open about a tenth of a second sooner, and levels load faster.
 
-Not tested: a real GBA, a real Game Boy Printer, and a second player on the link
-cable or infrared.
+Not tested: a real GBA, a real Game Boy Printer, Funky's Fishing beyond level 4,
+and a second player on the link cable or infrared.

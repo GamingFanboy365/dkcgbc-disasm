@@ -1,10 +1,15 @@
 /* The rest of the Game Boy's hardware: memory banks, interrupts, sound, buttons. */
 #include "gb.h"
 
+#define FISH_TOP 0x2a                        /* Funky's Fishing: the lines where the waves start and end */
+#define FISH_END 0x3f
+#define SOUND_LINES 12                       /* and how often its samples are fed */
+
 u8 wramx[8][0x1000] EWRAM_BSS;
 static u8 bcps, ocps;
 static u32 lyc_line;
 static u32 map_due;                          /* map_line is wanted at the end of this line */
+static u8 sampling;                          /* the timer for Funky's Fishing's samples runs */
 static u32 ly_latch;                         /* line + 1 of an HBlank interrupt whose handler has not read LY yet */
 
 IWRAM static u32 line(void)
@@ -74,16 +79,34 @@ IWRAM u32 gb_io_read(u32 n)
     return IO(n);
 }
 
+/* Is Funky's Fishing's handler for the end of every line in? (Fishing_STATScroll, $CCC0) */
+IWRAM static u32 fishing(void)
+{
+    const u8 *w = wram0;
+    return w[0x331] == 0xc0 && w[0x332] == 0xcc && w[0xcc4] == FISH_TOP && (ctx.ie & 2);
+}
+
+/* the lines from line v to line t, 1 to 228 */
+static inline u32 lines_to(u32 t, u32 v)
+{
+    return t > v ? t - v : t + 228 - v;
+}
+
 IWRAM void lyc_changed(void)
 {
     u32 y = IO(0x45), v = R16(6), t = Y0 + 144;
     /* the next line of interest: the end of the picture, or LYC */
     lyc_line = y < 144 ? y + Y0 : y < 154 ? Y0 + 144 + (y - 144) * 8 : 255;
-    if (lyc_line < 228 && (IO(0x41) & 0x40)) {
-        u32 a = lyc_line > v ? lyc_line - v : lyc_line + 228 - v;
-        u32 b = t > v ? t - v : t + 228 - v;
-        if (a < b)
-            t = lyc_line;
+    if (lyc_line < 228 && (IO(0x41) & 0x40) && lines_to(lyc_line, v) < lines_to(t, v))
+        t = lyc_line;
+    if (fishing()) {                         /* the ends of the waves, and time for more sound */
+        u32 s = v < SOUND_LINES * 18 ? (v / SOUND_LINES + 1) * SOUND_LINES : 0;
+        if (lines_to(Y0 + FISH_TOP, v) < lines_to(t, v))
+            t = Y0 + FISH_TOP;
+        if (lines_to(Y0 + FISH_END, v) < lines_to(t, v))
+            t = Y0 + FISH_END;
+        if (lines_to(s, v) < lines_to(t, v))
+            t = s;
     }
     R16(4) = (R16(4) & 0x38) | 0x20 | t << 8;
 }
@@ -97,6 +120,10 @@ IWRAM static void hblank_needed(void)
     u32 to = w[0x331] | w[0x332] << 8, on = 0;
     if ((IO(0x40) & 0x80) && (ctx.ie & 2))
         on = map_due || ((IO(0x41) & 8) && !(w[0x330] == 0xc3 && to == 0x4b));
+    if (fishing())
+        on = R16(6) == Y0 + FISH_TOP || R16(6) == Y0 + FISH_END;
+    else
+        sampling = 0;
     R16(4) = (R16(4) & 0xff28) | on << 4;
 }
 
@@ -139,9 +166,14 @@ IWRAM void gb_io_write(u32 n, u32 v)
             v &= 0x80;
         }
         n -= 0x10;
-        if (n == 0 || n == 10 || n == 22)
+        if (n == 0 || n == 10)
             R8(r) = v;
-        else if (SND_HIGH >> n & 1)
+        else if (n == 22) {                  /* NR52: switching sound off cleared 0x82 too */
+            R8(r) = v;
+            if (v & 0x80)
+                R16(0x82) = 2;               /* the four Game Boy channels at full volume */
+            sampling = 0;
+        } else if (SND_HIGH >> n & 1)
             R16(r) = IO(0x0f + n) | v << 8;
         else if (r)
             R16(r) = v | (IO(0x11 + n) & (SND_START >> (n + 1) & 1 ? 0x7f : 0xff)) << 8;
@@ -214,7 +246,7 @@ IWRAM void gb_write_slow(u32 ad, u32 v)
     switch (ad >> 12) {
     case 2: gb_set_rom_bank(v); break;
     case 8: case 9: video_vram_byte(ad, v & 255); break;
-    case 10: case 11: ctx.wr[10][ad] = v; break;     /* a fixed address: recomp.py's wr_abs comes here for these too */
+    case 10: case 11: ctx.wr[10][ad] = v; break;     /* save RAM, by its address (recomp.py's wr_abs) */
     case 15:
         if (ad >= 0xff00)
             gb_io_write(ad & 255, v);
@@ -311,20 +343,46 @@ IWRAM static u32 menu_line(u32 y)            /* $CD47: FE_HBlank_Menu */
 
 IWRAM static u32 fishing_line(u32 y)         /* $CCC0: Fishing_STATScroll */
 {
-    u8 *w = wram0 + 0xc00;
-    if (y == 0x2a || y == 0x3f) {
-        IO(0x43) = y == 0x2a ? IO(0xe1) : 0;
-        IO(0x42) = y == 0x2a ? IO(0xe2) : 0;
-        video_scroll();
-    }
-    /* Fishing_STATPatch: a jump to Fishing_STATSample while a sample plays */
-    if ((w[0xde] == 0x28 && !(y & 1)) || (w[0xde] == 0x20 && (y & 1))) {
-        u32 a = w[0xe8] | w[0xe9] << 8;
-        R8(0x80) = IO(0x24) = rom[w[0xe3] * 0x4000 + (a & 0x3fff)];
-        if (++w[0xe8] == 0)
-            w[0xe9]++;
-    }
+    IO(0x43) = y == FISH_TOP ? IO(0xe1) : 0;
+    IO(0x42) = y == FISH_TOP ? IO(0xe2) : 0;
+    video_scroll();
+    R16(4) &= ~0x10;                         /* until lyc_changed's next line */
     return 0;
+}
+
+/* Funky's Fishing plays speech by changing the volume of silent channels
+ * (NR50) on every other line of the picture (Fishing_STATSample). That makes
+ * no sound on the GBA (in mGBA; not tried on a real one), so its sampled
+ * channel plays them. The Game Boy goes through 76 bytes a frame: 72
+ * lines, and Fishing_VBlankWork skips 4. Here it is 19 times 4 bytes, by a
+ * timer that runs 76 times a frame. The step of 7 makes them as loud, next to
+ * the music, as mGBA plays them for the original. */
+IWRAM static void fishing_sound(void)
+{
+    static const u8 *next;
+    static u32 seen;
+    const u8 *w = wram0 + 0xc00;
+    u32 at = w[0xe8] | w[0xe9] << 8, out = 0;        /* Fishing_SamplePos */
+    if (!sampling) {
+        sampling = 1;
+        R16(0x106) = 0;
+        R16(0x82) = 0x0f02;                  /* channel A at half volume on both sides, timer 1; empty it */
+        R32(0xa0) = 0;
+        R32(0xa0) = 0;
+        R16(0x104) = -(228 * 1232 / 76);
+        R16(0x106) = 0x80;
+        seen = 0;
+    }
+    if (w[0xde]) {                           /* Fishing_STATPatch: a sample plays */
+        if (at != seen && at != seen + 4)
+            next = rom + w[0xe3] * 0x4000 + (at & 0x3fff);
+        seen = at;
+        for (int i = 0; i < 4; i++)
+            out |= (((*next++ & 7) - 4) * 7 & 255) << (i * 8);
+    } else {
+        seen = 0;
+    }
+    R32(0xa0) = out;
 }
 
 IWRAM static void irq(void)
@@ -339,12 +397,17 @@ IWRAM static void irq(void)
                 if (wram0[0x331] == 0xec && wram0[0x332] == 0x1c) {
                     if (wram0[0x500 + IO(0xc6)])
                         map_due = 1;         /* colours: at the end of the line */
-                    else if (ctx.ie & 2)
+                    else if (ctx.ie & 2) {
                         map_line();          /* sprites: they take a line to convert */
+                        if (IO(0x45) < 144 && IO(0x45) + Y0 <= R16(6))
+                            map_due = 1;     /* and the next change may be due already */
+                    }
                 } else
                     ctx.iflag |= 2;
             }
         }
+        if (v % SOUND_LINES == 0 && fishing())
+            fishing_sound();
         lyc_changed();
         hblank_needed();
     }
@@ -352,8 +415,11 @@ IWRAM static void irq(void)
         u32 y = R16(6) - Y0;
         if (map_due) {
             map_due = 0;
+            /* new sprites take a line or two: the next change may be due already */
             if (ctx.ie & 2)
-                map_line();
+                do
+                    map_line();
+                while (IO(0x45) < 144 && IO(0x45) + Y0 <= R16(6));
             lyc_changed();
             hblank_needed();
         }
@@ -367,7 +433,7 @@ IWRAM static void irq(void)
                     go = title_line(y);
                 else if (to == 0x0616 && ctx.ime)
                     go = split_line(y);
-                else if (to == 0xccc0 && w[0xcc3] == 0x2a)
+                else if (fishing())
                     go = fishing_line(y);
             }
             if (go) {
@@ -401,14 +467,15 @@ void gba_init(void)
     ctx.rd[14] = ctx.wr[14] = wram0 - 0xe000;
     ctx.rd[15] = ctx.hi - 0xfe00;
     ctx.dtab[0] = gb_dtabs[0];
-    ctx.dtab[2] = ctx.dtab[3] = gb_dtabs[255];
+    ctx.dtab[2] = gb_dtabs[255];
+    ctx.dtab[3] = dtab_ram;
     gb_set_rom_bank(1);
     set_wram_bank(1);
     ctx.p1 = 0x30;
     IO(0x40) = 0x91;
     IO(0x45) = 0xff;
     R16(0x84) = 0x80;
-    R16(0x82) = 2;                           /* the four Game Boy channels at full volume */
+    R16(0x82) = 2;
     R16(0x102) = 0x83;                       /* DIV: 16384 Hz */
     video_init();
     *(void (**)(void))0x03007ffc = irq;

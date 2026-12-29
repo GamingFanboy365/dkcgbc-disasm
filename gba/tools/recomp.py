@@ -13,7 +13,10 @@ Registers while translated code runs:
   r6  carry      r9  hl     r0-r3, r12, lr  scratch
 
 A Game Boy address is turned into the ARM code for it by a table per bank with
-one word per address (0: not translated, src/interp.c runs it). Return
+one word per address (0: not translated, src/interp.c runs it). Code that the
+game copies to RAM is translated too, for the addresses it runs at (RAM_CODE);
+before each use the bytes in RAM are checked, because different parts of the
+game put different code in the same place. Return
 addresses on the stack are the Game Boy's own, so the game's far calls, jump
 tables and stack tricks work without knowing about any of this.
 """
@@ -22,7 +25,10 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
+import hints  # noqa: E402
+import ramcode  # noqa: E402
 from run_trace import make  # noqa: E402
+from tracer import Insn  # noqa: E402
 from sm83 import CB, OPS  # noqa: E402
 
 # offsets in the context; the same as in src/ctx.inc and src/gb.h
@@ -52,13 +58,34 @@ HOOKS = {
     (0, 0x2DDF): ("hook_load_obj_palettes", "3e80e06a0640"),
     (0, 0x2DED): ("hook_upload_obj_palettes", "2180c2"),
     (0, 0x2DF0): ("hook_load_obj_palettes_hblank", "3e80e06a0608"),
+    (0x50, 0x4AB6): ("hook_fishing_copy_oam", "2100c8faa4c8cb3f"),
+    (0x52, 0x413D): ("hook_copy_frame_tiles", "1a13221a1322"),
+    (0xF5, 0x42B6): ("hook_cranky_copy_oam", "600100fe692a"),
 }
 
+# "cp n" instructions that wait for one screen line, and the lines (first, end)
+# that will do. Cranky_WaitLineAndUpdateSound waits for line $82 and must be
+# done by the end of the picture: the GBA has less time for that.
+WAITS = {(0xFE, 0x4664): ("fe8220fa", 100, 144)}
 
-def split(i, rom):
+# Code the game copies to RAM: ROM bank and address, length, RAM address, the
+# banks that call it, more entry points (as in tools/hints.py)
+RAM_CODE = [
+    (0xF0, 0x40EB, 0x47, 0xC886, hints.FE_BANKS, ()),     # FE_FarCopy, FE_FarReadWord, FE_FarReadByte
+    (0xF0, 0x4020, 0x1A, 0xC8CD, hints.FE_BANKS, ()),     # FE_HDMA
+    (0xF0, 0x528B, 0x49, 0xC8E7, hints.FE_BANKS, ()),     # FE_FarCopySprites
+    (0xF0, 0x52F8, 0x30, 0xC930, hints.FE_BANKS, ()),     # FE_UpdateSound, FE_PlaySong
+    (0xF5, 0x449C, 0x45, 0xCCDC, (0xF5, 0xFE), ()),       # Cranky_FarCopySprites, over some of the menus' code
+] + [x[:4] + ((0xF0, 0xF1, 0xF2) if x[0] == 0xF1 else x[4], x[5]) for x in hints.RAM_CODE]
+# Operands in a block (by where it comes from) that the game changes while it is
+# in RAM. Their instructions are left to src/interp.c.
+RAM_PATCHED = {(0x51, 0x42F4): {0xCCDE, 0xCCDF, 0xCCE3, 0xCCE8, 0xCCE9}}   # Fishing_STATPatch, _SampleBank, _SamplePos
+RAM_BANK = 0x100            # block n is bank RAM_BANK + n here
+
+
+def split(i):
     """(mnemonic, [operands]) of an instruction."""
-    o = i.bank * 0x4000 + (i.addr & 0x3FFF)
-    text = CB[rom[o + 1]] if i.op == 0xCB else OPS[i.op][0]
+    text = CB[i.raw[1]] if i.op == 0xCB else OPS[i.op][0]
     m, _, rest = text.partition(" ")
     return m, [x.strip() for x in rest.split(",")] if rest else []
 
@@ -96,9 +123,12 @@ class Recompiler:
     def __init__(self, rom):
         self.rom = rom
         self.t = make(rom)
-        self.ins = self.t.insns
+        self.ins = dict(self.t.insns)
         self.banks = sorted({o >> 14 for o in self.ins})
-        self.parsed = {o: split(i, rom) for o, i in self.ins.items()}
+        self.ram_labels = set()
+        for k, block in enumerate(RAM_CODE):
+            self.add_ram_code(RAM_BANK + k, *block)
+        self.parsed = {o: split(i) for o, i in self.ins.items()}
         self.next = {o: o + i.length for o, i in self.ins.items()}
         self.hooks = {}
         for (b, a), (fn, start) in HOOKS.items():
@@ -106,8 +136,32 @@ class Recompiler:
             if rom[o:o + len(start) // 2].hex() != start or o not in self.ins:
                 raise SystemExit("%s: not at %02x:%04x in this ROM" % (fn, b, a))
             self.hooks[o] = fn
+        self.waits = {}
+        for (b, a), (start, first, end) in WAITS.items():
+            o = b * 0x4000 + (a & 0x3FFF)
+            if rom[o:o + len(start) // 2].hex() != start:
+                raise SystemExit("no wait at %02x:%04x in this ROM" % (b, a))
+            self.waits[o] = first, end
         self.find_leaders()
         self.liveness()
+
+    def add_ram_code(self, k, bank, src, n, dst, callers, extra):
+        patched = RAM_PATCHED.get((bank, src), set())
+        src = bank * 0x4000 + (src & 0x3FFF)
+        buf = self.rom[src:src + n]
+        entries = {dst} | set(extra)
+        for i in self.t.insns.values():
+            if i.bank in callers and i.imm is not None and i.length == 3 and dst <= i.imm < dst + n \
+                    and OPS[i.op][0].split(" ")[0] in ("ld", "call", "jp") and "[{" not in OPS[i.op][0]:
+                entries.add(i.imm)
+        ins, labels = ramcode.trace(buf, dst, entries)
+        for a, (text, length, flow, imm, target) in ins.items():
+            if not patched & set(range(a, a + length)):
+                i = Insn()
+                i.bank, i.addr, i.op, i.raw = k, a, buf[a - dst], buf[a - dst:a - dst + length]
+                i.length, i.flow, i.imm, i.target, i.text = length, flow, imm, target, text
+                self.ins[k << 14 | a & 0x3FFF] = i
+        self.ram_labels |= {k << 14 | a & 0x3FFF for a in labels}
 
     # ---- control flow ----
 
@@ -115,6 +169,10 @@ class Recompiler:
         """Offset of the code at addr as seen from bank, or None if only the running game knows it."""
         if addr < 0x4000:
             o = addr
+        elif bank >= RAM_BANK:
+            o = bank << 14 | addr & 0x3FFF
+            if addr < 0xC000:
+                return None
         elif addr < 0x8000 and bank:
             o = bank * 0x4000 + (addr & 0x3FFF)
         else:
@@ -122,7 +180,7 @@ class Recompiler:
         return o if o in self.ins else None
 
     def find_leaders(self):
-        L = {o for o in self.t.labels if o in self.ins} | set(self.hooks)
+        L = {o for o in set(self.t.labels) | self.ram_labels if o in self.ins} | set(self.hooks)
         self.polled = set()
         for o, i in self.ins.items():
             m, a = self.parsed[o]
@@ -190,7 +248,8 @@ class Recompiler:
     # ---- code ----
 
     def name(self, o):
-        return "L_%02x_%04x" % (o >> 14, (o & 0x3FFF) + (0x4000 if o >> 14 else 0))
+        b = o >> 14
+        return "L_%02x_%04x" % (b, (o & 0x3FFF) + (0xC000 if b >= RAM_BANK else 0x4000 if b else 0))
 
     def e(self, *lines):
         self.out.extend("\t" + x for x in lines)
@@ -516,6 +575,10 @@ class Recompiler:
             return
         if m in ("add", "adc", "sub", "sbc", "and", "xor", "or", "cp"):
             s = a[-1]
+            if o in self.waits:                 # Z if a is one of the lines
+                first, end = self.waits[o]
+                e("sub r5, r4, #%d" % first, "cmp r5, #%d" % (end - first), "movlo r5, #0")
+                return
             if s == "{n8}":
                 x = "#%d" % (n16 & 255)
             elif s == "[hl]":
@@ -712,6 +775,8 @@ class Recompiler:
             out.append("P%s:" % self.name(o)[1:])
             self.const("r0", self.ins[o].addr)
             self.e("ldr pc, [r11, #%d]" % P_IRQ)
+        if bank >= RAM_BANK:
+            return "\n".join(out) + "\n"
         out += ["", "\t.section .rodata", "\t.align 2", "\t.global dtab_%02x" % bank, "dtab_%02x:" % bank]
         last = -1
         for o in offs:
@@ -723,6 +788,48 @@ class Recompiler:
                 last = p
         out.append("\t.space %d" % (4 * (0x3FFF - last)))
         return "\n".join(out) + "\n"
+
+    def ram_guard(self, o):
+        """One or two words of a RAM block that show that it is there: (address, value)."""
+        bank, src, n, dst, _, _ = RAM_CODE[(o >> 14) - RAM_BANK]
+        patched = RAM_PATCHED.get((bank, src), set())
+        src = bank * 0x4000 + (src & 0x3FFF)
+        a = (o & 0x3FFF) + 0xC000
+        words = [w for w in range((dst + 3) & ~3, dst + n - 3, 4) if not patched & set(range(w, w + 4))]
+        words = sorted(sorted(words, key=lambda w: abs(w - a))[:2])
+        return [(w, int.from_bytes(self.rom[src + w - dst:src + w - dst + 4], "little")) for w in words]
+
+    def ram_source(self):
+        """The code in RAM: every block, the checks before it, and a table for $C000-$FFFF."""
+        self.out = []
+        text, at = "", {}
+        for k in range(len(RAM_CODE)):
+            text += self.bank_source(RAM_BANK + k)
+        for o in sorted(self.leaders):
+            if o >> 14 >= RAM_BANK:
+                at.setdefault((o & 0x3FFF) + 0xC000, []).append(o)
+        self.out = out = ["\t.text"]
+        for a, offs in sorted(at.items()):
+            out.append("R_%04x:" % a)
+            guards = [tuple(self.ram_guard(o)) for o in offs]
+            for k, (o, g) in enumerate(zip(offs, guards)):
+                if any(dict(g).items() <= dict(h).items() for h in guards[:k]):
+                    raise SystemExit("cannot tell the code at %04x apart" % a)
+                for j, (w, v) in enumerate(g):
+                    eq = "eq" if j else ""
+                    self.e("ldr%s r1, [r11, #-%d]" % (eq, W0 - (w & 0xFFF)), "ldr%s r2, =0x%08x" % (eq, v),
+                           "cmp%s r1, r2" % eq)
+                self.e("beq " + self.name(o))
+            self.e("ldr pc, =gb_untranslated", ".ltorg")
+        out += ["", "\t.section .rodata", "\t.align 2", "\t.global dtab_ram", "dtab_ram:"]
+        last = 0xBFFF
+        for a in sorted(at):
+            if a - last > 1:
+                out.append("\t.space %d" % (4 * (a - last - 1)))
+            out.append("\t.word R_%04x" % a)
+            last = a
+        out.append("\t.space %d" % (4 * (0xFFFF - last)))
+        return text + "\n".join(out) + "\n"
 
     def table_source(self):
         out = ["@ One entry per ROM bank, written by gba/tools/recomp.py", "\t.section .rodata", "\t.align 2",
@@ -742,6 +849,7 @@ def main():
         s = r.bank_source(b)
         total += len(r.out)
         open(os.path.join(dst, "bank_%02x.s" % b), "w").write(s)
+    open(os.path.join(dst, "ram.s"), "w").write(r.ram_source())
     open(os.path.join(dst, "tables.s"), "w").write(r.table_source())
     print("%d instructions in %d banks, about %d ARM instructions, %d entry points" % (
         len(r.ins), len(r.banks), total, len(r.leaders)))

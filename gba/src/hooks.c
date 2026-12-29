@@ -76,46 +76,22 @@ IWRAM void hook_load_obj_palettes_hblank(void) { palettes(1); }
 IWRAM void hook_upload_bg_palettes(void) { ctx.hl = 0xc200; palettes(0); }
 IWRAM void hook_upload_obj_palettes(void) { ctx.hl = 0xc280; palettes(1); }
 
-/* The front end copies its routines for reading other banks to RAM, where they
- * would be interpreted a byte at a time. These two move all of its pictures.
- * Both keep the ROM bank the front end is in at $FF81. */
-IWRAM static u32 far_copy_sprites(void)      /* FE_FarCopySprites: [$FF83] sprite tiles from [$FF82]:bc to de */
+IWRAM static void copy_oam(u32 s)            /* sprites from s to $FE00, a byte at a time in the originals */
 {
-    u32 s = ctx.bc, d = ctx.de, n = IO(0x83) ? IO(0x83) : 0x100, home = IO(0x81);
-    gb_set_rom_bank(IO(0x82));
-    do {
-        const u8 *p = ctx.rd[s >> 12] + s;
-        u8 *q = ctx.wr[d >> 12] + d;
-        for (int i = 0; i < 16; i++)
-            q[i] = p[i];
-        s = (s + 16) & 0xffff;
-        d = (d + 16) & 0xffff;
-    } while (--n);
-    gb_set_rom_bank(home);
-    ctx.a = home;
-    ctx.bc &= 0xff00; ctx.de = d; ctx.hl = s;
-    return 1;
+    const u8 *p = ctx.rd[s >> 12] + s;
+    video_oam(p);
+    ctx.hl = s + 160;
+    ctx.bc = 0xfea0;
+    ctx.a = p[159];
 }
 
-IWRAM static u32 far_copy(void)              /* FE_FarCopy: de bytes from [$C800]:hl to bc */
+IWRAM void hook_cranky_copy_oam(void) { copy_oam(ctx.bc & 0xff00); }
+IWRAM void hook_fishing_copy_oam(void) { copy_oam(0xc800 + (wram0[0x8a4] << 6)); }    /* wFishing_TileBufferHalf: 0 or 4 */
+
+IWRAM void hook_copy_frame_tiles(void)       /* Fishing_CopyFrameTiles: b pairs of tiles from de to hl */
 {
-    u32 d = ctx.bc, home = IO(0x81);
-    ctx.bc = ctx.de; ctx.de = ctx.hl; ctx.hl = d;
-    gb_set_rom_bank(wram0[0x800]);
+    u32 c = ctx.bc & 255, n = ctx.bc >> 8;
+    ctx.bc = (n ? n : 256) * 32;
     hook_copy_bytes();
-    gb_set_rom_bank(home);
-    d = ctx.hl; ctx.hl = ctx.de; ctx.de = ctx.bc; ctx.bc = d;
-    ctx.a = home;
-    return 1;
-}
-
-/* Is the routine at this address in RAM one of them? Then do it. */
-IWRAM u32 hook_ram(u32 pc)
-{
-    const u8 *p = wram0 + (pc & 0xfff);
-    if (pc == 0xc8e7 && p[0] == 0xf0 && p[1] == 0x81 && p[3] == 0xf0 && p[4] == 0x82 && !(ctx.de & 15) && ctx.wr[ctx.de >> 12])
-        return far_copy_sprites();
-    if (pc == 0xc886 && p[0] == 0xf0 && p[1] == 0x81 && p[3] == 0xfa && p[5] == 0xc8)
-        return far_copy();
-    return 0;
+    ctx.bc = c;
 }

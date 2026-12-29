@@ -9,7 +9,7 @@ CFLAGS = -mcpu=arm7tdmi -mthumb-interwork -marm -O2 -ffreestanding -fno-strict-a
 
 GEN = $(BUILD)/gen/tables.s
 BANKS = 00 04 05 07 08 09 0a 0d 0f 50 51 52 55 f0 f1 f2 f5 fe
-OBJS = $(BUILD)/core.o $(BUILD)/gb.o $(BUILD)/video.o $(BUILD)/interp.o $(BUILD)/hooks.o $(BUILD)/tables.o $(BANKS:%=$(BUILD)/bank_%.o)
+OBJS = $(BUILD)/core.o $(BUILD)/gb.o $(BUILD)/video.o $(BUILD)/interp.o $(BUILD)/hooks.o $(BUILD)/tables.o $(BUILD)/ram.o $(BANKS:%=$(BUILD)/bank_%.o)
 
 $(OUT): $(BUILD)/dkcgbc.elf tools/header.py
 	$(PREFIX)objcopy -O binary $< $@
@@ -23,6 +23,9 @@ $(GEN): tools/recomp.py $(wildcard ../tools/*.py) $(ROM)
 
 $(BANKS:%=$(BUILD)/gen/bank_%.s): $(GEN) ;
 $(BUILD)/bank_%.o: $(BUILD)/gen/bank_%.s
+	$(PREFIX)as -mcpu=arm7tdmi -mthumb-interwork $< -o $@
+$(BUILD)/gen/ram.s: $(GEN) ;
+$(BUILD)/ram.o: $(BUILD)/gen/ram.s
 	$(PREFIX)as -mcpu=arm7tdmi -mthumb-interwork $< -o $@
 $(BUILD)/tables.o: $(GEN)
 	$(PREFIX)as -mcpu=arm7tdmi -mthumb-interwork $< -o $@

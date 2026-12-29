@@ -72,7 +72,7 @@ start:
 	.section .iwram.text, "ax"
 	.arm
 	.align 2
-	.global gb_ret, gb_dispatch, gb_reti, gb_halt, gb_irq
+	.global gb_ret, gb_dispatch, gb_reti, gb_halt, gb_irq, gb_untranslated
 gb_reti:
 	mov r0, #1
 	str r0, [r11, #IME]
@@ -104,7 +104,7 @@ gb_dispatch:                    @ go on at the Game Boy address r0
 	ldr r3, [r1, r2, lsr #16]
 	cmp r3, #0
 	bxne r3
-	@ not translated: code in RAM
+gb_untranslated:                @ other code in RAM
 	mov r1, r0, lsr #12
 	ldr r2, [r11, r1, lsl #2]
 	cmp r1, #0xc
@@ -241,7 +241,7 @@ gb_store_sp:                    @ [r0] = sp, r1 = pointer
 	ldmfd sp!, {r1, lr}
 	mov r2, r1, lsr #12
 	add r2, r11, r2, lsl #2
-	ldr r2, [r2, #0x40]
+	ldr r2, [r2]            @ the table for reading: the one for writing has no $F000 (this is for RAM only)
 	strb r0, [r2, r1]!
 	mov r0, r0, lsr #8
 	strb r0, [r2, #1]

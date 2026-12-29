@@ -35,15 +35,15 @@ struct ctx {
     u32 romb;               /* f4 */
     u8 vbk, svbk, key1, p1; /* f8 */
     u8 fill[0x200 - 0xfc];
-    u8 hi[0x200];           /* 200: $FE00-$FFFF */
+    u8 hi[0x200] __attribute__((aligned(4)));          /* 200: $FE00-$FFFF */
 };
 extern struct ctx ctx;
 extern u8 wram0[0x1000];    /* $C000-$CFFF, directly below ctx */
 extern u8 wramx[8][0x1000];
 extern u8 vram[2][0x2000];
-extern u8 video_cpal[2][64];
+extern u8 video_cpal[2][64];                 /* palettes, as written to BCPD and OCPD */
 extern const u8 rom[];
-extern const u32 *const gb_dtabs[256];
+extern const u32 *const gb_dtabs[256], dtab_ram[0x4000];
 
 #define IO(n) ctx.hi[0x100 + (n)]
 u32 gb_io_read(u32 n);
@@ -51,7 +51,6 @@ void gb_io_write(u32 n, u32 v);
 void gb_write_slow(u32 ad, u32 v);
 void gb_set_rom_bank(u32 v);
 u32 gb_interpret(u32 pc);
-u32 hook_ram(u32 pc);
 void video_init(void);
 void video_lcdc(void);
 void video_scroll(void);

@@ -24,9 +24,8 @@
 u8 vram[2][0x2000] EWRAM_BSS;
 static u32 spread[256];
 static u32 oambuf[80];
-static u8 gboam[160] __attribute__((aligned(4)));
 u8 video_cpal[2][64];                    /* the colours as the game wrote them */
-static u8 oam_dirty, tall;
+static u8 oam_dirty, oam_changed, tall;
 
 void video_init(void)
 {
@@ -168,31 +167,36 @@ IWRAM static void put_oam_hblank(void)
 IWRAM void video_oam(const u8 *src)          /* src is at the start of a page */
 {
     u32 v;
-    convert_oam((const u32 *)src);
-    v = R16(6);
-    if (v >= Y0 && v < Y0 + 144)
-        put_oam_hblank();
-    else
-        oam_dirty = 1;
     for (int i = 0; i < 40; i++)
-        ((u32 *)gboam)[i] = ((const u32 *)src)[i];
+        ((u32 *)ctx.hi)[i] = ((const u32 *)src)[i];
+    convert_oam((u32 *)ctx.hi);
+    /* Below the picture it waits for the end of the screen, a few lines on. In
+     * the middle of the picture it is on purpose, for more sprites; and when the
+     * game is late, their tiles are already the new ones. */
+    v = R16(6);
+    if (v >= Y0 + 144 && v < 160)
+        oam_dirty = 1;
+    else if (v >= 160 && v < 227)
+        put_oam();
+    else
+        put_oam_hblank();
 }
 
-/* Sprite memory written without DMA: the Hi-Score screen clears it that way. */
+/* Sprite memory written without DMA, as the Hi-Score screen and the minigames
+ * do. That is shown from the next frame on. */
 IWRAM void video_oam_byte(u32 i, u32 v)
 {
-    if (i >= 160)
-        return;
-    gboam[i] = v;
-    i >>= 2;
-    convert_sprite(i, ((u32 *)gboam)[i], IO(0x40) & 4);
-    OAM[i * 2] = oambuf[i * 2];
-    OAM[i * 2 + 1] = oambuf[i * 2 + 1];
-    oam_dirty = 1;                           /* the GBA ignores this while it draws a line: again at the VBlank */
+    ctx.hi[i] = v;
+    oam_changed = 1;
 }
 
 IWRAM void video_vblank(void)
 {
+    if (oam_changed) {
+        oam_changed = 0;
+        convert_oam((u32 *)ctx.hi);
+        oam_dirty = 1;
+    }
     if (oam_dirty)
         put_oam();
 }
@@ -225,7 +229,7 @@ IWRAM void video_lcdc(void)
     R16(0x48) = c & 0x80 ? 0x0e | (c & 2) << 3 : 0;
     if ((diff & 4) && !(c & 4) != !tall) {
         u32 v = R16(6);
-        convert_oam((u32 *)gboam);
+        convert_oam((u32 *)ctx.hi);
         if (v >= Y0 && v < Y0 + 144)
             put_oam_hblank();
         else

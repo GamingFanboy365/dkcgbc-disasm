@@ -193,18 +193,36 @@ IWRAM static void put_oam(void)
  * sprite memory cannot be written while a line is drawn. */
 IWRAM static void put_oam_hblank(void)
 {
+    u32 ime = R16(0x208);
+    R16(0x208) = 0;                          /* an interrupt here would leave too little time */
     while (R16(4) & 2)
         ;
     while (!(R16(4) & 2))
         ;
     put_oam();
+    R16(0x208) = ime;
 }
+
+#ifdef WIDE
+/* Sprites 40-127 are only used in the wide picture. When it ends they are taken
+ * away between two frames, as sprite memory cannot be written at any time. */
+static u8 high;
+
+IWRAM static void clear_high(void)
+{
+    vu32 *p = &OAM[40 * 2];
+    if (high && !(wide.on && wide.sprites)) {
+        for (int i = 88; i; i--, p += 2)
+            *p = 0x200;
+        high = 0;
+    }
+}
+#endif
 
 IWRAM void video_oam(const u8 *src)          /* src is at the start of a page */
 {
     u32 v;
 #ifdef WIDE
-    static u8 high;                          /* sprites 40-127 are in use */
     if (wide.on && wide.sprites) {
         for (int i = 0; i < 256; i += 2) {
             OAM[i] = wide.oam[i];
@@ -212,11 +230,6 @@ IWRAM void video_oam(const u8 *src)          /* src is at the start of a page */
         }
         high = 1;
         return;
-    }
-    if (high) {
-        for (int i = 40; i < 128; i++)
-            OAM[i * 2] = 0x200;
-        high = 0;
     }
 #endif
     fetch((u32 *)ctx.hi, src, 40);
@@ -250,6 +263,9 @@ IWRAM void video_vblank(void)
     }
     if (oam_dirty)
         put_oam();
+#ifdef WIDE
+    clear_high();
+#endif
 #ifdef ART
     art_vblank();
 #endif
@@ -272,8 +288,6 @@ void wide_switch(u32 on)
     if (!on)                                 /* cells that wide.c left blank */
         for (int i = 0; i < 0x400; i++)
             video_cell(i);
-    for (int i = 40; i < 128; i++)
-        OAM[i * 2] = 0x200;
 }
 
 IWRAM void video_blank_cell(u32 i)

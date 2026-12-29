@@ -30,6 +30,7 @@
 static int logs;
 static void lg(struct mLogger*l,int cat,enum mLogLevel lv,const char*f,va_list a){ if((lv&3)&&logs<30){logs++;fprintf(stderr,"[log %d] ",lv);vfprintf(stderr,f,a);fprintf(stderr,"\n");} }
 static struct mLogger L={.log=lg};
+#include "strict.h"
 int main(int c,char**v){
   mLogSetDefaultLogger(&L);
   struct mCore*core=mCoreFind(v[1]); if(!core){puts("nocore");return 1;}
@@ -42,6 +43,7 @@ int main(int c,char**v){
   core->setAudioBufferSize(core,2048); FILE*au=c>4?fopen(v[4],"wb"):0;
   if(au){blip_set_rates(core->getAudioChannel(core,0),core->frequency(core),32768);blip_set_rates(core->getAudioChannel(core,1),core->frequency(core),32768);}
   struct VFile*sv=c>5?VFileOpen(v[5],O_CREAT|O_RDWR):0; if(sv){core->loadSave(core,sv);core->reset(core);}
+  int gba=w==240; if(gba)strict_watch(core);      /* reports accesses that only an emulator allows */
   if(getenv("CH"))for(int i=0;i<4;i++)core->enableAudioChannel(core,i,i==atoi(getenv("CH")));
   FILE*s=fopen(v[2],"r"); char line[256]; int fr=0;
   while(fgets(line,256,s)){ int f;char a[32]="",b[32]="",d[32]=""; if(sscanf(line,"%d %31s %31s %31s",&f,a,b,d)<2)continue;
@@ -53,4 +55,5 @@ int main(int c,char**v){
     else if(a[0]=='F'){int n=atoi(b);int st=core->frameCounter(core);int k=0;while((int)core->frameCounter(core)<st+n){core->step(core);if(++k%53==0){uint32_t x=0;core->readRegister(core,"pc",&x);printf("PC %x\n",x);}}fr+=n;}
     else if(a[0]=='D'){unsigned ad=strtoul(b,0,16),n=strtoul(d,0,0);printf("%d %08x:",f,ad);for(unsigned i=0;i<n;i++)printf(" %02x",core->rawRead8(core,ad+i,-1));puts("");}
     else core->setKeys(core,strtoul(a,0,16)); }
+  if(gba)strict_report();
   core->unloadROM(core); core->deinit(core); return 0;}

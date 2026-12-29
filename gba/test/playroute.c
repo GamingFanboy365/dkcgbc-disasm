@@ -4,6 +4,7 @@
  * It compares the Kong and the camera at every turn, whether the level gets
  * cleared, and the whole 240x160 picture with everything that the original
  * showed at the same place of the level. Pictures that differ much are saved.
+ * It also reports accesses that only an emulator allows (strict.h).
  * gcc -O2 -o playroute playroute.c -lmgba -lm */
 #include <mgba/core/core.h>
 #include <mgba/core/log.h>
@@ -29,6 +30,7 @@ static void frame(struct side*s){ cam(s); if(s->gba){ won=s->c->rawRead32(s->c,W
   else { struct GBA*g=s->c->board; int got=0,v,p=(g->video.vcount-152+228)%228; if(p>200)p=0;
     for(;;){ s->c->runLoop(s->c); v=g->video.vcount; int q=(v-152+228)%228; if(q<p)break; p=q; if(v>=160&&!got){got=1; for(int y=0;y<160;y++)for(int x=0;x<240;x++)s->full[y*240+x]=s->buf[y*256+x]&0xffffff;} } }
   s->frames++; }
+#include "strict.h"
 static void open1(struct side*s,const char*f,int gba){ s->gba=gba; s->c=mCoreFind(f); s->c->init(s->c); mCoreInitConfig(s->c,NULL); mCoreConfigSetDefaultValue(&s->c->config,"idleOptimization","ignore"); struct mCoreOptions o={.useBios=false,.skipBios=true,.volume=0,.sampleRate=32768,.audioBuffers=1024}; mCoreConfigLoadDefaults(&s->c->config,&o); mCoreConfigSetDefaultValue(&s->c->config,"sgb.borders","0"); mCoreLoadConfig(s->c); s->buf=calloc(256*256,4); s->c->setVideoBuffer(s->c,s->buf,256); if(!mCoreLoadFile(s->c,f)){puts("noload");exit(1);} s->c->reset(s->c); }
 static void start(struct side*s){ int ok=0; for(int k=0;k<12000&&ok<90;k++){ int t=k%80,key=k<400?0:t<5?((k/80)%3==0?8:1):0; int gs=rd(s,0xff84); if((gs==0x37||gs==0x49)&&rd(s,0xc336)){ok++;key=0;}else ok=0; s->c->setKeys(s->c,key); frame(s);} if(ok<90)puts("no map"); s->c->setKeys(s->c,0); unsigned c=CNT(s); while(CNT(s)==c)frame(s); }
 /* panorama: up to 8 colours per place */
@@ -38,7 +40,7 @@ struct pan{int room; uint32_t (*c)[8]; } P[64]; static int np;
 static uint32_t (*pan(int room,int mk))[8]{ for(int i=0;i<np;i++)if(P[i].room==room)return P[i].c; if(!mk||np>=64)return 0; P[np].room=room; P[np].c=malloc((size_t)PW*PH*32); memset(P[np].c,255,(size_t)PW*PH*32); return P[np++].c; }
 static void ppm(const char*n,struct side*s){ FILE*q=fopen(n,"wb"); fprintf(q,"P6 240 160 255\n"); for(int i=0;i<240*160;i++)fwrite(&s->full[i],1,3,q); fclose(q); }
 int main(int ac,char**v){ mLogSetDefaultLogger(&L); setvbuf(stdout,0,_IOLBF,0);
-  open1(&S[0],v[1],0); open1(&S[1],v[2],1); WX=strtoul(v[3],0,16); WD=strtoul(getenv("WIDEADR"),0,16); int lvl=strtol(v[5],0,16); int every=atoi(v[8]); char n[300];
+  open1(&S[0],v[1],0); open1(&S[1],v[2],1); strict_watch(S[1].c); WX=strtoul(v[3],0,16); WD=strtoul(getenv("WIDEADR"),0,16); int lvl=strtol(v[5],0,16); int every=atoi(v[8]); char n[300];
   static unsigned char in[400000]; FILE*f=fopen(v[6],"rb"); int nin=fread(in,1,sizeof in,f); fclose(f);
   if(getenv("STACK"))for(unsigned a=0x03007400;a<0x03007fa0;a+=4)S[1].c->rawWrite32(S[1].c,a,-1,0x5a5aa5a5); start(&S[0]); start(&S[1]); int file=rd(&S[0],0xc309)&3; for(unsigned a=0xa000;a<0xc000;a++){unsigned x=rd(&S[0],a); if(rd(&S[1],a)!=x)wr(&S[1],a,x);}
   for(int i=0;i<2;i++){ struct side*s=&S[i]; wr(s,0xc336,0);wr(s,0xc337,4);wr(s,0xc300,0x12);wr(s,0xc301,0x34);wr(s,0xc302,0x56);wr(s,0xc30f,2);wr(s,0xc30c,lvl);wr(s,0xc303,0x96);wr(s,0xc304,0x5f);wr(s,0xff84,0x16); s->frames=0; }
@@ -59,4 +61,4 @@ int main(int ac,char**v){ mLogSetDefaultLogger(&L); setvbuf(stdout,0,_IOLBF,0);
   snprintf(n,300,"%s_end.ppm",v[7]); ppm(n,s);
   if(getenv("STACK")){ struct mCore*k=s->c; unsigned a,b; for(a=0x03007400;a<0x03007c80&&k->rawRead32(k,a,-1)==0x5a5aa5a5;a+=4); for(b=0x03007c80;b<0x03007fa0&&k->rawRead32(k,b,-1)==0x5a5aa5a5;b+=4); printf("STACK main %d interrupts %d; waitcnt %04x\n",0x03007c80-a,0x03007fa0-b,k->busRead16(k,0x04000204)); }
   printf("RESULT level %02x: GBC %s GBA %s %s; end %02x sav %02x; level frames %ld, not wide %ld, narrow %ld; unknown %.0f%% wrong %.2f%% worst %d hist %d %d %d %d %d\n",lvl,won0>=0?"cleared":"NOT",won1>=0?"CLEARED":"NOT cleared",des<0?"identical play":"play differs",rd(s,0xff84),rd(s,0xb000+file*64+lvl),lf,nowide,narrow,100.*unk/(tot?tot:1),100.*badtot/(tot-unk?tot-unk:1),worst,hist[0],hist[1],hist[2],hist[3],hist[4]);
-  return 0; }
+  strict_report(); return 0; }

@@ -12,7 +12,7 @@ of this was tested in emulators, set up to behave like it where that is possible
 | Save type | One marker, `SRAM_V113`, aligned. All access is by the byte, at the slowest setting |
 | IWRAM | `link.ld` stops the build when variables or stacks do not fit. Most seen in use: 196 of 2176 bytes of the main stack, 160 of 800 of the interrupts' |
 | Interrupts | `irq` in `src/gb.c` acknowledges each one and sets the BIOS's flags. Waiting is the BIOS's IntrWait |
-| Video | Written 16 or 32 bits at a time. Sprites change between frames, or between lines with the bit set that allows it. No DMA is used |
+| Video | Written 16 or 32 bits at a time. Sprites change between frames, or between lines with the bit set that allows it (`put_oam_hblank` and `clear_high` in `src/video.c`). No DMA is used |
 
 The Game Boy Color game also uses its save memory as work memory, all the time.
 So the cartridge needs real SRAM (or FRAM). One that keeps saves in flash
@@ -30,8 +30,9 @@ memory only, by a patch for "batteryless" saving, will probably not work.
 | A cartridge that gives wrong data at the fast setting (`coldstart`, `slowcart`) | noticed; goes on at the slow one |
 | `make DEFS=-DCART_TEST_FAIL` (always slow) | four whole levels played, the same as the original; up to 60 frames longer than at the fast setting, in the 2.5 minutes of Misty Mine |
 | Select held at the start | stays slow |
-| Save, switch off, load | the save comes back |
+| Save, switch off, load | the save comes back, with a coin just won |
 | Random data as the save file | starts a new one, no crash |
+| Every memory access watched (`test/strict.h`): 8-bit writes to video memory, save memory by more than a byte, unaligned accesses, sprite memory while a line is drawn | none, in all 41 levels, the six Candy's Challenges, a sample of the maps, the shops, menus and minigames, and the ending. It found sprites being cleared in the middle of the picture when a level begins or ends, which is mended |
 | With the real BIOS | not tested |
 | On a GBA | not tested |
 

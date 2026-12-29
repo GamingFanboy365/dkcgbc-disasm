@@ -13,6 +13,8 @@ import sys
 
 import numpy as np
 
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../tools"))
+import backgrounds
 import dkcgba
 import gbcstyle
 
@@ -34,13 +36,44 @@ def round_(g, room, left, right, y=0, tint=None, **k):
     return np.clip(a, 0, 255).astype(np.uint8)
 
 
+def stall(g, room, sky, y, scale, x, floor, sign, at, **k):
+    """Candy's stall as a whole picture: the room from line y on, and the stall
+    (layer 2) made smaller, so that the game's barrel stands on it: column 137 of
+    it at x, line 125 at floor. The sign is the Game Boy Color's, because there
+    it is a challenge and not a dance studio."""
+    a = g.room(room, box=(0, y, W, y + H), layers=(0,), back=sky)
+    low = 168 - y                               # the room ends: more of its undergrowth, darker
+    a[low:] = g.room(room, box=(0, 112, W, 112 + H - low), layers=(0,), back=sky) * .45
+    a[66:103, 44:84] = a[66:103, 84:124]        # no red flower behind the red Kong
+    key = np.array([255, 0, 255])
+    s = g.room(room, layers=(2,), back=tuple(key))
+    mask = (s != key).any(2)
+    s = np.where(mask[..., None], s, 0)
+    size = round(W * scale), round(H * scale)
+    im = gbcstyle.Image
+    s = np.asarray(im.fromarray(np.dstack([s, mask * 255]).astype(np.uint8), "RGBA").convert("RGBa").resize(size, im.LANCZOS).convert("RGBA"))
+    top, left = floor - round(125 * scale), x - round(137 * scale)
+    for v in range(max(0, -top), min(size[1], H - top)):
+        for u in range(max(0, -left), min(size[0], W - left)):
+            if s[v, u, 3] > 127:
+                a[v + top, u + left] = s[v, u, :3]
+    x0, y0, x1, y1 = sign                       # of the Game Boy Color's screen
+    b = np.array(backgrounds.render_screen(ROM, backgrounds.screen_record(ROM, 0x43, 0x6720)), np.uint8)[y0:y1, x0:x1]
+    r = np.arange(y1 - y0)[:, None], np.arange(x1 - x0)[None]
+    c = 7                                       # its corners are round
+    dy = np.maximum(c - r[0], r[0] - (y1 - y0 - 1 - c)).clip(0)
+    dx = np.maximum(c - r[1], r[1] - (x1 - x0 - 1 - c)).clip(0)
+    a[at[1]:at[1] + y1 - y0, at[0]:at[0] + x1 - x0][dx + dy <= c + 2] = b[dx + dy <= c + 2]
+    return a
+
+
 # name: (whole or round_, its arguments, settings for gbcstyle)
 ART = {
     "leaves": (round_, dict(room=193, left=0, right=200, layers=(1,)), {}),
     "game_over": (whole, dict(room=123, layers=(0,), back=(0, 0, 0)), dict(gamma=1.1)),
     "cranky": (whole, dict(room=130, y=8), dict(gamma=1.2, black=.06, colour=1.0, colours=28, tries=6)),
     "funky": (whole, dict(room=138, y=8), dict(gamma=1.05, black=.04, colour=1.7, colours=32, tries=6)),
-    "candy": (round_, dict(room=171, left=0, right=200), {}),
+    "candy": (stall, dict(room=171, sky=(150, 215, 235), y=40, scale=.7, x=145, floor=90, sign=(82, 0, 135, 30), at=(122, 0)), dict(colour=1.2, tries=6)),
     "ship": (round_, dict(room=185, left=0, right=200), {}),
     "hoard": (round_, dict(room=152, left=0, right=200), {}),
     "fishing": (round_, dict(room=124, left=0, right=200), {}),
@@ -52,7 +85,7 @@ ART = {
     "caverns": (round_, dict(room=120, left=130, right=500, y=20, tint=(.95, .75, .5)), {}),
     "island": (round_, dict(room=121, left=0, right=440, y=100), {}),
 }
-GAME, OWN, FOLDER = None, None, None
+GAME, OWN, FOLDER, ROM = None, None, None, None
 
 
 def make(name):
@@ -75,10 +108,11 @@ def words(d):
 
 
 def main():
-    global GAME, OWN, FOLDER
+    global GAME, OWN, FOLDER, ROM
     preview = "--preview" in sys.argv
     rom, gbc, out = [a for a in sys.argv[1:] if a != "--preview"]
     GAME, OWN, FOLDER = dkcgba.Game(rom), gbcstyle.game_colours(gbc), out if preview else None
+    ROM = open(gbc, "rb").read()
     os.makedirs(out, exist_ok=True)
     with multiprocessing.get_context("fork").Pool() as p:
         made = p.map(make, ART, 1)

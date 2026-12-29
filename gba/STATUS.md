@@ -16,9 +16,9 @@ on a real GBA.
 | Same play with and without the whole screen | All 41 levels run for 1200 frames with the same buttons, in both builds: camera and all objects in RAM are the same until the level loads again (after losing a life). Loading is up to about 10 frames faster on the whole screen, so the same buttons then come at another moment |
 | Whole levels, from start to exit | Played with buttons only, by routes that `test/findroute.c` finds on the original and `test/playroute.c` repeats. All 41, bosses included, from Jungle Hijinxs to Gang-Plank Galleon. Kong and camera are the same at every turn, the level is saved as cleared, and the pictures are 240x160 with nothing wrong at their edges (Necky's Nuts, Necky's Revenge and Boss Dumb Drum are narrower rooms, with leaves at the sides) |
 | Speed on the whole screen | No frames lost in those runs; in 7 levels measured, 24-34% of the time is used, 76% in the worst frame |
-| Pictures from DKC on the GBA | Looked at: title, menus, all eight maps, the three shops, Game Over, Necky's rooms, Banana Hoard, the credits' first half, Funky's Fishing, Galleon Gunner. Fades follow the game's, no part got slower, and without them the ROM is the same as before. Made from the European ROM; the American and Japanese ones should work but were not tried |
+| Pictures from DKC on the GBA | Looked at: title, menus, all eight maps, the three shops, Game Over, Necky's rooms, Banana Hoard, the whole ending, Funky's Fishing, Galleon Gunner. Fades follow the game's, no part got slower, and without them the ROM is the same as before. Made from the European ROM; the American and Japanese ones should work but were not tried |
 | K. Rool's fight and false credits on the whole screen | Played, and pictures looked at: nothing wrong seen |
-| The ending and the real credits on the whole screen | Run through, but not looked at closely |
+| The ending and the real credits on the whole screen | Played on from K. Rool's defeat to "The End", and every picture looked at. All 31 (29 of credits, the message, "The End"), the message in all five languages and the one for 101% are the same as the original's to the pixel, inside the ship |
 | Pausing, leaving a level, soft reset | Works |
 | Saving | The save memory is the same, byte for byte, and each version loads the other's file |
 | Sound | Every write to the sound hardware is the same in every song and all 72 effects of the sound test, and it is as loud |
@@ -28,6 +28,7 @@ on a real GBA.
 
 Known differences:
 
+- With the pictures from DKC on the GBA, the three shops do not show the blue A button.
 - Menus open about a tenth of a second sooner, and levels load faster.
 
 Not tested: a real GBA, the whole game in one go (each level was entered directly,

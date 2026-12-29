@@ -30,7 +30,7 @@ static u8 second;                                /* the menus' program runs, not
 
 static u32 is_whole(u32 n)
 {
-    return n == ART_GAME_OVER || n == ART_CRANKY || n == ART_FUNKY;
+    return n == ART_GAME_OVER || n == ART_CRANKY || n == ART_FUNKY || n == ART_CANDY;
 }
 
 static void brightness(void)
@@ -81,9 +81,11 @@ void art_vblank(void)
             level -= level > 0;
     }
     brightness();
-    if (shown == ART_CRANKY || shown == ART_FUNKY) {     /* hSplitTop, hSplitBottom */
-        u32 a = IO(0xc0) + 1, b = IO(0xc1) + 1;
-        R16(0x44) = a < b && b <= 144 ? (Y0 + a) << 8 | (Y0 + b) : 0;
+    if (shown == ART_CRANKY || shown == ART_FUNKY || shown == ART_CANDY) {   /* hSplitTop, hSplitBottom */
+        /* The box without its outer lines, which are blank: when it closes,
+         * the game moves the edges by one before the picture is drawn. */
+        u32 a = IO(0xc0) + 2, b = IO(0xc1);
+        R16(0x44) = a < b && b < 144 ? (Y0 + a) << 8 | (Y0 + b) : 0;
     }
 }
 

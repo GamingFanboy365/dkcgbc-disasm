@@ -135,6 +135,12 @@ PATCHES = {
     (0, 0x0A5A): ("e6f0f6d0", "e60ff6d0"),
 }
 
+# The same, with the pictures of tools/art.py
+ART_PATCHES = {
+    # Shop_SpawnExtra: no blue A button in the corner of the three shops
+    (0x0F, 0x422F): ("cdc018213942cd8b18c9", "c9c018213942cd8b18c9"),
+}
+
 
 
 def split(i):
@@ -176,7 +182,7 @@ def flag_effect(m, a):
 class Recompiler:
     def __init__(self, rom, wide=False, art=False):
         rom = bytearray(rom)
-        for (b, a), (old, new) in PATCHES.items():
+        for (b, a), (old, new) in [*PATCHES.items(), *(ART_PATCHES.items() if art else ())]:
             o = b * 0x4000 + (a & 0x3FFF)
             if rom[o:o + len(old) // 2].hex() != old:
                 raise SystemExit("the code to change is not at %02x:%04x in this ROM" % (b, a))

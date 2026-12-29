@@ -38,8 +38,8 @@ def round_(g, room, left, right, y=0, tint=None, **k):
 ART = {
     "leaves": (round_, dict(room=193, left=0, right=200, layers=(1,)), {}),
     "game_over": (whole, dict(room=123, layers=(0,), back=(0, 0, 0)), dict(gamma=1.1)),
-    "cranky": (whole, dict(room=130, y=8), dict(gamma=1.2, black=.06)),
-    "funky": (whole, dict(room=138, y=8), dict(gamma=1.05, black=.05)),
+    "cranky": (whole, dict(room=130, y=8), dict(gamma=1.2, black=.06, colour=1.0, colours=28, tries=6)),
+    "funky": (whole, dict(room=138, y=8), dict(gamma=1.05, black=.04, colour=1.7, colours=32, tries=6)),
     "candy": (round_, dict(room=171, left=0, right=200), {}),
     "ship": (round_, dict(room=185, left=0, right=200), {}),
     "hoard": (round_, dict(room=152, left=0, right=200), {}),
@@ -57,12 +57,12 @@ GAME, OWN, FOLDER = None, None, None
 
 def make(name):
     how, args, style = ART[name]
-    s = dict(black=.10, contrast=1.10, colour=1.45, gamma=1.2)
+    s = dict(black=.10, contrast=1.10, colour=1.45, gamma=1.2, colours=22, tries=3)
     s.update(style)
     rgb = gbcstyle.prepare(gbcstyle.Image.fromarray(how(GAME, **args)), s["black"], s["contrast"], s["colour"], s["gamma"])
     if how is round_:                           # what the game covers is not to be seen
         rgb[Y0 - 1:H - Y0 + 1, X0 - 1:W - X0 + 1] = 0
-    out, who, colours, _ = min((gbcstyle.convert(rgb, 8, 22, n, allowed=OWN, limit=512) for n in range(3)), key=lambda r: r[3])
+    out, who, colours, _ = min((gbcstyle.convert(rgb, 8, s["colours"], n, allowed=OWN, limit=512) for n in range(s["tries"])), key=lambda r: r[3])
     if FOLDER:
         gbcstyle.picture(out, who, colours, W, H).save(os.path.join(FOLDER, name + ".png"))
     return name, gbcstyle.data(out, who, colours)

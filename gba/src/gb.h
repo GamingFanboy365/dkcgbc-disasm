@@ -58,6 +58,7 @@ void video_oam(const u8 *src);
 void video_oam_byte(u32 i, u32 v);
 void video_vram_byte(u32 ad, u32 v);
 void video_copy(u32 dst, const u8 *src, u32 n);
+void video_cells(u32 at, u32 step, const u8 *p, u32 n);
 void video_pal(u32 obj, u32 idx, u32 v);
 void video_vblank(void);
 void video_cell(u32 i);

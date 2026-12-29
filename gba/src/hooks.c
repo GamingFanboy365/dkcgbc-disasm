@@ -57,6 +57,25 @@ IWRAM void hook_fill_memory(void)            /* FillMemory: bc bytes of a at hl 
     ctx.hl = d; ctx.bc = 0; ctx.a = ctx.z = 0;
 }
 
+/* WriteScrollEdges: the scroll registers, and the column and the row of the map
+ * at the edge of the picture, every frame of a level */
+IWRAM void hook_write_scroll_edges(void)
+{
+    const u8 *w = wram0;
+    u32 row = w[0x458] | w[0x459] << 8;
+    IO(0x43) = IO(0x89);
+    IO(0x42) = IO(0x8b);
+    video_scroll();
+    video_cells(w[0x45a], 32, w + 0x380, 32);
+    video_cells(row & 0x7ff, 1, w + 0x3c0, 32);
+    gb_io_write(0x4f, 1);
+    ctx.a = w[0x3ff];
+    ctx.hl = 0xc401;
+    ctx.de = (row & 0xff00) | ((row + 32) & 255);
+    ctx.bc &= 255;
+    ctx.cy = ctx.z = 0;
+}
+
 IWRAM static void palettes(u32 obj)
 {
     const u8 *p = ctx.rd[ctx.hl >> 12] + ctx.hl;

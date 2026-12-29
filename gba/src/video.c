@@ -89,6 +89,17 @@ IWRAM void video_vram_byte(u32 ad, u32 v)
     }
 }
 
+/* n words; save memory can only be read by the byte */
+IWRAM static void fetch(u32 *d, const u8 *src, u32 n)
+{
+    if ((u32)src < 0x0e000000)
+        for (const u32 *s = (const u32 *)src; n; n--)
+            *d++ = *s++;
+    else
+        for (; n; n--, src += 4)
+            *d++ = src[0] | src[1] << 8 | src[2] << 16 | src[3] << 24;
+}
+
 /* n bytes (a multiple of 16) to video memory, as the Game Boy's HDMA does */
 IWRAM void video_copy(u32 dst, const u8 *src, u32 n)
 {
@@ -97,16 +108,28 @@ IWRAM void video_copy(u32 dst, const u8 *src, u32 n)
         u32 o = dst & 0x1ff0;
         u8 *q = &vram[b][o];
         if (o < 0x1800) {
-            vu32 *t = &VRAM[(o >> 1) + b * 384 * 8];
-            vu32 *s = o < 0x1000 ? &VRAM[0x4000 + (o >> 1) + b * 256 * 8] : t;
-            for (int i = 0; i < 8; i++) {
-                u32 lo = *src++, hi = *src++;
-                *(u16 *)q = lo | hi << 8;
-                q += 2;
-                u32 w = spread[lo] | spread[hi] << 1;
-                *t++ = w;
-                *s++ = w;
+            const u32 *p = (const u32 *)src;
+            u32 *k = (u32 *)q, tile[4];
+            if ((u32)src >= 0x0e000000) {
+                fetch(tile, src, 4);
+                p = tile;
             }
+            /* sprites are sent again every frame, and mostly the same ones */
+            if (p[0] != k[0] || p[1] != k[1] || p[2] != k[2] || p[3] != k[3]) {
+                vu32 *t = &VRAM[(o >> 1) + b * 384 * 8];
+                vu32 *s = o < 0x1000 ? &VRAM[0x4000 + (o >> 1) + b * 256 * 8] : t;
+                for (int i = 0; i < 4; i++) {
+                    u32 v = *p++, w;
+                    *k++ = v;
+                    w = spread[v & 255] | spread[v >> 8 & 255] << 1;
+                    *t++ = w;
+                    *s++ = w;
+                    w = spread[v >> 16 & 255] | spread[v >> 24] << 1;
+                    *t++ = w;
+                    *s++ = w;
+                }
+            }
+            src += 16;
         } else {
             for (int i = 0; i < 16; i++) {
                 u32 v = *src++;
@@ -118,6 +141,19 @@ IWRAM void video_copy(u32 dst, const u8 *src, u32 n)
         }
         dst += 16;
         n -= 16;
+    }
+}
+
+/* n map cells from pairs of tile and attribute; at: offset from $9800, step: 1 or 32 */
+IWRAM void video_cells(u32 at, u32 step, const u8 *p, u32 n)
+{
+    for (; n; n--, at += step, p += 2) {
+        u8 *t = &vram[0][0x1800 + at], *a = &vram[1][0x1800 + at];
+        if (*t != p[0] || *a != p[1]) {
+            *t = p[0];
+            *a = p[1];
+            video_cell(at);
+        }
     }
 }
 

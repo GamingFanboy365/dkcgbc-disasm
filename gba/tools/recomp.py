@@ -54,6 +54,7 @@ LIVE_IO = {0x00, 0x01, 0x02, 0x04, 0x05, 0x0F, 0x26, 0x41, 0x44, 0x4D, 0x4F, 0x5
 HOOKS = {
     (0, 0x0023): ("hook_copy_bytes", "1a2213"),
     (0, 0x002C): ("hook_fill_memory", "577a22"),
+    (0, 0x0718): ("hook_write_scroll_edges", "f089e043f08be042"),
     (0, 0x2DAB): ("hook_load_bg_palettes", "3e800e68"),
     (0, 0x2DBA): ("hook_upload_bg_palettes", "2100c23e80"),
     (0, 0x2DDF): ("hook_load_obj_palettes", "3e80e06a0640"),
@@ -109,6 +110,18 @@ ExtraLifeBalloon_FlyUp BonusCoin_FlyToHUD Sticker_FlyToHUD KongLetter_FlyUp Kong
 AnimalToken_FlyToHUD AnimalToken_Count Obj_Move KingKRool_KreditsRoll DKBarrel_Open Obj_MoveForTime
 SwapKongs_Partner HurtKong_RunAway Snowflakes AnimalBonus_CountTokens TileAnimator""".split()
 
+# Bytes of the game to translate differently: where, what is there, what to use.
+PATCHES = {
+    # DrawSpriteFrame, for a sprite that is off the screen: it waits for the end of
+    # the line to stop the copying of its tiles. Here that is over at once.
+    (0, 0x1110): ("f041e60220fa", "f041e60020fa"),
+    # LoadMapColumn_Vertical, for a column that runs on into the next bank of the
+    # map: $E000 | $D0 makes the address $F000. That is $D000 again on the Game
+    # Boy, but would cost every read a check here; make it $D000.
+    (0, 0x0A5A): ("e6f0f6d0", "e60ff6d0"),
+}
+
+
 
 def split(i):
     """(mnemonic, [operands]) of an instruction."""
@@ -148,7 +161,13 @@ def flag_effect(m, a):
 
 class Recompiler:
     def __init__(self, rom, wide=False):
-        self.rom = rom
+        rom = bytearray(rom)
+        for (b, a), (old, new) in PATCHES.items():
+            o = b * 0x4000 + (a & 0x3FFF)
+            if rom[o:o + len(old) // 2].hex() != old:
+                raise SystemExit("the code to change is not at %02x:%04x in this ROM" % (b, a))
+            rom[o:o + len(new) // 2] = bytes.fromhex(new)
+        self.rom = rom = bytes(rom)
         self.t = make(rom)
         self.ins = dict(self.t.insns)
         self.banks = sorted({o >> 14 for o in self.ins})

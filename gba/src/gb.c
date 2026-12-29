@@ -416,11 +416,14 @@ IWRAM static void irq(void)
         u32 y = R16(6) - Y0;
         if (map_due) {
             map_due = 0;
-            /* new sprites take a line or two: the next change may be due already */
-            if (ctx.ie & 2)
-                do
+            /* changing the sprites takes a line or two, and the next change may be due by then */
+            if (ctx.ie & 2) {
+                u32 l;
+                do {
+                    l = IO(0x45);
                     map_line();
-                while (IO(0x45) < 144 && IO(0x45) + Y0 <= R16(6));
+                } while (IO(0x45) > l && IO(0x45) < 144 && IO(0x45) + Y0 <= R16(6));
+            }
             lyc_changed();
             hblank_needed();
         }

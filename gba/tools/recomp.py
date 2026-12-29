@@ -104,6 +104,20 @@ WIDE_HOOKS = {
 }
 
 
+# Where the pictures round the screens change (src/art.c, "make ART=..."). These
+# also return 0.
+ART_HOOKS = {
+    (0, 0x1A58): ("art_map", "f33e83e040"),              # State_WorldMapInit
+    (0, 0x23EA): ("art_title", "3e07ea0020"),            # State_TitleInit
+    (0, 0x249E): ("art_level", "f33e87e040"),            # State_LoadLevel
+    (0, 0x2B6B): ("art_screen", "cd5f2b2100"),           # State_LoadScreenPalettes
+    (0, 0x2C48): ("art_shop", "fa0040f5af"),             # LoadScreen
+    (0x50, 0x4000): ("art_fishing", "f3afe0ffe0"),       # Fishing_Start
+    (0xF1, 0x4000): ("art_menu", "f30803c831"),          # FE_Enter
+    (0xF1, 0x4E61): ("art_menu", "f3afe00fe0"),          # FE_FunkysFishing_Return
+}
+
+
 # Names of game routines that src/wide.c needs the addresses of (names.h)
 NAMES_WANTED = """NextObject DespawnIfOutOfRange CollectedBanana_Fly MiniAnimalToken_Collected
 ExtraLifeBalloon_FlyUp BonusCoin_FlyToHUD Sticker_FlyToHUD KongLetter_FlyUp KongLetter_Collected
@@ -160,7 +174,7 @@ def flag_effect(m, a):
 
 
 class Recompiler:
-    def __init__(self, rom, wide=False):
+    def __init__(self, rom, wide=False, art=False):
         rom = bytearray(rom)
         for (b, a), (old, new) in PATCHES.items():
             o = b * 0x4000 + (a & 0x3FFF)
@@ -177,7 +191,7 @@ class Recompiler:
         self.parsed = {o: split(i) for o, i in self.ins.items()}
         self.next = {o: o + i.length for o, i in self.ins.items()}
         self.hooks = {}
-        for (b, a), (fn, start) in [*HOOKS.items(), *(WIDE_HOOKS.items() if wide else ())]:
+        for (b, a), (fn, start) in [*HOOKS.items(), *(WIDE_HOOKS.items() if wide else ()), *(ART_HOOKS.items() if art else ())]:
             o = b * 0x4000 + (a & 0x3FFF)
             if rom[o:o + len(start) // 2].hex() != start or o not in self.ins:
                 raise SystemExit("%s: not at %02x:%04x in this ROM" % (fn, b, a))
@@ -804,7 +818,7 @@ class Recompiler:
             if o in self.hooks:
                 self.e("add r0, r11, #0xa4", "stmia r0, {r4-r10}", "ldr r12, =%s" % self.hooks[o], "mov lr, pc", "bx r12",
                        "add r1, r11, #0xa4", "ldmia r1, {r4-r10}")
-                if self.hooks[o].startswith("wide_"):
+                if self.hooks[o].startswith(("wide_", "art_")):
                     self.e("cmp r0, #0", "ldrne pc, [r11, #%d]" % P_DISPATCH, "b 1f", ".ltorg")
                     out.append("1:")
                 else:
@@ -894,7 +908,7 @@ class Recompiler:
 def main():
     rom, dst = open(sys.argv[1], "rb").read(), sys.argv[2]
     os.makedirs(dst, exist_ok=True)
-    r = Recompiler(rom, "wide" in sys.argv[3:])
+    r = Recompiler(rom, "wide" in sys.argv[3:], "art" in sys.argv[3:])
     total = 0
     for b in r.banks:
         s = r.bank_source(b)

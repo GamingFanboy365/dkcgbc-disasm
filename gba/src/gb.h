@@ -65,6 +65,8 @@ void video_cell(u32 i);
 void lyc_changed(void);
 extern u32 pic_end;
 
+void art_vblank(void);   /* art.c */
+
 /* wide.c: the levels on the whole screen */
 struct wide {
     u32 on, sprites;        /* the large window is in use; and so are its sprites */

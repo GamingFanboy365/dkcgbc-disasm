@@ -251,6 +251,9 @@ IWRAM void video_vblank(void)
     }
     if (oam_dirty)
         put_oam();
+#ifdef ART
+    art_vblank();
+#endif
 #ifdef WIDE
     if (wide.on && IO(0x84) != 0x40)         /* hGameState: no longer State_Level */
         wide_switch(0);

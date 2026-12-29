@@ -2,6 +2,7 @@
 baserom.gbc
 *.gbc
 *.gb
+*.gba
 *.o
 *.sym
 *.map

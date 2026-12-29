@@ -22,6 +22,23 @@ That makes `gba/dkcgbc.gba`. It runs in emulators as it is. A real GBA also
 wants the boot logo in the header, which is not included here: copy it from a
 GBA ROM of your own with `python3 gba/tools/header.py gba/dkcgbc.gba OTHER.gba`.
 
+### With pictures from DKC on the GBA
+
+Put your own ROM of Donkey Kong Country for the GBA next to `baserom.gbc` as
+`dkcgba.gba`, and install `numpy` and `Pillow` for Python. The same `make -C gba`
+then takes rooms out of it, redraws them the way the Game Boy Color game is
+drawn (four colours to a tile, only colours that game uses), and shows them:
+
+- Cranky's Cabin and Funky's Flights take place inside the GBA game's huts, with
+  the Game Boy Color game's characters and text;
+- Game Over is the GBA game's picture, on the whole screen;
+- the title, menus, maps, Candy's Challenge, minigames and credits keep their
+  own picture, with a room or a map of the GBA game round it. Each world's map has
+  its own.
+
+None of that art is in this repository. `make -C gba ART=` leaves it out even if
+the ROM is there.
+
 ## Files
 
 | File | What it does |
@@ -31,15 +48,17 @@ GBA ROM of your own with `python3 gba/tools/header.py gba/dkcgbc.gba OTHER.gba`.
 | `src/gb.c` | Memory banks, buttons, sound, interrupts, and the effects that change on the way down the screen |
 | `src/video.c` | Tiles, maps, sprites and colours |
 | `src/wide.c` | The levels on the whole 240x160 screen |
+| `src/art.c` | The pictures from DKC on the GBA: loading, fading, and the text box over them |
 | `src/hooks.c` | The native routines |
 | `src/interp.c` | Runs the code in RAM that was not translated: what the game changes while it is there |
 | `tools/gbcstyle.py` | Redraws a picture in the style of the Game Boy Color game: for 240x160 screens made from DKC on the GBA. With `--game baserom.gbc` it uses only colours the game itself uses |
+| `tools/dkcgba.py`, `tools/art.py` | Read rooms from a ROM of DKC on the GBA, and choose and convert the pictures |
 | `test/` | Runs both versions with the same buttons and compares them |
 
 ## State
 
 The levels fill the GBA's 240x160 screen: 40 pixels more of the level at each
 side, 8 more above and below, with the same play. Everything else (menus, maps)
-is the original 160x144 picture, centred. `make -C gba WIDE=0` builds a version
+is the original 160x144 picture, centred, unless the pictures above are used. `make -C gba WIDE=0` builds a version
 that shows the levels like that too.
 See `STATUS.md` for what has been tested.

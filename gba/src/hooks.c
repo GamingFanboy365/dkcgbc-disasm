@@ -1,0 +1,77 @@
+/* Small routines of the game that run natively (HOOKS in tools/recomp.py).
+ * Each leaves the registers as the original does; the Z flag is always set. */
+#include "gb.h"
+
+IWRAM void hook_copy_bytes(void)             /* CopyBytes: bc bytes from de to hl */
+{
+    u32 s = ctx.de, d = ctx.hl, n = ctx.bc ? ctx.bc : 0x10000, v = 0;
+    while (n) {
+        u32 k = 0x1000 - (s & 0xfff), j = 0x1000 - (d & 0xfff);
+        const u8 *p = ctx.rd[s >> 12] + s;
+        u8 *q = ctx.wr[d >> 12];
+        if (k > j)
+            k = j;
+        if (k > n)
+            k = n;
+        n -= k; 
+        s = (s + k) & 0xffff;
+        if (q) {
+            q += d;
+            d = (d + k) & 0xffff;
+            do
+                *q++ = v = *p++;
+            while (--k);
+        } else {
+            do {
+                gb_write_slow(d, v = *p++);
+                d = (d + 1) & 0xffff;
+            } while (--k);
+        }
+    }
+    ctx.de = s; ctx.hl = d; ctx.bc = 0; ctx.a = ctx.z = 0;
+}
+
+IWRAM void hook_fill_memory(void)            /* FillMemory: bc bytes of a at hl */
+{
+    u32 d = ctx.hl, n = ctx.bc ? ctx.bc : 0x10000, v = ctx.a;
+    ctx.de = (ctx.de & 255) | v << 8;
+    while (n) {
+        u8 *q = ctx.wr[d >> 12];
+        u32 k = 0x1000 - (d & 0xfff);
+        if (k > n)
+            k = n;
+        n -= k;
+        if (q) {
+            q += d;
+            d = (d + k) & 0xffff;
+            do
+                *q++ = v;
+            while (--k);
+        } else {
+            do {
+                gb_write_slow(d, v);
+                d = (d + 1) & 0xffff;
+            } while (--k);
+        }
+    }
+    ctx.hl = d; ctx.bc = 0; ctx.a = ctx.z = 0;
+}
+
+IWRAM static void palettes(u32 obj)
+{
+    const u8 *p = ctx.rd[ctx.hl >> 12] + ctx.hl;
+    for (u32 i = 0; i < 64; i++)
+        video_pal(obj, i, p[i]);
+    gb_io_write(obj ? 0x6a : 0x68, 0x80);
+    ctx.a = p[63]; ctx.z = 0;
+    ctx.bc = obj ? 0x6b : 0x69;
+    ctx.hl += 64;
+}
+
+/* The originals of some of these wait for the end of a line before each
+ * palette. The GBA can be given colours at any time. */
+IWRAM void hook_load_bg_palettes(void) { palettes(0); }
+IWRAM void hook_load_obj_palettes(void) { palettes(1); }
+IWRAM void hook_load_obj_palettes_hblank(void) { palettes(1); }
+IWRAM void hook_upload_bg_palettes(void) { ctx.hl = 0xc200; palettes(0); }
+IWRAM void hook_upload_obj_palettes(void) { ctx.hl = 0xc280; palettes(1); }

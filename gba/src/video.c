@@ -1,0 +1,208 @@
+/* The Game Boy Color's picture on the GBA's own hardware.
+ *
+ * A tile is stored as the game writes it and also converted for the GBA, both
+ * as a background tile and, for the first 256 of each bank, as a sprite tile.
+ * Each Game Boy map cell is drawn by three layers, because colour 0 is behind
+ * the sprites whatever the rest of the cell does:
+ *
+ *   BG1  cells with the priority bit  in front of all sprites
+ *   BG2  every cell, colours 1-3      behind sprites, in front of the ones
+ *                                     that ask to be behind the background
+ *   BG3  every cell's colour 0, solid (palette entry 4)
+ *
+ * BG0 is left for what goes round the picture.
+ */
+#include "gb.h"
+
+/* Maps: for BG1 and for BG2, the two Game Boy maps with the tile numbers of
+ * either LCDC bit 4 setting (some screens change it on the way down); for BG3
+ * the two maps. */
+#define SB(n) (0x6800 / 2 + (n) * 0x400)
+#define SOLID 768
+#define BLANK 769
+
+u8 vram[2][0x2000] EWRAM_BSS;
+static u32 spread[256];
+static u32 oambuf[80];
+static u8 gboam[160];
+static u8 cpal[2][64];
+static u8 oam_dirty, tall;
+
+void video_init(void)
+{
+    for (int i = 0; i < 256; i++) {
+        u32 v = 0;
+        for (int b = 0; b < 8; b++)
+            if (i & (0x80 >> b))
+                v |= 1u << (4 * b);
+        spread[i] = v;
+    }
+    for (int i = 0; i < 8; i++)
+        VRAM[SOLID * 8 + i] = 0x44444444;
+    for (int i = 0; i < 0x400; i++) {
+        for (int m = 0; m < 2; m++) {
+            VRAM16[SB(m) + i] = VRAM16[SB(2 + m) + i] = BLANK;
+            VRAM16[SB(4 + m) + i] = 256;
+            VRAM16[SB(6 + m) + i] = 0;
+            VRAM16[SB(8 + m) + i] = SOLID;
+        }
+    }
+    for (int i = 0; i < 80; i += 2) {
+        oambuf[i] = 0x200;
+        oambuf[i + 1] = 0;
+    }
+    for (int i = 0; i < 128; i++)
+        OAM[i * 2] = 0x200;
+    R16(0x40) = X0 << 8 | (X0 + 160);        /* window 0: the Game Boy's picture */
+    R16(0x44) = Y0 << 8 | (Y0 + 144);
+    R16(0x4a) = 0;                           /* outside it: nothing yet */
+    R16(0x48) = 0;
+    video_lcdc();
+    video_scroll();
+}
+
+IWRAM static void cell(u32 i)                /* i: 0-7ff, offset from $9800 */
+{
+    u32 at = vram[1][0x1800 + i], n = vram[0][0x1800 + i];
+    u32 x = (at & 8 ? 384 : 0) | (at & 0x60) << 5 | (at & 7) << 12;
+    u32 t = (n < 128 ? n + 256 : n) + x, u = n + x;
+    vu16 *p = &VRAM16[SB(0) + i];
+    p[0] = at & 0x80 ? t : BLANK;
+    p[0x800] = at & 0x80 ? u : BLANK;
+    p[0x1000] = t;
+    p[0x1800] = u;
+    p[0x2000] = SOLID | (at & 7) << 12;
+}
+
+IWRAM void video_vram_byte(u32 ad, u32 v)
+{
+    u32 b = ctx.vbk, o = ad & 0x1fff;
+    if (vram[b][o] == v)
+        return;
+    vram[b][o] = v;
+    if (o < 0x1800) {
+        u32 w = spread[vram[b][o & ~1]] | spread[vram[b][o | 1]] << 1;
+        VRAM[(o >> 1) + b * 384 * 8] = w;
+        if (o < 0x1000)
+            VRAM[0x4000 + (o >> 1) + b * 256 * 8] = w;
+    } else {
+        cell(o - 0x1800);
+    }
+}
+
+/* n bytes (a multiple of 16) to video memory, as the Game Boy's HDMA does */
+IWRAM void video_copy(u32 dst, const u8 *src, u32 n)
+{
+    u32 b = ctx.vbk;
+    while (n) {
+        u32 o = dst & 0x1ff0;
+        u8 *q = &vram[b][o];
+        if (o < 0x1800) {
+            vu32 *t = &VRAM[(o >> 1) + b * 384 * 8];
+            vu32 *s = o < 0x1000 ? &VRAM[0x4000 + (o >> 1) + b * 256 * 8] : t;
+            for (int i = 0; i < 8; i++) {
+                u32 lo = *src++, hi = *src++;
+                *(u16 *)q = lo | hi << 8;
+                q += 2;
+                u32 w = spread[lo] | spread[hi] << 1;
+                *t++ = w;
+                *s++ = w;
+            }
+        } else {
+            for (int i = 0; i < 16; i++) {
+                u32 v = *src++;
+                if (q[i] != v) {
+                    q[i] = v;
+                    cell(o - 0x1800 + i);
+                }
+            }
+        }
+        dst += 16;
+        n -= 16;
+    }
+}
+
+IWRAM static void convert_oam(void)
+{
+    const u8 *s = gboam;
+    u32 *d = oambuf;
+    u32 big = IO(0x40) & 4;
+    tall = big;
+    for (int i = 0; i < 40; i++, s += 4, d += 2) {
+        u32 y = s[0], x = s[1], n = s[2], at = s[3];
+        if (y == 0 || y >= 160 || x == 0 || x >= 168) {
+            d[0] = 0x200;
+            continue;
+        }
+        if (big)
+            n &= 0xfe;
+        d[0] = ((y - 16 + Y0) & 255) | (big ? 0x8000 : 0) | (x - 8 + X0) << 16 | (at & 0x60) << 23;
+        d[1] = n | (at & 8) << 5 | (at & 0x80 ? 2 << 10 : 1 << 10) | (at & 7) << 12;
+    }
+}
+
+IWRAM static void put_oam(void)
+{
+    vu32 *p = OAM;
+    u32 *d = oambuf;
+    for (int i = 0; i < 80; i += 4) {
+        p[i] = d[i]; p[i + 1] = d[i + 1]; p[i + 2] = d[i + 2]; p[i + 3] = d[i + 3];
+    }
+    oam_dirty = 0;
+}
+
+IWRAM void video_oam(const u8 *src)
+{
+    u32 v;
+    for (int i = 0; i < 160; i++)
+        gboam[i] = src[i];
+    convert_oam();
+    v = R16(6);
+    if (v >= Y0 && v < Y0 + 144)             /* in the middle of the picture: on purpose, for more sprites */
+        put_oam();
+    else
+        oam_dirty = 1;
+}
+
+IWRAM void video_vblank(void)
+{
+    if (oam_dirty)
+        put_oam();
+}
+
+IWRAM void video_pal(u32 obj, u32 idx, u32 v)
+{
+    u8 *p = cpal[obj];
+    u32 c = (idx >> 1) & 3, e;
+    p[idx] = v;
+    e = (idx >> 3) * 16 + (c ? c : 4) + obj * 256;
+    PAL[e] = (p[idx & ~1] | p[idx | 1] << 8) & 0x7fff;
+}
+
+IWRAM void video_scroll(void)
+{
+    u32 v = ((IO(0x43) - X0) & 0xff) | ((IO(0x42) - Y0) & 0xff) << 16;
+    R32(0x14) = v;
+    R32(0x18) = v;
+    R32(0x1c) = v;
+}
+
+IWRAM void video_lcdc(void)
+{
+    static u8 old;
+    u32 c = IO(0x40), m = c >> 3 & 1, diff = c ^ old, k = m + (c >> 3 & 2);
+    old = c;
+    R16(0x0a) = (13 + k) << 8 | (c & 1 ? 0 : 2);
+    R16(0x0c) = (17 + k) << 8 | (c & 1 ? 1 : 2);
+    R16(0x0e) = (21 + m) << 8 | 3;
+    R16(0x48) = c & 0x80 ? 0x0e | (c & 2) << 3 : 0;
+    if ((diff & 4) && !(c & 4) != !tall) {
+        u32 v = R16(6);
+        convert_oam();
+        if (v >= Y0 && v < Y0 + 144)
+            put_oam();
+        else
+            oam_dirty = 1;
+    }
+    R16(0) = 0x2000 | 0x1000 | 0x0f00 | 0x40;
+}

@@ -32,3 +32,4 @@ gfx/bgtiles_colour/
 gfx_*x/
 # audio exports (tools/soundexport.py)
 audio/
+gba/build*/

@@ -14,6 +14,7 @@ on a real GBA.
 | Speed | No level is slower than on the Game Boy Color; crowded rooms slow down less |
 | Levels on the whole screen | One or more pictures of each level type looked at next to the original: jungle, cave, water, treetop, mine, minecarts, snow, ice cave, temple, factory, all bosses, animal bonus, bonus rooms |
 | Same play with and without the whole screen | All 41 levels run for 1200 frames with the same buttons, in both builds: camera and all objects in RAM are the same until the level loads again (after losing a life). Loading is up to about 10 frames faster on the whole screen, so the same buttons then come at another moment |
+| Whole levels, from start to exit | Played with buttons only, by routes that `test/findroute.c` finds on the original and `test/playroute.c` repeats: Jungle Hijinxs, Ropey Rampage, Orang-utan Gang, Barrel Cannon Canyon, Reptile Rumble, Bouncy Bonanza, Winky's Walkway, Misty Mine, Mine Cart Carnage, Clam City, Temple Tempest, Snow Barrel Blast, Tree Top Town, Vulture Culture. Kong and camera are the same at every turn, the level is saved as cleared, and every picture is 240x160 with nothing wrong at its edges |
 | Speed on the whole screen | No frames lost in those runs; in 7 levels measured, 24-34% of the time is used, 76% in the worst frame |
 | Pictures from DKC on the GBA | Looked at: title, menus, all eight maps, the three shops, Game Over, Necky's rooms, Banana Hoard, the credits' first half, Funky's Fishing, Galleon Gunner. Fades follow the game's, no part got slower, and without them the ROM is the same as before. Made from the European ROM; the American and Japanese ones should work but were not tried |
 | K. Rool's end and the credits on the whole screen | Run through, but not looked at closely |
@@ -28,7 +29,7 @@ Known differences:
 
 - Menus open about a tenth of a second sooner, and levels load faster.
 
-Not tested: a real GBA, playing a level from start to finish (each was entered
-directly, and bosses were hit by changing memory), a real Game Boy
+Not tested: a real GBA, the levels not named above from start to finish (each was
+entered directly, and bosses were hit by changing memory), a real Game Boy
 Printer, Funky's Fishing beyond level 4, and a second player on the link cable
 or infrared.

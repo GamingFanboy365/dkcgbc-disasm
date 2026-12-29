@@ -14,7 +14,7 @@ CFLAGS = -mcpu=arm7tdmi -mthumb-interwork -marm -O2 -ffreestanding -fno-strict-a
 
 GEN = $(BUILD)/gen/tables.s
 BANKS = 00 04 05 07 08 09 0a 0d 0f 50 51 52 55 f0 f1 f2 f5 fe
-OBJS = $(BUILD)/core.o $(BUILD)/gb.o $(BUILD)/video.o $(BUILD)/interp.o $(BUILD)/hooks.o \
+OBJS = $(BUILD)/core.o $(BUILD)/reset.o $(BUILD)/gb.o $(BUILD)/video.o $(BUILD)/interp.o $(BUILD)/hooks.o \
 	$(if $(filter 0,$(WIDE)),,$(BUILD)/wide.o) $(if $(ART),$(BUILD)/art.o $(BUILD)/pictures.o) $(BUILD)/tables.o $(BUILD)/ram.o $(BANKS:%=$(BUILD)/bank_%.o)
 
 $(OUT): $(BUILD)/dkcgbc.elf tools/header.py
@@ -34,7 +34,7 @@ $(BUILD)/pictures.o: $(BUILD)/gen/art.s
 	$(PREFIX)as -mcpu=arm7tdmi -mthumb-interwork $< -o $@
 # changes only when the options do
 $(BUILD)/config: FORCE | $(BUILD)
-	@echo '$(WIDE) $(ART)' | cmp -s - $@ || echo '$(WIDE) $(ART)' > $@
+	@echo '$(WIDE) $(ART) $(DEFS)' | cmp -s - $@ || echo '$(WIDE) $(ART) $(DEFS)' > $@
 
 $(BANKS:%=$(BUILD)/gen/bank_%.s): $(GEN) ;
 $(BUILD)/bank_%.o: $(BUILD)/gen/bank_%.s

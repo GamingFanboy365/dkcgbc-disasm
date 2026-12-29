@@ -22,15 +22,23 @@ _start:
 	.byte 0, 0
 	.hword 0
 start:
-	mov r0, #0x12
+	mov r0, #0x04000000     @ nothing is as expected yet: see src/reset.c
+	str r0, [r0, #0x208]    @ (bit 0 is clear) no interrupts
+	mov r0, #0xd2           @ interrupts off in the CPU too
 	msr cpsr_c, r0
-	ldr sp, =0x03007fa0
-	mov r0, #0x1f
+	ldr sp, =__irq_stack
+	mov r0, #0xd3
 	msr cpsr_c, r0
-	ldr sp, =0x03007f00
+	ldr sp, =__svc_stack    @ for the BIOS's own calls
+	mov r0, #0xdf
+	msr cpsr_c, r0
+	ldr sp, =__sys_stack
 	ldr r0, =0x04000204
-	ldr r1, =0x4317         @ fast ROM timing, with prefetch
+	mov r1, #3              @ slow ROM timing for now
 	strh r1, [r0]
+	ldr r0, =hardware_reset
+	mov lr, pc
+	bx r0
 	ldr r0, =__iwram_lma
 	ldr r1, =__iwram_start
 	ldr r2, =__iwram_end
@@ -54,6 +62,11 @@ start:
 3:	cmp r1, r2
 	strlo r3, [r1], #4
 	blo 3b
+	ldr r0, =cart_speed
+	mov lr, pc
+	bx r0
+	mov r0, #0x1f           @ gba_init turns interrupts on when all is ready
+	msr cpsr_c, r0
 	ldr r0, =gba_init
 	mov lr, pc
 	bx r0
@@ -153,23 +166,21 @@ gb_irq:                         @ r0 = where to go on
 	str r1, [r12, #0x208]
 	b gb_dispatch
 
+@ The BIOS's IntrWait: it returns at once if an interrupt came since the last
+@ time (irq in src/gb.c sets the BIOS's flags), so none is missed between the
+@ test here and the halt. Halt with IME off would do on hardware, but some
+@ emulators (VisualBoyAdvance, Mednafen) never wake up from that.
 gb_halt:                        @ r0 = where to go on
-	mov r12, #0x04000000
-	mov r3, #0
-	str r3, [r12, #0x208]
 	ldr r1, [r11, #IFL]
 	ldr r2, [r11, #IE]
 	tst r1, r2
-	bne 3f
+	bne gb_irq
 	stmfd sp!, {r0, r11, r12}
-	swi 0x020000
+	mov r0, #0
+	mov r1, #7
+	swi 0x040000
 	ldmfd sp!, {r0, r11, r12}
-	mov r1, #1
-	str r1, [r12, #0x208]
 	b gb_halt
-3:	mov r1, #1
-	str r1, [r12, #0x208]
-	b gb_irq
 
 	.pool
 

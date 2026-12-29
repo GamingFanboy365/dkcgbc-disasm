@@ -18,6 +18,12 @@
 struct picture { const u32 *data; u32 words; };
 extern const struct picture art_table[];
 
+#ifdef WIDE                                      /* the level is drawn and on the whole screen */
+#define LEVEL_SEEN wide.on
+#else
+#define LEVEL_SEEN 1
+#endif
+
 static u8 shown = NONE, level = 16;              /* level: 0 bright - 16 black */
 static u8 dark;                                  /* the game faded out: stay so until it fades in */
 static u8 second;                                /* the menus' program runs, not the game's */
@@ -67,7 +73,7 @@ void art_vblank(void)
         level = v >= 0x80 ? 0 : 16 - (v >> 3);
         dark = !(wram0[0x305] & 1);
     } else {
-        if (second || state == 0x40 || state == 0x3d)    /* State_Level, State_Title */
+        if (second || state == 0x3d || (state == 0x40 && LEVEL_SEEN))    /* State_Title, State_Level */
             dark = 0;
         if (dark)
             level += level < 16;

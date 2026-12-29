@@ -219,8 +219,7 @@ IWRAM void video_oam(const u8 *src)          /* src is at the start of a page */
         high = 0;
     }
 #endif
-    for (int i = 0; i < 40; i++)
-        ((u32 *)ctx.hi)[i] = ((const u32 *)src)[i];
+    fetch((u32 *)ctx.hi, src, 40);
     convert_oam((u32 *)ctx.hi);
     /* Below the picture it waits for the end of the screen, a few lines on. In
      * the middle of the picture it is on purpose, for more sprites; and when the

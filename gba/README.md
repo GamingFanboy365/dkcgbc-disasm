@@ -53,6 +53,7 @@ the ROM is there.
 | `src/interp.c` | Runs the code in RAM that was not translated: what the game changes while it is there |
 | `tools/gbcstyle.py` | Redraws a picture in the style of the Game Boy Color game: for 240x160 screens made from DKC on the GBA. With `--game baserom.gbc` it uses only colours the game itself uses |
 | `tools/dkcgba.py`, `tools/art.py` | Read rooms from a ROM of DKC on the GBA, and choose and convert the pictures |
+| `src/reset.c` | Puts the hardware into a known state, and finds the cartridge's speed |
 | `test/` | Runs both versions with the same buttons and compares them |
 
 ## State
@@ -61,4 +62,5 @@ The levels fill the GBA's 240x160 screen: 40 pixels more of the level at each
 side, 8 more above and below, with the same play. Everything else (menus, maps)
 is the original 160x144 picture, centred, unless the pictures above are used. `make -C gba WIDE=0` builds a version
 that shows the levels like that too.
-See `STATUS.md` for what has been tested.
+See `STATUS.md` for what has been tested, and `HARDWARE.md` for real GBAs and
+flash cartridges. If one shows a white screen, hold Select while switching on.

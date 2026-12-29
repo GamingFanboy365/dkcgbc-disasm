@@ -16,6 +16,7 @@
  * sound channel only. In the GBA version $C000 is at $03006000 and $FF00 at
  * $03007300 (link.ld).
  */
+#include <mgba/flags.h>            /* struct mCore depends on it: without it CH= crashes */
 #include <mgba/core/core.h>
 #include <mgba/core/log.h>
 #include <mgba/core/config.h>

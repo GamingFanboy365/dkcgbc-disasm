@@ -41,6 +41,7 @@ extern struct ctx ctx;
 extern u8 wram0[0x1000];    /* $C000-$CFFF, directly below ctx */
 extern u8 wramx[8][0x1000];
 extern u8 vram[2][0x2000];
+extern u8 video_cpal[2][64];
 extern const u8 rom[];
 extern const u32 *const gb_dtabs[256];
 
@@ -50,10 +51,12 @@ void gb_io_write(u32 n, u32 v);
 void gb_write_slow(u32 ad, u32 v);
 void gb_set_rom_bank(u32 v);
 u32 gb_interpret(u32 pc);
+u32 hook_ram(u32 pc);
 void video_init(void);
 void video_lcdc(void);
 void video_scroll(void);
 void video_oam(const u8 *src);
+void video_oam_byte(u32 i, u32 v);
 void video_vram_byte(u32 ad, u32 v);
 void video_copy(u32 dst, const u8 *src, u32 n);
 void video_pal(u32 obj, u32 idx, u32 v);

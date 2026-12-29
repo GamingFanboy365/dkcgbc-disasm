@@ -67,6 +67,8 @@ IWRAM u32 gb_io_read(u32 n)
     case 0x4f: return ctx.vbk | 0xfe;
     case 0x55: return 0xff;
     case 0x56: return IO(0x56) | 0x3e;
+    case 0x69: return video_cpal[0][bcps & 63];
+    case 0x6b: return video_cpal[1][ocps & 63];
     case 0x70: return ctx.svbk | 0xf8;
     }
     return IO(n);
@@ -212,11 +214,12 @@ IWRAM void gb_write_slow(u32 ad, u32 v)
     switch (ad >> 12) {
     case 2: gb_set_rom_bank(v); break;
     case 8: case 9: video_vram_byte(ad, v & 255); break;
+    case 10: case 11: ctx.wr[10][ad] = v; break;     /* a fixed address: recomp.py's wr_abs comes here for these too */
     case 15:
         if (ad >= 0xff00)
             gb_io_write(ad & 255, v);
         else if (ad >= 0xfe00)
-            ctx.hi[ad - 0xfe00] = v;
+            video_oam_byte(ad - 0xfe00, v & 255);
         else
             ctx.wx[ad - 0xf000] = v;
         break;
@@ -333,9 +336,12 @@ IWRAM static void irq(void)
             if (v == Y0 + 144)
                 ctx.iflag |= 1;
             if (v == lyc_line && (IO(0x41) & 0x40)) {
-                if (wram0[0x331] == 0xec && wram0[0x332] == 0x1c)
-                    map_due = 1;
-                else
+                if (wram0[0x331] == 0xec && wram0[0x332] == 0x1c) {
+                    if (wram0[0x500 + IO(0xc6)])
+                        map_due = 1;         /* colours: at the end of the line */
+                    else if (ctx.ie & 2)
+                        map_line();          /* sprites: they take a line to convert */
+                } else
                     ctx.iflag |= 2;
             }
         }

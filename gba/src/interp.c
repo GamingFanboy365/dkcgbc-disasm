@@ -105,6 +105,8 @@ u32 interp_count, interp_pc[4096];
 
 IWRAM u32 gb_interpret(u32 pc)
 {
+    if (pc < 0xfe00 && hook_ram(pc))
+        goto ret;
     for (;;) {
         const u8 *p = ctx.rd[pc >> 12] + pc;
         u32 op = p[0], n = p[1], nn = n | p[2] << 8, r = op >> 3 & 7, t;

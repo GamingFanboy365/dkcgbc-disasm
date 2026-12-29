@@ -24,8 +24,8 @@
 u8 vram[2][0x2000] EWRAM_BSS;
 static u32 spread[256];
 static u32 oambuf[80];
-static u8 gboam[160];
-static u8 cpal[2][64];
+static u8 gboam[160] __attribute__((aligned(4)));
+u8 video_cpal[2][64];                    /* the colours as the game wrote them */
 static u8 oam_dirty, tall;
 
 void video_init(void)
@@ -122,46 +122,73 @@ IWRAM void video_copy(u32 dst, const u8 *src, u32 n)
     }
 }
 
-IWRAM static void convert_oam(void)
+static inline void convert_sprite(u32 i, u32 s, u32 big)
 {
-    const u8 *s = gboam;
-    u32 *d = oambuf;
-    u32 big = IO(0x40) & 4;
-    tall = big;
-    for (int i = 0; i < 40; i++, s += 4, d += 2) {
-        u32 y = s[0], x = s[1], n = s[2], at = s[3];
-        if (y == 0 || y >= 160 || x == 0 || x >= 168) {
-            d[0] = 0x200;
-            continue;
-        }
-        if (big)
-            n &= 0xfe;
-        d[0] = ((y - 16 + Y0) & 255) | (big ? 0x8000 : 0) | (x - 8 + X0) << 16 | (at & 0x60) << 23;
-        d[1] = n | (at & 8) << 5 | (at & 0x80 ? 2 << 10 : 1 << 10) | (at & 7) << 12;
+    u32 *d = oambuf + i * 2;
+    u32 y = s & 255, x = s >> 8 & 255, n = s >> 16 & 255, at = s >> 24;
+    if (y == 0 || y >= 160 || x == 0 || x >= 168) {
+        d[0] = 0x200;
+        return;
     }
+    if (big)
+        n &= 0xfe;
+    d[0] = ((y - 16 + Y0) & 255) | (big ? 0x8000 : 0) | (x - 8 + X0) << 16 | (at & 0x60) << 23;
+    d[1] = n | (at & 8) << 5 | (at & 0x80 ? 2 << 10 : 1 << 10) | (at & 7) << 12;
 }
 
+IWRAM static void convert_oam(const u32 *s)
+{
+    u32 big = IO(0x40) & 4;
+    tall = big;
+    for (int i = 0; i < 40; i++)
+        convert_sprite(i, s[i], big);
+}
+
+/* All 80 words fit into the time between two lines this way. */
 IWRAM static void put_oam(void)
 {
-    vu32 *p = OAM;
-    u32 *d = oambuf;
-    for (int i = 0; i < 80; i += 4) {
-        p[i] = d[i]; p[i + 1] = d[i + 1]; p[i + 2] = d[i + 2]; p[i + 3] = d[i + 3];
-    }
+    register u32 *d asm("r0") = oambuf;
+    register vu32 *p asm("r1") = OAM;
+    asm volatile(".rept 10\n\tldmia r0!, {r2-r9}\n\tstmia r1!, {r2-r9}\n\t.endr"
+                 : "+r"(d), "+r"(p) : : "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "memory");
     oam_dirty = 0;
 }
 
-IWRAM void video_oam(const u8 *src)
+/* In the middle of the picture, for more sprites: between two lines, because
+ * sprite memory cannot be written while a line is drawn. */
+IWRAM static void put_oam_hblank(void)
+{
+    while (R16(4) & 2)
+        ;
+    while (!(R16(4) & 2))
+        ;
+    put_oam();
+}
+
+IWRAM void video_oam(const u8 *src)          /* src is at the start of a page */
 {
     u32 v;
-    for (int i = 0; i < 160; i++)
-        gboam[i] = src[i];
-    convert_oam();
+    convert_oam((const u32 *)src);
     v = R16(6);
-    if (v >= Y0 && v < Y0 + 144)             /* in the middle of the picture: on purpose, for more sprites */
-        put_oam();
+    if (v >= Y0 && v < Y0 + 144)
+        put_oam_hblank();
     else
         oam_dirty = 1;
+    for (int i = 0; i < 40; i++)
+        ((u32 *)gboam)[i] = ((const u32 *)src)[i];
+}
+
+/* Sprite memory written without DMA: the Hi-Score screen clears it that way. */
+IWRAM void video_oam_byte(u32 i, u32 v)
+{
+    if (i >= 160)
+        return;
+    gboam[i] = v;
+    i >>= 2;
+    convert_sprite(i, ((u32 *)gboam)[i], IO(0x40) & 4);
+    OAM[i * 2] = oambuf[i * 2];
+    OAM[i * 2 + 1] = oambuf[i * 2 + 1];
+    oam_dirty = 1;                           /* the GBA ignores this while it draws a line: again at the VBlank */
 }
 
 IWRAM void video_vblank(void)
@@ -172,7 +199,7 @@ IWRAM void video_vblank(void)
 
 IWRAM void video_pal(u32 obj, u32 idx, u32 v)
 {
-    u8 *p = cpal[obj];
+    u8 *p = video_cpal[obj];
     u32 c = (idx >> 1) & 3, e;
     p[idx] = v;
     e = (idx >> 3) * 16 + (c ? c : 4) + obj * 256;
@@ -198,11 +225,11 @@ IWRAM void video_lcdc(void)
     R16(0x48) = c & 0x80 ? 0x0e | (c & 2) << 3 : 0;
     if ((diff & 4) && !(c & 4) != !tall) {
         u32 v = R16(6);
-        convert_oam();
+        convert_oam((u32 *)gboam);
         if (v >= Y0 && v < Y0 + 144)
-            put_oam();
+            put_oam_hblank();
         else
             oam_dirty = 1;
     }
-    R16(0) = 0x2000 | 0x1000 | 0x0f00 | 0x40;
+    R16(0) = 0x2000 | 0x1000 | 0x0f00 | 0x60;    /* 0x20: sprite memory can be written between lines */
 }

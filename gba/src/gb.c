@@ -8,6 +8,7 @@
 u8 wramx[8][0x1000] EWRAM_BSS;
 static u8 bcps, ocps;
 static u32 lyc_line;
+u32 pic_end = Y0 + 144;                      /* the line where VBlank begins */
 static u32 map_due;                          /* map_line is wanted at the end of this line */
 static u8 sampling;                          /* the timer for Funky's Fishing's samples runs */
 static u32 ly_latch;                         /* line + 1 of an HBlank interrupt whose handler has not read LY yet */
@@ -94,7 +95,7 @@ static inline u32 lines_to(u32 t, u32 v)
 
 IWRAM void lyc_changed(void)
 {
-    u32 y = IO(0x45), v = R16(6), t = Y0 + 144;
+    u32 y = IO(0x45), v = R16(6), t = pic_end;
     /* the next line of interest: the end of the picture, or LYC */
     lyc_line = y < 144 ? y + Y0 : y < 154 ? Y0 + 144 + (y - 144) * 8 : 255;
     if (lyc_line < 228 && (IO(0x41) & 0x40) && lines_to(lyc_line, v) < lines_to(t, v))
@@ -391,7 +392,7 @@ IWRAM static void irq(void)
     if (f & 4) {
         u32 v = R16(6);
         if (IO(0x40) & 0x80) {
-            if (v == Y0 + 144)
+            if (v == pic_end)
                 ctx.iflag |= 1;
             if (v == lyc_line && (IO(0x41) & 0x40)) {
                 if (wram0[0x331] == 0xec && wram0[0x332] == 0x1c) {

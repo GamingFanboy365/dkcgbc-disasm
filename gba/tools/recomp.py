@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Translate the game's Game Boy code (SM83) into ARM code for the GBA.
 
-  python3 gba/tools/recomp.py ROM OUTDIR
+  python3 gba/tools/recomp.py ROM OUTDIR [wide]
 
 Uses the disassembly's own tracer (tools/run_trace.py), which knows every
 instruction in the ROM, and writes one ARM source file per code bank.
@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
 import hints  # noqa: E402
 import ramcode  # noqa: E402
+from names import NAMES  # noqa: E402
 from run_trace import make  # noqa: E402
 from tracer import Insn  # noqa: E402
 from sm83 import CB, OPS  # noqa: E402
@@ -82,6 +83,32 @@ RAM_CODE = [
 RAM_PATCHED = {(0x51, 0x42F4): {0xCCDE, 0xCCDF, 0xCCE3, 0xCCE8, 0xCCE9}}   # Fishing_STATPatch, _SampleBank, _SamplePos
 RAM_BANK = 0x100            # block n is bank RAM_BANK + n here
 
+# The same for the 240x160 view of the levels (src/wide.c, "make WIDE=1").
+# These return 0 to go on with the game's own routine, or the address to go to
+# instead.
+WIDE_HOOKS = {
+    (0, 0x0718): ("wide_scroll_edges", "f089e043"),
+    (0, 0x0780): ("wide_nothing", "f088cb47"),
+    (0, 0x0BE4): ("wide_draw_map", "f0880fda"),
+    (0, 0x0D9D): ("wide_set_cell", "2a5f3a57"),
+    (0, 0x0EE2): ("wide_begin_sprites", "afe0a2e0"),
+    (0, 0x0EEE): ("wide_clear_oam", "af2100c0"),
+    (0, 0x0F52): ("wide_sprites_forward", "21a0c0f0"),
+    (0, 0x0FBB): ("wide_sprites_backward", "2100c0f0"),
+    (0, 0x1037): ("wide_draw_frame", "c5f0a5b7"),
+    (0, 0x1598): ("wide_draw_rope", "2189ff2a"),
+    (0, 0x3995): ("wide_next_object", "2100c809"),
+    (0x0A, 0x58C8): ("wide_bananas", "cd35163e"),
+    (0x08, 0x62CA): ("wide_mini_token", "26c5f0a2"),
+}
+
+
+# Names of game routines that src/wide.c needs the addresses of (names.h)
+NAMES_WANTED = """NextObject DespawnIfOutOfRange CollectedBanana_Fly MiniAnimalToken_Collected
+ExtraLifeBalloon_FlyUp BonusCoin_FlyToHUD Sticker_FlyToHUD KongLetter_FlyUp KongLetter_Collected
+AnimalToken_FlyToHUD AnimalToken_Count Obj_Move KingKRool_KreditsRoll DKBarrel_Open Obj_MoveForTime
+SwapKongs_Partner HurtKong_RunAway Snowflakes AnimalBonus_CountTokens TileAnimator""".split()
+
 
 def split(i):
     """(mnemonic, [operands]) of an instruction."""
@@ -120,7 +147,7 @@ def flag_effect(m, a):
 
 
 class Recompiler:
-    def __init__(self, rom):
+    def __init__(self, rom, wide=False):
         self.rom = rom
         self.t = make(rom)
         self.ins = dict(self.t.insns)
@@ -131,7 +158,7 @@ class Recompiler:
         self.parsed = {o: split(i) for o, i in self.ins.items()}
         self.next = {o: o + i.length for o, i in self.ins.items()}
         self.hooks = {}
-        for (b, a), (fn, start) in HOOKS.items():
+        for (b, a), (fn, start) in [*HOOKS.items(), *(WIDE_HOOKS.items() if wide else ())]:
             o = b * 0x4000 + (a & 0x3FFF)
             if rom[o:o + len(start) // 2].hex() != start or o not in self.ins:
                 raise SystemExit("%s: not at %02x:%04x in this ROM" % (fn, b, a))
@@ -757,7 +784,12 @@ class Recompiler:
                     polls.append(o)
             if o in self.hooks:
                 self.e("add r0, r11, #0xa4", "stmia r0, {r4-r10}", "ldr r12, =%s" % self.hooks[o], "mov lr, pc", "bx r12",
-                       "add r0, r11, #0xa4", "ldmia r0, {r4-r10}", "ldr pc, [r11, #%d]" % P_RET, ".ltorg")
+                       "add r1, r11, #0xa4", "ldmia r1, {r4-r10}")
+                if self.hooks[o].startswith("wide_"):
+                    self.e("cmp r0, #0", "ldrne pc, [r11, #%d]" % P_DISPATCH, "b 1f", ".ltorg")
+                    out.append("1:")
+                else:
+                    self.e("ldr pc, [r11, #%d]" % P_RET, ".ltorg")
             self.one(o)
             m, a = self.parsed[o]
             if m == "call" or m == "rst":
@@ -843,13 +875,16 @@ class Recompiler:
 def main():
     rom, dst = open(sys.argv[1], "rb").read(), sys.argv[2]
     os.makedirs(dst, exist_ok=True)
-    r = Recompiler(rom)
+    r = Recompiler(rom, "wide" in sys.argv[3:])
     total = 0
     for b in r.banks:
         s = r.bank_source(b)
         total += len(r.out)
         open(os.path.join(dst, "bank_%02x.s" % b), "w").write(s)
     open(os.path.join(dst, "ram.s"), "w").write(r.ram_source())
+    where = {n: a for a, n in {**NAMES, **hints.NAMES}.items()}
+    open(os.path.join(dst, "names.h"), "w").write("/* bank and address of game routines, written by gba/tools/recomp.py */\n" + "".join(
+        "#define GB_%s 0x%02x%04x\n" % (n, *where[n]) for n in NAMES_WANTED))
     open(os.path.join(dst, "tables.s"), "w").write(r.table_source())
     print("%d instructions in %d banks, about %d ARM instructions, %d entry points" % (
         len(r.ins), len(r.banks), total, len(r.leaders)))

@@ -30,6 +30,7 @@ GBA ROM of your own with `python3 gba/tools/header.py gba/dkcgbc.gba OTHER.gba`.
 | `src/core.s` | Start-up, and jumps, returns and interrupts between pieces of translated code |
 | `src/gb.c` | Memory banks, buttons, sound, interrupts, and the effects that change on the way down the screen |
 | `src/video.c` | Tiles, maps, sprites and colours |
+| `src/wide.c` | The levels on the whole 240x160 screen |
 | `src/hooks.c` | The native routines |
 | `src/interp.c` | Runs the code in RAM that was not translated: what the game changes while it is there |
 | `tools/gbcstyle.py` | Redraws a picture in the style of the Game Boy Color game: for 240x160 screens made from DKC on the GBA. With `--game baserom.gbc` it uses only colours the game itself uses |
@@ -37,5 +38,8 @@ GBA ROM of your own with `python3 gba/tools/header.py gba/dkcgbc.gba OTHER.gba`.
 
 ## State
 
-The picture is the original 160x144, centred on the GBA's 240x160 screen.
+The levels fill the GBA's 240x160 screen: 40 pixels more of the level at each
+side, 8 more above and below, with the same play. Everything else (menus, maps)
+is the original 160x144 picture, centred. `make -C gba WIDE=0` builds a version
+that shows the levels like that too.
 See `STATUS.md` for what has been tested.

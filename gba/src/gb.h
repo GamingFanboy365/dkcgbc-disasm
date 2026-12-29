@@ -3,7 +3,7 @@
 #ifndef GB_H
 #define GB_H
 #include <stdint.h>
-typedef uint8_t u8; typedef uint16_t u16; typedef uint32_t u32; typedef int32_t s32;
+typedef int8_t s8; typedef uint8_t u8; typedef uint16_t u16; typedef uint32_t u32; typedef int32_t s32;
 typedef volatile u8 vu8; typedef volatile u16 vu16; typedef volatile u32 vu32;
 
 #define IWRAM __attribute__((section(".iwram.text"), long_call, target("arm")))
@@ -60,5 +60,34 @@ void video_vram_byte(u32 ad, u32 v);
 void video_copy(u32 dst, const u8 *src, u32 n);
 void video_pal(u32 obj, u32 idx, u32 v);
 void video_vblank(void);
+void video_cell(u32 i);
 void lyc_changed(void);
+extern u32 pic_end;
+
+/* wide.c: the levels on the whole screen */
+struct wide {
+    u32 on, sprites;        /* the large window is in use; and so are its sprites */
+    s32 x, y;               /* its position in the level */
+    s32 margin;             /* black columns at each side, where the map is narrower */
+    u32 oam[256];
+};
+#ifdef WIDE
+extern struct wide wide;
+void wide_switch(u32 on);
+void video_blank_cell(u32 i);
+void video_sprite_tiles(u32 n, const u8 *src, u32 count);
+
+/* the Game Boy's stack */
+static inline u32 gb_pop(void)
+{
+    u32 v = ctx.sp[0] | ctx.sp[1] << 8;
+    ctx.sp += 2;
+    return v;
+}
+static inline void gb_push(u32 v)
+{
+    *--ctx.sp = v >> 8;
+    *--ctx.sp = v;
+}
+#endif
 #endif

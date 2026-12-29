@@ -60,7 +60,7 @@ void video_init(void)
     video_scroll();
 }
 
-IWRAM static void cell(u32 i)                /* i: 0-7ff, offset from $9800 */
+IWRAM void video_cell(u32 i)                 /* i: 0-7ff, offset from $9800 */
 {
     u32 at = vram[1][0x1800 + i], n = vram[0][0x1800 + i];
     u32 x = (at & 8 ? 384 : 0) | (at & 0x60) << 5 | (at & 7) << 12;
@@ -85,7 +85,7 @@ IWRAM void video_vram_byte(u32 ad, u32 v)
         if (o < 0x1000)
             VRAM[0x4000 + (o >> 1) + b * 256 * 8] = w;
     } else {
-        cell(o - 0x1800);
+        video_cell(o - 0x1800);
     }
 }
 
@@ -112,7 +112,7 @@ IWRAM void video_copy(u32 dst, const u8 *src, u32 n)
                 u32 v = *src++;
                 if (q[i] != v) {
                     q[i] = v;
-                    cell(o - 0x1800 + i);
+                    video_cell(o - 0x1800 + i);
                 }
             }
         }
@@ -167,6 +167,22 @@ IWRAM static void put_oam_hblank(void)
 IWRAM void video_oam(const u8 *src)          /* src is at the start of a page */
 {
     u32 v;
+#ifdef WIDE
+    static u8 high;                          /* sprites 40-127 are in use */
+    if (wide.on && wide.sprites) {
+        for (int i = 0; i < 256; i += 2) {
+            OAM[i] = wide.oam[i];
+            OAM[i + 1] = wide.oam[i + 1];
+        }
+        high = 1;
+        return;
+    }
+    if (high) {
+        for (int i = 40; i < 128; i++)
+            OAM[i * 2] = 0x200;
+        high = 0;
+    }
+#endif
     for (int i = 0; i < 40; i++)
         ((u32 *)ctx.hi)[i] = ((const u32 *)src)[i];
     convert_oam((u32 *)ctx.hi);
@@ -199,7 +215,42 @@ IWRAM void video_vblank(void)
     }
     if (oam_dirty)
         put_oam();
+#ifdef WIDE
+    if (wide.on && IO(0x84) != 0x40)         /* hGameState: no longer State_Level */
+        wide_switch(0);
+#endif
 }
+
+#ifdef WIDE
+void wide_switch(u32 on)
+{
+    wide.on = on;
+    wide.sprites = 0;
+    R16(0x40) = on ? wide.margin << 8 | (240 - wide.margin) : X0 << 8 | (X0 + 160);
+    R16(0x44) = on ? 160 : Y0 << 8 | (Y0 + 144);
+    pic_end = on ? 160 : Y0 + 144;           /* where VBlank begins */
+    video_lcdc();
+    lyc_changed();
+    if (!on)                                 /* cells that wide.c left blank */
+        for (int i = 0; i < 0x400; i++)
+            video_cell(i);
+    for (int i = 40; i < 128; i++)
+        OAM[i * 2] = 0x200;
+}
+
+IWRAM void video_blank_cell(u32 i)
+{
+    vu16 *p = &VRAM16[SB(0) + i];
+    p[0] = p[0x800] = p[0x1000] = p[0x1800] = p[0x2000] = BLANK;
+}
+
+IWRAM void video_sprite_tiles(u32 n, const u8 *src, u32 count)
+{
+    vu32 *t = &VRAM[0x4000 + n * 8];
+    for (count *= 8; count; count--, src += 2)
+        *t++ = spread[src[0]] | spread[src[1]] << 1;
+}
+#endif
 
 IWRAM void video_pal(u32 obj, u32 idx, u32 v)
 {
@@ -213,6 +264,10 @@ IWRAM void video_pal(u32 obj, u32 idx, u32 v)
 IWRAM void video_scroll(void)
 {
     u32 v = ((IO(0x43) - X0) & 0xff) | ((IO(0x42) - Y0) & 0xff) << 16;
+#ifdef WIDE
+    if (wide.on)
+        v = (wide.x & 0xff) | (wide.y & 0xff) << 16;
+#endif
     R32(0x14) = v;
     R32(0x18) = v;
     R32(0x1c) = v;
@@ -235,5 +290,11 @@ IWRAM void video_lcdc(void)
         else
             oam_dirty = 1;
     }
-    R16(0) = 0x2000 | 0x1000 | 0x0f00 | 0x60;    /* 0x20: sprite memory can be written between lines */
+    /* 0x20: sprite memory can be written between lines, at the cost of time to
+     * draw sprites; a level on the whole screen has more of them instead */
+#ifdef WIDE
+    R16(0) = wide.on ? 0x3f40 : 0x3f60;
+#else
+    R16(0) = 0x3f60;
+#endif
 }
